@@ -4,6 +4,7 @@ import ParashatHashavua from "@/components/ParashatHashavua";
 import RoshChodesh from "@/components/RoshChodesh";
 import RemindersSection from "@/components/RemindersSection";
 import Segulot from "@/components/Segulot";
+import SefiratTahara from "@/components/SefiratTahara";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -13,6 +14,7 @@ const Index = () => {
       <SefiratHaOmer />
       <ParashatHashavua />
       <RoshChodesh />
+      <SefiratTahara />
       <RemindersSection />
       <Segulot />
       <Footer />
