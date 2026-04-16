@@ -1,5 +1,6 @@
 import HeroSection from "@/components/HeroSection";
 import SefiratHaOmer from "@/components/SefiratHaOmer";
+import ParashatHashavua from "@/components/ParashatHashavua";
 import RoshChodesh from "@/components/RoshChodesh";
 import RemindersSection from "@/components/RemindersSection";
 import Segulot from "@/components/Segulot";
@@ -10,6 +11,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <HeroSection />
       <SefiratHaOmer />
+      <ParashatHashavua />
       <RoshChodesh />
       <RemindersSection />
       <Segulot />
