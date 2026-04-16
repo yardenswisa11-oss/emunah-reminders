@@ -1,6 +1,7 @@
 import HeroSection from "@/components/HeroSection";
 import SefiratHaOmer from "@/components/SefiratHaOmer";
 import RoshChodesh from "@/components/RoshChodesh";
+import RemindersSection from "@/components/RemindersSection";
 import Segulot from "@/components/Segulot";
 import Footer from "@/components/Footer";
 
@@ -10,6 +11,7 @@ const Index = () => {
       <HeroSection />
       <SefiratHaOmer />
       <RoshChodesh />
+      <RemindersSection />
       <Segulot />
       <Footer />
     </div>
