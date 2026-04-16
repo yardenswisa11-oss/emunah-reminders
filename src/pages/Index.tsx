@@ -16,6 +16,7 @@ const Index = () => {
       <ParashatHashavua />
       <RoshChodesh />
       <SefiratTahara />
+      <HalachotSection />
       <RemindersSection />
       <Segulot />
       <Footer />
