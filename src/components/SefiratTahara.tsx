@@ -1,43 +1,77 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "@/hooks/use-toast";
 
 const SefiratTahara = () => {
+  const { user, loading: authLoading } = useAuth();
   const [startDate, setStartDate] = useState<string | null>(null);
+  const [recordId, setRecordId] = useState<string | null>(null);
   const [isActive, setIsActive] = useState(false);
   const [currentDay, setCurrentDay] = useState(0);
   const [showInfo, setShowInfo] = useState(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem("tahara_start_date");
-    if (saved) {
-      setStartDate(saved);
-      setIsActive(true);
+    if (!user) {
+      setStartDate(null);
+      setIsActive(false);
+      setRecordId(null);
+      return;
     }
-  }, []);
+    supabase
+      .from("tahara_counts")
+      .select("id, start_date")
+      .eq("user_id", user.id)
+      .eq("is_active", true)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data) {
+          setStartDate(data.start_date);
+          setRecordId(data.id);
+          setIsActive(true);
+        }
+      });
+  }, [user]);
 
   useEffect(() => {
     if (startDate) {
       const start = new Date(startDate);
       const now = new Date();
-      const diffTime = now.getTime() - start.getTime();
-      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      const diffDays = Math.floor((now.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
       setCurrentDay(Math.min(diffDays + 1, 8));
     }
   }, [startDate]);
 
-  const handleStart = () => {
+  const handleStart = async () => {
+    if (!user) return;
     const today = new Date().toISOString().split("T")[0];
+    const { data, error } = await supabase
+      .from("tahara_counts")
+      .insert({ user_id: user.id, start_date: today, is_active: true })
+      .select()
+      .single();
+    if (error) {
+      toast({ title: "שגיאה", description: error.message, variant: "destructive" });
+      return;
+    }
     setStartDate(today);
+    setRecordId(data.id);
     setIsActive(true);
     setCurrentDay(1);
-    localStorage.setItem("tahara_start_date", today);
+    toast({ title: "🌸 ספירה התחילה בהצלחה" });
   };
 
-  const handleReset = () => {
+  const handleReset = async () => {
+    if (!user || !recordId) return;
+    await supabase.from("tahara_counts").update({ is_active: false }).eq("id", recordId);
     setStartDate(null);
+    setRecordId(null);
     setIsActive(false);
     setCurrentDay(0);
-    localStorage.removeItem("tahara_start_date");
   };
 
   const isMikvehNight = currentDay >= 8;
@@ -70,7 +104,7 @@ const SefiratTahara = () => {
           <Card className="bg-muted/30 border-primary/20 mb-6 animate-fade-in-up">
             <CardContent className="pt-5 text-sm text-foreground/70 leading-relaxed space-y-2">
               <p>
-                על פי הלכות טהרת המשפחה, לאחר תום ימי הווסת, האישה סופרת <strong>שבעה ימים נקיים</strong>. 
+                על פי הלכות טהרת המשפחה, לאחר תום ימי הווסת, האישה סופרת <strong>שבעה ימים נקיים</strong>.
                 בכל יום היא בודקת שהיא נקייה.
               </p>
               <p>
@@ -83,117 +117,111 @@ const SefiratTahara = () => {
           </Card>
         )}
 
-        <Card className="bg-card border-primary/30 shadow-gold-lg">
-          <CardHeader className="pb-4 text-center">
-            <CardTitle className="text-xl font-heading text-secondary">
-              {isActive ? "✨ ספירה פעילה" : "התחילי ספירה חדשה"}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            {!isActive ? (
-              <div className="text-center space-y-4">
-                <p className="text-muted-foreground text-sm">
-                  לחצי כדי להתחיל את ספירת שבעה נקיים מהיום
-                </p>
-                <button
-                  onClick={handleStart}
-                  className="bg-gradient-gold text-secondary px-8 py-3 rounded-xl font-bold text-lg shadow-gold hover:shadow-gold-lg transition-all duration-300 hover:scale-105"
-                >
-                  🌸 התחלת ספירה
-                </button>
-              </div>
-            ) : (
-              <>
-                {/* שבעה ימים */}
-                <div className="grid grid-cols-7 gap-2">
-                  {[1, 2, 3, 4, 5, 6, 7].map((day) => {
-                    const isCompleted = currentDay > day;
-                    const isCurrent = currentDay === day;
-                    return (
-                      <div
-                        key={day}
-                        className={`flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-300 ${
-                          isCompleted
-                            ? "bg-green-100 border-2 border-green-400 text-green-700"
-                            : isCurrent
-                            ? "bg-gradient-gold text-secondary border-2 border-primary shadow-gold animate-pulse"
-                            : "bg-muted/50 text-muted-foreground border border-border"
-                        }`}
-                      >
-                        <span className="text-lg font-bold">{day}</span>
-                        <span className="text-[10px] mt-1">
-                          {isCompleted ? "✓" : isCurrent ? "היום" : ""}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* סטטוס */}
-                <div className={`text-center p-4 rounded-xl ${
-                  isMikvehNight
-                    ? "bg-green-50 border-2 border-green-400"
-                    : "bg-muted/30 border border-border"
-                }`}>
-                  <p className={`font-bold text-lg ${
-                    isMikvehNight ? "text-green-700" : "text-secondary"
-                  }`}>
-                    {getMikvehMessage()}
+        {!authLoading && !user ? (
+          <Card className="bg-card border-primary/30 shadow-gold-lg">
+            <CardContent className="pt-6 text-center space-y-4">
+              <p className="text-foreground/80">
+                🔒 ספירת טהרה היא נתון אישי ופרטי.
+                <br />
+                כדי לשמור את הספירה בצורה מאובטחת, יש להיכנס למערכת.
+              </p>
+              <Link
+                to="/auth"
+                className="inline-block bg-gradient-gold text-secondary px-8 py-3 rounded-xl font-bold text-lg shadow-gold hover:shadow-gold-lg transition-all duration-300 hover:scale-105"
+              >
+                ✨ כניסה / הרשמה מהירה
+              </Link>
+              <p className="text-xs text-muted-foreground">
+                כניסה פשוטה עם אימייל בלי סיסמה
+              </p>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card className="bg-card border-primary/30 shadow-gold-lg">
+            <CardHeader className="pb-4 text-center">
+              <CardTitle className="text-xl font-heading text-secondary">
+                {isActive ? "✨ ספירה פעילה" : "התחילי ספירה חדשה"}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {!isActive ? (
+                <div className="text-center space-y-4">
+                  <p className="text-muted-foreground text-sm">
+                    לחצי כדי להתחיל את ספירת שבעה נקיים מהיום
                   </p>
-                  {startDate && (
-                    <p className="text-xs text-muted-foreground mt-2">
-                      תאריך התחלה: {new Date(startDate).toLocaleDateString("he-IL")}
-                    </p>
-                  )}
-                </div>
-
-                {/* תזכורות */}
-                <div className="bg-muted/20 rounded-xl p-4 space-y-2">
-                  <h4 className="font-heading font-bold text-secondary text-sm">🔔 תזכורות יומיות</h4>
-                  <ul className="text-sm text-foreground/70 space-y-1 list-disc list-inside">
-                    <li>לזכור לבדוק בבוקר ולפני השקיעה</li>
-                    <li>ללבוש לבנים נקיים</li>
-                    {currentDay === 7 && <li className="text-primary font-bold">מחר ליל טבילה - לקבוע תור למקווה! 🌙</li>}
-                    {isMikvehNight && <li className="text-green-700 font-bold">הגיע הזמן! אפשר לטבול הלילה 🎉</li>}
-                  </ul>
-                </div>
-
-                {/* הלכות מקוצרות */}
-                <div className="bg-muted/20 rounded-xl p-4">
-                  <h4 className="font-heading font-bold text-secondary text-sm mb-2">📖 הלכות בקצרה</h4>
-                  <div className="grid sm:grid-cols-2 gap-3 text-sm text-foreground/70">
-                    <div className="space-y-1">
-                      <p className="font-medium text-secondary">הפסק טהרה:</p>
-                      <p>בדיקה ביום האחרון של הווסת לפני השקיעה</p>
-                    </div>
-                    <div className="space-y-1">
-                      <p className="font-medium text-secondary">בדיקות יומיות:</p>
-                      <p>פעמיים ביום - בוקר ולפני השקיעה (לכתחילה)</p>
-                    </div>
-                    <div className="space-y-1">
-                      <p className="font-medium text-secondary">לבנים:</p>
-                      <p>לפרוס סדינים ולבנים לבנים ונקיים</p>
-                    </div>
-                    <div className="space-y-1">
-                      <p className="font-medium text-secondary">ליל טבילה:</p>
-                      <p>במוצאי היום השביעי - לאחר צאת הכוכבים</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* כפתור איפוס */}
-                <div className="text-center pt-2">
                   <button
-                    onClick={handleReset}
-                    className="text-sm text-muted-foreground hover:text-destructive transition-colors underline"
+                    onClick={handleStart}
+                    className="bg-gradient-gold text-secondary px-8 py-3 rounded-xl font-bold text-lg shadow-gold hover:shadow-gold-lg transition-all duration-300 hover:scale-105"
                   >
-                    איפוס ספירה
+                    🌸 התחלת ספירה
                   </button>
                 </div>
-              </>
-            )}
-          </CardContent>
-        </Card>
+              ) : (
+                <>
+                  <div className="grid grid-cols-7 gap-2">
+                    {[1, 2, 3, 4, 5, 6, 7].map((day) => {
+                      const isCompleted = currentDay > day;
+                      const isCurrent = currentDay === day;
+                      return (
+                        <div
+                          key={day}
+                          className={`flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-300 ${
+                            isCompleted
+                              ? "bg-green-100 border-2 border-green-400 text-green-700"
+                              : isCurrent
+                              ? "bg-gradient-gold text-secondary border-2 border-primary shadow-gold animate-pulse"
+                              : "bg-muted/50 text-muted-foreground border border-border"
+                          }`}
+                        >
+                          <span className="text-lg font-bold">{day}</span>
+                          <span className="text-[10px] mt-1">
+                            {isCompleted ? "✓" : isCurrent ? "היום" : ""}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className={`text-center p-4 rounded-xl ${
+                    isMikvehNight
+                      ? "bg-green-50 border-2 border-green-400"
+                      : "bg-muted/30 border border-border"
+                  }`}>
+                    <p className={`font-bold text-lg ${
+                      isMikvehNight ? "text-green-700" : "text-secondary"
+                    }`}>
+                      {getMikvehMessage()}
+                    </p>
+                    {startDate && (
+                      <p className="text-xs text-muted-foreground mt-2">
+                        תאריך התחלה: {new Date(startDate).toLocaleDateString("he-IL")}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="bg-muted/20 rounded-xl p-4 space-y-2">
+                    <h4 className="font-heading font-bold text-secondary text-sm">🔔 תזכורות יומיות</h4>
+                    <ul className="text-sm text-foreground/70 space-y-1 list-disc list-inside">
+                      <li>לזכור לבדוק בבוקר ולפני השקיעה</li>
+                      <li>ללבוש לבנים נקיים</li>
+                      {currentDay === 7 && <li className="text-primary font-bold">מחר ליל טבילה - לקבוע תור למקווה! 🌙</li>}
+                      {isMikvehNight && <li className="text-green-700 font-bold">הגיע הזמן! אפשר לטבול הלילה 🎉</li>}
+                    </ul>
+                  </div>
+
+                  <div className="text-center pt-2">
+                    <button
+                      onClick={handleReset}
+                      className="text-sm text-muted-foreground hover:text-destructive transition-colors underline"
+                    >
+                      איפוס ספירה
+                    </button>
+                  </div>
+                </>
+              )}
+            </CardContent>
+          </Card>
+        )}
 
         <p className="text-center text-xs text-muted-foreground mt-4">
           💜 הכלי נועד לתזכורת בלבד. לכל שאלה הלכתית - פנו לרב מוסמך.
