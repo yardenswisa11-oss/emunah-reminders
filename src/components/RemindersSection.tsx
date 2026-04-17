@@ -61,6 +61,7 @@ const CATEGORY_INFO: Record<string, { label: string; icon: string }> = {
 const CATEGORY_ORDER: Array<"daily" | "weekly" | "monthly" | "yearly"> = ["daily", "weekly", "monthly", "yearly"];
 
 const RemindersSection = () => {
+  const { user } = useAuth();
   const [enabledReminders, setEnabledReminders] = useState<Set<string>>(new Set());
 
   const toggle = (title: string) => {
@@ -85,14 +86,35 @@ const RemindersSection = () => {
         <p className="text-center text-muted-foreground mb-4">
           בחר אילו תזכורות תרצה לקבל - תפילות, צומות, חגים ועוד
         </p>
-        <div className="text-center mb-10">
-          <button
-            onClick={enableAll}
-            className="bg-gradient-gold text-secondary font-bold px-6 py-2.5 rounded-lg shadow-gold hover:shadow-gold-lg transition-all duration-300 hover:scale-105 text-sm"
-          >
-            ✅ הפעל את כל התזכורות
-          </button>
-        </div>
+
+        {!user ? (
+          <Card className="max-w-xl mx-auto border-primary/40 shadow-gold-lg bg-gradient-to-b from-card to-primary/5">
+            <CardContent className="p-8 text-center">
+              <Lock className="w-12 h-12 mx-auto mb-4 text-primary" />
+              <h3 className="text-2xl font-heading font-bold text-secondary mb-3">
+                התראות אישיות זמינות רק למשתמשות רשומות
+              </h3>
+              <p className="text-muted-foreground mb-6">
+                כדי לקבל תזכורות אישיות לתפילות, צומות וחגים - יש להירשם תחילה. ההרשמה מהירה וללא סיסמה ✨
+              </p>
+              <Link to="/auth">
+                <button className="inline-flex items-center gap-2 bg-gradient-gold text-secondary font-bold px-8 py-4 rounded-lg text-lg shadow-gold-lg hover:shadow-gold transition-all duration-300 hover:scale-105">
+                  <LogIn className="w-5 h-5" />
+                  כניסה / הרשמה
+                </button>
+              </Link>
+            </CardContent>
+          </Card>
+        ) : (
+          <>
+            <div className="text-center mb-10">
+              <button
+                onClick={enableAll}
+                className="bg-gradient-gold text-secondary font-bold px-6 py-2.5 rounded-lg shadow-gold hover:shadow-gold-lg transition-all duration-300 hover:scale-105 text-sm"
+              >
+                ✅ הפעל את כל התזכורות
+              </button>
+            </div>
 
         {CATEGORY_ORDER.map((catKey) => {
           const catInfo = CATEGORY_INFO[catKey];
