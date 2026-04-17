@@ -167,15 +167,17 @@ const RemindersSection = () => {
           );
         })}
 
-        {enabledReminders.size > 0 && (
-          <div className="text-center mt-6">
-            <p className="text-primary font-bold text-lg mb-2">
-              ✅ בחרת {enabledReminders.size} תזכורות
-            </p>
-            <p className="text-sm text-muted-foreground">
-              הפעל התראות דפדפן כדי לקבל את התזכורות בזמן
-            </p>
-          </div>
+            {enabledReminders.size > 0 && (
+              <div className="text-center mt-6">
+                <p className="text-primary font-bold text-lg mb-2">
+                  ✅ בחרת {enabledReminders.size} תזכורות
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  הפעל התראות דפדפן כדי לקבל את התזכורות בזמן
+                </p>
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>
