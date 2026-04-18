@@ -6,6 +6,7 @@ import RemindersSection from "@/components/RemindersSection";
 import Segulot from "@/components/Segulot";
 import SefiratTahara from "@/components/SefiratTahara";
 import HalachotSection from "@/components/HalachotSection";
+import PidyonTzedaka from "@/components/PidyonTzedaka";
 import Footer from "@/components/Footer";
 import UserMenu from "@/components/UserMenu";
 
@@ -23,6 +24,7 @@ const Index = () => {
       <HalachotSection />
       <RemindersSection />
       <Segulot />
+      <PidyonTzedaka />
       <Footer />
     </div>
   );
