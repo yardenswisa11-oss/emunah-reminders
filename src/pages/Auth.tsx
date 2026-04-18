@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -7,13 +8,15 @@ import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 
 const Auth = () => {
+  const navigate = useNavigate();
+  const [step, setStep] = useState<"details" | "code">("details");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
-  const [sent, setSent] = useState(false);
 
-  const handleSendLink = async (e: React.FormEvent) => {
+  const handleSendCode = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!firstName.trim() || !email.trim()) {
       toast({ title: "נא למלא שם ואימייל", variant: "destructive" });
@@ -25,15 +28,35 @@ const Auth = () => {
       options: {
         shouldCreateUser: true,
         data: { first_name: firstName.trim(), last_name: lastName.trim() },
-        emailRedirectTo: window.location.origin,
       },
     });
     setLoading(false);
     if (error) {
       toast({ title: "שגיאה", description: error.message, variant: "destructive" });
     } else {
-      toast({ title: "✨ קישור כניסה נשלח!", description: "בדקי את תיבת המייל ולחצי על הקישור" });
-      setSent(true);
+      toast({ title: "✨ קוד נשלח!", description: "בדקי את תיבת המייל - יש שם קוד בן 6 ספרות" });
+      setStep("code");
+    }
+  };
+
+  const handleVerify = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (code.length !== 6) {
+      toast({ title: "הקוד חייב להיות 6 ספרות", variant: "destructive" });
+      return;
+    }
+    setLoading(true);
+    const { error } = await supabase.auth.verifyOtp({
+      email: email.trim(),
+      token: code.trim(),
+      type: "email",
+    });
+    setLoading(false);
+    if (error) {
+      toast({ title: "קוד שגוי", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: `ברוכה הבאה, ${firstName}! 🌸` });
+      navigate("/");
     }
   };
 
@@ -42,17 +65,17 @@ const Auth = () => {
       <Card className="w-full max-w-md border-primary/30 shadow-gold-lg">
         <CardHeader className="text-center">
           <CardTitle className="text-3xl font-heading text-secondary">
-            {sent ? "📬 בדקי את המייל" : "✨ כניסה / הרשמה"}
+            {step === "details" ? "✨ כניסה / הרשמה" : "🔑 הזיני את הקוד"}
           </CardTitle>
           <p className="text-sm text-muted-foreground mt-2">
-            {sent
-              ? `שלחנו קישור כניסה ל-${email}. לחצי עליו כדי להיכנס - זה הכל!`
-              : "פשוט וקליל - בלי סיסמה ובלי קודים"}
+            {step === "details"
+              ? "פשוט וקליל - בלי סיסמה"
+              : `שלחנו קוד בן 6 ספרות ל-${email}. העתיקי אותו לכאן 👇`}
           </p>
         </CardHeader>
         <CardContent>
-          {!sent ? (
-            <form onSubmit={handleSendLink} className="space-y-4">
+          {step === "details" ? (
+            <form onSubmit={handleSendCode} className="space-y-4">
               <div>
                 <Label htmlFor="firstName">שם פרטי *</Label>
                 <Input
@@ -87,22 +110,35 @@ const Auth = () => {
                 />
               </div>
               <Button type="submit" disabled={loading} className="w-full bg-gradient-gold text-secondary font-bold">
-                {loading ? "שולחת..." : "📩 שלחי לי קישור כניסה"}
+                {loading ? "שולחת..." : "📩 שלחי לי קוד"}
               </Button>
             </form>
           ) : (
-            <div className="space-y-4 text-center">
-              <p className="text-sm text-muted-foreground">
-                לא קיבלת? בדקי בתיקיית הספאם או נסי שוב.
-              </p>
-              <Button
-                onClick={() => setSent(false)}
-                variant="outline"
-                className="w-full"
-              >
-                שלחי שוב
+            <form onSubmit={handleVerify} className="space-y-4">
+              <div>
+                <Label htmlFor="code">קוד אימות (6 ספרות)</Label>
+                <Input
+                  id="code"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                  placeholder="123456"
+                  className="text-center text-2xl tracking-widest"
+                  maxLength={6}
+                  required
+                  autoFocus
+                />
+              </div>
+              <Button type="submit" disabled={loading} className="w-full bg-gradient-gold text-secondary font-bold">
+                {loading ? "מאמתת..." : "✅ אמתי כניסה"}
               </Button>
-            </div>
+              <button
+                type="button"
+                onClick={() => setStep("details")}
+                className="w-full text-sm text-muted-foreground underline"
+              >
+                חזרה
+              </button>
+            </form>
           )}
         </CardContent>
       </Card>
