@@ -6,7 +6,7 @@ const Footer = () => (
         "אני מאמין באמונה שלמה בביאת המשיח, ואף על פי שיתמהמה, עם כל זה אחכה לו בכל יום שיבוא"
       </p>
       <p className="text-sm text-secondary-foreground/50">
-        © {new Date().getFullYear()} כל הזכויות שמורות לקבוצת צ.י תוכנה ודיגיטל בע"מ
+        © {new Date().getFullYear()} כל הזכויות שמורות לקבוצת צ.י תוכנה ודיגיטל בע"מ | ט.ל.ח
       </p>
     </div>
   </footer>
