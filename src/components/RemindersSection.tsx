@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent } from "@/components/ui/card";
-import { LogIn, Lock } from "lucide-react";
+import { LogIn, Lock, Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "@/hooks/use-toast";
 
 interface Reminder {
   title: string;
@@ -62,19 +64,114 @@ const CATEGORY_ORDER: Array<"daily" | "weekly" | "monthly" | "yearly"> = ["daily
 
 const RemindersSection = () => {
   const { user } = useAuth();
-  const [enabledReminders, setEnabledReminders] = useState<Set<string>>(new Set());
+  const [enabled, setEnabled] = useState<Set<string>>(new Set());
+  const [loading, setLoading] = useState(false);
+  const [busyTitle, setBusyTitle] = useState<string | null>(null);
 
-  const toggle = (title: string) => {
-    setEnabledReminders((prev) => {
+  // Load existing reminders for this user
+  useEffect(() => {
+    if (!user) {
+      setEnabled(new Set());
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      setLoading(true);
+      const { data, error } = await supabase
+        .from("reminders")
+        .select("title")
+        .eq("user_id", user.id);
+      if (cancelled) return;
+      if (error) {
+        toast({ title: "שגיאה בטעינת תזכורות", description: error.message, variant: "destructive" });
+      } else if (data) {
+        setEnabled(new Set(data.map((r) => r.title)));
+      }
+      setLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+
+  const toggle = async (reminder: Reminder) => {
+    if (!user || busyTitle) return;
+    const isOn = enabled.has(reminder.title);
+    setBusyTitle(reminder.title);
+
+    // Optimistic update
+    setEnabled((prev) => {
       const next = new Set(prev);
-      if (next.has(title)) next.delete(title);
-      else next.add(title);
+      if (isOn) next.delete(reminder.title);
+      else next.add(reminder.title);
       return next;
     });
+
+    if (isOn) {
+      const { error } = await supabase
+        .from("reminders")
+        .delete()
+        .eq("user_id", user.id)
+        .eq("title", reminder.title);
+      if (error) {
+        toast({ title: "לא ניתן להסיר תזכורת", description: error.message, variant: "destructive" });
+        setEnabled((prev) => new Set(prev).add(reminder.title));
+      }
+    } else {
+      const { error } = await supabase.from("reminders").insert({
+        user_id: user.id,
+        title: reminder.title,
+        description: reminder.description,
+        remind_at: new Date().toISOString(),
+      });
+      if (error) {
+        toast({ title: "לא ניתן לשמור תזכורת", description: error.message, variant: "destructive" });
+        setEnabled((prev) => {
+          const next = new Set(prev);
+          next.delete(reminder.title);
+          return next;
+        });
+      }
+    }
+    setBusyTitle(null);
   };
 
-  const enableAll = () => {
-    setEnabledReminders(new Set(REMINDERS.map((r) => r.title)));
+  const enableAll = async () => {
+    if (!user || loading) return;
+    setLoading(true);
+    const missing = REMINDERS.filter((r) => !enabled.has(r.title));
+    if (missing.length === 0) {
+      toast({ title: "כל התזכורות כבר פעילות ✨" });
+      setLoading(false);
+      return;
+    }
+    const rows = missing.map((r) => ({
+      user_id: user.id,
+      title: r.title,
+      description: r.description,
+      remind_at: new Date().toISOString(),
+    }));
+    const { error } = await supabase.from("reminders").insert(rows);
+    if (error) {
+      toast({ title: "שגיאה בהפעלת התזכורות", description: error.message, variant: "destructive" });
+    } else {
+      setEnabled(new Set(REMINDERS.map((r) => r.title)));
+      toast({ title: `הופעלו ${missing.length} תזכורות חדשות 🔔` });
+    }
+    setLoading(false);
+  };
+
+  const disableAll = async () => {
+    if (!user || loading) return;
+    setLoading(true);
+    const { error } = await supabase.from("reminders").delete().eq("user_id", user.id);
+    if (error) {
+      toast({ title: "שגיאה בכיבוי", description: error.message, variant: "destructive" });
+    } else {
+      setEnabled(new Set());
+      toast({ title: "כל התזכורות כובו" });
+    }
+    setLoading(false);
   };
 
   return (
@@ -84,7 +181,7 @@ const RemindersSection = () => {
           🔔 תזכורות יהודיות
         </h2>
         <p className="text-center text-muted-foreground mb-4">
-          בחר אילו תזכורות תרצה לקבל - תפילות, צומות, חגים ועוד
+          בחרי אילו תזכורות תרצי לקבל - תפילות, צומות, חגים ועוד
         </p>
 
         {!user ? (
@@ -107,73 +204,90 @@ const RemindersSection = () => {
           </Card>
         ) : (
           <>
-            <div className="text-center mb-10">
+            <div className="text-center mb-10 flex flex-wrap items-center justify-center gap-3">
               <button
                 onClick={enableAll}
-                className="bg-gradient-gold text-secondary font-bold px-6 py-2.5 rounded-lg shadow-gold hover:shadow-gold-lg transition-all duration-300 hover:scale-105 text-sm"
+                disabled={loading}
+                className="bg-gradient-gold text-secondary font-bold px-6 py-2.5 rounded-lg shadow-gold hover:shadow-gold-lg transition-all duration-300 hover:scale-105 text-sm disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center gap-2"
               >
-                ✅ הפעל את כל התזכורות
+                {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+                ✅ הפעילי את כל התזכורות
               </button>
+              {enabled.size > 0 && (
+                <button
+                  onClick={disableAll}
+                  disabled={loading}
+                  className="border border-border text-secondary font-bold px-6 py-2.5 rounded-lg hover:bg-muted transition text-sm disabled:opacity-60"
+                >
+                  ✖ כבי הכל
+                </button>
+              )}
             </div>
 
-        {CATEGORY_ORDER.map((catKey) => {
-          const catInfo = CATEGORY_INFO[catKey];
-          const items = REMINDERS.filter((r) => r.category === catKey);
-          return (
-            <div key={catKey} className="mb-10">
-              <h3 className="text-2xl font-heading font-bold text-secondary mb-4 flex items-center gap-2">
-                <span>{catInfo.icon}</span> {catInfo.label}
-              </h3>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {items.map((reminder) => {
-                  const isOn = enabledReminders.has(reminder.title);
-                  return (
-                    <Card
-                      key={reminder.title}
-                      onClick={() => toggle(reminder.title)}
-                      className={`cursor-pointer transition-all duration-300 hover:-translate-y-0.5 ${
-                        isOn
-                          ? "border-primary shadow-gold bg-card"
-                          : "border-border bg-card hover:border-primary/30"
-                      }`}
-                    >
-                      <CardContent className="p-4 flex items-start gap-3">
-                        <span className="text-2xl mt-0.5">{reminder.icon}</span>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between gap-2 mb-1">
-                            <h4 className="font-heading font-bold text-secondary text-sm truncate">
-                              {reminder.title}
-                            </h4>
-                            <div
-                              className={`w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center text-xs transition-all ${
-                                isOn
-                                  ? "bg-gradient-gold text-secondary"
-                                  : "border-2 border-border"
-                              }`}
-                            >
-                              {isOn && "✓"}
+            {CATEGORY_ORDER.map((catKey) => {
+              const catInfo = CATEGORY_INFO[catKey];
+              const items = REMINDERS.filter((r) => r.category === catKey);
+              return (
+                <div key={catKey} className="mb-10">
+                  <h3 className="text-2xl font-heading font-bold text-secondary mb-4 flex items-center gap-2">
+                    <span>{catInfo.icon}</span> {catInfo.label}
+                  </h3>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {items.map((reminder) => {
+                      const isOn = enabled.has(reminder.title);
+                      const isBusy = busyTitle === reminder.title;
+                      return (
+                        <Card
+                          key={reminder.title}
+                          onClick={() => toggle(reminder)}
+                          aria-disabled={isBusy}
+                          className={`cursor-pointer transition-all duration-300 hover:-translate-y-0.5 ${
+                            isOn
+                              ? "border-primary shadow-gold bg-card"
+                              : "border-border bg-card hover:border-primary/30"
+                          } ${isBusy ? "opacity-70 pointer-events-none" : ""}`}
+                        >
+                          <CardContent className="p-4 flex items-start gap-3">
+                            <span className="text-2xl mt-0.5">{reminder.icon}</span>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center justify-between gap-2 mb-1">
+                                <h4 className="font-heading font-bold text-secondary text-sm truncate">
+                                  {reminder.title}
+                                </h4>
+                                <div
+                                  className={`w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center text-xs transition-all ${
+                                    isOn
+                                      ? "bg-gradient-gold text-secondary"
+                                      : "border-2 border-border"
+                                  }`}
+                                >
+                                  {isBusy ? (
+                                    <Loader2 className="w-3 h-3 animate-spin" />
+                                  ) : (
+                                    isOn && "✓"
+                                  )}
+                                </div>
+                              </div>
+                              <p className="text-xs text-muted-foreground leading-relaxed">
+                                {reminder.description}
+                              </p>
                             </div>
-                          </div>
-                          <p className="text-xs text-muted-foreground leading-relaxed">
-                            {reminder.description}
-                          </p>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
+                          </CardContent>
+                        </Card>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
 
-            {enabledReminders.size > 0 && (
+            {enabled.size > 0 && (
               <div className="text-center mt-6">
                 <p className="text-primary font-bold text-lg mb-2">
-                  ✅ בחרת {enabledReminders.size} תזכורות
+                  ✅ נשמרו {enabled.size} תזכורות פעילות
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  הפעל התראות דפדפן כדי לקבל את התזכורות בזמן
+                  התזכורות נשמרות בחשבונך ומופיעות גם ביומן למטה 📅
                 </p>
               </div>
             )}
