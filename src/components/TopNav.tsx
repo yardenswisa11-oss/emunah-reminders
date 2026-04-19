@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { id: "tahara", label: "ספירת טהרה" },
   { id: "halachot", label: "הלכות" },
   { id: "reminders", label: "תזכורות" },
+  { id: "calendar", label: "📅 יומן" },
   { id: "segulot", label: "סגולות" },
   { id: "pidyon", label: "פדיון צדקה" },
 ];

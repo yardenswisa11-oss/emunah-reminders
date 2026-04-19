@@ -7,6 +7,7 @@ import Segulot from "@/components/Segulot";
 import SefiratTahara from "@/components/SefiratTahara";
 import HalachotSection from "@/components/HalachotSection";
 import PidyonTzedaka from "@/components/PidyonTzedaka";
+import HebrewCalendar from "@/components/HebrewCalendar";
 import Footer from "@/components/Footer";
 import TopNav from "@/components/TopNav";
 
@@ -22,6 +23,7 @@ const Index = () => {
         <section id="tahara"><SefiratTahara /></section>
         <section id="halachot"><HalachotSection /></section>
         <section id="reminders"><RemindersSection /></section>
+        <section id="calendar"><HebrewCalendar /></section>
         <section id="segulot"><Segulot /></section>
         <section id="pidyon"><PidyonTzedaka /></section>
       </main>
