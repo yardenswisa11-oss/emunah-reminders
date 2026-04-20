@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      daily_prayers: {
+        Row: {
+          chapter_number: number
+          created_at: string
+          id: string
+          is_completed: boolean
+          prayer_date: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          chapter_number: number
+          created_at?: string
+          id?: string
+          is_completed?: boolean
+          prayer_date: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          chapter_number?: number
+          created_at?: string
+          id?: string
+          is_completed?: boolean
+          prayer_date?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
