@@ -12,6 +12,7 @@ import PidyonTzedaka from "@/components/PidyonTzedaka";
 import HebrewCalendar from "@/components/HebrewCalendar";
 import Footer from "@/components/Footer";
 import TopNav from "@/components/TopNav";
+import QuickNav from "@/components/QuickNav";
 
 const Index = () => {
   return (
@@ -20,6 +21,7 @@ const Index = () => {
       <main className="scroll-smooth">
         <section id="hero"><HeroSection /></section>
         <MotivationBanner />
+        <QuickNav />
         <DailyPrayers />
         <section id="omer"><SefiratHaOmer /></section>
         <section id="parasha"><ParashatHashavua /></section>
