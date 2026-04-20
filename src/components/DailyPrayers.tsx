@@ -43,6 +43,27 @@ const DAILY_CHAPTERS: Record<number, number[]> = {
   30: [140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150],
 };
 
+// Convert a number to Hebrew letters (gematria), e.g. 1 → א, 15 → טו, 119 → קיט
+const toHebrewNumeral = (num: number): string => {
+  if (num <= 0) return "";
+  const letters: [number, string][] = [
+    [400, "ת"], [300, "ש"], [200, "ר"], [100, "ק"],
+    [90, "צ"], [80, "פ"], [70, "ע"], [60, "ס"], [50, "נ"], [40, "מ"], [30, "ל"], [20, "כ"], [10, "י"],
+    [9, "ט"], [8, "ח"], [7, "ז"], [6, "ו"], [5, "ה"], [4, "ד"], [3, "ג"], [2, "ב"], [1, "א"],
+  ];
+  let result = "";
+  let n = num;
+  for (const [value, letter] of letters) {
+    while (n >= value) {
+      result += letter;
+      n -= value;
+    }
+  }
+  // Special cases: 15 = טו (not יה), 16 = טז (not יו)
+  result = result.replace(/יה$/, "טו").replace(/יו$/, "טז");
+  return result;
+};
+
 const todayKey = () => {
   const d = new Date();
   return d.toISOString().slice(0, 10);
@@ -179,14 +200,14 @@ const DailyPrayers = () => {
                     : effectiveDay === 26
                       ? "קיט ב"
                       : "קיט ג"
-                  : String(c);
+                  : toHebrewNumeral(c);
               return (
                 <button
                   key={`${c}-${idx}`}
                   onClick={() => toggle(c)}
                   disabled={loading || authLoading || !user}
                   className={cn(
-                    "relative aspect-square rounded-lg border-2 font-semibold text-sm transition-all active:scale-95",
+                    "relative aspect-square rounded-lg border-2 font-bold text-base transition-all active:scale-95",
                     isOn
                       ? "bg-primary text-primary-foreground border-primary shadow-gold"
                       : "bg-card text-secondary border-border hover:border-primary hover:bg-primary/5",
