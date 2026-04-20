@@ -70,10 +70,11 @@ const HebrewCalendar = () => {
     let cancelled = false;
     const year = view.getFullYear();
     const month = view.getMonth() + 1;
+    const lastDay = new Date(year, month, 0).getDate();
     setLoading(true);
 
     const eventsUrl = `https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=on&mod=on&nx=on&year=${year}&month=${month}&ss=on&mf=on&c=on&geo=geoname&geonameid=281184&m=50&s=on&i=on&lg=he`;
-    const convertUrl = `https://www.hebcal.com/converter?cfg=json&start=${year}-${String(month).padStart(2, "0")}-01&end=${year}-${String(month).padStart(2, "0")}-31&g2h=1`;
+    const convertUrl = `https://www.hebcal.com/converter?cfg=json&start=${year}-${String(month).padStart(2, "0")}-01&end=${year}-${String(month).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}&g2h=1`;
 
     Promise.all([
       fetch(eventsUrl).then((r) => r.json()).catch(() => ({ items: [] })),

@@ -117,7 +117,13 @@ const SefiratTahara = () => {
           </Card>
         )}
 
-        {!authLoading && !user ? (
+        {authLoading ? (
+          <Card className="bg-card border-primary/30 shadow-gold-lg">
+            <CardContent className="pt-6 text-center text-muted-foreground">
+              טוען...
+            </CardContent>
+          </Card>
+        ) : !user ? (
           <Card className="bg-card border-primary/30 shadow-gold-lg">
             <CardContent className="pt-6 text-center space-y-4">
               <p className="text-foreground/80">
