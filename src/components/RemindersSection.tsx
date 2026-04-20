@@ -184,7 +184,14 @@ const RemindersSection = () => {
           בחרי אילו תזכורות תרצי לקבל - תפילות, צומות, חגים ועוד
         </p>
 
-        {!user ? (
+        {authLoading ? (
+          <Card className="max-w-xl mx-auto border-primary/20">
+            <CardContent className="p-8 text-center text-muted-foreground">
+              <Loader2 className="w-6 h-6 mx-auto animate-spin mb-2" />
+              טוען...
+            </CardContent>
+          </Card>
+        ) : !user ? (
           <Card className="max-w-xl mx-auto border-primary/40 shadow-gold-lg bg-gradient-to-b from-card to-primary/5">
             <CardContent className="p-8 text-center">
               <Lock className="w-12 h-12 mx-auto mb-4 text-primary" />
