@@ -63,7 +63,7 @@ const CATEGORY_INFO: Record<string, { label: string; icon: string }> = {
 const CATEGORY_ORDER: Array<"daily" | "weekly" | "monthly" | "yearly"> = ["daily", "weekly", "monthly", "yearly"];
 
 const RemindersSection = () => {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(false);
   const [busyTitle, setBusyTitle] = useState<string | null>(null);
