@@ -1,4 +1,4 @@
-import { Home, Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, HandCoins, BookMarked } from "lucide-react";
+import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, HandCoins, BookMarked } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 const NAV_ITEMS = [
@@ -24,30 +24,54 @@ const QuickNav = () => {
   };
 
   return (
-    <section className="px-4 py-6 max-w-5xl mx-auto">
-      <Card className="border-primary/30 shadow-gold-lg bg-gradient-to-br from-card via-card to-primary/5 p-5">
-        <h2 className="text-center text-xl font-heading font-bold text-secondary mb-4">
-          ניווט מהיר
-        </h2>
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                onClick={(e) => handleClick(e, item.id)}
-                className="flex flex-col items-center justify-center gap-2 p-3 rounded-xl border-2 border-border bg-card hover:border-primary hover:bg-primary/5 transition-all hover:scale-105 active:scale-95 shadow-sm"
-                aria-label={item.label}
-              >
-                <div className="w-11 h-11 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold">
-                  <Icon className="w-5 h-5 text-primary-foreground" />
-                </div>
-                <span className="text-xs font-semibold text-secondary text-center leading-tight">
-                  {item.label}
-                </span>
-              </button>
-            );
-          })}
+    <section className="px-4 py-8 max-w-5xl mx-auto">
+      <Card className="relative border-0 shadow-gold-lg bg-gradient-parchment overflow-hidden">
+        {/* Ornate gold double border */}
+        <div className="absolute inset-0 rounded-lg border border-gold/40 pointer-events-none" />
+        <div className="absolute inset-[4px] rounded-lg border border-gold/20 pointer-events-none" />
+
+        {/* Subtle background ornament */}
+        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 bg-gold/10 rounded-full blur-3xl" />
+
+        <div className="relative p-6 sm:p-8">
+          {/* Header with ornaments */}
+          <div className="text-center mb-6">
+            <div className="flex items-center justify-center gap-3 mb-2">
+              <div className="h-px w-12 bg-gradient-to-l from-gold to-transparent" />
+              <Sparkles className="w-4 h-4 text-gold" />
+              <div className="h-px w-12 bg-gradient-to-r from-gold to-transparent" />
+            </div>
+            <h2 className="font-display text-2xl font-semibold text-gradient-gold tracking-wide">
+              שערי הקודש
+            </h2>
+            <p className="text-xs text-muted-foreground/80 tracking-[0.15em] uppercase mt-1">
+              ניווט מהיר
+            </p>
+          </div>
+
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  onClick={(e) => handleClick(e, item.id)}
+                  className="group relative flex flex-col items-center justify-center gap-2.5 p-3 rounded-xl border border-gold/20 bg-card/60 backdrop-blur-sm hover:border-gold hover:bg-card hover:shadow-gold transition-all duration-300 hover:-translate-y-1 active:scale-95"
+                  aria-label={item.label}
+                >
+                  <div className="relative">
+                    <div className="absolute inset-0 bg-gold/30 rounded-full blur-md opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div className="relative w-12 h-12 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold group-hover:shadow-divine transition-shadow">
+                      <Icon className="w-5 h-5 text-navy-deep" strokeWidth={2.2} />
+                    </div>
+                  </div>
+                  <span className="text-xs font-semibold text-secondary text-center leading-tight">
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </Card>
     </section>
