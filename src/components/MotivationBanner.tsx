@@ -41,7 +41,6 @@ const MotivationBanner = () => {
   useEffect(() => {
     const c = getTimeContext();
     setCtx(c);
-    // Daily-stable random pick
     const day = new Date().toDateString();
     const seed = day.length + c.period.length;
     setQuote(c.quotes[seed % c.quotes.length]);
@@ -60,21 +59,38 @@ const MotivationBanner = () => {
   const Icon = ctx.icon;
 
   return (
-    <section id="motivation" className="px-4 py-6 max-w-4xl mx-auto">
-      <Card className="relative overflow-hidden border-primary/30 bg-gradient-to-br from-primary/10 via-card to-accent/10 shadow-gold animate-fade-in-up">
-        <div className="absolute -top-8 -left-8 w-32 h-32 bg-primary/10 rounded-full blur-2xl" />
-        <div className="absolute -bottom-8 -right-8 w-32 h-32 bg-accent/10 rounded-full blur-2xl" />
-        <div className="relative p-5 sm:p-6 flex items-start gap-4">
-          <div className="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold animate-float">
-            <Icon className="w-6 h-6 text-primary-foreground" />
+    <section id="motivation" className="px-4 py-8 max-w-4xl mx-auto">
+      <Card className="relative overflow-hidden border-0 bg-gradient-night shadow-gold-lg animate-fade-in-up">
+        {/* Ornate gold border frame */}
+        <div className="absolute inset-0 rounded-lg border border-gold/40 pointer-events-none" />
+        <div className="absolute inset-[3px] rounded-lg border border-gold/20 pointer-events-none" />
+
+        {/* Divine glow accents */}
+        <div className="absolute -top-16 -left-16 w-48 h-48 bg-gold/20 rounded-full blur-3xl" />
+        <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-royal/20 rounded-full blur-3xl" />
+
+        {/* Top decorative line */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 h-[2px] w-32 bg-gradient-to-r from-transparent via-gold to-transparent" />
+
+        <div className="relative p-6 sm:p-8 flex items-start gap-5">
+          <div className="flex-shrink-0 relative">
+            <div className="absolute inset-0 bg-gold/40 rounded-full blur-md animate-pulse-glow" />
+            <div className="relative w-14 h-14 rounded-full bg-gradient-gold flex items-center justify-center shadow-divine animate-float">
+              <Icon className="w-7 h-7 text-navy-deep" />
+            </div>
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-primary mb-1">{ctx.greeting} 💛</p>
-            <p className="text-base sm:text-lg font-heading text-secondary leading-relaxed">
+            <p className="text-xs font-semibold text-gold-light tracking-[0.2em] uppercase mb-2">
+              ✦ {ctx.greeting} ✦
+            </p>
+            <p className="font-display text-lg sm:text-xl text-warm-white leading-relaxed">
               {quote}
             </p>
           </div>
         </div>
+
+        {/* Bottom decorative line */}
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-32 bg-gradient-to-r from-transparent via-gold to-transparent" />
       </Card>
     </section>
   );

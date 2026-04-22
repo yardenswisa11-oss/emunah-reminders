@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,53 +6,76 @@
 
 @layer base {
   :root {
-    --background: 43 60% 95%;
-    --foreground: 220 40% 15%;
+    /* Spiritual luxury palette: deep night-blue + antique gold + royal accents */
+    --background: 38 35% 94%;
+    --foreground: 225 50% 12%;
 
-    --card: 40 50% 97%;
-    --card-foreground: 220 40% 15%;
+    --card: 40 45% 98%;
+    --card-foreground: 225 50% 12%;
 
-    --popover: 40 50% 97%;
-    --popover-foreground: 220 40% 15%;
+    --popover: 40 45% 98%;
+    --popover-foreground: 225 50% 12%;
 
-    --primary: 37 55% 50%;
-    --primary-foreground: 40 50% 97%;
+    /* Primary: antique royal gold */
+    --primary: 38 65% 48%;
+    --primary-foreground: 40 50% 98%;
 
-    --secondary: 220 45% 22%;
-    --secondary-foreground: 40 50% 97%;
+    /* Secondary: deep midnight royal blue */
+    --secondary: 225 55% 16%;
+    --secondary-foreground: 40 50% 98%;
 
-    --muted: 40 30% 90%;
-    --muted-foreground: 220 15% 45%;
+    --muted: 38 25% 90%;
+    --muted-foreground: 225 20% 38%;
 
-    --accent: 37 70% 45%;
-    --accent-foreground: 40 50% 97%;
+    --accent: 270 35% 35%;
+    --accent-foreground: 40 50% 98%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 40 50% 98%;
 
-    --border: 37 30% 80%;
-    --input: 37 30% 80%;
-    --ring: 37 55% 50%;
+    --border: 38 30% 78%;
+    --input: 38 30% 78%;
+    --ring: 38 65% 48%;
 
-    --radius: 0.75rem;
+    --radius: 0.875rem;
 
-    --gold: 37 55% 50%;
-    --gold-light: 40 60% 70%;
-    --gold-dark: 37 55% 35%;
-    --navy: 220 45% 22%;
-    --navy-light: 220 35% 35%;
-    --cream: 43 60% 95%;
-    --cream-dark: 40 40% 88%;
-    --warm-white: 40 50% 97%;
+    /* Spiritual luxury tokens */
+    --gold: 38 65% 48%;
+    --gold-light: 42 75% 68%;
+    --gold-dark: 35 70% 32%;
+    --gold-bright: 45 90% 60%;
+    --navy: 225 55% 16%;
+    --navy-deep: 230 60% 9%;
+    --navy-light: 220 35% 30%;
+    --royal-purple: 270 35% 35%;
+    --royal-purple-light: 275 30% 50%;
+    --cream: 38 35% 94%;
+    --cream-dark: 38 25% 86%;
+    --warm-white: 40 50% 98%;
+    --parchment: 40 40% 92%;
 
-    --sidebar-background: 220 45% 22%;
-    --sidebar-foreground: 40 50% 97%;
-    --sidebar-primary: 37 55% 50%;
-    --sidebar-primary-foreground: 40 50% 97%;
-    --sidebar-accent: 220 35% 30%;
-    --sidebar-accent-foreground: 40 50% 97%;
-    --sidebar-border: 220 35% 30%;
-    --sidebar-ring: 37 55% 50%;
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(45 90% 60%), hsl(38 65% 48%) 50%, hsl(35 70% 32%));
+    --gradient-gold-soft: linear-gradient(135deg, hsl(42 75% 68%), hsl(38 65% 48%));
+    --gradient-night: linear-gradient(180deg, hsl(230 60% 9%), hsl(225 55% 16%) 50%, hsl(220 35% 30%));
+    --gradient-royal: linear-gradient(135deg, hsl(225 55% 16%), hsl(270 35% 25%));
+    --gradient-divine: radial-gradient(ellipse at center, hsl(45 90% 60% / 0.2), transparent 70%);
+    --gradient-parchment: linear-gradient(180deg, hsl(40 45% 98%), hsl(38 35% 94%));
+
+    /* Sophisticated shadows */
+    --shadow-gold: 0 4px 24px -4px hsl(38 65% 48% / 0.35), 0 2px 8px -2px hsl(35 70% 32% / 0.2);
+    --shadow-gold-lg: 0 20px 60px -15px hsl(38 65% 48% / 0.45), 0 8px 24px -8px hsl(35 70% 32% / 0.3);
+    --shadow-divine: 0 0 40px hsl(45 90% 60% / 0.3), 0 0 80px hsl(38 65% 48% / 0.15);
+    --shadow-elegant: 0 10px 40px -12px hsl(225 55% 16% / 0.25);
+
+    --sidebar-background: 230 60% 9%;
+    --sidebar-foreground: 40 50% 98%;
+    --sidebar-primary: 38 65% 48%;
+    --sidebar-primary-foreground: 40 50% 98%;
+    --sidebar-accent: 225 55% 20%;
+    --sidebar-accent-foreground: 40 50% 98%;
+    --sidebar-border: 225 35% 25%;
+    --sidebar-ring: 38 65% 48%;
   }
 }
 
@@ -63,47 +86,154 @@
 
   html {
     direction: rtl;
+    scroll-behavior: smooth;
   }
 
   body {
     @apply bg-background text-foreground font-body;
+    background-image: 
+      radial-gradient(ellipse at top, hsl(38 65% 48% / 0.06), transparent 60%),
+      radial-gradient(ellipse at bottom, hsl(270 35% 35% / 0.04), transparent 60%);
+    background-attachment: fixed;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+    letter-spacing: -0.01em;
+  }
+
+  /* Refined text rendering */
+  body, h1, h2, h3, h4, h5, h6, p {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 }
 
 @layer utilities {
   .text-gradient-gold {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(var(--gold-light)), hsl(var(--gold)), hsl(var(--gold-dark)));
+    background-image: var(--gradient-gold);
+  }
+
+  .text-gradient-divine {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(45 90% 70%), hsl(38 65% 55%) 40%, hsl(45 90% 70%));
   }
 
   .bg-gradient-gold {
-    background-image: linear-gradient(135deg, hsl(var(--gold-light)), hsl(var(--gold)));
+    background-image: var(--gradient-gold);
   }
 
-  .bg-gradient-navy {
-    background-image: linear-gradient(180deg, hsl(var(--navy)), hsl(var(--navy-light)));
+  .bg-gradient-gold-soft {
+    background-image: var(--gradient-gold-soft);
+  }
+
+  .bg-gradient-night {
+    background-image: var(--gradient-night);
+  }
+
+  .bg-gradient-royal {
+    background-image: var(--gradient-royal);
+  }
+
+  .bg-gradient-parchment {
+    background-image: var(--gradient-parchment);
+  }
+
+  .bg-divine-glow {
+    background-image: var(--gradient-divine);
   }
 
   .shadow-gold {
-    box-shadow: 0 4px 20px -5px hsl(var(--gold) / 0.3);
+    box-shadow: var(--shadow-gold);
   }
 
   .shadow-gold-lg {
-    box-shadow: 0 10px 40px -10px hsl(var(--gold) / 0.4);
+    box-shadow: var(--shadow-gold-lg);
+  }
+
+  .shadow-divine {
+    box-shadow: var(--shadow-divine);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
   }
 
   .glow-gold {
-    box-shadow: 0 0 20px hsl(var(--gold) / 0.2), 0 0 40px hsl(var(--gold) / 0.1);
+    box-shadow: 0 0 30px hsl(45 90% 60% / 0.3), 0 0 60px hsl(38 65% 48% / 0.15);
+  }
+
+  /* Decorative gold border with corner ornaments */
+  .border-ornate {
+    position: relative;
+    border: 1px solid hsl(var(--gold) / 0.3);
+  }
+
+  .border-ornate::before,
+  .border-ornate::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid hsl(var(--gold));
+  }
+
+  .border-ornate::before {
+    top: -1px;
+    right: -1px;
+    border-left: none;
+    border-bottom: none;
+  }
+
+  .border-ornate::after {
+    bottom: -1px;
+    left: -1px;
+    border-right: none;
+    border-top: none;
+  }
+
+  /* Decorative divider with central ornament */
+  .divider-ornate {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .divider-ornate::before,
+  .divider-ornate::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--gold) / 0.5), transparent);
+  }
+
+  .font-display {
+    font-family: 'Cormorant Garamond', 'Frank Ruhl Libre', serif;
+  }
+
+  /* Subtle paper/parchment texture overlay */
+  .texture-parchment {
+    position: relative;
+  }
+
+  .texture-parchment::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 20% 30%, hsl(38 30% 80% / 0.08) 1px, transparent 2px),
+      radial-gradient(circle at 70% 60%, hsl(38 30% 75% / 0.06) 1px, transparent 2px);
+    background-size: 40px 40px, 60px 60px;
+    pointer-events: none;
+    border-radius: inherit;
   }
 }
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-12px); }
 }
 
 @keyframes shimmer {
@@ -112,11 +242,30 @@
 }
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 5px hsl(var(--gold) / 0.3); }
-  50% { box-shadow: 0 0 20px hsl(var(--gold) / 0.6); }
+  0%, 100% { box-shadow: 0 0 20px hsl(45 90% 60% / 0.3), 0 0 40px hsl(38 65% 48% / 0.15); }
+  50% { box-shadow: 0 0 40px hsl(45 90% 60% / 0.5), 0 0 80px hsl(38 65% 48% / 0.25); }
+}
+
+@keyframes divine-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer-text {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-shimmer-text {
+  background-size: 200% auto;
+  animation: shimmer-text 4s ease-in-out infinite;
 }

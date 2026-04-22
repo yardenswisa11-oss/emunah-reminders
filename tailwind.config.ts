@@ -15,6 +15,7 @@ export default {
     extend: {
       fontFamily: {
         heading: ['"Frank Ruhl Libre"', 'serif'],
+        display: ['"Cormorant Garamond"', '"Frank Ruhl Libre"', 'serif'],
         body: ['"Heebo"', 'sans-serif'],
       },
       colors: {
@@ -55,15 +56,22 @@ export default {
           DEFAULT: "hsl(var(--gold))",
           light: "hsl(var(--gold-light))",
           dark: "hsl(var(--gold-dark))",
+          bright: "hsl(var(--gold-bright))",
         },
         navy: {
           DEFAULT: "hsl(var(--navy))",
+          deep: "hsl(var(--navy-deep))",
           light: "hsl(var(--navy-light))",
+        },
+        royal: {
+          DEFAULT: "hsl(var(--royal-purple))",
+          light: "hsl(var(--royal-purple-light))",
         },
         cream: {
           DEFAULT: "hsl(var(--cream))",
           dark: "hsl(var(--cream-dark))",
         },
+        parchment: "hsl(var(--parchment))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
