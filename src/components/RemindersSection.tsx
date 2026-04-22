@@ -277,7 +277,7 @@ const RemindersSection = () => {
           </Card>
         ) : (
           <>
-            <div className="text-center mb-10 flex flex-wrap items-center justify-center gap-3">
+            <div className="text-center mb-6 flex flex-wrap items-center justify-center gap-3">
               <button
                 onClick={enableAll}
                 disabled={loading}
@@ -295,6 +295,50 @@ const RemindersSection = () => {
                   ✖ כבי הכל
                 </button>
               )}
+            </div>
+
+            {/* Sync & notifications row */}
+            <div className="max-w-3xl mx-auto mb-10 grid sm:grid-cols-2 gap-3">
+              <button
+                onClick={handleDownloadIcs}
+                disabled={enabled.size === 0}
+                className="flex items-center justify-center gap-2 border border-primary/40 bg-card text-secondary font-bold px-4 py-3 rounded-lg hover:bg-primary/5 hover:border-primary transition text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <CalendarDays className="w-4 h-4 text-primary" />
+                <span>הורידי ליומן Google / Apple</span>
+                <Download className="w-4 h-4 text-primary" />
+              </button>
+              <button
+                onClick={handleEnableNotifications}
+                disabled={notifPerm === "unsupported" || notifPerm === "denied"}
+                className={`flex items-center justify-center gap-2 border font-bold px-4 py-3 rounded-lg transition text-sm disabled:opacity-50 disabled:cursor-not-allowed ${
+                  notifPerm === "granted"
+                    ? "border-primary bg-primary/10 text-secondary"
+                    : "border-primary/40 bg-card text-secondary hover:bg-primary/5 hover:border-primary"
+                }`}
+              >
+                {notifPerm === "granted" ? (
+                  <>
+                    <Bell className="w-4 h-4 text-primary" />
+                    <span>התראות הדפדפן פעילות ✓</span>
+                  </>
+                ) : notifPerm === "denied" ? (
+                  <>
+                    <BellOff className="w-4 h-4" />
+                    <span>ההתראות נחסמו בדפדפן</span>
+                  </>
+                ) : notifPerm === "unsupported" ? (
+                  <>
+                    <BellOff className="w-4 h-4" />
+                    <span>הדפדפן לא תומך</span>
+                  </>
+                ) : (
+                  <>
+                    <Bell className="w-4 h-4 text-primary" />
+                    <span>הפעילי התראות בדפדפן</span>
+                  </>
+                )}
+              </button>
             </div>
 
             {CATEGORY_ORDER.map((catKey) => {
