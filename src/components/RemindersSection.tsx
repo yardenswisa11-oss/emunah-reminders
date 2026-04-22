@@ -2,9 +2,15 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent } from "@/components/ui/card";
-import { LogIn, Lock, Loader2 } from "lucide-react";
+import { LogIn, Lock, Loader2, Bell, BellOff, CalendarDays, Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
+import { buildIcs, downloadIcs, type IcsEvent } from "@/lib/calendar";
+import {
+  getNotificationPermission,
+  requestNotificationPermission,
+  showLocalNotification,
+} from "@/lib/notifications";
 
 interface Reminder {
   title: string;
@@ -67,6 +73,8 @@ const RemindersSection = () => {
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(false);
   const [busyTitle, setBusyTitle] = useState<string | null>(null);
+
+  const [notifPerm, setNotifPerm] = useState(getNotificationPermission());
 
   // Load existing reminders for this user
   useEffect(() => {
@@ -174,6 +182,64 @@ const RemindersSection = () => {
     setLoading(false);
   };
 
+  // Build .ics events for the user's enabled reminders. Each becomes a daily-recurring event
+  // at 8:00 AM local time as a sensible default. Users can edit the time in their calendar.
+  const handleDownloadIcs = () => {
+    const active = REMINDERS.filter((r) => enabled.has(r.title));
+    if (active.length === 0) {
+      toast({ title: "אין תזכורות פעילות", description: "הפעילי תזכורות תחילה", variant: "destructive" });
+      return;
+    }
+    // Default first occurrence: tomorrow at 8:00 local time
+    const start = new Date();
+    start.setDate(start.getDate() + 1);
+    start.setHours(8, 0, 0, 0);
+
+    const events: IcsEvent[] = active.map((r, i) => {
+      // Stagger different reminders so they don't all fire at once
+      const evStart = new Date(start.getTime() + i * 5 * 60_000);
+      let rrule = "FREQ=DAILY";
+      if (r.category === "weekly") rrule = "FREQ=WEEKLY";
+      else if (r.category === "monthly") rrule = "FREQ=MONTHLY";
+      else if (r.category === "yearly") rrule = "FREQ=YEARLY";
+      return {
+        uid: `${r.title}-${user!.id}@lovable`,
+        title: `${r.icon} ${r.title}`,
+        description: r.description,
+        startUtc: evStart,
+        durationMinutes: 15,
+        rrule,
+        alarmMinutesBefore: 10,
+      };
+    });
+    const ics = buildIcs(events);
+    downloadIcs("jewish-reminders", ics);
+    toast({
+      title: "📅 קובץ היומן הורד",
+      description: "פתחי את הקובץ כדי להוסיף ליומן Google / Apple / Outlook",
+    });
+  };
+
+  const handleEnableNotifications = async () => {
+    const perm = await requestNotificationPermission();
+    setNotifPerm(perm);
+    if (perm === "granted") {
+      showLocalNotification("✨ התראות הופעלו", "תקבלי תזכורות גם כשהדפדפן ברקע");
+      toast({ title: "התראות הדפדפן הופעלו 🔔" });
+    } else if (perm === "denied") {
+      toast({
+        title: "ההתראות נחסמו",
+        description: "ניתן להפעיל מחדש בהגדרות הדפדפן",
+        variant: "destructive",
+      });
+    } else if (perm === "unsupported") {
+      toast({
+        title: "הדפדפן לא תומך בהתראות",
+        variant: "destructive",
+      });
+    }
+  };
+
   return (
     <section className="py-16 px-4 bg-card/50">
       <div className="container max-w-5xl mx-auto">
@@ -211,7 +277,7 @@ const RemindersSection = () => {
           </Card>
         ) : (
           <>
-            <div className="text-center mb-10 flex flex-wrap items-center justify-center gap-3">
+            <div className="text-center mb-6 flex flex-wrap items-center justify-center gap-3">
               <button
                 onClick={enableAll}
                 disabled={loading}
@@ -229,6 +295,50 @@ const RemindersSection = () => {
                   ✖ כבי הכל
                 </button>
               )}
+            </div>
+
+            {/* Sync & notifications row */}
+            <div className="max-w-3xl mx-auto mb-10 grid sm:grid-cols-2 gap-3">
+              <button
+                onClick={handleDownloadIcs}
+                disabled={enabled.size === 0}
+                className="flex items-center justify-center gap-2 border border-primary/40 bg-card text-secondary font-bold px-4 py-3 rounded-lg hover:bg-primary/5 hover:border-primary transition text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <CalendarDays className="w-4 h-4 text-primary" />
+                <span>הורידי ליומן Google / Apple</span>
+                <Download className="w-4 h-4 text-primary" />
+              </button>
+              <button
+                onClick={handleEnableNotifications}
+                disabled={notifPerm === "unsupported" || notifPerm === "denied"}
+                className={`flex items-center justify-center gap-2 border font-bold px-4 py-3 rounded-lg transition text-sm disabled:opacity-50 disabled:cursor-not-allowed ${
+                  notifPerm === "granted"
+                    ? "border-primary bg-primary/10 text-secondary"
+                    : "border-primary/40 bg-card text-secondary hover:bg-primary/5 hover:border-primary"
+                }`}
+              >
+                {notifPerm === "granted" ? (
+                  <>
+                    <Bell className="w-4 h-4 text-primary" />
+                    <span>התראות הדפדפן פעילות ✓</span>
+                  </>
+                ) : notifPerm === "denied" ? (
+                  <>
+                    <BellOff className="w-4 h-4" />
+                    <span>ההתראות נחסמו בדפדפן</span>
+                  </>
+                ) : notifPerm === "unsupported" ? (
+                  <>
+                    <BellOff className="w-4 h-4" />
+                    <span>הדפדפן לא תומך</span>
+                  </>
+                ) : (
+                  <>
+                    <Bell className="w-4 h-4 text-primary" />
+                    <span>הפעילי התראות בדפדפן</span>
+                  </>
+                )}
+              </button>
             </div>
 
             {CATEGORY_ORDER.map((catKey) => {
