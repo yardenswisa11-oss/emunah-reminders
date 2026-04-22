@@ -182,7 +182,63 @@ const RemindersSection = () => {
     setLoading(false);
   };
 
-  return (
+  // Build .ics events for the user's enabled reminders. Each becomes a daily-recurring event
+  // at 8:00 AM local time as a sensible default. Users can edit the time in their calendar.
+  const handleDownloadIcs = () => {
+    const active = REMINDERS.filter((r) => enabled.has(r.title));
+    if (active.length === 0) {
+      toast({ title: "אין תזכורות פעילות", description: "הפעילי תזכורות תחילה", variant: "destructive" });
+      return;
+    }
+    // Default first occurrence: tomorrow at 8:00 local time
+    const start = new Date();
+    start.setDate(start.getDate() + 1);
+    start.setHours(8, 0, 0, 0);
+
+    const events: IcsEvent[] = active.map((r, i) => {
+      // Stagger different reminders so they don't all fire at once
+      const evStart = new Date(start.getTime() + i * 5 * 60_000);
+      let rrule = "FREQ=DAILY";
+      if (r.category === "weekly") rrule = "FREQ=WEEKLY";
+      else if (r.category === "monthly") rrule = "FREQ=MONTHLY";
+      else if (r.category === "yearly") rrule = "FREQ=YEARLY";
+      return {
+        uid: `${r.title}-${user!.id}@lovable`,
+        title: `${r.icon} ${r.title}`,
+        description: r.description,
+        startUtc: evStart,
+        durationMinutes: 15,
+        rrule,
+        alarmMinutesBefore: 10,
+      };
+    });
+    const ics = buildIcs(events);
+    downloadIcs("jewish-reminders", ics);
+    toast({
+      title: "📅 קובץ היומן הורד",
+      description: "פתחי את הקובץ כדי להוסיף ליומן Google / Apple / Outlook",
+    });
+  };
+
+  const handleEnableNotifications = async () => {
+    const perm = await requestNotificationPermission();
+    setNotifPerm(perm);
+    if (perm === "granted") {
+      showLocalNotification("✨ התראות הופעלו", "תקבלי תזכורות גם כשהדפדפן ברקע");
+      toast({ title: "התראות הדפדפן הופעלו 🔔" });
+    } else if (perm === "denied") {
+      toast({
+        title: "ההתראות נחסמו",
+        description: "ניתן להפעיל מחדש בהגדרות הדפדפן",
+        variant: "destructive",
+      });
+    } else if (perm === "unsupported") {
+      toast({
+        title: "הדפדפן לא תומך בהתראות",
+        variant: "destructive",
+      });
+    }
+  };
     <section className="py-16 px-4 bg-card/50">
       <div className="container max-w-5xl mx-auto">
         <h2 className="text-4xl font-heading font-bold text-center text-secondary mb-2">
