@@ -74,6 +74,8 @@ const RemindersSection = () => {
   const [loading, setLoading] = useState(false);
   const [busyTitle, setBusyTitle] = useState<string | null>(null);
 
+  const [notifPerm, setNotifPerm] = useState(getNotificationPermission());
+
   // Load existing reminders for this user
   useEffect(() => {
     if (!user) {
