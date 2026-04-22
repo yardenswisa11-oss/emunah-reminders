@@ -239,6 +239,8 @@ const RemindersSection = () => {
       });
     }
   };
+
+  return (
     <section className="py-16 px-4 bg-card/50">
       <div className="container max-w-5xl mx-auto">
         <h2 className="text-4xl font-heading font-bold text-center text-secondary mb-2">
