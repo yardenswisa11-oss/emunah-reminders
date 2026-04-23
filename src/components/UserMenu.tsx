@@ -24,13 +24,18 @@ const UserMenu = () => {
 
   return (
     <div className="flex items-center gap-2">
-      <div className="flex items-center gap-2 bg-primary/10 px-3 py-1.5 rounded-full">
-        <User className="w-4 h-4 text-secondary" />
-        <span className="text-sm font-medium text-secondary">
+      <div className="flex items-center gap-2 bg-gold/15 border border-gold/40 px-3 py-1.5 rounded-full">
+        <User className="w-4 h-4 text-gold-light" />
+        <span className="text-sm font-medium text-warm-white">
           שלום {profile?.first_name || "משתמשת"}
         </span>
       </div>
-      <Button size="sm" variant="ghost" onClick={signOut} className="gap-1">
+      <Button
+        size="sm"
+        variant="ghost"
+        onClick={signOut}
+        className="gap-1 text-gold-light hover:text-warm-white hover:bg-gold/10"
+      >
         <LogOut className="w-4 h-4" />
       </Button>
     </div>
