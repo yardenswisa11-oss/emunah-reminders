@@ -67,7 +67,7 @@ const MotivationBanner = () => {
 
         {/* Divine glow accents */}
         <div className="absolute -top-16 -left-16 w-48 h-48 bg-gold/20 rounded-full blur-3xl" />
-        <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-royal/20 rounded-full blur-3xl" />
+        <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-royal-purple/30 rounded-full blur-3xl" />
 
         {/* Top decorative line */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 h-[2px] w-32 bg-gradient-to-r from-transparent via-gold to-transparent" />
