@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getParashaDatesForYear } from "@/lib/parashaDates";
 
 interface Parasha {
   name: string;
@@ -472,6 +473,8 @@ const ParashatHashavua = () => {
   const [detailTab, setDetailTab] = useState<DetailTab>("summary");
 
   const parshiot = PARSHIOT[selectedBook] || [];
+  const currentYear = new Date().getFullYear();
+  const parashaDates = useMemo(() => getParashaDatesForYear(currentYear), [currentYear]);
 
   return (
     <section className="py-16 px-4">
@@ -480,7 +483,7 @@ const ParashatHashavua = () => {
           📜 פרשות השבוע
         </h2>
         <p className="text-center text-muted-foreground mb-8">
-          כל 54 פרשות התורה - תקציר מלא, פסוקי מפתח, לקחים והפטרה
+          כל 54 פרשות התורה - תקציר מלא, פסוקי מפתח, לקחים והפטרה • תאריכים לשנת {currentYear}
         </p>
 
         {/* נוסח */}
@@ -526,21 +529,29 @@ const ParashatHashavua = () => {
 
         {/* פרשות */}
         <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mb-8">
-          {parshiot.map((p, i) => (
-            <button
-              key={p.name}
-              onClick={() => { setSelectedParasha(selectedParasha?.name === p.name ? null : p); setDetailTab("summary"); }}
-              className={`p-4 rounded-lg text-center font-heading font-bold transition-all duration-300 hover:-translate-y-0.5 ${
-                selectedParasha?.name === p.name
-                  ? "bg-gradient-gold text-secondary shadow-gold-lg scale-105"
-                  : "bg-card text-foreground border border-border hover:border-primary/40 hover:shadow-gold"
-              }`}
-            >
-              <span className="text-xs text-muted-foreground block mb-1">פרשה {i + 1}</span>
-              {p.name}
-              <span className="text-xs text-muted-foreground block mt-1">{p.reference}</span>
-            </button>
-          ))}
+          {parshiot.map((p, i) => {
+            const date = parashaDates[p.name];
+            return (
+              <button
+                key={p.name}
+                onClick={() => { setSelectedParasha(selectedParasha?.name === p.name ? null : p); setDetailTab("summary"); }}
+                className={`p-4 rounded-lg text-center font-heading font-bold transition-all duration-300 hover:-translate-y-0.5 ${
+                  selectedParasha?.name === p.name
+                    ? "bg-gradient-gold text-secondary shadow-gold-lg scale-105"
+                    : "bg-card text-foreground border border-border hover:border-primary/40 hover:shadow-gold"
+                }`}
+              >
+                <span className="text-xs text-muted-foreground block mb-1">פרשה {i + 1}</span>
+                <span className="block">{p.name}</span>
+                <span className="text-[10px] text-muted-foreground block mt-1">{p.reference}</span>
+                {date && (
+                  <span className="text-xs font-semibold text-primary block mt-1.5 px-2 py-0.5 rounded-full bg-primary/10">
+                    {date}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
         {/* פרטי פרשה */}

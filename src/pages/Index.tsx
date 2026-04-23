@@ -22,18 +22,18 @@ const Index = () => {
       <main className="scroll-smooth">
         <section id="hero"><HeroSection /></section>
         <MotivationBanner />
+        <section id="torah-lessons" className="scroll-mt-24"><TorahLessons /></section>
         <QuickNav />
         <DailyPrayers />
-        <section id="omer"><SefiratHaOmer /></section>
-        <section id="parasha"><ParashatHashavua /></section>
-        <section id="rosh-chodesh"><RoshChodesh /></section>
-        <section id="tahara"><SefiratTahara /></section>
-        <section id="halachot"><HalachotSection /></section>
-        <section id="torah-lessons"><TorahLessons /></section>
-        <section id="reminders"><RemindersSection /></section>
-        <section id="calendar"><HebrewCalendar /></section>
-        <section id="segulot"><Segulot /></section>
-        <section id="pidyon"><PidyonTzedaka /></section>
+        <section id="omer" className="scroll-mt-24"><SefiratHaOmer /></section>
+        <section id="parasha" className="scroll-mt-24"><ParashatHashavua /></section>
+        <section id="rosh-chodesh" className="scroll-mt-24"><RoshChodesh /></section>
+        <section id="tahara" className="scroll-mt-24"><SefiratTahara /></section>
+        <section id="halachot" className="scroll-mt-24"><HalachotSection /></section>
+        <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
+        <section id="calendar" className="scroll-mt-24"><HebrewCalendar /></section>
+        <section id="segulot" className="scroll-mt-24"><Segulot /></section>
+        <section id="pidyon" className="scroll-mt-24"><PidyonTzedaka /></section>
       </main>
       <Footer />
     </div>
