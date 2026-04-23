@@ -80,10 +80,13 @@ const MotivationBanner = () => {
             </div>
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold text-gold-light tracking-[0.2em] uppercase mb-2">
+            <p className="text-xs font-bold text-gold tracking-[0.2em] uppercase mb-3 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
               ✦ {ctx.greeting} ✦
             </p>
-            <p className="font-display text-lg sm:text-xl text-warm-white leading-relaxed">
+            <p
+              className="font-display text-xl sm:text-2xl font-semibold text-white leading-relaxed"
+              style={{ textShadow: "0 2px 8px rgba(0,0,0,0.6)" }}
+            >
               {quote}
             </p>
           </div>
