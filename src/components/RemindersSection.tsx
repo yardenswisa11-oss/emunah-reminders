@@ -280,21 +280,12 @@ const RemindersSection = () => {
               )}
             </div>
 
-            {/* Sync & notifications row */}
-            <div className="max-w-3xl mx-auto mb-10 grid sm:grid-cols-2 gap-3">
-              <button
-                onClick={handleDownloadIcs}
-                disabled={enabled.size === 0}
-                className="flex items-center justify-center gap-2 border border-primary/40 bg-card text-secondary font-bold px-4 py-3 rounded-lg hover:bg-primary/5 hover:border-primary transition text-sm disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <CalendarDays className="w-4 h-4 text-primary" />
-                <span>הורידי ליומן Google / Apple</span>
-                <Download className="w-4 h-4 text-primary" />
-              </button>
+            {/* Notifications row */}
+            <div className="max-w-xl mx-auto mb-10">
               <button
                 onClick={handleEnableNotifications}
                 disabled={notifPerm === "unsupported" || notifPerm === "denied"}
-                className={`flex items-center justify-center gap-2 border font-bold px-4 py-3 rounded-lg transition text-sm disabled:opacity-50 disabled:cursor-not-allowed ${
+                className={`w-full flex items-center justify-center gap-2 border font-bold px-4 py-3 rounded-lg transition text-sm disabled:opacity-50 disabled:cursor-not-allowed ${
                   notifPerm === "granted"
                     ? "border-primary bg-primary/10 text-secondary"
                     : "border-primary/40 bg-card text-secondary hover:bg-primary/5 hover:border-primary"
@@ -303,25 +294,41 @@ const RemindersSection = () => {
                 {notifPerm === "granted" ? (
                   <>
                     <Bell className="w-4 h-4 text-primary" />
-                    <span>התראות הדפדפן פעילות ✓</span>
+                    <span>ההתראות בטלפון פעילות ✓</span>
                   </>
                 ) : notifPerm === "denied" ? (
                   <>
                     <BellOff className="w-4 h-4" />
-                    <span>ההתראות נחסמו בדפדפן</span>
+                    <span>ההתראות נחסמו - יש להפעיל בהגדרות הדפדפן</span>
                   </>
                 ) : notifPerm === "unsupported" ? (
                   <>
                     <BellOff className="w-4 h-4" />
-                    <span>הדפדפן לא תומך</span>
+                    <span>הדפדפן לא תומך בהתראות</span>
                   </>
                 ) : (
                   <>
                     <Bell className="w-4 h-4 text-primary" />
-                    <span>הפעילי התראות בדפדפן</span>
+                    <span>🔔 הפעילי התראות בטלפון</span>
                   </>
                 )}
               </button>
+
+              {/* iOS install hint - notifications on iOS only work after Add to Home Screen */}
+              {isIOS() && !isStandalonePWA() && (
+                <div className="mt-3 p-3 rounded-lg border border-primary/30 bg-primary/5 text-xs text-secondary text-center leading-relaxed">
+                  <Smartphone className="w-4 h-4 inline-block ml-1 text-primary" />
+                  <strong> חשוב לאייפון:</strong> כדי שההתראות יעבדו, הוסיפי את האתר למסך הבית.
+                  <span className="block opacity-80 mt-1">
+                    בספארי: לחצי על כפתור השיתוף ⬆️ ובחרי "הוספה למסך הבית"
+                  </span>
+                </div>
+              )}
+              {!isIOS() && notifPerm === "granted" && (
+                <p className="mt-2 text-xs text-muted-foreground text-center">
+                  התזכורות יישלחו בזמן הקבוע כל עוד הדפדפן פתוח. לתזכורות גם ברקע — הוסיפי את האתר למסך הבית.
+                </p>
+              )}
             </div>
 
             {CATEGORY_ORDER.map((catKey) => {
