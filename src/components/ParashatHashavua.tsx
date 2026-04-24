@@ -545,8 +545,13 @@ const ParashatHashavua = () => {
                 <span className="block">{p.name}</span>
                 <span className="text-[10px] text-muted-foreground block mt-1">{p.reference}</span>
                 {date && (
-                  <span className="text-xs font-semibold text-primary block mt-1.5 px-2 py-0.5 rounded-full bg-primary/10">
-                    {date}
+                  <span className="block mt-1.5 space-y-0.5">
+                    <span className="text-xs font-semibold text-primary block px-2 py-0.5 rounded-full bg-primary/10">
+                      {date.gregorian}
+                    </span>
+                    <span className="text-[10px] font-semibold text-secondary block px-2 py-0.5 rounded-full bg-secondary/10">
+                      {date.hebrew}
+                    </span>
                   </span>
                 )}
               </button>
