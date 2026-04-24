@@ -185,43 +185,23 @@ const RemindersSection = () => {
     setLoading(false);
   };
 
-  // Build .ics events for the user's enabled reminders. Each becomes a daily-recurring event
-  // at 8:00 AM local time as a sensible default. Users can edit the time in their calendar.
-  const handleDownloadIcs = () => {
-    const active = REMINDERS.filter((r) => enabled.has(r.title));
-    if (active.length === 0) {
-      toast({ title: "אין תזכורות פעילות", description: "הפעילי תזכורות תחילה", variant: "destructive" });
-      return;
-    }
-    // Default first occurrence: tomorrow at 8:00 local time
-    const start = new Date();
-    start.setDate(start.getDate() + 1);
-    start.setHours(8, 0, 0, 0);
-
-    const events: IcsEvent[] = active.map((r, i) => {
-      // Stagger different reminders so they don't all fire at once
-      const evStart = new Date(start.getTime() + i * 5 * 60_000);
-      let rrule = "FREQ=DAILY";
-      if (r.category === "weekly") rrule = "FREQ=WEEKLY";
-      else if (r.category === "monthly") rrule = "FREQ=MONTHLY";
-      else if (r.category === "yearly") rrule = "FREQ=YEARLY";
-      return {
-        uid: `${r.title}-${user!.id}@lovable`,
-        title: `${r.icon} ${r.title}`,
+  // Schedule recurring local notifications for the active reminders.
+  // Reschedules whenever the set of enabled reminders changes.
+  useEffect(() => {
+    if (!user) return;
+    if (notifPerm !== "granted") return;
+    const active: RecurringReminder[] = REMINDERS
+      .filter((r) => enabled.has(r.title))
+      .map((r) => ({
+        id: r.title,
+        title: r.title,
         description: r.description,
-        startUtc: evStart,
-        durationMinutes: 15,
-        rrule,
-        alarmMinutesBefore: 10,
-      };
-    });
-    const ics = buildIcs(events);
-    downloadIcs("jewish-reminders", ics);
-    toast({
-      title: "📅 קובץ היומן הורד",
-      description: "פתחי את הקובץ כדי להוסיף ליומן Google / Apple / Outlook",
-    });
-  };
+        category: r.category,
+      }));
+    if (active.length === 0) return;
+    const cleanup = scheduleRecurringReminders(active);
+    return cleanup;
+  }, [enabled, user, notifPerm]);
 
   const handleEnableNotifications = async () => {
     const perm = await requestNotificationPermission();
