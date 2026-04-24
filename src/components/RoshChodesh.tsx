@@ -1,4 +1,6 @@
+import { useMemo } from "react";
 import { Card, CardContent } from "@/components/ui/card";
+import { getRoshChodeshDates } from "@/lib/parashaDates";
 
 const MONTHS = [
   { name: "ניסן", icon: "🐑", info: "חודש הגאולה והאביב" },
@@ -16,6 +18,8 @@ const MONTHS = [
 ];
 
 const RoshChodesh = () => {
+  const rcDates = useMemo(() => getRoshChodeshDates(), []);
+
   return (
     <section className="py-16 px-4 bg-card/50">
       <div className="container max-w-5xl mx-auto">
@@ -23,29 +27,42 @@ const RoshChodesh = () => {
           🌙 ראש חודש
         </h2>
         <p className="text-center text-muted-foreground mb-10">
-          החודשים העבריים ומשמעותם
+          החודשים העבריים, משמעותם ותאריכי ראש חודש הקרובים
         </p>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {MONTHS.map((month, i) => (
-            <Card
-              key={month.name}
-              className="bg-card border-border hover:border-primary/50 hover:shadow-gold transition-all duration-300 hover:-translate-y-1 cursor-pointer group"
-              style={{ animationDelay: `${i * 0.05}s` }}
-            >
-              <CardContent className="p-5 text-center">
-                <span className="text-4xl mb-3 block group-hover:scale-110 transition-transform">
-                  {month.icon}
-                </span>
-                <h3 className="text-xl font-heading font-bold text-secondary mb-1">
-                  {month.name}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {month.info}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
+          {MONTHS.map((month, i) => {
+            const date = rcDates[month.name];
+            return (
+              <Card
+                key={month.name}
+                className="bg-card border-border hover:border-primary/50 hover:shadow-gold transition-all duration-300 hover:-translate-y-1 cursor-pointer group"
+                style={{ animationDelay: `${i * 0.05}s` }}
+              >
+                <CardContent className="p-5 text-center">
+                  <span className="text-4xl mb-3 block group-hover:scale-110 transition-transform">
+                    {month.icon}
+                  </span>
+                  <h3 className="text-xl font-heading font-bold text-secondary mb-1">
+                    {month.name}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                    {month.info}
+                  </p>
+                  {date && (
+                    <div className="space-y-1 pt-2 border-t border-border/50">
+                      <div className="text-xs font-semibold text-primary bg-primary/10 rounded-full px-2 py-0.5">
+                        {date.gregorian}
+                      </div>
+                      <div className="text-[11px] font-semibold text-secondary bg-secondary/10 rounded-full px-2 py-0.5">
+                        {date.hebrew}
+                      </div>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
 
         <div className="mt-10 text-center">
