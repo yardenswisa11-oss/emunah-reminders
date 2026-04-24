@@ -2,14 +2,17 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent } from "@/components/ui/card";
-import { LogIn, Lock, Loader2, Bell, BellOff, CalendarDays, Download } from "lucide-react";
+import { LogIn, Lock, Loader2, Bell, BellOff, Smartphone } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
-import { buildIcs, downloadIcs, type IcsEvent } from "@/lib/calendar";
 import {
   getNotificationPermission,
   requestNotificationPermission,
   showLocalNotification,
+  scheduleRecurringReminders,
+  isStandalonePWA,
+  isIOS,
+  type RecurringReminder,
 } from "@/lib/notifications";
 
 interface Reminder {
