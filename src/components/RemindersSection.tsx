@@ -394,7 +394,7 @@ const RemindersSection = () => {
                   ✅ נשמרו {enabled.size} תזכורות פעילות
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  התזכורות נשמרות בחשבונך ומופיעות גם ביומן למטה 📅
+                  התזכורות נשמרות בחשבונך וההתראות יישלחו לטלפון 📱
                 </p>
               </div>
             )}
