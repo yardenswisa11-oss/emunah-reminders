@@ -1,4 +1,4 @@
-// Fetch the latest video from a YouTube channel by scraping the public /videos page.
+// Fetch the latest video from a YouTube channel via the public RSS feed.
 // No API key required. Returns { videoId, title }.
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -9,7 +9,7 @@ const corsHeaders = {
 // Allow-list of supported channels. Keys are short slugs used by the client.
 const CHANNELS: Record<string, { id: string; label: string }> = {
   "meir-eliyahu": { id: "UCLlBotitx4zAGffm_Wdh7Bg", label: "הרב מאיר אליהו" },
-  "ben-porat-yosef": { id: "UCuJj_ZNCmDZ6otdPtw8g6sg", label: "אשרי האיש - הרב יוסף בן פורת" },
+  "ben-porat-yosef": { id: "UCeNNZ1262dVNZgErdDk4RUg", label: "הרב יוסף בן פורת" },
   "yosef-mizrachi": { id: "UCY_RXl0nXVp4w3VpEwsNhUg", label: "הרב יוסף מזרחי" },
 };
 
@@ -21,7 +21,18 @@ interface LatestVideo {
 const cache = new Map<string, { data: LatestVideo; expiresAt: number }>();
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
-async function fetchHtml(url: string): Promise<string> {
+function decodeXmlEntities(s: string): string {
+  return s
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&amp;/g, "&");
+}
+
+async function fetchLatestVideo(channelId: string): Promise<LatestVideo> {
+  const url = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
   const res = await fetch(url, {
     headers: {
       "User-Agent":
@@ -30,77 +41,25 @@ async function fetchHtml(url: string): Promise<string> {
     },
   });
   if (!res.ok) {
-    throw new Error(`YouTube page returned ${res.status}`);
+    throw new Error(`YouTube RSS returned ${res.status}`);
   }
-  return await res.text();
-}
+  const xml = await res.text();
 
-function parseLatestFromHtml(html: string): LatestVideo | null {
-  // Strategy 1: full videoRenderer with title.runs
-  const rendererRunsRegex =
-    /"videoRenderer":\{"videoId":"([A-Za-z0-9_-]{11})"[^]*?"title":\{"runs":\[\{"text":"([^"]+)"/;
-  const m1 = html.match(rendererRunsRegex);
-  if (m1) return { videoId: m1[1], title: decodeJsonString(m1[2]) };
-
-  // Strategy 2: videoRenderer with simpleText title
-  const rendererSimpleRegex =
-    /"videoRenderer":\{"videoId":"([A-Za-z0-9_-]{11})"[^]*?"title":\{"simpleText":"([^"]+)"/;
-  const m2 = html.match(rendererSimpleRegex);
-  if (m2) return { videoId: m2[1], title: decodeJsonString(m2[2]) };
-
-  // Strategy 3: gridVideoRenderer (used on some channel layouts)
-  const gridRegex =
-    /"gridVideoRenderer":\{"videoId":"([A-Za-z0-9_-]{11})"[^]*?"title":\{(?:"runs":\[\{"text":"([^"]+)"|"simpleText":"([^"]+)")/;
-  const m3 = html.match(gridRegex);
-  if (m3) return { videoId: m3[1], title: decodeJsonString(m3[2] ?? m3[3] ?? "") };
-
-  // Strategy 4: pair first videoId with first accessible title-like field nearby
-  const idMatch = html.match(/"videoId":"([A-Za-z0-9_-]{11})"/);
-  if (idMatch) {
-    const titleMatch =
-      html.match(/"title":\{"runs":\[\{"text":"([^"]+)"/) ??
-      html.match(/"title":\{"simpleText":"([^"]+)"/) ??
-      html.match(/"accessibility":\{"accessibilityData":\{"label":"([^"]+)"/);
-    return {
-      videoId: idMatch[1],
-      title: titleMatch ? decodeJsonString(titleMatch[1]) : "השיעור האחרון",
-    };
+  // Find the first <entry>…</entry> (entries are listed newest first).
+  const entryMatch = xml.match(/<entry>([\s\S]*?)<\/entry>/);
+  if (!entryMatch) {
+    throw new Error("No videos found in YouTube feed");
   }
-  return null;
-}
-
-async function fetchLatestVideo(channelId: string): Promise<LatestVideo> {
-  // Try /videos first, then /streams, then channel home as fallback.
-  const candidates = [
-    `https://www.youtube.com/channel/${channelId}/videos`,
-    `https://www.youtube.com/channel/${channelId}`,
-    `https://www.youtube.com/channel/${channelId}/streams`,
-  ];
-
-  let lastError: unknown = null;
-  for (const url of candidates) {
-    try {
-      const html = await fetchHtml(url);
-      const parsed = parseLatestFromHtml(html);
-      if (parsed) return parsed;
-    } catch (e) {
-      lastError = e;
-    }
+  const entry = entryMatch[1];
+  const idMatch = entry.match(/<yt:videoId>([A-Za-z0-9_-]{11})<\/yt:videoId>/);
+  const titleMatch = entry.match(/<title>([\s\S]*?)<\/title>/);
+  if (!idMatch) {
+    throw new Error("Could not parse videoId from feed");
   }
-  throw new Error(
-    `Could not parse latest video from YouTube page${
-      lastError instanceof Error ? `: ${lastError.message}` : ""
-    }`,
-  );
-}
-
-// Decode JSON-style escapes like \u05d0 or \" within the captured title.
-function decodeJsonString(raw: string): string {
-  try {
-    return JSON.parse(`"${raw}"`);
-  } catch {
-    return raw;
-  }
+  return {
+    videoId: idMatch[1],
+    title: titleMatch ? decodeXmlEntities(titleMatch[1].trim()) : "השיעור האחרון",
+  };
 }
 
 Deno.serve(async (req) => {
