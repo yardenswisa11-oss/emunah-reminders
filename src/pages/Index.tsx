@@ -14,6 +14,7 @@ import HebrewCalendar from "@/components/HebrewCalendar";
 import Footer from "@/components/Footer";
 import TopNav from "@/components/TopNav";
 import QuickNav from "@/components/QuickNav";
+import CandleLighting from "@/components/CandleLighting";
 
 const Index = () => {
   return (
@@ -24,6 +25,7 @@ const Index = () => {
         <MotivationBanner />
         <section id="torah-lessons" className="scroll-mt-24"><TorahLessons /></section>
         <QuickNav />
+        <section id="candles" className="scroll-mt-24"><CandleLighting /></section>
         <DailyPrayers />
         <section id="omer" className="scroll-mt-24"><SefiratHaOmer /></section>
         <section id="parasha" className="scroll-mt-24"><ParashatHashavua /></section>
