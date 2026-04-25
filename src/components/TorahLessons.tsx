@@ -115,19 +115,21 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
 const TorahLessons = () => {
   return (
     <section id="torah-lessons" className="py-12 px-4 bg-background">
-      <div className="container max-w-3xl mx-auto space-y-8">
-        <div className="text-center">
+      <div className="container max-w-7xl mx-auto">
+        <div className="text-center mb-8">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-gradient-gold leading-tight">
-            שיעורי תורה אחרונים
+            רגע אחד של תורה – משנה את כל היום
           </h2>
           <p className="text-sm text-muted-foreground mt-2">
-            מתעדכן אוטומטית עם השיעור החדש ביותר מכל ערוץ
+            עצור הכל, פתח את הלב והקדש כמה דקות לשיעור – הזכות שלך מתחילה כאן
           </p>
         </div>
 
-        {CHANNELS.map((channel) => (
-          <LessonCard key={channel.key} channel={channel} />
-        ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {CHANNELS.map((channel) => (
+            <LessonCard key={channel.key} channel={channel} />
+          ))}
+        </div>
       </div>
     </section>
   );
