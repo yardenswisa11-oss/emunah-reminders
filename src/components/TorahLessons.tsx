@@ -64,9 +64,17 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
     };
   }, [channel.key]);
 
+  const origin =
+    typeof window !== "undefined" ? window.location.origin : "";
+  const embedParams = `rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&fs=1${
+    origin ? `&origin=${encodeURIComponent(origin)}` : ""
+  }`;
   const embedUrl = state.video
-    ? `https://www.youtube.com/embed/${state.video.videoId}?rel=0&modestbranding=1`
-    : channel.fallbackPlaylist;
+    ? `https://www.youtube-nocookie.com/embed/${state.video.videoId}?${embedParams}`
+    : channel.fallbackPlaylist.replace(
+        "https://www.youtube.com/embed/",
+        "https://www.youtube-nocookie.com/embed/",
+      ) + (channel.fallbackPlaylist.includes("?") ? "&playsinline=1&iv_load_policy=3" : "?playsinline=1&iv_load_policy=3");
 
   const title = state.loading
     ? "טוען שיעור…"
