@@ -3,72 +3,123 @@ import { Card } from "@/components/ui/card";
 import { Youtube } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
-const FALLBACK_PLAYLIST_EMBED =
-  "https://www.youtube.com/embed/videoseries?list=UULlBotitx4zAGffm_Wdh7Bg&rel=0&modestbranding=1";
+interface ChannelConfig {
+  key: string;
+  rabbi: string;
+  fallbackPlaylist: string; // playlist embed URL (uploads playlist) used until the latest video resolves
+}
+
+const CHANNELS: ChannelConfig[] = [
+  {
+    key: "meir-eliyahu",
+    rabbi: "הרב מאיר אליהו",
+    fallbackPlaylist:
+      "https://www.youtube.com/embed/videoseries?list=UULlBotitx4zAGffm_Wdh7Bg&rel=0&modestbranding=1",
+  },
+  {
+    key: "ben-porat-yosef",
+    rabbi: "בן פורת יוסף",
+    fallbackPlaylist:
+      "https://www.youtube.com/embed/videoseries?list=UUTUT-0GvPh1C4Fh8elHiKww&rel=0&modestbranding=1",
+  },
+  {
+    key: "yosef-mizrachi",
+    rabbi: "הרב יוסף מזרחי",
+    fallbackPlaylist:
+      "https://www.youtube.com/embed/videoseries?list=UUY_RXl0nXVp4w3VpEwsNhUg&rel=0&modestbranding=1",
+  },
+];
 
 interface LatestVideo {
   videoId: string;
   title: string;
 }
 
-const TorahLessons = () => {
-  const [video, setVideo] = useState<LatestVideo | null>(null);
-  const [loading, setLoading] = useState(true);
+interface LessonState {
+  video: LatestVideo | null;
+  loading: boolean;
+}
+
+const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
+  const [state, setState] = useState<LessonState>({ video: null, loading: true });
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
         const { data, error } = await supabase.functions.invoke<LatestVideo>(
-          "latest-torah-lesson",
+          `latest-torah-lesson?channel=${channel.key}`,
           { method: "GET" },
         );
         if (cancelled) return;
         if (error) throw error;
-        if (data?.videoId) setVideo(data);
+        setState({ video: data?.videoId ? data : null, loading: false });
       } catch (e) {
-        console.error("Failed to load latest torah lesson:", e);
-      } finally {
-        if (!cancelled) setLoading(false);
+        console.error(`Failed to load latest lesson for ${channel.key}:`, e);
+        if (!cancelled) setState({ video: null, loading: false });
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [channel.key]);
 
-  const embedUrl = video
-    ? `https://www.youtube.com/embed/${video.videoId}?rel=0&modestbranding=1`
-    : FALLBACK_PLAYLIST_EMBED;
+  const embedUrl = state.video
+    ? `https://www.youtube.com/embed/${state.video.videoId}?rel=0&modestbranding=1`
+    : channel.fallbackPlaylist;
+
+  const title = state.loading
+    ? "טוען שיעור…"
+    : state.video?.title ?? `שיעור מאת ${channel.rabbi}`;
 
   return (
-    <section id="torah-lessons" className="py-12 px-4 bg-background">
-      <div className="container max-w-3xl mx-auto">
-        <Card className="p-6 sm:p-8 border-gold/30 bg-gradient-parchment shadow-elegant">
-          <div className="text-center mb-6">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-gold shadow-divine mb-3">
-              <Youtube className="w-7 h-7 text-navy-deep" />
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-gradient-gold leading-tight">
-              {loading ? "טוען שיעור…" : video?.title ?? "שיעור הרב מאיר אליהו"}
-            </h2>
-          </div>
+    <Card className="p-6 sm:p-8 border-gold/30 bg-gradient-parchment shadow-elegant">
+      <div className="text-center mb-6">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-gold shadow-divine mb-3">
+          <Youtube className="w-7 h-7 text-navy-deep" />
+        </div>
+        <p className="text-sm font-medium text-muted-foreground mb-1">
+          {channel.rabbi}
+        </p>
+        <h3 className="text-xl sm:text-2xl md:text-3xl font-heading font-bold text-gradient-gold leading-tight">
+          {title}
+        </h3>
+      </div>
 
-          <div
-            className="relative w-full overflow-hidden rounded-xl border border-gold/30 shadow-gold-lg bg-navy-deep/40"
-            style={{ paddingTop: "56.25%" }}
-          >
-            <iframe
-              src={embedUrl}
-              title={video?.title ?? "שיעור הרב מאיר אליהו"}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-              className="absolute inset-0 w-full h-full"
-            />
-          </div>
-        </Card>
+      <div
+        className="relative w-full overflow-hidden rounded-xl border border-gold/30 shadow-gold-lg bg-navy-deep/40"
+        style={{ paddingTop: "56.25%" }}
+      >
+        <iframe
+          src={embedUrl}
+          title={`${channel.rabbi} - ${state.video?.title ?? "שיעור תורה"}`}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+          className="absolute inset-0 w-full h-full"
+        />
+      </div>
+    </Card>
+  );
+};
+
+const TorahLessons = () => {
+  return (
+    <section id="torah-lessons" className="py-12 px-4 bg-background">
+      <div className="container max-w-3xl mx-auto space-y-8">
+        <div className="text-center">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-gradient-gold leading-tight">
+            שיעורי תורה אחרונים
+          </h2>
+          <p className="text-sm text-muted-foreground mt-2">
+            מתעדכן אוטומטית עם השיעור החדש ביותר מכל ערוץ
+          </p>
+        </div>
+
+        {CHANNELS.map((channel) => (
+          <LessonCard key={channel.key} channel={channel} />
+        ))}
       </div>
     </section>
   );

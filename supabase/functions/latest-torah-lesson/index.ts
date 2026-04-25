@@ -6,18 +6,23 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const CHANNEL_ID = "UCLlBotitx4zAGffm_Wdh7Bg"; // הרב מאיר אליהו
+// Allow-list of supported channels. Keys are short slugs used by the client.
+const CHANNELS: Record<string, { id: string; label: string }> = {
+  "meir-eliyahu": { id: "UCLlBotitx4zAGffm_Wdh7Bg", label: "הרב מאיר אליהו" },
+  "ben-porat-yosef": { id: "UCTUT-0GvPh1C4Fh8elHiKww", label: "בן פורת יוסף" },
+  "yosef-mizrachi": { id: "UCY_RXl0nXVp4w3VpEwsNhUg", label: "הרב יוסף מזרחי" },
+};
 
 interface LatestVideo {
   videoId: string;
   title: string;
 }
 
-let cache: { data: LatestVideo; expiresAt: number } | null = null;
+const cache = new Map<string, { data: LatestVideo; expiresAt: number }>();
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
-async function fetchLatestVideo(): Promise<LatestVideo> {
-  const url = `https://www.youtube.com/channel/${CHANNEL_ID}/videos`;
+async function fetchLatestVideo(channelId: string): Promise<LatestVideo> {
+  const url = `https://www.youtube.com/channel/${channelId}/videos`;
   const res = await fetch(url, {
     headers: {
       "User-Agent":
@@ -63,13 +68,27 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const now = Date.now();
-    if (!cache || cache.expiresAt < now) {
-      const data = await fetchLatestVideo();
-      cache = { data, expiresAt: now + CACHE_TTL_MS };
+    const url = new URL(req.url);
+    const channelKey = url.searchParams.get("channel") ?? "meir-eliyahu";
+    const channel = CHANNELS[channelKey];
+    if (!channel) {
+      return new Response(
+        JSON.stringify({ error: `Unknown channel: ${channelKey}` }),
+        {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 400,
+        },
+      );
     }
 
-    return new Response(JSON.stringify(cache.data), {
+    const now = Date.now();
+    const cached = cache.get(channelKey);
+    if (!cached || cached.expiresAt < now) {
+      const data = await fetchLatestVideo(channel.id);
+      cache.set(channelKey, { data, expiresAt: now + CACHE_TTL_MS });
+    }
+
+    return new Response(JSON.stringify(cache.get(channelKey)!.data), {
       headers: {
         ...corsHeaders,
         "Content-Type": "application/json",
