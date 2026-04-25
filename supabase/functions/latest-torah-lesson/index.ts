@@ -21,8 +21,7 @@ interface LatestVideo {
 const cache = new Map<string, { data: LatestVideo; expiresAt: number }>();
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
-async function fetchLatestVideo(channelId: string): Promise<LatestVideo> {
-  const url = `https://www.youtube.com/channel/${channelId}/videos`;
+async function fetchHtml(url: string): Promise<string> {
   const res = await fetch(url, {
     headers: {
       "User-Agent":
@@ -31,26 +30,68 @@ async function fetchLatestVideo(channelId: string): Promise<LatestVideo> {
     },
   });
   if (!res.ok) {
-    throw new Error(`YouTube channel page returned ${res.status}`);
+    throw new Error(`YouTube page returned ${res.status}`);
   }
-  const html = await res.text();
+  return await res.text();
+}
 
-  // Find the first videoRenderer with both videoId and a title.
-  const rendererRegex =
+function parseLatestFromHtml(html: string): LatestVideo | null {
+  // Strategy 1: full videoRenderer with title.runs
+  const rendererRunsRegex =
     /"videoRenderer":\{"videoId":"([A-Za-z0-9_-]{11})"[^]*?"title":\{"runs":\[\{"text":"([^"]+)"/;
-  const match = html.match(rendererRegex);
+  const m1 = html.match(rendererRunsRegex);
+  if (m1) return { videoId: m1[1], title: decodeJsonString(m1[2]) };
 
-  if (!match) {
-    // Fallback: separate look-ups (less precise but still latest video on /videos tab).
-    const idMatch = html.match(/"videoId":"([A-Za-z0-9_-]{11})"/);
-    const titleMatch = html.match(/"title":\{"runs":\[\{"text":"([^"]+)"/);
-    if (!idMatch || !titleMatch) {
-      throw new Error("Could not parse latest video from YouTube page");
-    }
-    return { videoId: idMatch[1], title: decodeJsonString(titleMatch[1]) };
+  // Strategy 2: videoRenderer with simpleText title
+  const rendererSimpleRegex =
+    /"videoRenderer":\{"videoId":"([A-Za-z0-9_-]{11})"[^]*?"title":\{"simpleText":"([^"]+)"/;
+  const m2 = html.match(rendererSimpleRegex);
+  if (m2) return { videoId: m2[1], title: decodeJsonString(m2[2]) };
+
+  // Strategy 3: gridVideoRenderer (used on some channel layouts)
+  const gridRegex =
+    /"gridVideoRenderer":\{"videoId":"([A-Za-z0-9_-]{11})"[^]*?"title":\{(?:"runs":\[\{"text":"([^"]+)"|"simpleText":"([^"]+)")/;
+  const m3 = html.match(gridRegex);
+  if (m3) return { videoId: m3[1], title: decodeJsonString(m3[2] ?? m3[3] ?? "") };
+
+  // Strategy 4: pair first videoId with first accessible title-like field nearby
+  const idMatch = html.match(/"videoId":"([A-Za-z0-9_-]{11})"/);
+  if (idMatch) {
+    const titleMatch =
+      html.match(/"title":\{"runs":\[\{"text":"([^"]+)"/) ??
+      html.match(/"title":\{"simpleText":"([^"]+)"/) ??
+      html.match(/"accessibility":\{"accessibilityData":\{"label":"([^"]+)"/);
+    return {
+      videoId: idMatch[1],
+      title: titleMatch ? decodeJsonString(titleMatch[1]) : "השיעור האחרון",
+    };
   }
+  return null;
+}
 
-  return { videoId: match[1], title: decodeJsonString(match[2]) };
+async function fetchLatestVideo(channelId: string): Promise<LatestVideo> {
+  // Try /videos first, then /streams, then channel home as fallback.
+  const candidates = [
+    `https://www.youtube.com/channel/${channelId}/videos`,
+    `https://www.youtube.com/channel/${channelId}`,
+    `https://www.youtube.com/channel/${channelId}/streams`,
+  ];
+
+  let lastError: unknown = null;
+  for (const url of candidates) {
+    try {
+      const html = await fetchHtml(url);
+      const parsed = parseLatestFromHtml(html);
+      if (parsed) return parsed;
+    } catch (e) {
+      lastError = e;
+    }
+  }
+  throw new Error(
+    `Could not parse latest video from YouTube page${
+      lastError instanceof Error ? `: ${lastError.message}` : ""
+    }`,
+  );
 }
 
 // Decode JSON-style escapes like \u05d0 or \" within the captured title.
