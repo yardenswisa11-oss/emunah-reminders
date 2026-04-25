@@ -1,7 +1,8 @@
-import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, HandCoins, BookMarked } from "lucide-react";
+import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, HandCoins, BookMarked, Flame } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 const NAV_ITEMS = [
+  { id: "candles", label: "הדלקת נרות", icon: Flame },
   { id: "prayers", label: "תהילים יומי", icon: BookMarked },
   { id: "omer", label: "ספירת העומר", icon: Sparkles },
   { id: "parasha", label: "פרשת השבוע", icon: BookOpen },
