@@ -18,9 +18,9 @@ const CHANNELS: ChannelConfig[] = [
   },
   {
     key: "ben-porat-yosef",
-    rabbi: "הרב יוסף בן פורת (אשרי האיש)",
+    rabbi: "הרב יוסף בן פורת",
     fallbackPlaylist:
-      "https://www.youtube.com/embed/videoseries?list=UUuJj_ZNCmDZ6otdPtw8g6sg&rel=0&modestbranding=1",
+      "https://www.youtube.com/embed/videoseries?list=UUeNNZ1262dVNZgErdDk4RUg&rel=0&modestbranding=1",
   },
   {
     key: "yosef-mizrachi",
