@@ -45,7 +45,9 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
+    const MAX_ATTEMPTS = 3;
+
+    const load = async (attempt = 1): Promise<void> => {
       try {
         const { data, error } = await supabase.functions.invoke<LatestVideo>(
           `latest-torah-lesson?channel=${channel.key}`,
@@ -55,10 +57,22 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
         if (error) throw error;
         setState({ video: data?.videoId ? data : null, loading: false });
       } catch (e) {
-        console.error(`Failed to load latest lesson for ${channel.key}:`, e);
-        if (!cancelled) setState({ video: null, loading: false });
+        if (cancelled) return;
+        // Transient edge-runtime 503s — retry a few times with backoff,
+        // then silently fall back to the channel's playlist embed.
+        if (attempt < MAX_ATTEMPTS) {
+          await new Promise((r) => setTimeout(r, 600 * attempt));
+          if (!cancelled) return load(attempt + 1);
+          return;
+        }
+        console.warn(
+          `Falling back to playlist for ${channel.key} after ${attempt} attempts`,
+        );
+        setState({ video: null, loading: false });
       }
-    })();
+    };
+
+    load();
     return () => {
       cancelled = true;
     };
