@@ -20,24 +20,16 @@ const HeroSection = () => {
 
       <div className="relative z-10 text-center px-4 animate-fade-in-up max-w-4xl">
         {/* Logo with divine glow */}
-        <div className="relative mx-auto mb-8 w-44 h-44 md:w-52 md:h-52">
-          {/* Rotating outer halo */}
-          <div
-            className="absolute inset-[-20px] rounded-full opacity-60"
-            style={{
-              background: "conic-gradient(from 0deg, transparent, hsl(var(--gold-bright) / 0.4), transparent, hsl(var(--gold) / 0.3), transparent)",
-              animation: "divine-rotate 20s linear infinite",
-            }}
-          />
+        <div className="relative mx-auto mb-6 w-full max-w-md md:max-w-xl">
           {/* Soft glow halo */}
-          <div className="absolute inset-[-10px] rounded-full bg-gradient-radial from-gold-bright/30 via-gold/10 to-transparent blur-2xl animate-pulse-glow" />
+          <div className="absolute inset-[-10px] rounded-3xl bg-gradient-radial from-gold-bright/30 via-gold/10 to-transparent blur-2xl animate-pulse-glow" />
           {/* Logo */}
           <img
             src={logo}
-            alt="באמונה שלמה"
-            width={208}
-            height={208}
-            className="relative w-full h-full object-contain drop-shadow-[0_8px_30px_rgba(212,165,82,0.5)] animate-float"
+            alt="באמונה שלמה - הרב אומר באמונה שלמה"
+            width={720}
+            height={400}
+            className="relative w-full h-auto object-contain drop-shadow-[0_8px_30px_rgba(212,165,82,0.5)] animate-float"
           />
         </div>
 
@@ -47,12 +39,6 @@ const HeroSection = () => {
           <Sparkles className="w-4 h-4 text-gold-bright" />
           <div className="h-px w-12 bg-gradient-to-r from-gold to-transparent" />
         </div>
-
-        <h1 className="font-display font-medium text-6xl md:text-8xl mb-3 tracking-wide">
-          <span className="text-gradient-divine animate-shimmer-text drop-shadow-[0_4px_20px_rgba(212,165,82,0.4)]">
-            באמונה שלמה
-          </span>
-        </h1>
 
         <p className="font-display italic text-xl md:text-2xl text-gold-light/90 mb-2 tracking-wide">
           "וְצַדִּיק בֶּאֱמוּנָתוֹ יִחְיֶה"
