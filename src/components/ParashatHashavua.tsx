@@ -625,6 +625,7 @@ const ParashatHashavua = () => {
 
         {/* פרטי פרשה */}
         {selectedParasha && (
+          <div ref={detailsRef} className="scroll-mt-24">
           <Card className="bg-card border-primary/30 shadow-gold-lg animate-fade-in-up">
             <CardHeader className="pb-3">
               <CardTitle className="text-2xl font-heading text-secondary text-center">
