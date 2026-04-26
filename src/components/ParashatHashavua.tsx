@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getParashaDatesForYear } from "@/lib/parashaDates";
+import { HebrewCalendar, ParshaEvent, Locale, HDate } from "@hebcal/core";
 
 interface Parasha {
   name: string;
@@ -466,15 +467,78 @@ const BOOK_ICONS: Record<string, string> = {
 type Nusach = "sfaradi" | "ashkenazi";
 type DetailTab = "summary" | "verses" | "lessons";
 
+/** מחזיר את שם הפרשה הקרובה (השבת הקרובה) בעברית. */
+function getCurrentParashaName(il: boolean = true): string | null {
+  const today = new HDate();
+  // חיפוש בטווח של שבועיים קדימה כדי לתפוס את השבת הקרובה
+  const events = HebrewCalendar.calendar({
+    start: today,
+    end: today.add(14, "d"),
+    sedrot: true,
+    noHolidays: true,
+    il,
+  });
+  for (const ev of events) {
+    if (!(ev instanceof ParshaEvent)) continue;
+    const enName = ev.parsha[0];
+    const heName =
+      Locale.lookupTranslation(`Parashat ${enName}`, "he") ||
+      Locale.lookupTranslation(enName, "he") ||
+      enName;
+    return heName.replace(/^פרשת\s+/, "").trim();
+  }
+  return null;
+}
+
 const ParashatHashavua = () => {
   const [selectedBook, setSelectedBook] = useState("בראשית");
   const [selectedParasha, setSelectedParasha] = useState<Parasha | null>(null);
   const [nusach, setNusach] = useState<Nusach>("sfaradi");
   const [detailTab, setDetailTab] = useState<DetailTab>("summary");
+  const detailsRef = useRef<HTMLDivElement>(null);
+  const didAutoOpen = useRef(false);
 
   const parshiot = PARSHIOT[selectedBook] || [];
   const currentYear = new Date().getFullYear();
   const parashaDates = useMemo(() => getParashaDatesForYear(currentYear), [currentYear]);
+
+  // פתיחה אוטומטית של פרשת השבוע הנוכחית בכניסה לדף
+  useEffect(() => {
+    if (didAutoOpen.current) return;
+    const currentName = getCurrentParashaName();
+    if (!currentName) return;
+
+    // חיפוש הפרשה (תומך גם בפרשות מחוברות כמו "תזריע-מצורע")
+    const findIn = (name: string) => {
+      for (const book of BOOKS) {
+        const found = (PARSHIOT[book] || []).find(
+          (p) => p.name === name || name.includes(p.name),
+        );
+        if (found) return { book, parasha: found };
+      }
+      return null;
+    };
+
+    const match =
+      findIn(currentName) ??
+      // עבור פרשות מחוברות: ננסה לחלק לפי "-"
+      findIn(currentName.split("-")[0].trim());
+
+    if (match) {
+      didAutoOpen.current = true;
+      setSelectedBook(match.book);
+      setSelectedParasha(match.parasha);
+      setDetailTab("summary");
+    }
+  }, []);
+
+  // גלילה לפרטי הפרשה כשהיא נפתחת אוטומטית
+  useEffect(() => {
+    if (selectedParasha && detailsRef.current) {
+      detailsRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedParasha?.name]);
 
   return (
     <section className="py-16 px-4">
@@ -561,6 +625,7 @@ const ParashatHashavua = () => {
 
         {/* פרטי פרשה */}
         {selectedParasha && (
+          <div ref={detailsRef} className="scroll-mt-24">
           <Card className="bg-card border-primary/30 shadow-gold-lg animate-fade-in-up">
             <CardHeader className="pb-3">
               <CardTitle className="text-2xl font-heading text-secondary text-center">
@@ -631,6 +696,7 @@ const ParashatHashavua = () => {
               </div>
             </CardContent>
           </Card>
+          </div>
         )}
       </div>
     </section>
