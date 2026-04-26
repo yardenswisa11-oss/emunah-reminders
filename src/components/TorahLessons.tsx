@@ -95,21 +95,21 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
     : state.video?.title ?? `שיעור מאת ${channel.rabbi}`;
 
   return (
-    <Card className="p-6 sm:p-8 border-gold/30 bg-gradient-parchment shadow-elegant">
-      <div className="text-center mb-6">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-gold shadow-divine mb-3">
-          <Youtube className="w-7 h-7 text-navy-deep" />
+    <Card className="p-3 sm:p-6 md:p-8 border-gold/30 bg-gradient-parchment shadow-elegant">
+      <div className="text-center mb-3 sm:mb-6">
+        <div className="inline-flex items-center justify-center w-9 h-9 sm:w-14 sm:h-14 rounded-full bg-gradient-gold shadow-divine mb-2 sm:mb-3">
+          <Youtube className="w-5 h-5 sm:w-7 sm:h-7 text-navy-deep" />
         </div>
-        <p className="text-sm font-medium text-muted-foreground mb-1">
+        <p className="text-[11px] sm:text-sm font-medium text-muted-foreground mb-1 leading-tight">
           {channel.rabbi}
         </p>
-        <h3 className="text-xl sm:text-2xl md:text-3xl font-heading font-bold text-gradient-gold leading-tight">
+        <h3 className="text-xs sm:text-xl md:text-2xl lg:text-3xl font-heading font-bold text-gradient-gold leading-tight line-clamp-2">
           {title}
         </h3>
       </div>
 
       <div
-        className="relative w-full overflow-hidden rounded-xl border border-gold/30 shadow-gold-lg bg-navy-deep/40"
+        className="relative w-full overflow-hidden rounded-lg sm:rounded-xl border border-gold/30 shadow-gold-lg bg-navy-deep/40"
         style={{ paddingTop: "56.25%" }}
       >
         <iframe
@@ -139,7 +139,7 @@ const TorahLessons = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {CHANNELS.map((channel) => (
             <LessonCard key={channel.key} channel={channel} />
           ))}
