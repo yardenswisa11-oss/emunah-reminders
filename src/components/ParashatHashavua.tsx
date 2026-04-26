@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getParashaDatesForYear } from "@/lib/parashaDates";
+import { HebrewCalendar, ParshaEvent, Locale, HDate } from "@hebcal/core";
 
 interface Parasha {
   name: string;
