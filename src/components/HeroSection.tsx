@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { Sparkles } from "lucide-react";
-import logo from "@/assets/logo.png";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const HeroSection = () => {
