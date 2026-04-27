@@ -7,15 +7,25 @@ const HeroSection = () => {
   const { user } = useAuth();
   return (
     <section
-      className="relative min-h-[90vh] flex items-center justify-center overflow-hidden"
-      style={{ backgroundImage: `url(${heroBg})`, backgroundSize: "cover", backgroundPosition: "center" }}
+      className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-navy-deep"
     >
-      {/* Multi-layer atmospheric overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/80 via-navy/60 to-background" />
-      <div className="absolute inset-0 bg-divine-glow" />
+      {/* Solid dark base */}
+      <div className="absolute inset-0 bg-gradient-to-b from-navy-deep via-navy to-navy-deep" />
 
-      {/* Subtle radial vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,hsl(var(--navy-deep)/0.6)_100%)]" />
+      {/* Faint texture image, very low opacity so it doesn't interfere with text */}
+      <div
+        className="absolute inset-0 opacity-15"
+        style={{ backgroundImage: `url(${heroBg})`, backgroundSize: "cover", backgroundPosition: "center" }}
+      />
+
+      {/* Strong dark overlay to guarantee text contrast */}
+      <div className="absolute inset-0 bg-navy-deep/70" />
+
+      {/* Soft gold glow from center */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--gold)/0.18)_0%,transparent_60%)]" />
+
+      {/* Vignette */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,hsl(var(--navy-deep)/0.85)_100%)]" />
 
       <div className="relative z-10 text-center px-4 animate-fade-in-up max-w-4xl">
         {/* Decorative top ornament */}
