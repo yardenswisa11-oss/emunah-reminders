@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { Sparkles } from "lucide-react";
-import logo from "@/assets/logo.png";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const HeroSection = () => {
@@ -19,33 +18,30 @@ const HeroSection = () => {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,hsl(var(--navy-deep)/0.6)_100%)]" />
 
       <div className="relative z-10 text-center px-4 animate-fade-in-up max-w-4xl">
-        {/* Logo with divine glow */}
-        <div className="relative mx-auto mb-6 w-full max-w-md md:max-w-xl">
-          {/* Soft glow halo */}
-          <div className="absolute inset-[-10px] rounded-3xl bg-gradient-radial from-gold-bright/30 via-gold/10 to-transparent blur-2xl animate-pulse-glow" />
-          {/* Logo */}
-          <img
-            src={logo}
-            alt="באמונה שלמה - הרב אומר באמונה שלמה"
-            width={720}
-            height={400}
-            className="relative w-full h-auto object-contain drop-shadow-[0_8px_30px_rgba(212,165,82,0.5)] animate-float"
-          />
-        </div>
-
         {/* Decorative top ornament */}
-        <div className="flex items-center justify-center gap-3 mb-4 opacity-80">
-          <div className="h-px w-12 bg-gradient-to-l from-gold to-transparent" />
-          <Sparkles className="w-4 h-4 text-gold-bright" />
-          <div className="h-px w-12 bg-gradient-to-r from-gold to-transparent" />
+        <div className="flex items-center justify-center gap-3 mb-6 opacity-90">
+          <div className="h-px w-16 bg-gradient-to-l from-gold to-transparent" />
+          <Sparkles className="w-5 h-5 text-gold-bright" />
+          <div className="h-px w-16 bg-gradient-to-r from-gold to-transparent" />
         </div>
 
-        <p className="font-display italic text-xl md:text-2xl text-gold-light/90 mb-2 tracking-wide">
+        <p className="font-display italic text-xl md:text-2xl text-gold-light/90 mb-6 tracking-wide">
           "וְצַדִּיק בֶּאֱמוּנָתוֹ יִחְיֶה"
         </p>
 
-        <p className="text-base md:text-lg text-warm-white/80 font-light max-w-xl mx-auto mb-10 leading-relaxed">
-          מקדש דיגיטלי לתפילה, ספירת העומר, ראש חודש וסגולות קדושות
+        <h1 className="font-heading font-bold text-3xl sm:text-5xl md:text-6xl text-gradient-gold leading-tight mb-5 drop-shadow-[0_4px_20px_rgba(212,165,82,0.4)]">
+          המקדש הדיגיטלי שלך
+          <br className="hidden sm:block" />
+          <span className="text-warm-white"> לחיים של אמונה</span>
+        </h1>
+
+        <p className="text-lg md:text-2xl text-warm-white/90 font-light max-w-2xl mx-auto mb-4 leading-relaxed">
+          תפילות יומיות, ספירת העומר, ראש חודש, סגולות, פדיון נפש,
+          לוח עברי, זמני הדלקת נרות ופרשת השבוע — הכל במקום אחד.
+        </p>
+
+        <p className="text-sm md:text-base text-gold-light/80 max-w-xl mx-auto mb-10">
+          ✨ מצטרפים לאלפי מתפללים שמקבלים תזכורות קדושות בכל יום
         </p>
 
         {/* Decorative divider */}

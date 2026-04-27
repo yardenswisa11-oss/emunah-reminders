@@ -21,9 +21,9 @@ const TopNav = () => {
             <img
               src={logo}
               alt="באמונה שלמה"
-              width={140}
-              height={78}
-              className="relative h-12 w-auto object-contain drop-shadow-[0_2px_8px_rgba(212,165,82,0.4)]"
+              width={200}
+              height={112}
+              className="relative h-16 sm:h-20 w-auto object-contain drop-shadow-[0_2px_10px_rgba(212,165,82,0.5)]"
             />
           </div>
         </button>
