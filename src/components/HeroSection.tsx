@@ -1,10 +1,36 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { Sparkles } from "lucide-react";
+import { requestNotificationPermission, showLocalNotification } from "@/lib/notifications";
+import { toast } from "@/hooks/use-toast";
+import { Loader2, Sparkles } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const HeroSection = () => {
   const { user } = useAuth();
+  const [isRequestingNotifications, setIsRequestingNotifications] = useState(false);
+
+  const handleEnableNotifications = async () => {
+    if (isRequestingNotifications) return;
+
+    setIsRequestingNotifications(true);
+    const permission = await requestNotificationPermission();
+
+    if (permission === "granted") {
+      showLocalNotification("באמונה שלמה", "ההתראות הופעלו בהצלחה! 🕎");
+      toast({ title: "ההתראות הופעלו 🔔", description: "כעת אפשר לקבל תזכורות קדושות מהאתר" });
+    } else if (permission === "denied") {
+      toast({
+        title: "ההתראות חסומות בדפדפן",
+        description: "אפשר להפעיל אותן מחדש דרך הגדרות האתר בדפדפן",
+        variant: "destructive",
+      });
+    } else {
+      toast({ title: "הדפדפן לא תומך בהתראות", variant: "destructive" });
+    }
+
+    setIsRequestingNotifications(false);
+  };
   return (
     <section
       className="relative min-h-[90vh] flex items-center justify-center overflow-hidden"
@@ -53,19 +79,16 @@ const HeroSection = () => {
 
         {user ? (
           <button
-            onClick={() => {
-              if ("Notification" in window) {
-                Notification.requestPermission().then((perm) => {
-                  if (perm === "granted") {
-                    new Notification("באמונה שלמה", { body: "ההתראות הופעלו בהצלחה! 🕎" });
-                  }
-                });
-              }
-            }}
-            className="group relative inline-flex items-center gap-2 bg-gradient-gold text-navy-deep font-bold px-10 py-4 rounded-lg text-lg shadow-gold-lg hover:shadow-divine transition-all duration-500 hover:scale-105 cursor-pointer"
+            type="button"
+            onClick={handleEnableNotifications}
+            disabled={isRequestingNotifications}
+            className="group relative z-20 inline-flex items-center gap-2 bg-gradient-gold text-navy-deep font-bold px-10 py-4 rounded-lg text-lg shadow-gold-lg hover:shadow-divine transition-all duration-500 hover:scale-105 cursor-pointer disabled:opacity-70 disabled:cursor-wait"
           >
             <span className="pointer-events-none absolute inset-0 rounded-lg bg-gradient-to-r from-transparent via-warm-white/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            <span className="relative z-10">🔔 הפעל התראות קדושות</span>
+            <span className="relative z-10 inline-flex items-center gap-2">
+              {isRequestingNotifications ? <Loader2 className="w-5 h-5 animate-spin" /> : "🔔"}
+              הפעל התראות קדושות
+            </span>
           </button>
         ) : (
           <Link
