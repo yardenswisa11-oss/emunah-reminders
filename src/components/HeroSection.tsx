@@ -29,7 +29,7 @@ const HeroSection = () => {
           "וְצַדִּיק בֶּאֱמוּנָתוֹ יִחְיֶה"
         </p>
 
-        <h1 className="font-heading font-extrabold text-4xl sm:text-5xl md:text-6xl text-gradient-gold leading-tight mb-5 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+        <h1 className="font-heading font-black text-4xl sm:text-5xl md:text-6xl text-warm-white leading-tight mb-5 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
           המקדש הדיגיטלי שלך
           <br className="hidden sm:block" />
           <span className="text-warm-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"> לחיים של אמונה</span>
