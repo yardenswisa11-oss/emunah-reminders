@@ -79,19 +79,16 @@ const HeroSection = () => {
 
         {user ? (
           <button
-            onClick={() => {
-              if ("Notification" in window) {
-                Notification.requestPermission().then((perm) => {
-                  if (perm === "granted") {
-                    new Notification("באמונה שלמה", { body: "ההתראות הופעלו בהצלחה! 🕎" });
-                  }
-                });
-              }
-            }}
-            className="group relative inline-flex items-center gap-2 bg-gradient-gold text-navy-deep font-bold px-10 py-4 rounded-lg text-lg shadow-gold-lg hover:shadow-divine transition-all duration-500 hover:scale-105 cursor-pointer"
+            type="button"
+            onClick={handleEnableNotifications}
+            disabled={isRequestingNotifications}
+            className="group relative z-20 inline-flex items-center gap-2 bg-gradient-gold text-navy-deep font-bold px-10 py-4 rounded-lg text-lg shadow-gold-lg hover:shadow-divine transition-all duration-500 hover:scale-105 cursor-pointer disabled:opacity-70 disabled:cursor-wait"
           >
             <span className="pointer-events-none absolute inset-0 rounded-lg bg-gradient-to-r from-transparent via-warm-white/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            <span className="relative z-10">🔔 הפעל התראות קדושות</span>
+            <span className="relative z-10 inline-flex items-center gap-2">
+              {isRequestingNotifications ? <Loader2 className="w-5 h-5 animate-spin" /> : "🔔"}
+              הפעל התראות קדושות
+            </span>
           </button>
         ) : (
           <Link
