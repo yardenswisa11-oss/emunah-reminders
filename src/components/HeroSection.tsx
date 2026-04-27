@@ -62,10 +62,10 @@ const HeroSection = () => {
                 });
               }
             }}
-            className="group relative inline-flex items-center gap-2 bg-gradient-gold text-navy-deep font-bold px-10 py-4 rounded-lg text-lg shadow-gold-lg hover:shadow-divine transition-all duration-500 hover:scale-105"
+            className="group relative inline-flex items-center gap-2 bg-gradient-gold text-navy-deep font-bold px-10 py-4 rounded-lg text-lg shadow-gold-lg hover:shadow-divine transition-all duration-500 hover:scale-105 cursor-pointer"
           >
-            <span className="absolute inset-0 rounded-lg bg-gradient-to-r from-transparent via-warm-white/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            🔔 הפעל התראות קדושות
+            <span className="pointer-events-none absolute inset-0 rounded-lg bg-gradient-to-r from-transparent via-warm-white/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+            <span className="relative z-10">🔔 הפעל התראות קדושות</span>
           </button>
         ) : (
           <Link
