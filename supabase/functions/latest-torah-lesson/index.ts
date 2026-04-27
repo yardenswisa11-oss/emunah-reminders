@@ -31,6 +31,14 @@ function decodeXmlEntities(s: string): string {
     .replace(/&amp;/g, "&");
 }
 
+class UpstreamError extends Error {
+  status: number;
+  constructor(status: number) {
+    super(`YouTube RSS returned ${status}`);
+    this.status = status;
+  }
+}
+
 async function fetchLatestVideo(channelId: string): Promise<LatestVideo> {
   const url = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
   const res = await fetch(url, {
@@ -41,7 +49,9 @@ async function fetchLatestVideo(channelId: string): Promise<LatestVideo> {
     },
   });
   if (!res.ok) {
-    throw new Error(`YouTube RSS returned ${res.status}`);
+    // Drain body to avoid resource leak
+    await res.text().catch(() => "");
+    throw new UpstreamError(res.status);
   }
   const xml = await res.text();
 
@@ -99,9 +109,15 @@ Deno.serve(async (req) => {
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown error";
     console.error("latest-torah-lesson error:", message);
-    return new Response(JSON.stringify({ error: message }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-      status: 500,
-    });
+    // Return 200 with a fallback flag so the client can gracefully use the
+    // playlist embed instead of surfacing a runtime error.
+    const status = error instanceof UpstreamError ? error.status : 0;
+    return new Response(
+      JSON.stringify({ error: message, fallback: true, upstreamStatus: status }),
+      {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 200,
+      },
+    );
   }
 });
