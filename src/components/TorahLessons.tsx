@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
-import { Youtube } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Play, Youtube } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 interface ChannelConfig {
@@ -44,6 +45,7 @@ interface LessonState {
 
 const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
   const [state, setState] = useState<LessonState>({ video: null, loading: true });
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -91,16 +93,21 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
   const embedParams = `rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&fs=1${
     origin ? `&origin=${encodeURIComponent(origin)}` : ""
   }`;
-  const embedUrl = state.video
+  const fallbackEmbedUrl = channel.fallbackPlaylist.replace(
+    "https://www.youtube.com/embed/",
+    "https://www.youtube-nocookie.com/embed/",
+  );
+  const fallbackJoiner = fallbackEmbedUrl.includes("?") ? "&" : "?";
+  const embedUrl = state.video?.videoId
     ? `https://www.youtube-nocookie.com/embed/${state.video.videoId}?${embedParams}`
-    : channel.fallbackPlaylist.replace(
-        "https://www.youtube.com/embed/",
-        "https://www.youtube-nocookie.com/embed/",
-      ) + (channel.fallbackPlaylist.includes("?") ? "&playsinline=1&iv_load_policy=3" : "?playsinline=1&iv_load_policy=3");
+    : `${fallbackEmbedUrl}${fallbackJoiner}${embedParams}`;
 
   const title = state.loading
     ? "טוען שיעור…"
     : state.video?.title ?? `שיעור מאת ${channel.rabbi}`;
+  const thumbnailUrl = state.video?.videoId
+    ? `https://i.ytimg.com/vi/${state.video.videoId}/hqdefault.jpg`
+    : null;
 
   return (
     <Card className="p-3 sm:p-6 md:p-8 border-gold/30 bg-gradient-parchment shadow-elegant">
