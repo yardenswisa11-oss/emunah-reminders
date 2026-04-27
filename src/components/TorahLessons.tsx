@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
-import { Youtube } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Play, Youtube } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 interface ChannelConfig {
@@ -44,6 +45,7 @@ interface LessonState {
 
 const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
   const [state, setState] = useState<LessonState>({ video: null, loading: true });
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -91,16 +93,21 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
   const embedParams = `rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&fs=1${
     origin ? `&origin=${encodeURIComponent(origin)}` : ""
   }`;
-  const embedUrl = state.video
+  const fallbackEmbedUrl = channel.fallbackPlaylist.replace(
+    "https://www.youtube.com/embed/",
+    "https://www.youtube-nocookie.com/embed/",
+  );
+  const fallbackJoiner = fallbackEmbedUrl.includes("?") ? "&" : "?";
+  const embedUrl = state.video?.videoId
     ? `https://www.youtube-nocookie.com/embed/${state.video.videoId}?${embedParams}`
-    : channel.fallbackPlaylist.replace(
-        "https://www.youtube.com/embed/",
-        "https://www.youtube-nocookie.com/embed/",
-      ) + (channel.fallbackPlaylist.includes("?") ? "&playsinline=1&iv_load_policy=3" : "?playsinline=1&iv_load_policy=3");
+    : `${fallbackEmbedUrl}${fallbackJoiner}${embedParams}`;
 
   const title = state.loading
     ? "טוען שיעור…"
     : state.video?.title ?? `שיעור מאת ${channel.rabbi}`;
+  const thumbnailUrl = state.video?.videoId
+    ? `https://i.ytimg.com/vi/${state.video.videoId}/hqdefault.jpg`
+    : null;
 
   return (
     <Card className="p-3 sm:p-6 md:p-8 border-gold/30 bg-gradient-parchment shadow-elegant">
@@ -116,10 +123,45 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
         </h3>
       </div>
 
-      <div
-        className="relative w-full overflow-hidden rounded-lg sm:rounded-xl border border-gold/30 shadow-gold-lg bg-navy-deep/40"
-        style={{ paddingTop: "56.25%" }}
-      >
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogTrigger asChild>
+          <button
+            type="button"
+            className="sm:hidden relative w-full overflow-hidden rounded-lg border border-gold/30 shadow-gold-lg bg-navy-deep/40 aspect-video"
+            aria-label={`פתח שיעור מאת ${channel.rabbi}`}
+          >
+            {thumbnailUrl ? (
+              <img
+                src={thumbnailUrl}
+                alt=""
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            ) : null}
+            <span className="absolute inset-0 bg-navy-deep/30" />
+            <span className="absolute inset-0 flex items-center justify-center">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-gold shadow-divine">
+                <Play className="h-5 w-5 fill-current text-navy-deep" />
+              </span>
+            </span>
+          </button>
+        </DialogTrigger>
+        <DialogContent className="max-w-[94vw] p-2 border-gold/30 bg-background">
+          <DialogTitle className="sr-only">{title}</DialogTitle>
+          <div className="relative w-full overflow-hidden rounded-lg bg-navy-deep/40 aspect-video">
+            <iframe
+              src={open ? embedUrl : "about:blank"}
+              title={`${channel.rabbi} - ${state.video?.title ?? "שיעור תורה"}`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="absolute inset-0 w-full h-full"
+            />
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <div className="hidden sm:block relative w-full overflow-hidden rounded-xl border border-gold/30 shadow-gold-lg bg-navy-deep/40 aspect-video">
         <iframe
           src={embedUrl}
           title={`${channel.rabbi} - ${state.video?.title ?? "שיעור תורה"}`}
