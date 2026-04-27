@@ -1,10 +1,36 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { Sparkles } from "lucide-react";
+import { requestNotificationPermission, showLocalNotification } from "@/lib/notifications";
+import { toast } from "@/hooks/use-toast";
+import { Loader2, Sparkles } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const HeroSection = () => {
   const { user } = useAuth();
+  const [isRequestingNotifications, setIsRequestingNotifications] = useState(false);
+
+  const handleEnableNotifications = async () => {
+    if (isRequestingNotifications) return;
+
+    setIsRequestingNotifications(true);
+    const permission = await requestNotificationPermission();
+
+    if (permission === "granted") {
+      showLocalNotification("באמונה שלמה", "ההתראות הופעלו בהצלחה! 🕎");
+      toast({ title: "ההתראות הופעלו 🔔", description: "כעת אפשר לקבל תזכורות קדושות מהאתר" });
+    } else if (permission === "denied") {
+      toast({
+        title: "ההתראות חסומות בדפדפן",
+        description: "אפשר להפעיל אותן מחדש דרך הגדרות האתר בדפדפן",
+        variant: "destructive",
+      });
+    } else {
+      toast({ title: "הדפדפן לא תומך בהתראות", variant: "destructive" });
+    }
+
+    setIsRequestingNotifications(false);
+  };
   return (
     <section
       className="relative min-h-[90vh] flex items-center justify-center overflow-hidden"
