@@ -31,8 +31,10 @@ const CHANNELS: ChannelConfig[] = [
 ];
 
 interface LatestVideo {
-  videoId: string;
-  title: string;
+  videoId?: string;
+  title?: string;
+  fallback?: boolean;
+  error?: string;
 }
 
 interface LessonState {
@@ -55,11 +57,17 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
         );
         if (cancelled) return;
         if (error) throw error;
-        setState({ video: data?.videoId ? data : null, loading: false });
+        // Server signaled to fall back to the playlist embed.
+        if (!data?.videoId || data?.fallback) {
+          setState({ video: null, loading: false });
+          return;
+        }
+        setState({
+          video: { videoId: data.videoId, title: data.title ?? "" },
+          loading: false,
+        });
       } catch (e) {
         if (cancelled) return;
-        // Transient edge-runtime 503s — retry a few times with backoff,
-        // then silently fall back to the channel's playlist embed.
         if (attempt < MAX_ATTEMPTS) {
           await new Promise((r) => setTimeout(r, 600 * attempt));
           if (!cancelled) return load(attempt + 1);
