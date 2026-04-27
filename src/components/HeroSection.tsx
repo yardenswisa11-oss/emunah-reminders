@@ -25,22 +25,22 @@ const HeroSection = () => {
           <div className="h-px w-16 bg-gradient-to-r from-gold to-transparent" />
         </div>
 
-        <p className="font-display italic text-xl md:text-2xl text-gold-light/90 mb-6 tracking-wide">
+        <p className="font-display italic text-xl md:text-2xl text-gold-bright mb-6 tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
           "וְצַדִּיק בֶּאֱמוּנָתוֹ יִחְיֶה"
         </p>
 
-        <h1 className="font-heading font-bold text-3xl sm:text-5xl md:text-6xl text-gradient-gold leading-tight mb-5 drop-shadow-[0_4px_20px_rgba(212,165,82,0.4)]">
+        <h1 className="font-heading font-extrabold text-4xl sm:text-5xl md:text-6xl text-gradient-gold leading-tight mb-5 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
           המקדש הדיגיטלי שלך
           <br className="hidden sm:block" />
-          <span className="text-warm-white"> לחיים של אמונה</span>
+          <span className="text-warm-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"> לחיים של אמונה</span>
         </h1>
 
-        <p className="text-lg md:text-2xl text-warm-white/90 font-light max-w-2xl mx-auto mb-4 leading-relaxed">
+        <p className="text-lg md:text-2xl text-warm-white font-medium max-w-2xl mx-auto mb-4 leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
           תפילות יומיות, ספירת העומר, ראש חודש, סגולות, פדיון נפש,
           לוח עברי, זמני הדלקת נרות ופרשת השבוע — הכל במקום אחד.
         </p>
 
-        <p className="text-sm md:text-base text-gold-light/80 max-w-xl mx-auto mb-10">
+        <p className="text-sm md:text-base text-gold-bright font-semibold max-w-xl mx-auto mb-10 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
           ✨ מצטרפים לאלפי מתפללים שמקבלים תזכורות קדושות בכל יום
         </p>
 
