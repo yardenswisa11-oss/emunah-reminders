@@ -2,18 +2,9 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent } from "@/components/ui/card";
-import { LogIn, Lock, Loader2, Bell, BellOff, Smartphone } from "lucide-react";
+import { LogIn, Lock, Loader2, Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
-import {
-  getNotificationPermission,
-  requestNotificationPermission,
-  showLocalNotification,
-  scheduleRecurringReminders,
-  isStandalonePWA,
-  isIOS,
-  type RecurringReminder,
-} from "@/lib/notifications";
 
 interface Reminder {
   title: string;
@@ -76,8 +67,6 @@ const RemindersSection = () => {
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(false);
   const [busyTitle, setBusyTitle] = useState<string | null>(null);
-
-  const [notifPerm, setNotifPerm] = useState(getNotificationPermission());
 
   // Load existing reminders for this user
   useEffect(() => {
@@ -185,44 +174,6 @@ const RemindersSection = () => {
     setLoading(false);
   };
 
-  // Schedule recurring local notifications for the active reminders.
-  // Reschedules whenever the set of enabled reminders changes.
-  useEffect(() => {
-    if (!user) return;
-    if (notifPerm !== "granted") return;
-    const active: RecurringReminder[] = REMINDERS
-      .filter((r) => enabled.has(r.title))
-      .map((r) => ({
-        id: r.title,
-        title: r.title,
-        description: r.description,
-        category: r.category,
-      }));
-    if (active.length === 0) return;
-    const cleanup = scheduleRecurringReminders(active);
-    return cleanup;
-  }, [enabled, user, notifPerm]);
-
-  const handleEnableNotifications = async () => {
-    const perm = await requestNotificationPermission();
-    setNotifPerm(perm);
-    if (perm === "granted") {
-      showLocalNotification("✨ התראות הופעלו", "תקבלי תזכורות גם כשהדפדפן ברקע");
-      toast({ title: "התראות הדפדפן הופעלו 🔔" });
-    } else if (perm === "denied") {
-      toast({
-        title: "ההתראות נחסמו",
-        description: "ניתן להפעיל מחדש בהגדרות הדפדפן",
-        variant: "destructive",
-      });
-    } else if (perm === "unsupported") {
-      toast({
-        title: "הדפדפן לא תומך בהתראות",
-        variant: "destructive",
-      });
-    }
-  };
-
   return (
     <section className="py-16 px-4 bg-card/50">
       <div className="container max-w-5xl mx-auto">
@@ -280,55 +231,9 @@ const RemindersSection = () => {
               )}
             </div>
 
-            {/* Notifications row */}
-            <div className="max-w-xl mx-auto mb-10">
-              <button
-                onClick={handleEnableNotifications}
-                disabled={notifPerm === "unsupported" || notifPerm === "denied"}
-                className={`w-full flex items-center justify-center gap-2 border font-bold px-4 py-3 rounded-lg transition text-sm disabled:opacity-50 disabled:cursor-not-allowed ${
-                  notifPerm === "granted"
-                    ? "border-primary bg-primary/10 text-secondary"
-                    : "border-primary/40 bg-card text-secondary hover:bg-primary/5 hover:border-primary"
-                }`}
-              >
-                {notifPerm === "granted" ? (
-                  <>
-                    <Bell className="w-4 h-4 text-primary" />
-                    <span>ההתראות בטלפון פעילות ✓</span>
-                  </>
-                ) : notifPerm === "denied" ? (
-                  <>
-                    <BellOff className="w-4 h-4" />
-                    <span>ההתראות נחסמו - יש להפעיל בהגדרות הדפדפן</span>
-                  </>
-                ) : notifPerm === "unsupported" ? (
-                  <>
-                    <BellOff className="w-4 h-4" />
-                    <span>הדפדפן לא תומך בהתראות</span>
-                  </>
-                ) : (
-                  <>
-                    <Bell className="w-4 h-4 text-primary" />
-                    <span>🔔 הפעילי התראות בטלפון</span>
-                  </>
-                )}
-              </button>
-
-              {/* iOS install hint - notifications on iOS only work after Add to Home Screen */}
-              {isIOS() && !isStandalonePWA() && (
-                <div className="mt-3 p-3 rounded-lg border border-primary/30 bg-primary/5 text-xs text-secondary text-center leading-relaxed">
-                  <Smartphone className="w-4 h-4 inline-block ml-1 text-primary" />
-                  <strong> חשוב לאייפון:</strong> כדי שההתראות יעבדו, הוסיפי את האתר למסך הבית.
-                  <span className="block opacity-80 mt-1">
-                    בספארי: לחצי על כפתור השיתוף ⬆️ ובחרי "הוספה למסך הבית"
-                  </span>
-                </div>
-              )}
-              {!isIOS() && notifPerm === "granted" && (
-                <p className="mt-2 text-xs text-muted-foreground text-center">
-                  התזכורות יישלחו בזמן הקבוע כל עוד הדפדפן פתוח. לתזכורות גם ברקע — הוסיפי את האתר למסך הבית.
-                </p>
-              )}
+            <div className="max-w-xl mx-auto mb-10 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 text-center text-sm text-secondary leading-relaxed">
+              <Sparkles className="w-4 h-4 inline-block ml-1 text-primary" />
+              בחרי תזכורות ושמרי אותן בחשבון שלך — בלי חלון אישור מסובך של הדפדפן.
             </div>
 
             {CATEGORY_ORDER.map((catKey) => {
