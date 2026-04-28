@@ -2,18 +2,9 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent } from "@/components/ui/card";
-import { LogIn, Lock, Loader2, Bell, BellOff, Smartphone } from "lucide-react";
+import { LogIn, Lock, Loader2, Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
-import {
-  getNotificationPermission,
-  requestNotificationPermission,
-  showLocalNotification,
-  scheduleRecurringReminders,
-  isStandalonePWA,
-  isIOS,
-  type RecurringReminder,
-} from "@/lib/notifications";
 
 interface Reminder {
   title: string;
@@ -76,8 +67,6 @@ const RemindersSection = () => {
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(false);
   const [busyTitle, setBusyTitle] = useState<string | null>(null);
-
-  const [notifPerm, setNotifPerm] = useState(getNotificationPermission());
 
   // Load existing reminders for this user
   useEffect(() => {
@@ -183,44 +172,6 @@ const RemindersSection = () => {
       toast({ title: "כל התזכורות כובו" });
     }
     setLoading(false);
-  };
-
-  // Schedule recurring local notifications for the active reminders.
-  // Reschedules whenever the set of enabled reminders changes.
-  useEffect(() => {
-    if (!user) return;
-    if (notifPerm !== "granted") return;
-    const active: RecurringReminder[] = REMINDERS
-      .filter((r) => enabled.has(r.title))
-      .map((r) => ({
-        id: r.title,
-        title: r.title,
-        description: r.description,
-        category: r.category,
-      }));
-    if (active.length === 0) return;
-    const cleanup = scheduleRecurringReminders(active);
-    return cleanup;
-  }, [enabled, user, notifPerm]);
-
-  const handleEnableNotifications = async () => {
-    const perm = await requestNotificationPermission();
-    setNotifPerm(perm);
-    if (perm === "granted") {
-      showLocalNotification("✨ התראות הופעלו", "תקבלי תזכורות גם כשהדפדפן ברקע");
-      toast({ title: "התראות הדפדפן הופעלו 🔔" });
-    } else if (perm === "denied") {
-      toast({
-        title: "ההתראות נחסמו",
-        description: "ניתן להפעיל מחדש בהגדרות הדפדפן",
-        variant: "destructive",
-      });
-    } else if (perm === "unsupported") {
-      toast({
-        title: "הדפדפן לא תומך בהתראות",
-        variant: "destructive",
-      });
-    }
   };
 
   return (
