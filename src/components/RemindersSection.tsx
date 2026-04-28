@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent } from "@/components/ui/card";
-import { LogIn, Lock, Loader2, Sparkles } from "lucide-react";
+import { LogIn, Lock, Loader2, Sparkles, Bell, BellOff } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
+import { useBrowserReminders } from "@/hooks/useBrowserReminders";
 
 interface Reminder {
   title: string;
@@ -67,6 +68,7 @@ const RemindersSection = () => {
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(false);
   const [busyTitle, setBusyTitle] = useState<string | null>(null);
+  const { permission, requestPermission } = useBrowserReminders();
 
   // Load existing reminders for this user
   useEffect(() => {
@@ -231,9 +233,36 @@ const RemindersSection = () => {
               )}
             </div>
 
-            <div className="max-w-xl mx-auto mb-10 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 text-center text-sm text-secondary leading-relaxed">
-              <Sparkles className="w-4 h-4 inline-block ml-1 text-primary" />
-              בחרי תזכורות ושמרי אותן בחשבון שלך — בלי חלון אישור מסובך של הדפדפן.
+            <div className="max-w-2xl mx-auto mb-10 rounded-lg border border-primary/30 bg-primary/5 px-4 py-4 text-center text-sm text-secondary leading-relaxed">
+              {permission === "granted" ? (
+                <div className="flex items-center justify-center gap-2 text-primary font-bold">
+                  <Bell className="w-4 h-4" />
+                  התראות הדפדפן פעילות — תקבלי תזכורת בזמנים המתאימים כשהאתר פתוח
+                </div>
+              ) : permission === "denied" ? (
+                <div className="flex items-center justify-center gap-2 text-destructive">
+                  <BellOff className="w-4 h-4" />
+                  ההתראות חסומות בדפדפן — אפשר לאפשר ידנית בהגדרות האתר
+                </div>
+              ) : permission === "unsupported" ? (
+                <div className="text-muted-foreground">
+                  הדפדפן לא תומך בהתראות. נסי בדפדפן אחר.
+                </div>
+              ) : (
+                <>
+                  <p className="mb-3">
+                    <Sparkles className="w-4 h-4 inline-block ml-1 text-primary" />
+                    כדי לקבל תזכורות בזמן אמת, אפשרי התראות בדפדפן (בקשה חד-פעמית)
+                  </p>
+                  <button
+                    onClick={requestPermission}
+                    className="inline-flex items-center gap-2 bg-gradient-gold text-secondary font-bold px-5 py-2 rounded-lg shadow-gold hover:shadow-gold-lg transition text-sm"
+                  >
+                    <Bell className="w-4 h-4" />
+                    🔔 הפעלי התראות בדפדפן
+                  </button>
+                </>
+              )}
             </div>
 
             {CATEGORY_ORDER.map((catKey) => {
