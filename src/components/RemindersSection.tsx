@@ -240,9 +240,24 @@ const RemindersSection = () => {
                   התראות הדפדפן פעילות — תקבלי תזכורת בזמנים המתאימים כשהאתר פתוח
                 </div>
               ) : permission === "denied" ? (
-                <div className="flex items-center justify-center gap-2 text-destructive">
-                  <BellOff className="w-4 h-4" />
-                  ההתראות חסומות בדפדפן — אפשר לאפשר ידנית בהגדרות האתר
+                <div className="text-right space-y-3">
+                  <div className="flex items-center justify-center gap-2 text-destructive font-bold">
+                    <BellOff className="w-4 h-4" />
+                    ההתראות חסומות בדפדפן
+                  </div>
+                  <div className="bg-card/60 rounded-md p-3 text-xs leading-relaxed border border-border">
+                    <p className="font-bold mb-2 text-secondary">איך מאפשרים התראות:</p>
+                    <p className="mb-1">🔒 <strong>מחשב (Chrome / Edge):</strong> לחצי על סמל המנעול 🔒 בשורת הכתובת ← "הגדרות אתר" ← "התראות" ← "אפשר".</p>
+                    <p className="mb-1">🦊 <strong>Firefox:</strong> סמל המגן בשורת הכתובת ← "הרשאות" ← "התראות" ← "אפשר".</p>
+                    <p className="mb-1">📱 <strong>אנדרואיד:</strong> תפריט ⋮ ← "מידע על האתר" ← "הרשאות" ← "התראות" ← "אפשר".</p>
+                    <p>🍎 <strong>אייפון (Safari):</strong> הגדרות iOS ← Safari ← אתרים ← התראות ← לאפשר לאתר זה.</p>
+                  </div>
+                  <button
+                    onClick={() => window.location.reload()}
+                    className="text-xs underline text-primary hover:text-primary/80"
+                  >
+                    אחרי שאפשרת — לחצי כאן לרענון
+                  </button>
                 </div>
               ) : permission === "unsupported" ? (
                 <div className="text-muted-foreground">
