@@ -1,16 +1,31 @@
 import { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Play, Youtube } from "lucide-react";
+import { Play, Youtube, Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 interface ChannelConfig {
   key: string;
   rabbi: string;
   fallbackPlaylist: string; // playlist embed URL (uploads playlist) used until the latest video resolves
+  highlight?: boolean; // mark as "newest lesson"
 }
 
 const CHANNELS: ChannelConfig[] = [
+  {
+    key: "ronen-haziza",
+    rabbi: "הרב רונן חזיזה",
+    fallbackPlaylist:
+      "https://www.youtube.com/embed/videoseries?list=UUTeF9xIOw1Ulf-z-bzNmllw&rel=0&modestbranding=1",
+    highlight: true,
+  },
+  {
+    key: "yigal-cohen",
+    rabbi: "הרב יגאל כהן",
+    fallbackPlaylist:
+      "https://www.youtube.com/embed/videoseries?list=UUQDDeGFnMl4Wj7QogO_5Gvg&rel=0&modestbranding=1",
+    highlight: true,
+  },
   {
     key: "meir-eliyahu",
     rabbi: "הרב מאיר אליהו",
