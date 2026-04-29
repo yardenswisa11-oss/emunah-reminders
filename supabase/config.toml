@@ -1,1 +1,4 @@
 project_id = "miqjlevntrncqoxhaoxk"
+
+[functions.halacha-chat]
+verify_jwt = false
