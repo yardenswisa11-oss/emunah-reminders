@@ -125,7 +125,21 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
     : null;
 
   return (
-    <Card className="p-3 sm:p-6 md:p-8 border-gold/30 bg-gradient-parchment shadow-elegant">
+    <Card
+      className={`relative p-3 sm:p-6 md:p-8 bg-gradient-parchment shadow-elegant ${
+        channel.highlight
+          ? "border-2 border-gold shadow-gold-lg ring-1 ring-gold/40"
+          : "border-gold/30"
+      }`}
+    >
+      {channel.highlight && (
+        <div className="absolute -top-2 right-2 sm:right-4 z-10">
+          <span className="inline-flex items-center gap-1 bg-gradient-gold text-navy-deep text-[9px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full shadow-gold whitespace-nowrap">
+            <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+            השיעור העדכני ביותר
+          </span>
+        </div>
+      )}
       <div className="text-center mb-3 sm:mb-6">
         <div className="inline-flex items-center justify-center w-9 h-9 sm:w-14 sm:h-14 rounded-full bg-gradient-gold shadow-divine mb-2 sm:mb-3">
           <Youtube className="w-5 h-5 sm:w-7 sm:h-7 text-navy-deep" />
