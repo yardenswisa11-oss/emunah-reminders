@@ -141,6 +141,13 @@ const RemindersSection = () => {
   const enableAll = async () => {
     if (!user || loading) return;
     setLoading(true);
+
+    // Step 1: ask for browser permission if not yet granted
+    if (permission === "default") {
+      await requestPermission();
+    }
+
+    // Step 2: enable all reminders
     const missing = REMINDERS.filter((r) => !enabled.has(r.title));
     if (missing.length === 0) {
       toast({ title: "כל התזכורות כבר פעילות ✨" });
@@ -179,11 +186,17 @@ const RemindersSection = () => {
   return (
     <section className="py-16 px-4 bg-card/50">
       <div className="container max-w-5xl mx-auto">
+        <div className="text-center mb-3">
+          <span className="inline-block text-xs font-bold tracking-wider uppercase text-primary bg-primary/10 px-3 py-1 rounded-full mb-3">
+            ✨ הלב של האפליקציה
+          </span>
+        </div>
         <h2 className="text-4xl font-heading font-bold text-center text-secondary mb-2">
           🔔 תזכורות יהודיות
         </h2>
-        <p className="text-center text-muted-foreground mb-4">
-          בחרי אילו תזכורות תרצי לקבל - תפילות, צומות, חגים ועוד
+        <p className="text-center text-muted-foreground mb-4 max-w-2xl mx-auto">
+          לחיצה אחת מפעילה את כל התזכורות החשובות — תפילות, צומות, חגים, הדלקת נרות ועוד.
+          ההתראות מגיעות בזמן הנכון, אוטומטית.
         </p>
 
         {authLoading ? (
@@ -213,23 +226,29 @@ const RemindersSection = () => {
           </Card>
         ) : (
           <>
-            <div className="text-center mb-6 flex flex-wrap items-center justify-center gap-3">
+            <div className="max-w-2xl mx-auto mb-6">
               <button
                 onClick={enableAll}
                 disabled={loading}
-                className="bg-gradient-gold text-secondary font-bold px-6 py-2.5 rounded-lg shadow-gold hover:shadow-gold-lg transition-all duration-300 hover:scale-105 text-sm disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center gap-2"
+                className="w-full bg-gradient-gold text-secondary font-bold px-6 py-5 rounded-2xl shadow-gold-lg hover:shadow-divine transition-all duration-300 hover:scale-[1.02] text-lg disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-3"
               >
-                {loading && <Loader2 className="w-4 h-4 animate-spin" />}
-                ✅ הפעילי את כל התזכורות
+                {loading ? (
+                  <Loader2 className="w-6 h-6 animate-spin" />
+                ) : (
+                  <Bell className="w-6 h-6" />
+                )}
+                הפעילי את כל התזכורות בלחיצה אחת
               </button>
               {enabled.size > 0 && (
-                <button
-                  onClick={disableAll}
-                  disabled={loading}
-                  className="border border-border text-secondary font-bold px-6 py-2.5 rounded-lg hover:bg-muted transition text-sm disabled:opacity-60"
-                >
-                  ✖ כבי הכל
-                </button>
+                <div className="text-center mt-3">
+                  <button
+                    onClick={disableAll}
+                    disabled={loading}
+                    className="text-xs text-muted-foreground hover:text-destructive transition underline disabled:opacity-60"
+                  >
+                    כבי את כל התזכורות
+                  </button>
+                </div>
               )}
             </div>
 
