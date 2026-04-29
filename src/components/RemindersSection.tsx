@@ -264,13 +264,22 @@ const RemindersSection = () => {
                     <BellOff className="w-4 h-4" />
                     ההתראות חסומות בדפדפן
                   </div>
-                  <div className="bg-card/60 rounded-md p-3 text-xs leading-relaxed border border-border">
-                    <p className="font-bold mb-2 text-secondary">איך מאפשרים התראות:</p>
-                    <p className="mb-1">🔒 <strong>מחשב (Chrome / Edge):</strong> לחצי על סמל המנעול 🔒 בשורת הכתובת ← "הגדרות אתר" ← "התראות" ← "אפשר".</p>
-                    <p className="mb-1">🦊 <strong>Firefox:</strong> סמל המגן בשורת הכתובת ← "הרשאות" ← "התראות" ← "אפשר".</p>
-                    <p className="mb-1">📱 <strong>אנדרואיד:</strong> תפריט ⋮ ← "מידע על האתר" ← "הרשאות" ← "התראות" ← "אפשר".</p>
-                    <p>🍎 <strong>אייפון (Safari):</strong> הגדרות iOS ← Safari ← אתרים ← התראות ← לאפשר לאתר זה.</p>
+                  <div className="bg-primary/10 rounded-md p-3 text-xs leading-relaxed border border-primary/30">
+                    <p className="font-bold mb-2 text-secondary">📱 הדרך הכי פשוטה במובייל:</p>
+                    <p className="mb-2">
+                      <strong>התקיני את האתר כאפליקציה</strong> (לחיצה אחת!) — ככה תקבלי התראות בלי שום הגדרות מסובכות:
+                    </p>
+                    <p className="mb-1">🍎 <strong>אייפון:</strong> פתחי ב-Safari ← כפתור שיתוף ⬆️ ← "הוסף למסך הבית".</p>
+                    <p>🤖 <strong>אנדרואיד:</strong> תפריט ⋮ של Chrome ← "התקן אפליקציה" / "הוסף למסך הבית".</p>
                   </div>
+                  <details className="bg-card/60 rounded-md p-3 text-xs border border-border">
+                    <summary className="font-bold text-secondary cursor-pointer">או — להפעיל ידנית בהגדרות הדפדפן</summary>
+                    <div className="mt-2 space-y-1">
+                      <p>🔒 <strong>מחשב (Chrome/Edge):</strong> סמל המנעול 🔒 בכתובת ← "הגדרות אתר" ← "התראות" ← "אפשר".</p>
+                      <p>🤖 <strong>אנדרואיד:</strong> תפריט ⋮ ← "מידע על האתר" ← "הרשאות" ← "התראות" ← "אפשר".</p>
+                      <p>🍎 <strong>אייפון:</strong> הגדרות iOS ← Safari ← מתקדם ← אתרים ← התראות.</p>
+                    </div>
+                  </details>
                   <button
                     onClick={() => window.location.reload()}
                     className="text-xs underline text-primary hover:text-primary/80"
@@ -279,8 +288,11 @@ const RemindersSection = () => {
                   </button>
                 </div>
               ) : permission === "unsupported" ? (
-                <div className="text-muted-foreground">
-                  הדפדפן לא תומך בהתראות. נסי בדפדפן אחר.
+                <div className="space-y-2">
+                  <p className="text-muted-foreground">הדפדפן לא תומך בהתראות ישירות.</p>
+                  <p className="text-xs text-secondary">
+                    💡 <strong>פתרון:</strong> התקיני את האתר כאפליקציה במסך הבית (כפתור שיתוף ⬆️ ← "הוסף למסך הבית") — ככה תקבלי התראות.
+                  </p>
                 </div>
               ) : (
                 <>
