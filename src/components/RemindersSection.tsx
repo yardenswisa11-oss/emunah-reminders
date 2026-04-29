@@ -141,6 +141,13 @@ const RemindersSection = () => {
   const enableAll = async () => {
     if (!user || loading) return;
     setLoading(true);
+
+    // Step 1: ask for browser permission if not yet granted
+    if (permission === "default") {
+      await requestPermission();
+    }
+
+    // Step 2: enable all reminders
     const missing = REMINDERS.filter((r) => !enabled.has(r.title));
     if (missing.length === 0) {
       toast({ title: "כל התזכורות כבר פעילות ✨" });
