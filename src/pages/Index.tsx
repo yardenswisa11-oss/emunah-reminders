@@ -10,6 +10,7 @@ import RemindersSection from "@/components/RemindersSection";
 import Segulot from "@/components/Segulot";
 import SefiratTahara from "@/components/SefiratTahara";
 import HalachotSection from "@/components/HalachotSection";
+import HalachaChat from "@/components/HalachaChat";
 import PidyonTzedaka from "@/components/PidyonTzedaka";
 import TorahLessons from "@/components/TorahLessons";
 import HebrewCalendar from "@/components/HebrewCalendar";
@@ -36,6 +37,7 @@ const Index = () => {
         <section id="rosh-chodesh" className="scroll-mt-24"><RoshChodesh /></section>
         <section id="tahara" className="scroll-mt-24"><SefiratTahara /></section>
         <section id="halachot" className="scroll-mt-24"><HalachotSection /></section>
+        <section id="halacha-chat" className="scroll-mt-24"><HalachaChat /></section>
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <section id="calendar" className="scroll-mt-24"><HebrewCalendar /></section>
         <section id="segulot" className="scroll-mt-24"><Segulot /></section>
