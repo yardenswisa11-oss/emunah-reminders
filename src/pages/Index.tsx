@@ -1,5 +1,6 @@
 import HeroSection from "@/components/HeroSection";
 import TodayReminderBanner from "@/components/TodayReminderBanner";
+import InstallAppBanner from "@/components/InstallAppBanner";
 import MotivationBanner from "@/components/MotivationBanner";
 import DailyPrayers from "@/components/DailyPrayers";
 import SefiratHaOmer from "@/components/SefiratHaOmer";
@@ -23,6 +24,7 @@ const Index = () => {
       <TopNav />
       <main className="scroll-smooth">
         <section id="hero"><HeroSection /></section>
+        <InstallAppBanner />
         <TodayReminderBanner />
         <MotivationBanner />
         <section id="torah-lessons" className="scroll-mt-24"><TorahLessons /></section>
