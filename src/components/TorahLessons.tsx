@@ -204,6 +204,9 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
           className="absolute inset-0 w-full h-full"
         />
       </div>
+      <p className="text-[9px] sm:text-[10px] text-muted-foreground/80 text-center mt-2 leading-tight">
+        מתוך ערוץ היוטיוב הרשמי של {channel.rabbi} · כל הזכויות שמורות לבעלי הערוץ
+      </p>
     </Card>
   );
 };
