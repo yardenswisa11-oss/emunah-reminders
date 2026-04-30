@@ -27,6 +27,7 @@ const Index = () => {
         <section id="hero"><HeroSection /></section>
         <InstallAppBanner />
         <TodayReminderBanner />
+        <section id="halacha-chat" className="scroll-mt-24"><HalachaChat /></section>
         <MotivationBanner />
         <section id="torah-lessons" className="scroll-mt-24"><TorahLessons /></section>
         <QuickNav />
@@ -37,7 +38,6 @@ const Index = () => {
         <section id="rosh-chodesh" className="scroll-mt-24"><RoshChodesh /></section>
         <section id="tahara" className="scroll-mt-24"><SefiratTahara /></section>
         <section id="halachot" className="scroll-mt-24"><HalachotSection /></section>
-        <section id="halacha-chat" className="scroll-mt-24"><HalachaChat /></section>
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <section id="calendar" className="scroll-mt-24"><HebrewCalendar /></section>
         <section id="segulot" className="scroll-mt-24"><Segulot /></section>
