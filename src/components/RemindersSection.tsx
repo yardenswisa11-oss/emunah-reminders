@@ -142,15 +142,42 @@ const RemindersSection = () => {
     if (!user || loading) return;
     setLoading(true);
 
-    // Step 1: ask for browser permission if not yet granted
-    if (permission === "default") {
-      await requestPermission();
+    // Step 1: ask for browser permission (must run inside this user click)
+    let perm: NotificationPermission | "unsupported" = permission;
+    if (perm === "default") {
+      perm = await requestPermission();
     }
 
-    // Step 2: enable all reminders
+    if (perm !== "granted") {
+      setLoading(false);
+      if (perm === "denied") {
+        toast({
+          title: "ההתראות חסומות",
+          description: "פתחי הגדרות הדפדפן ואפשרי התראות לאתר הזה",
+          variant: "destructive",
+        });
+      } else if (perm === "unsupported") {
+        toast({
+          title: "הדפדפן לא תומך בהתראות",
+          description: "נסי בדפדפן אחר (Chrome / Safari עדכני)",
+          variant: "destructive",
+        });
+      }
+      return;
+    }
+
+    // Step 2: send an immediate test notification so the user SEES it works
+    try {
+      new Notification("🔔 התזכורות פעילות!", {
+        body: "מעכשיו תקבלי תזכורות לתפילות, חגים וצומות בזמן הנכון ✨",
+        icon: "/favicon.ico",
+      });
+    } catch {}
+
+    // Step 3: enable all reminders in the DB
     const missing = REMINDERS.filter((r) => !enabled.has(r.title));
     if (missing.length === 0) {
-      toast({ title: "כל התזכורות כבר פעילות ✨" });
+      toast({ title: "כל התזכורות כבר פעילות ✨ — שלחנו לך התראת בדיקה" });
       setLoading(false);
       return;
     }
@@ -165,9 +192,31 @@ const RemindersSection = () => {
       toast({ title: "שגיאה בהפעלת התזכורות", description: error.message, variant: "destructive" });
     } else {
       setEnabled(new Set(REMINDERS.map((r) => r.title)));
-      toast({ title: `הופעלו ${missing.length} תזכורות חדשות 🔔` });
+      toast({ title: `🎉 הופעלו ${missing.length} תזכורות — בדקי שקיבלת התראה!` });
     }
     setLoading(false);
+  };
+
+  const sendTestNotification = async () => {
+    let perm: NotificationPermission | "unsupported" = permission;
+    if (perm === "default") perm = await requestPermission();
+    if (perm !== "granted") {
+      toast({
+        title: "ההתראות לא מאופשרות",
+        description: "לחצי קודם על 'הפעילי תזכורות' ואשרי את הבקשה",
+        variant: "destructive",
+      });
+      return;
+    }
+    try {
+      new Notification("🔔 בדיקת התראה", {
+        body: "מעולה! ההתראות עובדות. ככה תקבלי תזכורות בזמן 💫",
+        icon: "/favicon.ico",
+      });
+      toast({ title: "נשלחה התראת בדיקה ✨" });
+    } catch {
+      toast({ title: "שליחת ההתראה נכשלה", variant: "destructive" });
+    }
   };
 
   const disableAll = async () => {
