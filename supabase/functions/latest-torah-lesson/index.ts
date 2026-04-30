@@ -81,7 +81,16 @@ Deno.serve(async (req) => {
 
   try {
     const url = new URL(req.url);
-    const channelKey = url.searchParams.get("channel") ?? "meir-eliyahu";
+    let channelKey = url.searchParams.get("channel");
+    if (!channelKey && (req.method === "POST" || req.method === "PUT")) {
+      try {
+        const body = await req.json();
+        if (body && typeof body.channel === "string") channelKey = body.channel;
+      } catch {
+        // ignore
+      }
+    }
+    channelKey = channelKey ?? "meir-eliyahu";
     const channel = CHANNELS[channelKey];
     if (!channel) {
       return new Response(
