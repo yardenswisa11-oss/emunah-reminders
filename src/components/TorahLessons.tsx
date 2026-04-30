@@ -70,7 +70,7 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
       try {
         const { data, error } = await supabase.functions.invoke<LatestVideo>(
           "latest-torah-lesson",
-          { method: "GET", body: { channel: channel.key } },
+          { method: "POST", body: { channel: channel.key } },
         );
         if (cancelled) return;
         if (error) throw error;
