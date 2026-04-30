@@ -134,17 +134,20 @@ const HalachaChat = () => {
   };
 
   return (
-    <section id="halacha-chat" className="py-16 px-4 bg-gradient-to-b from-background to-card/30">
+    <section id="halacha-chat" className="py-12 px-4 bg-gradient-to-b from-primary/10 via-background to-card/30 border-y-2 border-primary/30">
       <div className="container max-w-3xl mx-auto">
         <div className="text-center mb-6">
-          <span className="inline-block text-xs font-bold tracking-wider uppercase text-primary bg-primary/10 px-3 py-1 rounded-full mb-3">
-            ✨ חדש — בינה מלאכותית
+          <span className="inline-block text-xs sm:text-sm font-bold tracking-wider uppercase text-secondary bg-gradient-gold px-4 py-1.5 rounded-full mb-4 shadow-gold">
+            ✨ הלב של האפליקציה — ייעוץ הלכתי חכם
           </span>
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-secondary mb-2">
-            💬 התייעצי בהלכה
+          <h2 className="text-4xl md:text-5xl font-heading font-bold text-gradient-gold mb-3 leading-tight">
+            💬 שאלי כל שאלה בהלכה
           </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto">
-            שאלי כל שאלה בהלכה — וקבלי תשובה מנומקת עם מקורות. לפסיקה למעשה — תמיד פני לרב מוסמך.
+          <p className="text-base sm:text-lg text-secondary max-w-xl mx-auto font-medium">
+            תשובות מיידיות עם מקורות מהשולחן ערוך והפוסקים — בלי להתבייש, בכל שעה ✨
+          </p>
+          <p className="text-xs text-muted-foreground mt-2">
+            לפסיקה למעשה — תמיד פני לרב מוסמך
           </p>
         </div>
 
