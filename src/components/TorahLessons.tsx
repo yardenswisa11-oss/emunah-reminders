@@ -31,18 +31,21 @@ const CHANNELS: ChannelConfig[] = [
     rabbi: "הרב מאיר אליהו",
     fallbackPlaylist:
       "https://www.youtube.com/embed/videoseries?list=UULlBotitx4zAGffm_Wdh7Bg&rel=0&modestbranding=1",
+    highlight: true,
   },
   {
     key: "ben-porat-yosef",
     rabbi: "הרב יוסף בן פורת",
     fallbackPlaylist:
       "https://www.youtube.com/embed/videoseries?list=UUeNNZ1262dVNZgErdDk4RUg&rel=0&modestbranding=1",
+    highlight: true,
   },
   {
     key: "yosef-mizrachi",
     rabbi: "הרב יוסף מזרחי",
     fallbackPlaylist:
       "https://www.youtube.com/embed/videoseries?list=UUY_RXl0nXVp4w3VpEwsNhUg&rel=0&modestbranding=1",
+    highlight: true,
   },
 ];
 
@@ -136,7 +139,7 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
         <div className="absolute -top-2 right-2 sm:right-4 z-10">
           <span className="inline-flex items-center gap-1 bg-gradient-gold text-navy-deep text-[9px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full shadow-gold whitespace-nowrap">
             <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-            השיעור העדכני ביותר
+            השיעור האחרון
           </span>
         </div>
       )}
@@ -144,10 +147,10 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
         <div className="inline-flex items-center justify-center w-9 h-9 sm:w-14 sm:h-14 rounded-full bg-gradient-gold shadow-divine mb-2 sm:mb-3">
           <Youtube className="w-5 h-5 sm:w-7 sm:h-7 text-navy-deep" />
         </div>
-        <p className="text-[11px] sm:text-sm font-medium text-muted-foreground mb-1 leading-tight">
+        <p className="text-sm sm:text-base font-bold text-secondary mb-1 leading-tight">
           {channel.rabbi}
         </p>
-        <h3 className="text-xs sm:text-xl md:text-2xl lg:text-3xl font-heading font-bold text-gradient-gold leading-tight line-clamp-2">
+        <h3 className="text-[11px] sm:text-base md:text-lg font-heading text-muted-foreground leading-tight line-clamp-2">
           {title}
         </h3>
       </div>
@@ -201,6 +204,9 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
           className="absolute inset-0 w-full h-full"
         />
       </div>
+      <p className="text-[9px] sm:text-[10px] text-muted-foreground/80 text-center mt-2 leading-tight">
+        מתוך ערוץ היוטיוב הרשמי של {channel.rabbi} · כל הזכויות שמורות לבעלי הערוץ
+      </p>
     </Card>
   );
 };
@@ -223,6 +229,12 @@ const TorahLessons = () => {
             <LessonCard key={channel.key} channel={channel} />
           ))}
         </div>
+
+        <p className="text-center text-[11px] sm:text-xs text-muted-foreground mt-8 max-w-3xl mx-auto leading-relaxed">
+          📺 כל השיעורים משובצים ישירות מערוצי היוטיוב הרשמיים של הרבנים. כל הזכויות שמורות
+          לבעלי הערוצים והיוצרים. האפליקציה אינה מאחסנת את התוכן ואינה טוענת לבעלות עליו —
+          אנו מודים לרבנים על הפצת התורה בפלטפורמה הציבורית.
+        </p>
       </div>
     </section>
   );
