@@ -31,18 +31,21 @@ const CHANNELS: ChannelConfig[] = [
     rabbi: "הרב מאיר אליהו",
     fallbackPlaylist:
       "https://www.youtube.com/embed/videoseries?list=UULlBotitx4zAGffm_Wdh7Bg&rel=0&modestbranding=1",
+    highlight: true,
   },
   {
     key: "ben-porat-yosef",
     rabbi: "הרב יוסף בן פורת",
     fallbackPlaylist:
       "https://www.youtube.com/embed/videoseries?list=UUeNNZ1262dVNZgErdDk4RUg&rel=0&modestbranding=1",
+    highlight: true,
   },
   {
     key: "yosef-mizrachi",
     rabbi: "הרב יוסף מזרחי",
     fallbackPlaylist:
       "https://www.youtube.com/embed/videoseries?list=UUY_RXl0nXVp4w3VpEwsNhUg&rel=0&modestbranding=1",
+    highlight: true,
   },
 ];
 
