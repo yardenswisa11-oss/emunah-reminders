@@ -142,15 +142,42 @@ const RemindersSection = () => {
     if (!user || loading) return;
     setLoading(true);
 
-    // Step 1: ask for browser permission if not yet granted
-    if (permission === "default") {
-      await requestPermission();
+    // Step 1: ask for browser permission (must run inside this user click)
+    let perm: NotificationPermission | "unsupported" = permission;
+    if (perm === "default") {
+      perm = await requestPermission();
     }
 
-    // Step 2: enable all reminders
+    if (perm !== "granted") {
+      setLoading(false);
+      if (perm === "denied") {
+        toast({
+          title: "ההתראות חסומות",
+          description: "פתחי הגדרות הדפדפן ואפשרי התראות לאתר הזה",
+          variant: "destructive",
+        });
+      } else if (perm === "unsupported") {
+        toast({
+          title: "הדפדפן לא תומך בהתראות",
+          description: "נסי בדפדפן אחר (Chrome / Safari עדכני)",
+          variant: "destructive",
+        });
+      }
+      return;
+    }
+
+    // Step 2: send an immediate test notification so the user SEES it works
+    try {
+      new Notification("🔔 התזכורות פעילות!", {
+        body: "מעכשיו תקבלי תזכורות לתפילות, חגים וצומות בזמן הנכון ✨",
+        icon: "/favicon.ico",
+      });
+    } catch {}
+
+    // Step 3: enable all reminders in the DB
     const missing = REMINDERS.filter((r) => !enabled.has(r.title));
     if (missing.length === 0) {
-      toast({ title: "כל התזכורות כבר פעילות ✨" });
+      toast({ title: "כל התזכורות כבר פעילות ✨ — שלחנו לך התראת בדיקה" });
       setLoading(false);
       return;
     }
@@ -165,9 +192,31 @@ const RemindersSection = () => {
       toast({ title: "שגיאה בהפעלת התזכורות", description: error.message, variant: "destructive" });
     } else {
       setEnabled(new Set(REMINDERS.map((r) => r.title)));
-      toast({ title: `הופעלו ${missing.length} תזכורות חדשות 🔔` });
+      toast({ title: `🎉 הופעלו ${missing.length} תזכורות — בדקי שקיבלת התראה!` });
     }
     setLoading(false);
+  };
+
+  const sendTestNotification = async () => {
+    let perm: NotificationPermission | "unsupported" = permission;
+    if (perm === "default") perm = await requestPermission();
+    if (perm !== "granted") {
+      toast({
+        title: "ההתראות לא מאופשרות",
+        description: "לחצי קודם על 'הפעילי תזכורות' ואשרי את הבקשה",
+        variant: "destructive",
+      });
+      return;
+    }
+    try {
+      new Notification("🔔 בדיקת התראה", {
+        body: "מעולה! ההתראות עובדות. ככה תקבלי תזכורות בזמן 💫",
+        icon: "/favicon.ico",
+      });
+      toast({ title: "נשלחה התראת בדיקה ✨" });
+    } catch {
+      toast({ title: "שליחת ההתראה נכשלה", variant: "destructive" });
+    }
   };
 
   const disableAll = async () => {
@@ -239,8 +288,17 @@ const RemindersSection = () => {
                 )}
                 הפעילי את כל התזכורות בלחיצה אחת
               </button>
-              {enabled.size > 0 && (
-                <div className="text-center mt-3">
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
+                {permission === "granted" && (
+                  <button
+                    onClick={sendTestNotification}
+                    className="text-xs inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 transition"
+                  >
+                    <Bell className="w-3.5 h-3.5" />
+                    שלחי לי התראת בדיקה
+                  </button>
+                )}
+                {enabled.size > 0 && (
                   <button
                     onClick={disableAll}
                     disabled={loading}
@@ -248,66 +306,41 @@ const RemindersSection = () => {
                   >
                     כבי את כל התזכורות
                   </button>
-                </div>
-              )}
+                )}
+              </div>
             </div>
 
-            <div className="max-w-2xl mx-auto mb-10 rounded-lg border border-primary/30 bg-primary/5 px-4 py-4 text-center text-sm text-secondary leading-relaxed">
+            <div className="max-w-2xl mx-auto mb-10 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 text-center text-sm text-secondary leading-relaxed">
               {permission === "granted" ? (
                 <div className="flex items-center justify-center gap-2 text-primary font-bold">
                   <Bell className="w-4 h-4" />
-                  התראות הדפדפן פעילות — תקבלי תזכורת בזמנים המתאימים כשהאתר פתוח
+                  ההתראות פעילות ✨ — תקבלי תזכורות בזמן הנכון כשהאתר פתוח
                 </div>
               ) : permission === "denied" ? (
-                <div className="text-right space-y-3">
+                <div className="space-y-2">
                   <div className="flex items-center justify-center gap-2 text-destructive font-bold">
                     <BellOff className="w-4 h-4" />
                     ההתראות חסומות בדפדפן
                   </div>
-                  <div className="bg-primary/10 rounded-md p-3 text-xs leading-relaxed border border-primary/30">
-                    <p className="font-bold mb-2 text-secondary">📱 הדרך הכי פשוטה במובייל:</p>
-                    <p className="mb-2">
-                      <strong>התקיני את האתר כאפליקציה</strong> (לחיצה אחת!) — ככה תקבלי התראות בלי שום הגדרות מסובכות:
-                    </p>
-                    <p className="mb-1">🍎 <strong>אייפון:</strong> פתחי ב-Safari ← כפתור שיתוף ⬆️ ← "הוסף למסך הבית".</p>
-                    <p>🤖 <strong>אנדרואיד:</strong> תפריט ⋮ של Chrome ← "התקן אפליקציה" / "הוסף למסך הבית".</p>
-                  </div>
-                  <details className="bg-card/60 rounded-md p-3 text-xs border border-border">
-                    <summary className="font-bold text-secondary cursor-pointer">או — להפעיל ידנית בהגדרות הדפדפן</summary>
-                    <div className="mt-2 space-y-1">
-                      <p>🔒 <strong>מחשב (Chrome/Edge):</strong> סמל המנעול 🔒 בכתובת ← "הגדרות אתר" ← "התראות" ← "אפשר".</p>
-                      <p>🤖 <strong>אנדרואיד:</strong> תפריט ⋮ ← "מידע על האתר" ← "הרשאות" ← "התראות" ← "אפשר".</p>
-                      <p>🍎 <strong>אייפון:</strong> הגדרות iOS ← Safari ← מתקדם ← אתרים ← התראות.</p>
-                    </div>
-                  </details>
+                  <p className="text-xs">
+                    כדי להפעיל: לחצי על סמל 🔒 ליד כתובת האתר ← "התראות" ← "אפשר", ואז רעני את הדף.
+                  </p>
                   <button
                     onClick={() => window.location.reload()}
                     className="text-xs underline text-primary hover:text-primary/80"
                   >
-                    אחרי שאפשרת — לחצי כאן לרענון
+                    רענון הדף
                   </button>
                 </div>
               ) : permission === "unsupported" ? (
-                <div className="space-y-2">
-                  <p className="text-muted-foreground">הדפדפן לא תומך בהתראות ישירות.</p>
-                  <p className="text-xs text-secondary">
-                    💡 <strong>פתרון:</strong> התקיני את האתר כאפליקציה במסך הבית (כפתור שיתוף ⬆️ ← "הוסף למסך הבית") — ככה תקבלי התראות.
-                  </p>
-                </div>
+                <p className="text-muted-foreground text-xs">
+                  הדפדפן לא תומך בהתראות. נסי בדפדפן Chrome או Safari עדכני.
+                </p>
               ) : (
-                <>
-                  <p className="mb-3">
-                    <Sparkles className="w-4 h-4 inline-block ml-1 text-primary" />
-                    כדי לקבל תזכורות בזמן אמת, אפשרי התראות בדפדפן (בקשה חד-פעמית)
-                  </p>
-                  <button
-                    onClick={requestPermission}
-                    className="inline-flex items-center gap-2 bg-gradient-gold text-secondary font-bold px-5 py-2 rounded-lg shadow-gold hover:shadow-gold-lg transition text-sm"
-                  >
-                    <Bell className="w-4 h-4" />
-                    🔔 הפעלי התראות בדפדפן
-                  </button>
-                </>
+                <p className="text-xs text-muted-foreground">
+                  <Sparkles className="w-3.5 h-3.5 inline-block ml-1 text-primary" />
+                  בלחיצה על הכפתור הזהב — תופיע בקשה לאישור התראות. אשרי כדי לקבל תזכורות.
+                </p>
               )}
             </div>
 
