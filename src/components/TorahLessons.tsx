@@ -229,6 +229,12 @@ const TorahLessons = () => {
             <LessonCard key={channel.key} channel={channel} />
           ))}
         </div>
+
+        <p className="text-center text-[11px] sm:text-xs text-muted-foreground mt-8 max-w-3xl mx-auto leading-relaxed">
+          📺 כל השיעורים משובצים ישירות מערוצי היוטיוב הרשמיים של הרבנים. כל הזכויות שמורות
+          לבעלי הערוצים והיוצרים. האפליקציה אינה מאחסנת את התוכן ואינה טוענת לבעלות עליו —
+          אנו מודים לרבנים על הפצת התורה בפלטפורמה הציבורית.
+        </p>
       </div>
     </section>
   );
