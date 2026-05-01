@@ -10,7 +10,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
@@ -18,14 +17,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 
 const feedbackSchema = z.object({
-  name: z.string().trim().max(100).optional().or(z.literal("")),
-  email: z
-    .string()
-    .trim()
-    .max(255)
-    .email({ message: "כתובת אימייל לא תקינה" })
-    .optional()
-    .or(z.literal("")),
   message: z
     .string()
     .trim()
@@ -37,33 +28,24 @@ const FeedbackButton = () => {
   const { user, profile } = useAuth();
   const [open, setOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-
-  const handleOpen = (next: boolean) => {
-    if (next) {
-      setName(
-        [profile?.first_name, profile?.last_name].filter(Boolean).join(" ") ?? "",
-      );
-      setEmail(user?.email ?? "");
-    }
-    setOpen(next);
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = feedbackSchema.safeParse({ name, email, message });
+    const parsed = feedbackSchema.safeParse({ message });
     if (!parsed.success) {
       const first = parsed.error.errors[0]?.message ?? "טופס לא תקין";
       toast({ title: "שגיאה", description: first, variant: "destructive" });
       return;
     }
     setSubmitting(true);
+    const fullName = [profile?.first_name, profile?.last_name]
+      .filter(Boolean)
+      .join(" ");
     const { error } = await supabase.from("feedback").insert({
       user_id: user?.id ?? null,
-      name: parsed.data.name || null,
-      email: parsed.data.email || null,
+      name: fullName || null,
+      email: user?.email ?? null,
       message: parsed.data.message,
       page_url:
         typeof window !== "undefined"
