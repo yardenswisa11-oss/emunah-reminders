@@ -70,7 +70,7 @@ const FeedbackButton = () => {
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleOpen}>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button
           aria-label="דיווח על טעות"
