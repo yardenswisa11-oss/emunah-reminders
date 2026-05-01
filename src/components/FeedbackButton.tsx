@@ -91,11 +91,11 @@ const FeedbackButton = () => {
     <Dialog open={open} onOpenChange={handleOpen}>
       <DialogTrigger asChild>
         <Button
-          size="icon"
-          aria-label="דווח על טעות"
-          className="fixed bottom-4 left-4 z-50 h-12 w-12 rounded-full bg-gradient-gold text-navy-deep shadow-gold-lg hover:shadow-divine hover:scale-105 transition-all"
+          aria-label="דיווח על טעות"
+          className="fixed bottom-4 left-4 z-50 h-auto py-2 px-4 rounded-full bg-gradient-gold text-navy-deep shadow-gold-lg hover:shadow-divine hover:scale-105 transition-all flex items-center gap-2 font-bold"
         >
           <MessageSquareWarning className="h-5 w-5" />
+          <span className="text-sm">דיווח על טעות</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md border-gold/30">
@@ -108,27 +108,6 @@ const FeedbackButton = () => {
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-3" dir="rtl">
-          <div>
-            <Label htmlFor="fb-name">שם (אופציונלי)</Label>
-            <Input
-              id="fb-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={100}
-              placeholder="השם שלך"
-            />
-          </div>
-          <div>
-            <Label htmlFor="fb-email">אימייל (אופציונלי)</Label>
-            <Input
-              id="fb-email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              maxLength={255}
-              placeholder="כדי שנוכל לחזור אליך"
-            />
-          </div>
           <div>
             <Label htmlFor="fb-message">תיאור הטעות *</Label>
             <Textarea
