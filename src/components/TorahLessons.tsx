@@ -157,7 +157,10 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
         <p className="text-sm sm:text-base font-bold text-secondary mb-1 leading-tight">
           {channel.rabbi}
         </p>
-        <h3 className="text-[11px] sm:text-base md:text-lg font-heading text-muted-foreground leading-tight line-clamp-2">
+        <p className="text-[9px] sm:text-[10px] uppercase tracking-wider text-gold/80 font-semibold mb-1">
+          נושא השיעור
+        </p>
+        <h3 className="text-[12px] sm:text-base md:text-lg font-heading font-bold text-foreground leading-tight line-clamp-3 min-h-[2.5rem]">
           {title}
         </h3>
       </div>
