@@ -77,7 +77,7 @@ const FeedbackButton = () => {
           className="fixed bottom-4 left-4 z-50 h-auto py-2 px-4 rounded-full bg-gradient-gold text-navy-deep shadow-gold-lg hover:shadow-divine hover:scale-105 transition-all flex items-center gap-2 font-bold"
         >
           <MessageSquareWarning className="h-5 w-5" />
-          <span className="text-sm">דיווח על טעות</span>
+          <span className="text-sm">מצאתם טעות? ספרו לנו ונתקן</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md border-gold/30">
