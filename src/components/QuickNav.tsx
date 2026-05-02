@@ -1,7 +1,11 @@
-import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, HandCoins, BookMarked, Flame } from "lucide-react";
+import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, HandCoins, BookMarked, Flame, ShoppingBag } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { useNavigate } from "react-router-dom";
 
-const NAV_ITEMS = [
+type NavItem = { id: string; label: string; icon: any; route?: string };
+
+const NAV_ITEMS: NavItem[] = [
+  { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop" },
   { id: "candles", label: "הדלקת נרות", icon: Flame },
   { id: "prayers", label: "תהילים יומי", icon: BookMarked },
   { id: "omer", label: "ספירת העומר", icon: Sparkles },
@@ -16,9 +20,14 @@ const NAV_ITEMS = [
 ];
 
 const QuickNav = () => {
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>, id: string) => {
+  const navigate = useNavigate();
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>, item: NavItem) => {
     e.preventDefault();
-    const el = document.getElementById(id);
+    if (item.route) {
+      navigate(item.route);
+      return;
+    }
+    const el = document.getElementById(item.id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -56,7 +65,7 @@ const QuickNav = () => {
               return (
                 <button
                   key={item.id}
-                  onClick={(e) => handleClick(e, item.id)}
+                  onClick={(e) => handleClick(e, item)}
                   className="group relative flex flex-col items-center justify-center gap-2.5 p-3 rounded-xl border border-gold/20 bg-card/60 backdrop-blur-sm hover:border-gold hover:bg-card hover:shadow-gold transition-all duration-300 hover:-translate-y-1 active:scale-95"
                   aria-label={item.label}
                 >
