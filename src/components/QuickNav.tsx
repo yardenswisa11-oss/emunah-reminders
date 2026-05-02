@@ -20,9 +20,14 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 const QuickNav = () => {
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>, id: string) => {
+  const navigate = useNavigate();
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>, item: NavItem) => {
     e.preventDefault();
-    const el = document.getElementById(id);
+    if (item.route) {
+      navigate(item.route);
+      return;
+    }
+    const el = document.getElementById(item.id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -60,7 +65,7 @@ const QuickNav = () => {
               return (
                 <button
                   key={item.id}
-                  onClick={(e) => handleClick(e, item.id)}
+                  onClick={(e) => handleClick(e, item)}
                   className="group relative flex flex-col items-center justify-center gap-2.5 p-3 rounded-xl border border-gold/20 bg-card/60 backdrop-blur-sm hover:border-gold hover:bg-card hover:shadow-gold transition-all duration-300 hover:-translate-y-1 active:scale-95"
                   aria-label={item.label}
                 >
