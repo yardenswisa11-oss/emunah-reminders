@@ -14,6 +14,7 @@ import Shop from "./pages/Shop.tsx";
 import ProductDetail from "./pages/ProductDetail.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import FeedbackButton from "./components/FeedbackButton";
+import ScrollToTopButton from "./components/ScrollToTopButton";
 
 const queryClient = new QueryClient();
 
@@ -33,6 +34,7 @@ const AppInner = () => {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <FeedbackButton />
+      <ScrollToTopButton />
     </>
   );
 };

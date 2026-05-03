@@ -1,0 +1,110 @@
+import { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import {
+  Menu,
+  Home,
+  Sparkles,
+  BookOpen,
+  Moon,
+  Droplet,
+  ScrollText,
+  Bell,
+  Calendar,
+  Star,
+  HandCoins,
+  BookMarked,
+  Flame,
+  ShoppingBag,
+  MessageCircle,
+  GraduationCap,
+} from "lucide-react";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+
+type Item = { id: string; label: string; icon: any; route?: string };
+
+const ITEMS: Item[] = [
+  { id: "home", label: "דף הבית", icon: Home, route: "/" },
+  { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop" },
+  { id: "halacha-chat", label: "שאל את הרב", icon: MessageCircle },
+  { id: "torah-lessons", label: "שיעורי תורה", icon: GraduationCap },
+  { id: "candles", label: "הדלקת נרות", icon: Flame },
+  { id: "prayers", label: "תהילים יומי", icon: BookMarked },
+  { id: "omer", label: "ספירת העומר", icon: Sparkles },
+  { id: "parasha", label: "פרשת השבוע", icon: BookOpen },
+  { id: "rosh-chodesh", label: "ראש חודש", icon: Moon },
+  { id: "tahara", label: "ספירת טהרה", icon: Droplet },
+  { id: "halachot", label: "הלכות", icon: ScrollText },
+  { id: "reminders", label: "תזכורות", icon: Bell },
+  { id: "calendar", label: "יומן עברי", icon: Calendar },
+  { id: "segulot", label: "סגולות", icon: Star },
+  { id: "pidyon", label: "פדיון צדקה", icon: HandCoins },
+];
+
+const MainMenu = () => {
+  const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleClick = (item: Item) => {
+    setOpen(false);
+    if (item.route) {
+      navigate(item.route);
+      if (item.route === "/") {
+        setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50);
+      }
+      return;
+    }
+    // section scroll - if not on home, navigate first
+    if (location.pathname !== "/") {
+      navigate("/");
+      setTimeout(() => {
+        document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 200);
+    } else {
+      document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  return (
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <button
+          type="button"
+          aria-label="תפריט ניווט"
+          className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-gold/40 bg-navy/40 text-gold hover:bg-gold hover:text-navy-deep transition-all"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
+      </SheetTrigger>
+      <SheetContent side="right" className="bg-gradient-to-b from-navy-deep to-navy border-l border-gold/40 w-[300px] sm:w-[360px] overflow-y-auto">
+        <SheetHeader>
+          <SheetTitle className="text-gradient-gold font-heading text-2xl text-center">
+            שערי הקודש
+          </SheetTitle>
+        </SheetHeader>
+
+        <div className="mt-6 grid grid-cols-2 gap-2">
+          {ITEMS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.id}
+                onClick={() => handleClick(item)}
+                className="group flex flex-col items-center gap-2 p-3 rounded-lg border border-gold/20 bg-card/10 hover:bg-gold/20 hover:border-gold transition-all"
+              >
+                <div className="w-10 h-10 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold">
+                  <Icon className="w-4 h-4 text-navy-deep" strokeWidth={2.2} />
+                </div>
+                <span className="text-xs font-semibold text-warm-white text-center leading-tight">
+                  {item.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+};
+
+export default MainMenu;

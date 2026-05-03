@@ -1,4 +1,5 @@
 import UserMenu from "@/components/UserMenu";
+import MainMenu from "@/components/MainMenu";
 import logo from "@/assets/logo.png";
 
 const TopNav = () => {
@@ -28,7 +29,10 @@ const TopNav = () => {
           </div>
         </button>
 
-        <UserMenu />
+        <div className="flex items-center gap-2">
+          <UserMenu />
+          <MainMenu />
+        </div>
       </div>
     </header>
   );
