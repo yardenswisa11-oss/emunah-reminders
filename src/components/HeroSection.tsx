@@ -15,12 +15,12 @@ const HeroSection = () => {
       className="relative min-h-[90vh] flex items-center justify-center overflow-hidden"
       style={{ backgroundImage: `url(${heroBg})`, backgroundSize: "cover", backgroundPosition: "center" }}
     >
-      {/* Multi-layer atmospheric overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/80 via-navy/60 to-background" />
-      <div className="absolute inset-0 bg-divine-glow" />
+      {/* Lighter atmospheric overlay for better readability */}
+      <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/40 via-navy/25 to-background/60" />
+      <div className="absolute inset-0 bg-divine-glow opacity-70" />
 
-      {/* Subtle radial vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,hsl(var(--navy-deep)/0.6)_100%)]" />
+      {/* Soft radial vignette */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_50%,hsl(var(--navy-deep)/0.3)_100%)]" />
 
       <div className="relative z-10 text-center px-4 animate-fade-in-up max-w-4xl">
         {/* Decorative top ornament */}
