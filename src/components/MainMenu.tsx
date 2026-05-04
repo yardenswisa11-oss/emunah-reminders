@@ -95,7 +95,7 @@ const MainMenu = () => {
                 <div className="w-10 h-10 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold">
                   <Icon className="w-4 h-4 text-navy-deep" strokeWidth={2.2} />
                 </div>
-                <span className="text-xs font-semibold text-warm-white text-center leading-tight">
+                <span className="text-sm font-bold text-white text-center leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
                   {item.label}
                 </span>
               </button>
