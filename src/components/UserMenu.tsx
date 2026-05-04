@@ -24,9 +24,9 @@ const UserMenu = () => {
 
   return (
     <div className="flex items-center gap-2">
-      <div className="flex items-center gap-2 bg-gold/15 border border-gold/40 px-3 py-1.5 rounded-full">
-        <User className="w-4 h-4 text-gold-light" />
-        <span className="text-sm font-medium text-warm-white">
+      <div className="flex items-center gap-2 bg-gradient-gold border border-gold px-3 py-1.5 rounded-full shadow-gold">
+        <User className="w-4 h-4 text-navy-deep" />
+        <span className="text-sm font-bold text-navy-deep">
           שלום {profile?.first_name || "משתמשת"}
         </span>
       </div>
