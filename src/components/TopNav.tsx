@@ -5,39 +5,24 @@ import logo from "@/assets/logo.png";
 
 const TopNav = () => {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-  const [scrollY, setScrollY] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrollY(window.scrollY);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const hue = (scrollY * 0.6) % 360;
-  const headerStyle: React.CSSProperties = {
-    backgroundImage: `linear-gradient(135deg,
-      hsl(${hue}, 50%, 12%) 0%,
-      hsl(${(hue + 40) % 360}, 55%, 18%) 50%,
-      hsl(${(hue + 80) % 360}, 50%, 12%) 100%)`,
-    transition: "background-image 0.4s ease-out",
-  };
-
   return (
     <header
-      className="sticky top-0 z-50 backdrop-blur-xl border-b border-gold/30 shadow-elegant"
-      style={headerStyle}
+      className={`sticky top-0 z-50 backdrop-blur-xl border-b shadow-elegant transition-colors duration-500 ${
+        scrolled
+          ? "bg-white/95 border-gold/40"
+          : "bg-gradient-to-b from-navy-deep/95 to-navy/95 border-gold/30"
+      }`}
     >
       <div className="h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent" />
-
-      <div
-        className="pointer-events-none absolute inset-0 opacity-40 mix-blend-overlay animate-gradient-shift"
-        style={{
-          backgroundImage:
-            "linear-gradient(120deg, hsl(var(--gold) / 0.35), hsl(var(--royal-purple) / 0.35), hsl(var(--navy-light) / 0.35), hsl(var(--gold) / 0.35))",
-          backgroundSize: "300% 300%",
-        }}
-      />
 
       <div className="relative max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <button
