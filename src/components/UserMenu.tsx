@@ -13,7 +13,7 @@ const UserMenu = () => {
       <Link to="/auth">
         <Button
           size="lg"
-          className="gap-2 bg-gradient-gold text-secondary font-bold text-base px-6 py-5 shadow-gold-lg hover:shadow-gold hover:scale-105 transition-all duration-300"
+          className="gap-2 bg-gradient-gold text-navy-deep font-extrabold text-base px-6 py-5 shadow-gold-lg hover:shadow-gold hover:scale-105 transition-all duration-300"
         >
           <LogIn className="w-5 h-5" />
           ✨ כניסה / הרשמה
