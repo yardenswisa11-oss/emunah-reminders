@@ -50,18 +50,23 @@ const MainMenu = () => {
     if (item.route) {
       navigate(item.route);
       if (item.route === "/") {
-        setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50);
+        setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 350);
       }
       return;
     }
-    // section scroll - if not on home, navigate first
+    const scrollToSection = () => {
+      const el = document.getElementById(item.id);
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.pageYOffset - 90;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    };
     if (location.pathname !== "/") {
       navigate("/");
-      setTimeout(() => {
-        document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 200);
+      setTimeout(scrollToSection, 400);
     } else {
-      document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      // wait for sheet close animation
+      setTimeout(scrollToSection, 350);
     }
   };
 

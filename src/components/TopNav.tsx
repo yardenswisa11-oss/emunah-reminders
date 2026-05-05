@@ -31,13 +31,19 @@ const TopNav = () => {
           aria-label="באמונה שלמה - בית"
         >
           <div className="relative">
-            <div className="absolute inset-0 rounded-full bg-gold/20 blur-md opacity-60 group-hover:opacity-100 transition-opacity" />
+            <div className={`absolute inset-0 rounded-full blur-md transition-all duration-500 ${
+              scrolled ? "bg-gold/40 opacity-90" : "bg-gold/20 opacity-60"
+            } group-hover:opacity-100`} />
             <img
               src={logo}
               alt="באמונה שלמה"
               width={200}
               height={112}
-              className="relative h-16 sm:h-20 w-auto object-contain drop-shadow-[0_2px_10px_rgba(212,165,82,0.5)]"
+              className={`relative h-16 sm:h-20 w-auto object-contain transition-all duration-500 ${
+                scrolled
+                  ? "drop-shadow-[0_2px_12px_rgba(212,165,82,0.9)] [filter:drop-shadow(0_0_2px_rgba(11,16,38,0.6))_drop-shadow(0_2px_12px_rgba(212,165,82,0.9))]"
+                  : "drop-shadow-[0_2px_10px_rgba(212,165,82,0.5)]"
+              }`}
             />
           </div>
         </button>
