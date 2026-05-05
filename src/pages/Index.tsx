@@ -18,8 +18,24 @@ import Footer from "@/components/Footer";
 import TopNav from "@/components/TopNav";
 import QuickNav from "@/components/QuickNav";
 import CandleLighting from "@/components/CandleLighting";
+import { useEffect } from "react";
 
 const Index = () => {
+  useEffect(() => {
+    if (!window.location.hash) return;
+
+    const id = window.location.hash.slice(1);
+    const scrollToHashSection = () => {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const top = el.getBoundingClientRect().top + window.pageYOffset - 90;
+      window.scrollTo({ top, behavior: "smooth" });
+    };
+
+    window.requestAnimationFrame(() => setTimeout(scrollToHashSection, 80));
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <TopNav />
