@@ -12,11 +12,12 @@ const UserMenu = () => {
     return (
       <Link to="/auth">
         <Button
-          size="lg"
-          className="gap-2 bg-gradient-gold text-navy-deep font-extrabold text-base px-6 py-5 shadow-gold-lg hover:shadow-gold hover:scale-105 transition-all duration-300"
+          size="sm"
+          className="gap-1 bg-gradient-gold text-navy-deep font-bold text-xs sm:text-sm px-3 sm:px-4 h-9 shadow-gold hover:shadow-gold-lg hover:scale-105 transition-all duration-300"
         >
-          <LogIn className="w-5 h-5" />
-          ✨ כניסה / הרשמה
+          <LogIn className="w-4 h-4" />
+          <span className="hidden sm:inline">כניסה / הרשמה</span>
+          <span className="sm:hidden">כניסה</span>
         </Button>
       </Link>
     );
