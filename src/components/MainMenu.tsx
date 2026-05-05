@@ -18,9 +18,10 @@ import {
   MessageCircle,
   GraduationCap,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-type Item = { id: string; label: string; icon: any; route?: string };
+type Item = { id: string; label: string; icon: LucideIcon; route?: string };
 
 const ITEMS: Item[] = [
   { id: "home", label: "דף הבית", icon: Home, route: "/" },
@@ -62,10 +63,10 @@ const MainMenu = () => {
       }
     };
     if (location.pathname !== "/") {
-      navigate("/");
-      setTimeout(scrollToSection, 400);
+      navigate(`/#${item.id}`);
     } else {
       // wait for sheet close animation
+      window.history.replaceState(null, "", `#${item.id}`);
       setTimeout(scrollToSection, 350);
     }
   };
