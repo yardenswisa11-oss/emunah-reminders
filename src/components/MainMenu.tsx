@@ -62,10 +62,10 @@ const MainMenu = () => {
       }
     };
     if (location.pathname !== "/") {
-      navigate("/");
-      setTimeout(scrollToSection, 400);
+      navigate(`/#${item.id}`);
     } else {
       // wait for sheet close animation
+      window.history.replaceState(null, "", `#${item.id}`);
       setTimeout(scrollToSection, 350);
     }
   };
