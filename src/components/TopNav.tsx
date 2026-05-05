@@ -18,7 +18,7 @@ const TopNav = () => {
     <header
       className={`sticky top-0 z-50 backdrop-blur-xl border-b shadow-elegant transition-colors duration-500 ${
         scrolled
-          ? "bg-white/95 border-gold/40"
+          ? "bg-gradient-to-b from-warm-white/95 to-cream/95 border-gold/50"
           : "bg-gradient-to-b from-navy-deep/95 to-navy/95 border-gold/30"
       }`}
     >
