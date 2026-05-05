@@ -74,10 +74,10 @@ const FeedbackButton = () => {
       <DialogTrigger asChild>
         <Button
           aria-label="דיווח על טעות"
-          className="fixed bottom-4 left-4 z-50 h-auto py-2 px-4 rounded-full bg-gradient-gold text-navy-deep shadow-gold-lg hover:shadow-divine hover:scale-105 transition-all flex items-center gap-2 font-bold"
+          className="fixed bottom-4 left-4 z-50 h-auto py-1.5 px-3 rounded-full bg-royal-purple text-warm-white border border-royal-purple-light/60 shadow-elegant hover:bg-royal-purple-light hover:scale-105 transition-all flex items-center gap-1.5 font-medium"
         >
-          <MessageSquareWarning className="h-5 w-5" />
-          <span className="text-sm">מצאתם טעות? ספרו לנו ונתקן</span>
+          <MessageSquareWarning className="h-4 w-4" />
+          <span className="text-xs">מצאתם טעות?</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md border-gold/30">
