@@ -165,7 +165,7 @@ const DailyPrayers = () => {
   const progress = chapters.length ? (completedCount / chapters.length) * 100 : 0;
 
   return (
-    <section id="prayers" className="px-4 py-8 max-w-4xl mx-auto">
+    <section id="prayers" className="px-4 py-8 max-w-4xl mx-auto scroll-mt-24">
       <Card className="border-primary/30 shadow-gold-lg bg-gradient-to-br from-card via-card to-primary/5">
         <CardHeader className="text-center pb-4">
           <div className="mx-auto w-14 h-14 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold mb-3">
