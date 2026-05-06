@@ -10,6 +10,7 @@ import Auth from "./pages/Auth.tsx";
 import Terms from "./pages/Terms.tsx";
 import Accessibility from "./pages/Accessibility.tsx";
 import Admin from "./pages/Admin.tsx";
+import AdminProducts from "./pages/AdminProducts.tsx";
 import Shop from "./pages/Shop.tsx";
 import ProductDetail from "./pages/ProductDetail.tsx";
 import NotFound from "./pages/NotFound.tsx";
@@ -28,6 +29,7 @@ const AppInner = () => {
         <Route path="/terms" element={<Terms />} />
         <Route path="/accessibility" element={<Accessibility />} />
         <Route path="/admin" element={<Admin />} />
+        <Route path="/admin/products" element={<AdminProducts />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/product/:handle" element={<ProductDetail />} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
