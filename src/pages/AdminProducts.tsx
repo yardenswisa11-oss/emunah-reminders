@@ -5,7 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Loader2, Plus, Trash2, Pencil, X, ArrowRight } from "lucide-react";
+import { Loader2, Plus, Trash2, Pencil, X, ArrowRight, Package, ShoppingBag, Save, CheckCircle2 } from "lucide-react";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
@@ -27,6 +29,28 @@ interface FormState {
   imageUrl: string;
 }
 
+interface InventoryItem {
+  product_id: number;
+  product_title: string;
+  variant_id: number;
+  variant_title: string;
+  price: string;
+  available: number | null;
+}
+
+interface ShopifyOrder {
+  id: number;
+  name: string;
+  created_at: string;
+  financial_status: string;
+  fulfillment_status: string | null;
+  total_price: string;
+  currency: string;
+  customer?: { first_name?: string; last_name?: string; email?: string } | null;
+  line_items: Array<{ title: string; quantity: number; variant_title?: string | null }>;
+  shipping_address?: { address1?: string; city?: string; phone?: string } | null;
+}
+
 const empty: FormState = { title: "", description: "", price: "", imageUrl: "" };
 
 const AdminProducts = () => {
@@ -38,6 +62,13 @@ const AdminProducts = () => {
   const [form, setForm] = useState<FormState>(empty);
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [inventory, setInventory] = useState<InventoryItem[]>([]);
+  const [invDraft, setInvDraft] = useState<Record<number, string>>({});
+  const [invBusy, setInvBusy] = useState<number | null>(null);
+  const [orders, setOrders] = useState<ShopifyOrder[]>([]);
+  const [ordersLoading, setOrdersLoading] = useState(false);
+  const [invLoading, setInvLoading] = useState(false);
+  const [fulfillBusy, setFulfillBusy] = useState<number | null>(null);
 
   const callFn = async (body: Record<string, unknown>) => {
     const { data, error } = await supabase.functions.invoke("shopify-admin", { body });
