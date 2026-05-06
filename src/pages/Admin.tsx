@@ -112,6 +112,12 @@ const Admin = () => {
           </Button>
         </div>
 
+        <div className="mb-6">
+          <Button onClick={() => navigate("/admin/products")} className="gap-2">
+            🧕 ניהול כיסויי ראש
+          </Button>
+        </div>
+
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           <Card className="p-5 border-gold/30 bg-gradient-parchment">
