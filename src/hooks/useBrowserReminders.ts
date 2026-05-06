@@ -1,6 +1,25 @@
 import { useEffect, useRef, useState } from "react";
+import { HDate } from "@hebcal/core";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
+
+// Date-aware checks: only fire on dates matching the rule
+const isRoshChodesh = (d: Date): boolean => {
+  const h = new HDate(d);
+  const day = h.getDate();
+  // RC = 1st of month, or 30th of previous month (when month has 30 days)
+  if (day === 1) return true;
+  if (day === 30) return true;
+  return false;
+};
+
+const isErevRoshChodesh = (d: Date): boolean => {
+  // Reminder the day before RC
+  const tomorrow = new Date(d);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const h = new HDate(tomorrow);
+  return h.getDate() === 1 || h.getDate() === 30;
+};
 
 /**
  * Browser-based reminders (no API needed).
@@ -11,7 +30,14 @@ import { toast } from "@/hooks/use-toast";
  * Default schedule per reminder title (HH:MM, 24h, local time).
  * If a title is missing here it won't auto-fire (user can still see it in the list).
  */
-const REMINDER_SCHEDULE: Record<string, { hour: number; minute: number; body: string }> = {
+interface ScheduleEntry {
+  hour: number;
+  minute: number;
+  body: string;
+  dateCheck?: (d: Date) => boolean; // if defined, only fire when true
+}
+
+const REMINDER_SCHEDULE: Record<string, ScheduleEntry> = {
   "קריאת שמע בזמן": { hour: 8, minute: 0, body: "זמן קריאת שמע מתקרב 🌅" },
   "תפילת מנחה": { hour: 14, minute: 30, body: "זמן תפילת מנחה 🌤️" },
   "תפילת ערבית": { hour: 20, minute: 0, body: "זמן תפילת ערבית 🌙" },
@@ -21,6 +47,18 @@ const REMINDER_SCHEDULE: Record<string, { hour: number; minute: number; body: st
   "פרשת השבוע": { hour: 10, minute: 0, body: "שניים מקרא ואחד תרגום 📜" },
   "הבדלה": { hour: 20, minute: 30, body: "זמן הבדלה 🍷" },
   "סעודה שלישית": { hour: 16, minute: 0, body: "סעודה שלישית 🥖" },
+  "ראש חודש": {
+    hour: 7,
+    minute: 30,
+    body: "היום ראש חודש — תפילת מוסף והלל 🌑",
+    dateCheck: isRoshChodesh,
+  },
+  "יום כיפור קטן": {
+    hour: 13,
+    minute: 0,
+    body: "היום ערב ראש חודש — תפילת יום כיפור קטן 📖",
+    dateCheck: isErevRoshChodesh,
+  },
 };
 
 type FireKey = string; // `${title}|${YYYY-MM-DD}`
@@ -121,6 +159,7 @@ export const useBrowserReminders = () => {
       for (const r of reminders) {
         const sched = REMINDER_SCHEDULE[r.title];
         if (!sched) continue;
+        if (sched.dateCheck && !sched.dateCheck(now)) continue;
         const targetMin = sched.hour * 60 + sched.minute;
         // Fire if current time is within the target minute (or up to 5 min after, in case tab was hidden)
         if (currentMin >= targetMin && currentMin <= targetMin + 5) {
