@@ -159,6 +159,7 @@ export const useBrowserReminders = () => {
       for (const r of reminders) {
         const sched = REMINDER_SCHEDULE[r.title];
         if (!sched) continue;
+        if (sched.dateCheck && !sched.dateCheck(now)) continue;
         const targetMin = sched.hour * 60 + sched.minute;
         // Fire if current time is within the target minute (or up to 5 min after, in case tab was hidden)
         if (currentMin >= targetMin && currentMin <= targetMin + 5) {
