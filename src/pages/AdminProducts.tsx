@@ -164,6 +164,65 @@ const AdminProducts = () => {
     }
   };
 
+  const loadInventory = async () => {
+    setInvLoading(true);
+    try {
+      const data = await callFn({ action: "inventory" });
+      setInventory(data?.items ?? []);
+      const draft: Record<number, string> = {};
+      (data?.items ?? []).forEach((it: InventoryItem) => {
+        draft[it.variant_id] = it.available?.toString() ?? "0";
+      });
+      setInvDraft(draft);
+    } catch (e) {
+      toast({ title: "שגיאה בטעינת מלאי", description: (e as Error).message, variant: "destructive" });
+    } finally {
+      setInvLoading(false);
+    }
+  };
+
+  const saveInventory = async (variantId: number) => {
+    setInvBusy(variantId);
+    try {
+      await callFn({
+        action: "update_inventory",
+        variant_id: variantId,
+        available: Number(invDraft[variantId] ?? 0),
+      });
+      toast({ title: "המלאי עודכן ✨" });
+      await loadInventory();
+    } catch (e) {
+      toast({ title: "שגיאה בעדכון מלאי", description: (e as Error).message, variant: "destructive" });
+    } finally {
+      setInvBusy(null);
+    }
+  };
+
+  const loadOrders = async () => {
+    setOrdersLoading(true);
+    try {
+      const data = await callFn({ action: "orders", status: "any" });
+      setOrders(data?.orders ?? []);
+    } catch (e) {
+      toast({ title: "שגיאה בטעינת הזמנות", description: (e as Error).message, variant: "destructive" });
+    } finally {
+      setOrdersLoading(false);
+    }
+  };
+
+  const fulfillOrder = async (orderId: number) => {
+    setFulfillBusy(orderId);
+    try {
+      await callFn({ action: "fulfill_order", order_id: orderId });
+      toast({ title: "ההזמנה סומנה כנשלחה ✨" });
+      await loadOrders();
+    } catch (e) {
+      toast({ title: "שגיאה בסימון משלוח", description: (e as Error).message, variant: "destructive" });
+    } finally {
+      setFulfillBusy(null);
+    }
+  };
+
   if (authLoading || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
