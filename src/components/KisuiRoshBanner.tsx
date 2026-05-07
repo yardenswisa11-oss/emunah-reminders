@@ -29,11 +29,11 @@ const KisuiRoshBanner = () => {
               המטפחת שלך זה הכתר שלך
             </h2>
 
-            <p className="text-base sm:text-lg text-warm-white font-medium mb-2">
+            <p className="text-base sm:text-lg text-white font-medium mb-2">
               את בת של מלך 👑
             </p>
 
-            <p className="text-sm sm:text-base text-warm-white/90 mb-6 max-w-md leading-relaxed">
+            <p className="text-sm sm:text-base text-white mb-6 max-w-md leading-relaxed">
               קחי על עצמך מצווה יקרה זו בשמחה ובאהבה.
               גלי קולקציית כיסויי ראש מהממים, מעוצבים בקפידה במיוחד עבורך.
             </p>
