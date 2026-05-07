@@ -18,6 +18,7 @@ import Footer from "@/components/Footer";
 import TopNav from "@/components/TopNav";
 import QuickNav from "@/components/QuickNav";
 import CandleLighting from "@/components/CandleLighting";
+import KisuiRoshBanner from "@/components/KisuiRoshBanner";
 import { useEffect } from "react";
 
 const Index = () => {
@@ -45,6 +46,7 @@ const Index = () => {
         <TodayReminderBanner />
         <section id="halacha-chat" className="scroll-mt-24"><HalachaChat /></section>
         <MotivationBanner />
+        <KisuiRoshBanner />
         <section id="torah-lessons" className="scroll-mt-24"><TorahLessons /></section>
         <QuickNav />
         <section id="candles" className="scroll-mt-24"><CandleLighting /></section>
