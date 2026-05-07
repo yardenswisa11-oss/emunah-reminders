@@ -26,8 +26,12 @@ const KisuiRoshBanner = () => {
             </div>
 
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold mb-3 text-gradient-gold leading-tight">
-              עטרה לראשך, כתר לנשמתך
+              המטפחת שלך זה הכתר שלך
             </h2>
+
+            <p className="text-base sm:text-lg text-warm-white font-medium mb-2">
+              את בת של מלך 👑
+            </p>
 
             <p className="text-sm sm:text-base text-warm-white/90 mb-6 max-w-md leading-relaxed">
               קחי על עצמך מצווה יקרה זו בשמחה ובאהבה.
