@@ -11,6 +11,7 @@ import {
   storefrontApiRequest,
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
+import logo from "@/assets/logo.png";
 
 const Shop = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
@@ -44,7 +45,15 @@ const Shop = () => {
           <CartDrawer />
         </div>
 
-        <header className="text-center mb-12 space-y-3">
+        <header className="text-center mb-12 space-y-4">
+          <img
+            src={logo}
+            alt="באמונה שלמה"
+            className="h-28 md:h-36 w-auto mx-auto object-contain"
+          />
+          <p className="text-lg md:text-xl font-heading text-gradient-gold font-semibold">
+            מטפחות מעוצבות | המטפחת שלך זה הכתר שלך
+          </p>
           <h1 className="text-4xl md:text-5xl font-bold text-gradient-gold">
             חנות כיסויי ראש
           </h1>
