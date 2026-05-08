@@ -11,6 +11,7 @@ import {
   storefrontApiRequest,
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
+import logo from "@/assets/logo.png";
 
 const Shop = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
