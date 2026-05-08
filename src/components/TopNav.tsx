@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import UserMenu from "@/components/UserMenu";
 import MainMenu from "@/components/MainMenu";
 import logo from "@/assets/logo.png";
+import logoShop from "@/assets/logo-shop.png";
 
 const TopNav = () => {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const isShop = location.pathname.startsWith("/shop") || location.pathname.startsWith("/product");
+  const currentLogo = isShop ? logoShop : logo;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
