@@ -46,9 +46,11 @@ const Shop = () => {
         </div>
 
         <header className="text-center mb-12 space-y-4">
-          <p className="text-lg md:text-xl font-heading text-gradient-gold font-semibold">
-            מטפחות מעוצבות | המטפחת שלך זה הכתר שלך
-          </p>
+          <img
+            src={logoShop}
+            alt="באמונה שלמה - מטפחות מעוצבות"
+            className="h-40 md:h-56 w-auto mx-auto object-contain"
+          />
           <h1 className="text-4xl md:text-5xl font-bold text-gradient-gold">
             חנות כיסויי ראש
           </h1>
