@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import UserMenu from "@/components/UserMenu";
 import MainMenu from "@/components/MainMenu";
 import logo from "@/assets/logo.png";
+import logoShop from "@/assets/logo-shop.png";
 
 const TopNav = () => {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const isShop = location.pathname.startsWith("/shop") || location.pathname.startsWith("/product");
+  const currentLogo = isShop ? logoShop : logo;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -35,11 +40,11 @@ const TopNav = () => {
               scrolled ? "bg-gold/40 opacity-90" : "bg-gold/20 opacity-60"
             } group-hover:opacity-100`} />
             <img
-              src={logo}
+              src={currentLogo}
               alt="באמונה שלמה"
               width={200}
               height={112}
-              className={`relative h-16 sm:h-20 w-auto object-contain transition-all duration-500 ${
+              className={`relative ${isShop ? "h-24 sm:h-28" : "h-16 sm:h-20"} w-auto object-contain transition-all duration-500 ${
                 scrolled
                   ? "drop-shadow-[0_2px_12px_rgba(212,165,82,0.9)] [filter:drop-shadow(0_0_2px_rgba(11,16,38,0.6))_drop-shadow(0_2px_12px_rgba(212,165,82,0.9))]"
                   : "drop-shadow-[0_2px_10px_rgba(212,165,82,0.5)]"
