@@ -44,11 +44,7 @@ const TopNav = () => {
               alt="באמונה שלמה"
               width={200}
               height={112}
-              className={`relative ${isShop ? "h-24 sm:h-28" : "h-16 sm:h-20"} w-auto object-contain transition-all duration-500 ${
-                scrolled
-                  ? "drop-shadow-[0_2px_12px_rgba(212,165,82,0.9)] [filter:drop-shadow(0_0_2px_rgba(11,16,38,0.6))_drop-shadow(0_2px_12px_rgba(212,165,82,0.9))]"
-                  : "drop-shadow-[0_2px_10px_rgba(212,165,82,0.5)]"
-              }`}
+              className={`relative ${isShop ? "h-24 sm:h-28" : "h-16 sm:h-20"} w-auto object-contain transition-all duration-500 drop-shadow-[0_2px_10px_rgba(212,165,82,0.5)]`}
             />
           </div>
         </button>
