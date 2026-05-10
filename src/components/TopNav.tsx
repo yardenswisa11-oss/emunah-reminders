@@ -21,11 +21,8 @@ const TopNav = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 backdrop-blur-xl border-b shadow-elegant transition-colors duration-500 ${
-        scrolled
-          ? "bg-gradient-to-b from-navy-deep/98 to-navy/98 border-gold/50"
-          : "bg-gradient-to-b from-navy-deep/95 to-navy/95 border-gold/30"
-      }`}
+      className="sticky top-0 z-50 border-b border-gold/20 shadow-elegant"
+      style={{ backgroundColor: "#000000" }}
     >
       <div className="h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent" />
 
@@ -36,9 +33,6 @@ const TopNav = () => {
           aria-label="באמונה שלמה - בית"
         >
           <div className="relative">
-            <div className={`absolute inset-0 rounded-full blur-md transition-all duration-500 ${
-              scrolled ? "bg-gold/40 opacity-90" : "bg-gold/20 opacity-60"
-            } group-hover:opacity-100`} />
             <img
               src={currentLogo}
               alt="באמונה שלמה"
