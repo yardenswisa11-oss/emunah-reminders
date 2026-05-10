@@ -15,10 +15,10 @@ const HeroSection = () => {
       className="relative min-h-[90vh] flex items-center justify-center overflow-hidden"
       style={{ backgroundImage: `url(${heroBg})`, backgroundSize: "cover", backgroundPosition: "center" }}
     >
-      {/* Much lighter overlay for maximum readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/20 via-navy/10 to-background/40" />
-      <div className="absolute inset-0 bg-white/15" />
-      <div className="absolute inset-0 bg-divine-glow opacity-40" />
+      {/* Dark overlay matching the black/gold theme */}
+      <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/85 via-navy/75 to-background/95" />
+      <div className="absolute inset-0 bg-black/40" />
+      <div className="absolute inset-0 bg-divine-glow opacity-50" />
 
       <div className="relative z-10 text-center px-4 animate-fade-in-up max-w-4xl">
         {/* Decorative top ornament */}

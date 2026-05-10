@@ -87,7 +87,7 @@ const SefiratTahara = () => {
   return (
     <section className="py-16 px-4">
       <div className="container max-w-4xl mx-auto">
-        <h2 className="text-4xl font-heading font-bold text-center text-secondary mb-2">
+        <h2 className="text-4xl font-heading font-bold text-center text-foreground mb-2">
           🌸 ספירת טהרה
         </h2>
         <p className="text-center text-muted-foreground mb-2">
@@ -133,7 +133,7 @@ const SefiratTahara = () => {
               </p>
               <Link
                 to="/auth"
-                className="inline-block bg-gradient-gold text-secondary px-8 py-3 rounded-xl font-bold text-lg shadow-gold hover:shadow-gold-lg transition-all duration-300 hover:scale-105"
+                className="inline-block bg-gradient-gold text-foreground px-8 py-3 rounded-xl font-bold text-lg shadow-gold hover:shadow-gold-lg transition-all duration-300 hover:scale-105"
               >
                 ✨ כניסה / הרשמה מהירה
               </Link>
@@ -145,7 +145,7 @@ const SefiratTahara = () => {
         ) : (
           <Card className="bg-card border-primary/30 shadow-gold-lg">
             <CardHeader className="pb-4 text-center">
-              <CardTitle className="text-xl font-heading text-secondary">
+              <CardTitle className="text-xl font-heading text-foreground">
                 {isActive ? "✨ ספירה פעילה" : "התחילי ספירה חדשה"}
               </CardTitle>
             </CardHeader>
@@ -157,7 +157,7 @@ const SefiratTahara = () => {
                   </p>
                   <button
                     onClick={handleStart}
-                    className="bg-gradient-gold text-secondary px-8 py-3 rounded-xl font-bold text-lg shadow-gold hover:shadow-gold-lg transition-all duration-300 hover:scale-105"
+                    className="bg-gradient-gold text-foreground px-8 py-3 rounded-xl font-bold text-lg shadow-gold hover:shadow-gold-lg transition-all duration-300 hover:scale-105"
                   >
                     🌸 התחלת ספירה
                   </button>
@@ -175,7 +175,7 @@ const SefiratTahara = () => {
                             isCompleted
                               ? "bg-green-100 border-2 border-green-400 text-green-700"
                               : isCurrent
-                              ? "bg-gradient-gold text-secondary border-2 border-primary shadow-gold animate-pulse"
+                              ? "bg-gradient-gold text-foreground border-2 border-primary shadow-gold animate-pulse"
                               : "bg-muted/50 text-muted-foreground border border-border"
                           }`}
                         >
@@ -194,7 +194,7 @@ const SefiratTahara = () => {
                       : "bg-muted/30 border border-border"
                   }`}>
                     <p className={`font-bold text-lg ${
-                      isMikvehNight ? "text-green-700" : "text-secondary"
+                      isMikvehNight ? "text-green-700" : "text-foreground"
                     }`}>
                       {getMikvehMessage()}
                     </p>
@@ -206,7 +206,7 @@ const SefiratTahara = () => {
                   </div>
 
                   <div className="bg-muted/20 rounded-xl p-4 space-y-2">
-                    <h4 className="font-heading font-bold text-secondary text-sm">🔔 תזכורות יומיות</h4>
+                    <h4 className="font-heading font-bold text-foreground text-sm">🔔 תזכורות יומיות</h4>
                     <ul className="text-sm text-foreground/70 space-y-1 list-disc list-inside">
                       <li>לזכור לבדוק בבוקר ולפני השקיעה</li>
                       <li>ללבוש לבנים נקיים</li>

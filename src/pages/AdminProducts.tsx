@@ -277,7 +277,7 @@ const AdminProducts = () => {
           {/* PRODUCTS TAB */}
           <TabsContent value="products">
             <Card className="p-5 mb-6 border-gold/30 bg-gradient-parchment">
-              <h2 className="text-xl font-heading font-bold text-secondary mb-4">
+              <h2 className="text-xl font-heading font-bold text-foreground mb-4">
                 {editing ? "עריכת מוצר" : "הוספת מוצר חדש"}
               </h2>
               <form onSubmit={submit} className="space-y-3">

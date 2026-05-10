@@ -44,7 +44,7 @@ const Auth = () => {
     <div className="min-h-screen bg-background flex items-center justify-center px-4">
       <Card className="w-full max-w-md border-primary/30 shadow-gold-lg">
         <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-heading text-secondary">
+          <CardTitle className="text-3xl font-heading text-foreground">
             ✨ כניסה / הרשמה
           </CardTitle>
           <p className="text-sm text-muted-foreground mt-3">

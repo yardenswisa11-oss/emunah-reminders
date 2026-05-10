@@ -23,7 +23,7 @@ const TopNav = () => {
     <header
       className={`sticky top-0 z-50 backdrop-blur-xl border-b shadow-elegant transition-colors duration-500 ${
         scrolled
-          ? "bg-gradient-to-b from-warm-white/95 to-cream/95 border-gold/50"
+          ? "bg-gradient-to-b from-navy-deep/98 to-navy/98 border-gold/50"
           : "bg-gradient-to-b from-navy-deep/95 to-navy/95 border-gold/30"
       }`}
     >
@@ -44,11 +44,7 @@ const TopNav = () => {
               alt="באמונה שלמה"
               width={200}
               height={112}
-              className={`relative ${isShop ? "h-24 sm:h-28" : "h-16 sm:h-20"} w-auto object-contain transition-all duration-500 ${
-                scrolled
-                  ? "drop-shadow-[0_2px_12px_rgba(212,165,82,0.9)] [filter:drop-shadow(0_0_2px_rgba(11,16,38,0.6))_drop-shadow(0_2px_12px_rgba(212,165,82,0.9))]"
-                  : "drop-shadow-[0_2px_10px_rgba(212,165,82,0.5)]"
-              }`}
+              className={`relative ${isShop ? "h-24 sm:h-28" : "h-16 sm:h-20"} w-auto object-contain transition-all duration-500 drop-shadow-[0_2px_10px_rgba(212,165,82,0.5)]`}
             />
           </div>
         </button>

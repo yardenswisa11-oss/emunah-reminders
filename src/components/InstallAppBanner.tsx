@@ -68,7 +68,7 @@ const InstallAppBanner = () => {
         <div className="relative rounded-xl border border-primary/30 bg-gradient-to-r from-primary/10 via-card to-primary/5 p-4">
           <button
             onClick={handleDismiss}
-            className="absolute top-2 left-2 p-1 text-muted-foreground hover:text-secondary transition"
+            className="absolute top-2 left-2 p-1 text-muted-foreground hover:text-foreground transition"
             aria-label="סגור"
           >
             <X className="w-4 h-4" />
@@ -79,7 +79,7 @@ const InstallAppBanner = () => {
               <Smartphone className="w-6 h-6 text-primary" />
             </div>
             <div className="flex-1 min-w-0 text-right">
-              <h3 className="font-heading font-bold text-secondary text-sm mb-0.5">
+              <h3 className="font-heading font-bold text-foreground text-sm mb-0.5">
                 התקיני את האפליקציה 📱
               </h3>
               {isIOS ? (
@@ -97,7 +97,7 @@ const InstallAppBanner = () => {
                   </p>
                   <button
                     onClick={handleInstall}
-                    className="flex-shrink-0 inline-flex items-center gap-1.5 bg-gradient-gold text-secondary font-bold text-xs px-4 py-2 rounded-lg shadow-gold hover:shadow-gold-lg transition hover:scale-105"
+                    className="flex-shrink-0 inline-flex items-center gap-1.5 bg-gradient-gold text-foreground font-bold text-xs px-4 py-2 rounded-lg shadow-gold hover:shadow-gold-lg transition hover:scale-105"
                   >
                     <Download className="w-4 h-4" />
                     התקנה

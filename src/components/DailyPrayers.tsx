@@ -171,7 +171,7 @@ const DailyPrayers = () => {
           <div className="mx-auto w-14 h-14 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold mb-3">
             <BookMarked className="w-7 h-7 text-primary-foreground" />
           </div>
-          <CardTitle className="text-2xl font-heading text-secondary">
+          <CardTitle className="text-2xl font-heading text-foreground">
             פרקי תהילים ליום {effectiveDay}
           </CardTitle>
           <p className="text-sm text-muted-foreground mt-1">
@@ -181,7 +181,7 @@ const DailyPrayers = () => {
         <CardContent className="space-y-5">
           {/* Progress */}
           <div className="space-y-2">
-            <div className="flex justify-between text-sm font-semibold text-secondary">
+            <div className="flex justify-between text-sm font-semibold text-foreground">
               <span>{completedCount} מתוך {chapters.length} פרקים</span>
               <span className="text-primary">{Math.round(progress)}%</span>
             </div>
@@ -210,7 +210,7 @@ const DailyPrayers = () => {
                     "relative aspect-square rounded-lg border-2 font-bold text-base transition-all active:scale-95",
                     isOn
                       ? "bg-primary text-primary-foreground border-primary shadow-gold"
-                      : "bg-card text-secondary border-border hover:border-primary hover:bg-primary/5",
+                      : "bg-card text-foreground border-border hover:border-primary hover:bg-primary/5",
                     (!user || authLoading) && "opacity-60 cursor-not-allowed",
                   )}
                   aria-label={`פרק ${label}`}

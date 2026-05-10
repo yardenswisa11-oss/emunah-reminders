@@ -543,7 +543,7 @@ const ParashatHashavua = () => {
   return (
     <section className="py-16 px-4">
       <div className="container max-w-5xl mx-auto">
-        <h2 className="text-4xl font-heading font-bold text-center text-secondary mb-2">
+        <h2 className="text-4xl font-heading font-bold text-center text-foreground mb-2">
           📜 פרשות השבוע
         </h2>
         <p className="text-center text-muted-foreground mb-8">
@@ -556,7 +556,7 @@ const ParashatHashavua = () => {
             onClick={() => setNusach("sfaradi")}
             className={`px-5 py-2 rounded-lg font-bold text-sm transition-all duration-300 ${
               nusach === "sfaradi"
-                ? "bg-gradient-gold text-secondary shadow-gold"
+                ? "bg-gradient-gold text-foreground shadow-gold"
                 : "bg-muted text-muted-foreground hover:bg-cream-dark"
             }`}
           >
@@ -566,7 +566,7 @@ const ParashatHashavua = () => {
             onClick={() => setNusach("ashkenazi")}
             className={`px-5 py-2 rounded-lg font-bold text-sm transition-all duration-300 ${
               nusach === "ashkenazi"
-                ? "bg-gradient-gold text-secondary shadow-gold"
+                ? "bg-gradient-gold text-foreground shadow-gold"
                 : "bg-muted text-muted-foreground hover:bg-cream-dark"
             }`}
           >
@@ -582,7 +582,7 @@ const ParashatHashavua = () => {
               onClick={() => { setSelectedBook(book); setSelectedParasha(null); }}
               className={`px-5 py-2.5 rounded-full font-bold transition-all duration-300 text-sm ${
                 selectedBook === book
-                  ? "bg-secondary text-secondary-foreground shadow-lg"
+                  ? "bg-secondary text-foreground-foreground shadow-lg"
                   : "bg-card text-muted-foreground border border-border hover:border-primary/40"
               }`}
             >
@@ -601,7 +601,7 @@ const ParashatHashavua = () => {
                 onClick={() => { setSelectedParasha(selectedParasha?.name === p.name ? null : p); setDetailTab("summary"); }}
                 className={`p-4 rounded-lg text-center font-heading font-bold transition-all duration-300 hover:-translate-y-0.5 ${
                   selectedParasha?.name === p.name
-                    ? "bg-gradient-gold text-secondary shadow-gold-lg scale-105"
+                    ? "bg-gradient-gold text-foreground shadow-gold-lg scale-105"
                     : "bg-card text-foreground border border-border hover:border-primary/40 hover:shadow-gold"
                 }`}
               >
@@ -613,7 +613,7 @@ const ParashatHashavua = () => {
                     <span className="text-xs font-semibold text-primary block px-2 py-0.5 rounded-full bg-primary/10">
                       {date.gregorian}
                     </span>
-                    <span className="text-[10px] font-semibold text-secondary block px-2 py-0.5 rounded-full bg-secondary/10">
+                    <span className="text-[10px] font-semibold text-foreground block px-2 py-0.5 rounded-full bg-secondary/10">
                       {date.hebrew}
                     </span>
                   </span>
@@ -628,7 +628,7 @@ const ParashatHashavua = () => {
           <div ref={detailsRef} className="scroll-mt-24">
           <Card className="bg-card border-primary/30 shadow-gold-lg animate-fade-in-up">
             <CardHeader className="pb-3">
-              <CardTitle className="text-2xl font-heading text-secondary text-center">
+              <CardTitle className="text-2xl font-heading text-foreground text-center">
                 📖 פרשת {selectedParasha.name}
               </CardTitle>
               <p className="text-center text-primary font-medium">
@@ -687,7 +687,7 @@ const ParashatHashavua = () => {
               )}
 
               <div className="bg-muted/50 rounded-lg p-4 mt-4">
-                <h4 className="font-heading font-bold text-secondary mb-1">
+                <h4 className="font-heading font-bold text-foreground mb-1">
                   📘 הפטרה ({nusach === "sfaradi" ? "ספרדי" : "אשכנזי"})
                 </h4>
                 <p className="text-foreground/80">

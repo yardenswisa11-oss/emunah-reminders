@@ -42,7 +42,7 @@ const categoryColor = (cat: string) => {
     case "roshchodesh":
       return "bg-primary/20 text-primary border-primary/40";
     case "parashat":
-      return "bg-secondary/20 text-secondary border-secondary/40";
+      return "bg-secondary/20 text-foreground border-secondary/40";
     case "fast":
       return "bg-destructive/15 text-destructive border-destructive/30";
     case "candles":
@@ -216,7 +216,7 @@ const HebrewCalendar = () => {
   return (
     <section className="py-16 px-4">
       <div className="container max-w-6xl mx-auto">
-        <h2 className="text-4xl font-heading font-bold text-center text-secondary mb-2">
+        <h2 className="text-4xl font-heading font-bold text-center text-foreground mb-2">
           📅 יומן עברי-לועזי
         </h2>
         <p className="text-center text-muted-foreground mb-8">
@@ -232,7 +232,7 @@ const HebrewCalendar = () => {
                   <ChevronRight className="w-5 h-5" />
                 </Button>
                 <div className="text-center">
-                  <h3 className="text-xl font-heading font-bold text-secondary">{monthLabel}</h3>
+                  <h3 className="text-xl font-heading font-bold text-foreground">{monthLabel}</h3>
                   <button onClick={goToday} className="text-xs text-primary hover:underline">
                     חזרה להיום
                   </button>
@@ -307,7 +307,7 @@ const HebrewCalendar = () => {
           {/* Selected day details */}
           <Card className="border-primary/20">
             <CardContent className="p-4 sm:p-6">
-              <h3 className="font-heading font-bold text-secondary text-lg mb-1">
+              <h3 className="font-heading font-bold text-foreground text-lg mb-1">
                 {selectedDay && (
                   <>
                     {selectedDay.date.getDate()} ב{HEB_MONTHS_HE[selectedDay.date.getMonth()]} {selectedDay.date.getFullYear()}
@@ -349,7 +349,7 @@ const HebrewCalendar = () => {
         {/* Upcoming list */}
         <Card className="mt-6 border-primary/20">
           <CardContent className="p-4 sm:p-6">
-            <h3 className="font-heading font-bold text-secondary text-lg mb-3">
+            <h3 className="font-heading font-bold text-foreground text-lg mb-3">
               ✨ אירועים קרובים
             </h3>
             {upcoming.length === 0 ? (
@@ -365,7 +365,7 @@ const HebrewCalendar = () => {
                           setView(new Date(d.getFullYear(), d.getMonth(), 1));
                           setSelected(ev.date.slice(0, 10));
                         }}
-                        className="text-sm font-semibold text-secondary hover:text-primary text-right flex-1"
+                        className="text-sm font-semibold text-foreground hover:text-primary text-right flex-1"
                       >
                         {ev.hebrew || ev.title}
                       </button>

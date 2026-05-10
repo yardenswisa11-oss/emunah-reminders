@@ -20,9 +20,9 @@ const Accessibility = () => {
           עודכן לאחרונה: {new Date().toLocaleDateString("he-IL")}
         </p>
 
-        <div className="prose prose-sm max-w-none text-secondary space-y-6">
+        <div className="prose prose-sm max-w-none text-foreground space-y-6">
           <section>
-            <h2 className="text-xl font-heading font-bold text-secondary mb-2">
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">
               מחויבות לנגישות
             </h2>
             <p>
@@ -33,7 +33,7 @@ const Accessibility = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-secondary mb-2">
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">
               רמת התאמה
             </h2>
             <p>
@@ -43,7 +43,7 @@ const Accessibility = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-secondary mb-2">
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">
               התאמות שבוצעו
             </h2>
             <ul className="list-disc pr-5 space-y-1">
@@ -58,7 +58,7 @@ const Accessibility = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-secondary mb-2">
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">
               חלקים שעדיין בתהליך הנגשה
             </h2>
             <p>
@@ -68,7 +68,7 @@ const Accessibility = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-secondary mb-2">
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">
               דרכי פנייה לרכז הנגישות
             </h2>
             <p>
@@ -82,7 +82,7 @@ const Accessibility = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-secondary mb-2">
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">
               עדכון ההצהרה
             </h2>
             <p>

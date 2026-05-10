@@ -240,7 +240,7 @@ const RemindersSection = () => {
             ✨ הלב של האפליקציה
           </span>
         </div>
-        <h2 className="text-4xl font-heading font-bold text-center text-secondary mb-2">
+        <h2 className="text-4xl font-heading font-bold text-center text-foreground mb-2">
           🔔 תזכורות יהודיות
         </h2>
         <p className="text-center text-muted-foreground mb-4 max-w-2xl mx-auto">
@@ -259,14 +259,14 @@ const RemindersSection = () => {
           <Card className="max-w-xl mx-auto border-primary/40 shadow-gold-lg bg-gradient-to-b from-card to-primary/5">
             <CardContent className="p-8 text-center">
               <Lock className="w-12 h-12 mx-auto mb-4 text-primary" />
-              <h3 className="text-2xl font-heading font-bold text-secondary mb-3">
+              <h3 className="text-2xl font-heading font-bold text-foreground mb-3">
                 התראות אישיות זמינות רק למשתמשות רשומות
               </h3>
               <p className="text-muted-foreground mb-6">
                 כדי לקבל תזכורות אישיות לתפילות, צומות וחגים - יש להירשם תחילה. ההרשמה מהירה וללא סיסמה ✨
               </p>
               <Link to="/auth">
-                <button className="inline-flex items-center gap-2 bg-gradient-gold text-secondary font-bold px-8 py-4 rounded-lg text-lg shadow-gold-lg hover:shadow-gold transition-all duration-300 hover:scale-105">
+                <button className="inline-flex items-center gap-2 bg-gradient-gold text-foreground font-bold px-8 py-4 rounded-lg text-lg shadow-gold-lg hover:shadow-gold transition-all duration-300 hover:scale-105">
                   <LogIn className="w-5 h-5" />
                   כניסה / הרשמה
                 </button>
@@ -279,7 +279,7 @@ const RemindersSection = () => {
               <button
                 onClick={enableAll}
                 disabled={loading}
-                className="w-full bg-gradient-gold text-secondary font-bold px-6 py-5 rounded-2xl shadow-gold-lg hover:shadow-divine transition-all duration-300 hover:scale-[1.02] text-lg disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-3"
+                className="w-full bg-gradient-gold text-foreground font-bold px-6 py-5 rounded-2xl shadow-gold-lg hover:shadow-divine transition-all duration-300 hover:scale-[1.02] text-lg disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-3"
               >
                 {loading ? (
                   <Loader2 className="w-6 h-6 animate-spin" />
@@ -310,7 +310,7 @@ const RemindersSection = () => {
               </div>
             </div>
 
-            <div className="max-w-2xl mx-auto mb-10 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 text-center text-sm text-secondary leading-relaxed">
+            <div className="max-w-2xl mx-auto mb-10 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 text-center text-sm text-foreground leading-relaxed">
               {permission === "granted" ? (
                 <div className="flex items-center justify-center gap-2 text-primary font-bold">
                   <Bell className="w-4 h-4" />
@@ -349,7 +349,7 @@ const RemindersSection = () => {
               const items = REMINDERS.filter((r) => r.category === catKey);
               return (
                 <div key={catKey} className="mb-10">
-                  <h3 className="text-2xl font-heading font-bold text-secondary mb-4 flex items-center gap-2">
+                  <h3 className="text-2xl font-heading font-bold text-foreground mb-4 flex items-center gap-2">
                     <span>{catInfo.icon}</span> {catInfo.label}
                   </h3>
                   <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -371,13 +371,13 @@ const RemindersSection = () => {
                             <span className="text-2xl mt-0.5">{reminder.icon}</span>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center justify-between gap-2 mb-1">
-                                <h4 className="font-heading font-bold text-secondary text-sm truncate">
+                                <h4 className="font-heading font-bold text-foreground text-sm truncate">
                                   {reminder.title}
                                 </h4>
                                 <div
                                   className={`w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center text-xs transition-all ${
                                     isOn
-                                      ? "bg-gradient-gold text-secondary"
+                                      ? "bg-gradient-gold text-foreground"
                                       : "border-2 border-border"
                                   }`}
                                 >
