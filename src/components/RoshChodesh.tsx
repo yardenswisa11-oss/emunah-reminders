@@ -66,7 +66,7 @@ const RoshChodesh = () => {
         </div>
 
         <div className="mt-10 text-center">
-          <Card className="bg-secondary text-foreground-foreground inline-block">
+          <Card className="bg-secondary text-primary-foreground inline-block">
             <CardContent className="p-6">
               <p className="text-lg font-heading">
                 🔔 הפעל התראות כדי לקבל תזכורת לפני כל ראש חודש

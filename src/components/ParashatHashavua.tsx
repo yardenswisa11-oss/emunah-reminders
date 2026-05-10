@@ -582,7 +582,7 @@ const ParashatHashavua = () => {
               onClick={() => { setSelectedBook(book); setSelectedParasha(null); }}
               className={`px-5 py-2.5 rounded-full font-bold transition-all duration-300 text-sm ${
                 selectedBook === book
-                  ? "bg-secondary text-foreground-foreground shadow-lg"
+                  ? "bg-secondary text-primary-foreground shadow-lg"
                   : "bg-card text-muted-foreground border border-border hover:border-primary/40"
               }`}
             >
