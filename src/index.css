@@ -39,28 +39,28 @@
 
     --radius: 0.875rem;
 
-    /* Spiritual luxury tokens */
-    --gold: 38 65% 48%;
-    --gold-light: 42 75% 68%;
-    --gold-dark: 35 70% 32%;
-    --gold-bright: 45 90% 60%;
-    --navy: 225 55% 16%;
-    --navy-deep: 230 60% 9%;
-    --navy-light: 220 35% 30%;
-    --royal-purple: 270 35% 35%;
-    --royal-purple-light: 275 30% 50%;
-    --cream: 38 35% 94%;
-    --cream-dark: 38 25% 86%;
-    --warm-white: 40 50% 98%;
-    --parchment: 40 40% 92%;
+    /* Luxe gold + onyx tokens */
+    --gold: 42 80% 55%;
+    --gold-light: 45 90% 72%;
+    --gold-dark: 38 70% 38%;
+    --gold-bright: 48 95% 65%;
+    --navy: 0 0% 8%;
+    --navy-deep: 0 0% 3%;
+    --navy-light: 0 0% 14%;
+    --royal-purple: 42 60% 35%;
+    --royal-purple-light: 45 70% 50%;
+    --cream: 42 40% 88%;
+    --cream-dark: 42 30% 75%;
+    --warm-white: 42 60% 92%;
+    --parchment: 0 0% 9%;
 
     /* Gradients */
-    --gradient-gold: linear-gradient(135deg, hsl(45 90% 60%), hsl(38 65% 48%) 50%, hsl(35 70% 32%));
-    --gradient-gold-soft: linear-gradient(135deg, hsl(42 75% 68%), hsl(38 65% 48%));
-    --gradient-night: linear-gradient(180deg, hsl(230 60% 9%), hsl(225 55% 16%) 50%, hsl(220 35% 30%));
-    --gradient-royal: linear-gradient(135deg, hsl(225 55% 16%), hsl(270 35% 25%));
-    --gradient-divine: radial-gradient(ellipse at center, hsl(45 90% 60% / 0.2), transparent 70%);
-    --gradient-parchment: linear-gradient(180deg, hsl(40 45% 98%), hsl(38 35% 94%));
+    --gradient-gold: linear-gradient(135deg, hsl(48 95% 70%), hsl(42 80% 55%) 50%, hsl(38 70% 38%));
+    --gradient-gold-soft: linear-gradient(135deg, hsl(45 85% 70%), hsl(42 80% 55%));
+    --gradient-night: linear-gradient(180deg, hsl(0 0% 2%), hsl(0 0% 6%) 50%, hsl(0 0% 10%));
+    --gradient-royal: linear-gradient(135deg, hsl(0 0% 6%), hsl(42 50% 18%));
+    --gradient-divine: radial-gradient(ellipse at center, hsl(48 95% 65% / 0.25), transparent 70%);
+    --gradient-parchment: linear-gradient(180deg, hsl(0 0% 7%), hsl(0 0% 4%));
 
     /* Sophisticated shadows */
     --shadow-gold: 0 4px 24px -4px hsl(38 65% 48% / 0.35), 0 2px 8px -2px hsl(35 70% 32% / 0.2);
