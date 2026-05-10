@@ -38,7 +38,8 @@ const TopNav = () => {
               alt="באמונה שלמה"
               width={200}
               height={112}
-              className={`relative ${isShop ? "h-24 sm:h-28" : "h-16 sm:h-20"} w-auto object-contain transition-all duration-500 drop-shadow-[0_2px_10px_rgba(212,165,82,0.5)]`}
+              style={{ mixBlendMode: "lighten" }}
+              className={`relative ${isShop ? "h-24 sm:h-28" : "h-16 sm:h-20"} w-auto object-contain transition-all duration-500`}
             />
           </div>
         </button>
