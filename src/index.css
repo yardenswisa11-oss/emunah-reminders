@@ -92,8 +92,9 @@
   body {
     @apply bg-background text-foreground font-body;
     background-image: 
-      radial-gradient(ellipse at top, hsl(38 65% 48% / 0.06), transparent 60%),
-      radial-gradient(ellipse at bottom, hsl(270 35% 35% / 0.04), transparent 60%);
+      radial-gradient(ellipse at top, hsl(42 80% 55% / 0.10), transparent 60%),
+      radial-gradient(ellipse at bottom, hsl(42 80% 55% / 0.06), transparent 60%);
+    background-color: hsl(0 0% 3%);
     background-attachment: fixed;
   }
 
