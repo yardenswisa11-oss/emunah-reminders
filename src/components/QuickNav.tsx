@@ -75,7 +75,7 @@ const QuickNav = () => {
                       <Icon className="w-5 h-5 text-navy-deep" strokeWidth={2.2} />
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-secondary text-center leading-tight">
+                  <span className="text-xs font-semibold text-foreground text-center leading-tight">
                     {item.label}
                   </span>
                 </button>

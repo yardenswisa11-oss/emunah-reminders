@@ -23,7 +23,7 @@ const RoshChodesh = () => {
   return (
     <section className="py-16 px-4 bg-card/50">
       <div className="container max-w-5xl mx-auto">
-        <h2 className="text-4xl font-heading font-bold text-center text-secondary mb-2">
+        <h2 className="text-4xl font-heading font-bold text-center text-foreground mb-2">
           🌙 ראש חודש
         </h2>
         <p className="text-center text-muted-foreground mb-10">
@@ -43,7 +43,7 @@ const RoshChodesh = () => {
                   <span className="text-4xl mb-3 block group-hover:scale-110 transition-transform">
                     {month.icon}
                   </span>
-                  <h3 className="text-xl font-heading font-bold text-secondary mb-1">
+                  <h3 className="text-xl font-heading font-bold text-foreground mb-1">
                     {month.name}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-3">
@@ -54,7 +54,7 @@ const RoshChodesh = () => {
                       <div className="text-xs font-semibold text-primary bg-primary/10 rounded-full px-2 py-0.5">
                         {date.gregorian}
                       </div>
-                      <div className="text-[11px] font-semibold text-secondary bg-secondary/10 rounded-full px-2 py-0.5">
+                      <div className="text-[11px] font-semibold text-foreground bg-secondary/10 rounded-full px-2 py-0.5">
                         {date.hebrew}
                       </div>
                     </div>
@@ -66,7 +66,7 @@ const RoshChodesh = () => {
         </div>
 
         <div className="mt-10 text-center">
-          <Card className="bg-secondary text-secondary-foreground inline-block">
+          <Card className="bg-secondary text-foreground-foreground inline-block">
             <CardContent className="p-6">
               <p className="text-lg font-heading">
                 🔔 הפעל התראות כדי לקבל תזכורת לפני כל ראש חודש

@@ -20,9 +20,9 @@ const Terms = () => {
           עודכן לאחרונה: {new Date().toLocaleDateString("he-IL")}
         </p>
 
-        <div className="prose prose-sm max-w-none text-secondary space-y-6">
+        <div className="prose prose-sm max-w-none text-foreground space-y-6">
           <section>
-            <h2 className="text-xl font-heading font-bold text-secondary mb-2">1. כללי</h2>
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">1. כללי</h2>
             <p>
               ברוכים הבאים לאפליקציית "באמונה שלמה" (להלן: "האפליקציה"). השימוש באפליקציה
               כפוף לתנאים המפורטים להלן. עצם השימוש מהווה הסכמה לתנאים אלה.
@@ -30,7 +30,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-secondary mb-2">2. מהות השירות</h2>
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">2. מהות השירות</h2>
             <p>
               האפליקציה מספקת תוכן יהודי-רוחני: זמני תפילה, פרשת השבוע, תזכורות למצוות, שיעורי
               תורה משובצים מערוצי יוטיוב חיצוניים, וצ'אט ייעוץ הלכתי מבוסס בינה מלאכותית.
@@ -39,7 +39,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-secondary mb-2">
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">
               3. ייעוץ הלכתי וצ'אט בינה מלאכותית
             </h2>
             <p>
@@ -49,7 +49,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-secondary mb-2">
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">
               4. זכויות יוצרים ותכנים חיצוניים
             </h2>
             <p>
@@ -60,7 +60,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-secondary mb-2">
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">
               5. רישום ופרטיות
             </h2>
             <p>
@@ -70,7 +70,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-secondary mb-2">6. התראות</h2>
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">6. התראות</h2>
             <p>
               ההתראות מבוססות על הרשאות הדפדפן/המכשיר. המשתמש יכול לכבותן בכל עת דרך
               הגדרות הדפדפן או דרך כפתור "כבי את כל התזכורות" באפליקציה.
@@ -78,7 +78,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-secondary mb-2">
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">
               7. הגבלת אחריות
             </h2>
             <p>
@@ -88,14 +88,14 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-secondary mb-2">8. שינויים</h2>
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">8. שינויים</h2>
             <p>
               אנו רשאים לעדכן את התקנון מעת לעת. שימוש מתמשך לאחר עדכון מהווה הסכמה לשינויים.
             </p>
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-secondary mb-2">9. יצירת קשר</h2>
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">9. יצירת קשר</h2>
             <p>
               לכל שאלה, בקשה או פנייה בנושא התקנון או זכויות יוצרים — ניתן לפנות אלינו דרך
               עמוד הראשי של האפליקציה.

@@ -137,13 +137,13 @@ const HalachaChat = () => {
     <section id="halacha-chat" className="py-12 px-4 bg-gradient-to-b from-primary/10 via-background to-card/30 border-y-2 border-primary/30">
       <div className="container max-w-3xl mx-auto">
         <div className="text-center mb-6">
-          <span className="inline-block text-xs sm:text-sm font-bold tracking-wider uppercase text-secondary bg-gradient-gold px-4 py-1.5 rounded-full mb-4 shadow-gold">
+          <span className="inline-block text-xs sm:text-sm font-bold tracking-wider uppercase text-foreground bg-gradient-gold px-4 py-1.5 rounded-full mb-4 shadow-gold">
             ✨ הלב של האפליקציה — ייעוץ הלכתי חכם
           </span>
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-gradient-gold mb-3 leading-tight">
             💬 שאלי כל שאלה בהלכה
           </h2>
-          <p className="text-base sm:text-lg text-secondary max-w-xl mx-auto font-medium">
+          <p className="text-base sm:text-lg text-foreground max-w-xl mx-auto font-medium">
             תשובות מיידיות עם מקורות מהשולחן ערוך והפוסקים — בלי להתבייש, בכל שעה ✨
           </p>
           <p className="text-xs text-muted-foreground mt-2">
@@ -160,16 +160,16 @@ const HalachaChat = () => {
             {messages.length === 0 && !streaming && (
               <div className="h-full flex flex-col items-center justify-center text-center px-4">
                 <div className="w-16 h-16 rounded-full bg-gradient-gold flex items-center justify-center mb-4 shadow-gold">
-                  <ScrollText className="w-8 h-8 text-secondary" />
+                  <ScrollText className="w-8 h-8 text-foreground" />
                 </div>
-                <h3 className="font-heading font-bold text-secondary mb-2">ברוכה הבאה!</h3>
+                <h3 className="font-heading font-bold text-foreground mb-2">ברוכה הבאה!</h3>
                 <p className="text-sm text-muted-foreground mb-4">בחרי שאלה לדוגמה או כתבי שאלה משלך</p>
                 <div className="grid sm:grid-cols-2 gap-2 w-full max-w-md">
                   {SUGGESTED_QUESTIONS.map((q) => (
                     <button
                       key={q}
                       onClick={() => send(q)}
-                      className="text-right text-xs bg-card border border-primary/20 hover:border-primary/50 hover:bg-primary/5 transition rounded-lg px-3 py-2 text-secondary"
+                      className="text-right text-xs bg-card border border-primary/20 hover:border-primary/50 hover:bg-primary/5 transition rounded-lg px-3 py-2 text-foreground"
                     >
                       {q}
                     </button>
@@ -201,13 +201,13 @@ const HalachaChat = () => {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="שאלי שאלה בהלכה..."
                 disabled={loading}
-                className="flex-1 bg-background border border-border rounded-lg px-3 py-2 text-sm text-secondary placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary disabled:opacity-60"
+                className="flex-1 bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary disabled:opacity-60"
                 dir="rtl"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="bg-gradient-gold text-secondary font-bold px-4 py-2 rounded-lg shadow-gold hover:shadow-gold-lg transition disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1"
+                className="bg-gradient-gold text-foreground font-bold px-4 py-2 rounded-lg shadow-gold hover:shadow-gold-lg transition disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1"
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                 <span className="hidden sm:inline">שלחי</span>
@@ -247,7 +247,7 @@ const MessageBubble = ({
     <div className={`flex gap-2 ${isUser ? "flex-row-reverse" : "flex-row"}`}>
       <div
         className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${
-          isUser ? "bg-secondary text-primary" : "bg-gradient-gold text-secondary"
+          isUser ? "bg-secondary text-primary" : "bg-gradient-gold text-foreground"
         }`}
       >
         {isUser ? <User className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
@@ -255,8 +255,8 @@ const MessageBubble = ({
       <div
         className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
           isUser
-            ? "bg-primary/15 text-secondary rounded-tr-sm"
-            : "bg-card border border-border text-secondary rounded-tl-sm"
+            ? "bg-primary/15 text-foreground rounded-tr-sm"
+            : "bg-card border border-border text-foreground rounded-tl-sm"
         }`}
         dir="rtl"
       >

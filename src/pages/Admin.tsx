@@ -127,7 +127,7 @@ const Admin = () => {
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">סה״כ משתמשים</p>
-                <p className="text-3xl font-bold text-secondary">
+                <p className="text-3xl font-bold text-foreground">
                   {stats?.total_users ?? 0}
                 </p>
               </div>
@@ -135,13 +135,13 @@ const Admin = () => {
           </Card>
           <Card className="p-5 border-gold/30 bg-gradient-parchment">
             <p className="text-sm text-muted-foreground mb-1">נרשמו ב־7 ימים</p>
-            <p className="text-3xl font-bold text-secondary">
+            <p className="text-3xl font-bold text-foreground">
               {stats?.users_last_7_days ?? 0}
             </p>
           </Card>
           <Card className="p-5 border-gold/30 bg-gradient-parchment">
             <p className="text-sm text-muted-foreground mb-1">נרשמו ב־30 ימים</p>
-            <p className="text-3xl font-bold text-secondary">
+            <p className="text-3xl font-bold text-foreground">
               {stats?.users_last_30_days ?? 0}
             </p>
           </Card>

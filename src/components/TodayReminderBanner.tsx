@@ -89,7 +89,7 @@ const TodayReminderBanner = () => {
                   <Sparkles className="w-4 h-4" />
                   מהות האפליקציה
                 </div>
-                <h2 className="text-2xl md:text-3xl font-heading font-bold text-secondary mb-2">
+                <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-2">
                   קבלי תזכורות קדושות בזמן 🔔
                 </h2>
                 <p className="text-sm md:text-base text-muted-foreground">
@@ -98,7 +98,7 @@ const TodayReminderBanner = () => {
               </div>
               <Link
                 to="/auth"
-                className="inline-flex items-center gap-2 bg-gradient-gold text-secondary font-bold px-6 py-3 rounded-lg shadow-gold hover:shadow-gold-lg transition hover:scale-105 whitespace-nowrap"
+                className="inline-flex items-center gap-2 bg-gradient-gold text-foreground font-bold px-6 py-3 rounded-lg shadow-gold hover:shadow-gold-lg transition hover:scale-105 whitespace-nowrap"
               >
                 <Bell className="w-5 h-5" />
                 התחילי עכשיו
@@ -118,7 +118,7 @@ const TodayReminderBanner = () => {
           <div className="relative overflow-hidden rounded-2xl border border-primary/40 bg-gradient-to-br from-primary/15 via-card to-primary/5 p-6 md:p-8 shadow-gold-lg">
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="text-right flex-1">
-                <h2 className="text-2xl md:text-3xl font-heading font-bold text-secondary mb-2">
+                <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-2">
                   עדיין לא הפעלת תזכורות 💫
                 </h2>
                 <p className="text-sm md:text-base text-muted-foreground">
@@ -127,7 +127,7 @@ const TodayReminderBanner = () => {
               </div>
               <button
                 onClick={scrollToReminders}
-                className="inline-flex items-center gap-2 bg-gradient-gold text-secondary font-bold px-6 py-3 rounded-lg shadow-gold hover:shadow-gold-lg transition hover:scale-105 whitespace-nowrap"
+                className="inline-flex items-center gap-2 bg-gradient-gold text-foreground font-bold px-6 py-3 rounded-lg shadow-gold hover:shadow-gold-lg transition hover:scale-105 whitespace-nowrap"
               >
                 <Bell className="w-5 h-5" />
                 הפעלי בלחיצה
@@ -171,13 +171,13 @@ const TodayReminderBanner = () => {
                 <Sparkles className="w-3 h-3" />
                 {next?.isTomorrow ? "התזכורת הבאה — מחר" : "התזכורת הבאה היום"}
               </div>
-              <h2 className="text-2xl md:text-3xl font-heading font-bold text-secondary mb-1 truncate">
+              <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-1 truncate">
                 {next?.title ?? "אין תזכורות מתוזמנות להיום"}
               </h2>
               {next && (
                 <div className="flex items-center gap-2 text-sm md:text-base text-muted-foreground">
                   <Clock className="w-4 h-4 text-primary" />
-                  <span className="font-bold text-secondary">
+                  <span className="font-bold text-foreground">
                     {pad(next.sched.hour)}:{pad(next.sched.minute)}
                   </span>
                   <span>•</span>

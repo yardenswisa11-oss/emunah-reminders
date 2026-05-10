@@ -154,7 +154,7 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
         <div className="inline-flex items-center justify-center w-9 h-9 sm:w-14 sm:h-14 rounded-full bg-gradient-gold shadow-divine mb-2 sm:mb-3">
           <Youtube className="w-5 h-5 sm:w-7 sm:h-7 text-navy-deep" />
         </div>
-        <p className="text-sm sm:text-base font-bold text-secondary mb-1 leading-tight">
+        <p className="text-sm sm:text-base font-bold text-foreground mb-1 leading-tight">
           {channel.rabbi}
         </p>
         <p className="text-[9px] sm:text-[10px] uppercase tracking-wider text-gold/80 font-semibold mb-1">

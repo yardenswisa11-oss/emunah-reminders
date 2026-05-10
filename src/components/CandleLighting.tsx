@@ -142,7 +142,7 @@ const CandleLighting = () => {
                 className={
                   locationId === loc.geonameid
                     ? "bg-gradient-gold text-navy-deep border-0 hover:opacity-90"
-                    : "border-gold/30 text-secondary hover:bg-gold/10 hover:border-gold"
+                    : "border-gold/30 text-foreground hover:bg-gold/10 hover:border-gold"
                 }
               >
                 {loc.name}
@@ -174,7 +174,7 @@ const CandleLighting = () => {
               {data.holiday && (
                 <div className="text-center">
                   <Sparkles className="w-4 h-4 text-gold inline-block ml-1" />
-                  <span className="text-sm text-secondary font-semibold">
+                  <span className="text-sm text-foreground font-semibold">
                     {data.holiday.hebrew || data.holiday.title}
                   </span>
                 </div>
@@ -192,7 +192,7 @@ const CandleLighting = () => {
                         <p className="text-xs text-muted-foreground uppercase tracking-wider">
                           הדלקת נרות
                         </p>
-                        <p className="text-xs text-secondary/80">
+                        <p className="text-xs text-foreground/80">
                           {formatDate(data.candles.date)}
                         </p>
                       </div>
@@ -214,7 +214,7 @@ const CandleLighting = () => {
                         <p className="text-xs text-muted-foreground uppercase tracking-wider">
                           צאת השבת
                         </p>
-                        <p className="text-xs text-secondary/80">
+                        <p className="text-xs text-foreground/80">
                           {formatDate(data.havdalah.date)}
                         </p>
                       </div>

@@ -118,7 +118,7 @@ const Segulot = () => {
   return (
     <section className="py-16 px-4">
       <div className="container max-w-5xl mx-auto">
-        <h2 className="text-4xl font-heading font-bold text-center text-secondary mb-2">
+        <h2 className="text-4xl font-heading font-bold text-center text-foreground mb-2">
           📿 סגולות קדושות
         </h2>
         <p className="text-center text-muted-foreground mb-8">
@@ -132,7 +132,7 @@ const Segulot = () => {
               onClick={() => setActiveCategory(cat.key)}
               className={`px-5 py-2.5 rounded-full font-medium transition-all duration-300 text-sm ${
                 activeCategory === cat.key
-                  ? "bg-gradient-gold text-secondary shadow-gold"
+                  ? "bg-gradient-gold text-foreground shadow-gold"
                   : "bg-card text-muted-foreground border border-border hover:border-primary/40"
               }`}
             >
@@ -149,7 +149,7 @@ const Segulot = () => {
               style={{ animationDelay: `${i * 0.1}s` }}
             >
               <CardHeader className="pb-2">
-                <CardTitle className="text-xl font-heading text-secondary flex items-center gap-2">
+                <CardTitle className="text-xl font-heading text-foreground flex items-center gap-2">
                   <span className="text-2xl">{segula.icon}</span>
                   {segula.title}
                 </CardTitle>

@@ -99,7 +99,7 @@ const SefiratHaOmer = () => {
   return (
     <section className="py-16 px-4">
       <div className="container max-w-4xl mx-auto">
-        <h2 className="text-4xl font-heading font-bold text-center text-secondary mb-2">
+        <h2 className="text-4xl font-heading font-bold text-center text-foreground mb-2">
           ✨ ספירת העומר
         </h2>
         <p className="text-center text-muted-foreground mb-2">בחר נוסח וספור את העומר</p>
@@ -118,7 +118,7 @@ const SefiratHaOmer = () => {
             onClick={() => setNusach("sfaradi")}
             className={`px-6 py-3 rounded-lg font-bold transition-all duration-300 ${
               nusach === "sfaradi"
-                ? "bg-gradient-gold text-secondary shadow-gold"
+                ? "bg-gradient-gold text-foreground shadow-gold"
                 : "bg-muted text-muted-foreground hover:bg-cream-dark"
             }`}
           >
@@ -128,7 +128,7 @@ const SefiratHaOmer = () => {
             onClick={() => setNusach("ashkenazi")}
             className={`px-6 py-3 rounded-lg font-bold transition-all duration-300 ${
               nusach === "ashkenazi"
-                ? "bg-gradient-gold text-secondary shadow-gold"
+                ? "bg-gradient-gold text-foreground shadow-gold"
                 : "bg-muted text-muted-foreground hover:bg-cream-dark"
             }`}
           >
@@ -146,7 +146,7 @@ const SefiratHaOmer = () => {
                 onClick={() => setSelectedDay(day.day)}
                 className={`aspect-square rounded-lg flex items-center justify-center text-sm font-bold transition-all duration-200 relative ${
                   isSelected
-                    ? "bg-gradient-gold text-secondary shadow-gold scale-110"
+                    ? "bg-gradient-gold text-foreground shadow-gold scale-110"
                     : isToday
                     ? "bg-primary/20 text-primary border-2 border-primary"
                     : "bg-card text-foreground hover:bg-cream-dark border border-border"
@@ -162,7 +162,7 @@ const SefiratHaOmer = () => {
         {currentOmer && (
           <Card className="bg-card border-primary/30 shadow-gold-lg">
             <CardHeader className="text-center">
-              <CardTitle className="text-2xl font-heading text-secondary">
+              <CardTitle className="text-2xl font-heading text-foreground">
                 יום {selectedDay} - {currentOmer.sefira}
               </CardTitle>
             </CardHeader>

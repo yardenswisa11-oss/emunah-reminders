@@ -94,7 +94,7 @@ const HalachotSection = () => {
   return (
     <section className="py-16 px-4">
       <div className="container max-w-5xl mx-auto">
-        <h2 className="text-4xl font-heading font-bold text-center text-secondary mb-2">
+        <h2 className="text-4xl font-heading font-bold text-center text-foreground mb-2">
           📚 הלכות יומיות
         </h2>
         <p className="text-center text-muted-foreground mb-8">
@@ -109,7 +109,7 @@ const HalachotSection = () => {
               onClick={() => { setSelectedCategory(selectedCategory === idx ? null : idx); setExpandedHalacha(null); }}
               className={`p-4 rounded-xl text-center font-heading font-bold transition-all duration-300 hover:-translate-y-0.5 ${
                 selectedCategory === idx
-                  ? "bg-gradient-gold text-secondary shadow-gold-lg scale-105"
+                  ? "bg-gradient-gold text-foreground shadow-gold-lg scale-105"
                   : "bg-card text-foreground border border-border hover:border-primary/40 hover:shadow-gold"
               }`}
             >
@@ -123,7 +123,7 @@ const HalachotSection = () => {
         {selectedCategory !== null && (
           <Card className="bg-card border-primary/30 shadow-gold-lg animate-fade-in-up">
             <CardHeader className="pb-3">
-              <CardTitle className="text-2xl font-heading text-secondary text-center">
+              <CardTitle className="text-2xl font-heading text-foreground text-center">
                 {HALACHOT[selectedCategory].icon} {HALACHOT[selectedCategory].title}
               </CardTitle>
             </CardHeader>
@@ -137,7 +137,7 @@ const HalachotSection = () => {
                     onClick={() => setExpandedHalacha(expandedHalacha === idx ? null : idx)}
                     className="w-full flex items-center justify-between p-4 text-right hover:bg-muted/50 transition"
                   >
-                    <span className="font-heading font-bold text-secondary">{h.title}</span>
+                    <span className="font-heading font-bold text-foreground">{h.title}</span>
                     <span className={`text-primary transition-transform duration-300 ${expandedHalacha === idx ? "rotate-180" : ""}`}>
                       ▼
                     </span>
