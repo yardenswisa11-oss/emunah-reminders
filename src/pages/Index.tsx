@@ -1,7 +1,7 @@
 import HeroSection from "@/components/HeroSection";
 import TodayReminderBanner from "@/components/TodayReminderBanner";
 import InstallAppBanner from "@/components/InstallAppBanner";
-import MotivationBanner from "@/components/MotivationBanner";
+import DailyCompanion from "@/components/DailyCompanion";
 import DailyPrayers from "@/components/DailyPrayers";
 import SefiratHaOmer from "@/components/SefiratHaOmer";
 import ParashatHashavua from "@/components/ParashatHashavua";
@@ -42,11 +42,11 @@ const Index = () => {
       <TopNav />
       <main className="scroll-smooth">
         <section id="hero"><HeroSection /></section>
-        <KisuiRoshBanner />
+        <DailyCompanion />
         <InstallAppBanner />
+        <KisuiRoshBanner />
         <TodayReminderBanner />
         <section id="halacha-chat" className="scroll-mt-24"><HalachaChat /></section>
-        <MotivationBanner />
         <section id="torah-lessons" className="scroll-mt-24"><TorahLessons /></section>
         <QuickNav />
         <section id="candles" className="scroll-mt-24"><CandleLighting /></section>
