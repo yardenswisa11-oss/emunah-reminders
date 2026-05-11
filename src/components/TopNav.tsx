@@ -39,7 +39,7 @@ const TopNav = () => {
               width={200}
               height={112}
               style={{ mixBlendMode: "lighten" }}
-              className={`relative ${isShop ? "h-24 sm:h-28" : "h-16 sm:h-20"} w-auto object-contain transition-all duration-500`}
+              className={`relative ${isShop ? "h-32 sm:h-36" : "h-24 sm:h-28"} w-auto object-contain transition-all duration-500`}
             />
           </div>
         </button>
