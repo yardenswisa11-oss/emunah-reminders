@@ -8,13 +8,13 @@
   :root {
     /* Luxe black + royal gold palette matching the crown logo */
     --background: 0 0% 4%;
-    --foreground: 42 75% 78%;
+    --foreground: 0 0% 100%;
 
     --card: 0 0% 7%;
-    --card-foreground: 42 75% 82%;
+    --card-foreground: 0 0% 100%;
 
     --popover: 0 0% 7%;
-    --popover-foreground: 42 75% 82%;
+    --popover-foreground: 0 0% 100%;
 
     /* Primary: rich royal gold */
     --primary: 42 80% 55%;
@@ -22,10 +22,10 @@
 
     /* Secondary: deep onyx */
     --secondary: 0 0% 10%;
-    --secondary-foreground: 42 75% 78%;
+    --secondary-foreground: 0 0% 100%;
 
     --muted: 0 0% 12%;
-    --muted-foreground: 42 25% 65%;
+    --muted-foreground: 0 0% 92%;
 
     --accent: 38 70% 45%;
     --accent-foreground: 0 0% 6%;
