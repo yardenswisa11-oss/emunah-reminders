@@ -156,7 +156,7 @@ const HalachaChat = () => {
         <button
           onClick={() => setOpen(true)}
           aria-label={`פתח שיחה עם ${RABBI_NAME}`}
-          className="fixed bottom-5 left-5 z-40 group flex items-center gap-2 animate-fade-in-up"
+          className="fixed bottom-5 right-5 z-40 group flex items-center gap-2 animate-fade-in-up"
         >
           <span className="hidden sm:inline-block bg-card border border-primary/40 text-foreground text-xs font-bold px-3 py-1.5 rounded-full shadow-gold opacity-0 group-hover:opacity-100 transition">
             שאל את {RABBI_NAME}
