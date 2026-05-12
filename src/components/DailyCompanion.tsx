@@ -171,7 +171,48 @@ const DailyCompanion = () => {
             </div>
           </div>
 
-          {/* Daily quote */}
+          {/* Reminders toggle */}
+          <button
+            onClick={() => permission !== "granted" && enable()}
+            disabled={permission === "granted" || permission === "unsupported"}
+            className={cn(
+              "w-full mb-4 p-3 rounded-lg border flex items-center justify-between gap-3 text-right transition-all",
+              permission === "granted"
+                ? "bg-gradient-to-r from-gold/20 to-transparent border-gold/50"
+                : "bg-black/30 border-gold/30 hover:bg-black/50 active:scale-[0.99]"
+            )}
+          >
+            <div className="flex items-center gap-2">
+              {permission === "granted" ? (
+                <BellRing className="w-5 h-5 text-gold" />
+              ) : permission === "denied" || permission === "unsupported" ? (
+                <BellOff className="w-5 h-5 text-gold/60" />
+              ) : (
+                <Bell className="w-5 h-5 text-gold animate-pulse" />
+              )}
+              <div>
+                <p className="text-xs font-bold text-gold">
+                  {permission === "granted"
+                    ? "✦ תזכורות פעילות ✦"
+                    : permission === "denied"
+                    ? "ההתראות חסומות"
+                    : permission === "unsupported"
+                    ? "הדפדפן לא תומך"
+                    : "הפעילי תזכורות יומיות"}
+                </p>
+                <p className="text-[11px] text-white/80 leading-tight">
+                  {COMPANION_TIMES.map((t) => `${t.hour.toString().padStart(2, "0")}:${t.minute.toString().padStart(2, "0")}`).join(" · ")}
+                </p>
+              </div>
+            </div>
+            {permission !== "granted" && permission !== "unsupported" && (
+              <span className="text-xs font-bold text-navy-deep bg-gradient-gold px-3 py-1.5 rounded-md whitespace-nowrap">
+                הפעל
+              </span>
+            )}
+          </button>
+
+
           <div className="mb-5 p-4 rounded-lg bg-black/30 border border-gold/20">
             <div className="flex items-center gap-2 mb-2">
               <Sparkles className="w-4 h-4 text-gold" />
