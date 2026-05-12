@@ -46,7 +46,7 @@ const Index = () => {
         <InstallAppBanner />
         <KisuiRoshBanner />
         <TodayReminderBanner />
-        <section id="halacha-chat" className="scroll-mt-24"><HalachaChat /></section>
+        <HalachaChat />
         <section id="torah-lessons" className="scroll-mt-24"><TorahLessons /></section>
         <QuickNav />
         <section id="candles" className="scroll-mt-24"><CandleLighting /></section>
