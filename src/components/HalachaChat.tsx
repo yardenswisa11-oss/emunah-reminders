@@ -185,7 +185,7 @@ const HalachaChat = () => {
 
       {/* Chat panel */}
       {open && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center sm:justify-start sm:p-5">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center sm:justify-end sm:p-5">
           <div
             className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-fade-in"
             onClick={() => setOpen(false)}
