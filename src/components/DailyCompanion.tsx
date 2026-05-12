@@ -105,6 +105,7 @@ const todayKey = () => new Date().toISOString().slice(0, 10);
 
 const DailyCompanion = () => {
   const [currentIdx, setCurrentIdx] = useState(getCurrentStageIdx());
+  const { permission, enable } = useDailyCompanionReminders();
   const [done, setDone] = useState<Record<StageId, boolean>>({
     morning: false,
     midday: false,
