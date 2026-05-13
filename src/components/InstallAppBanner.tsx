@@ -58,9 +58,8 @@ const InstallAppBanner = () => {
     localStorage.setItem("emuna_install_dismissed", Date.now().toString());
   };
 
-  // Don't show if already installed, dismissed, or on desktop without prompt
+  // Hide only if already installed or recently dismissed
   if (isStandalone || dismissed) return null;
-  if (!isIOS && !deferredPrompt) return null;
 
   return (
     <div className="px-4 pt-4 pb-1">
@@ -79,16 +78,14 @@ const InstallAppBanner = () => {
               <Smartphone className="w-6 h-6 text-primary" />
             </div>
             <div className="flex-1 min-w-0 text-right">
-              <h3 className="font-heading font-bold text-foreground text-sm mb-0.5">
-                התקיני את האפליקציה 📱
+              <h3 className="font-heading font-bold text-foreground text-sm mb-1">
+                הורידי את האפליקציה למסך הבית 📱
               </h3>
               {isIOS ? (
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   לחצי על כפתור השיתוף{" "}
                   <span className="inline-block align-middle text-base leading-none">⬆️</span>{" "}
                   למטה ← "הוסף למסך הבית" ← "הוסף".
-                  <br />
-                  <span className="text-primary font-medium">ככה תקבלי התראות כמו אפליקציה רגילה!</span>
                 </p>
               ) : deferredPrompt ? (
                 <div className="flex items-center gap-3">
@@ -103,7 +100,11 @@ const InstallAppBanner = () => {
                     התקנה
                   </button>
                 </div>
-              ) : null}
+              ) : (
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  פתחי את תפריט הדפדפן (⋮) ← <span className="text-primary font-medium">"הוסף למסך הבית"</span> כדי להתקין כאייקון בנייד.
+                </p>
+              )}
             </div>
           </div>
         </div>
