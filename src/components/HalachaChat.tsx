@@ -17,7 +17,7 @@ const SUGGESTED_QUESTIONS = [
 ];
 
 const STORAGE_KEY = "halacha_chat_messages";
-const RABBI_NAME = "רב AI";
+const RABBI_NAME = "רבי";
 
 const HalachaChat = () => {
   const [open, setOpen] = useState(false);
