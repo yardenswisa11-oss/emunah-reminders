@@ -44,12 +44,14 @@ const Shop = () => {
         </div>
 
         <header className="text-center mb-8 space-y-4">
-          <img
-            src={logoShop}
-            alt="מטפחות - לוגו החנות"
-            className="mx-auto h-40 sm:h-52 w-auto object-contain"
-            loading="eager"
-          />
+          <div className="bg-black rounded-2xl p-4 inline-block">
+            <img
+              src={logoShop}
+              alt="מטפחות - לוגו החנות"
+              className="mx-auto h-40 sm:h-52 w-auto object-contain"
+              loading="eager"
+            />
+          </div>
           <h1 className="text-4xl md:text-5xl font-bold text-gradient-gold">
             חנות כיסויי ראש
           </h1>
