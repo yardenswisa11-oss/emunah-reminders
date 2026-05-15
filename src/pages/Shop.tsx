@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import TopNav from "@/components/TopNav";
 import Footer from "@/components/Footer";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { CartDrawer } from "@/components/shop/CartDrawer";
@@ -10,7 +11,7 @@ import {
   storefrontApiRequest,
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
-import logoShop from "@/assets/logo-shop-crisp.png";
+import logoShop from "@/assets/logo-shop.png";
 
 const Shop = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
@@ -31,9 +32,10 @@ const Shop = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      <main className="max-w-7xl mx-auto px-4 py-4" dir="rtl">
-        <div className="flex items-center justify-between mb-2">
+    <div className="min-h-screen bg-background">
+      <TopNav />
+      <main className="max-w-7xl mx-auto px-4 py-8" dir="rtl">
+        <div className="flex items-center justify-between mb-8">
           <Button asChild variant="ghost" className="gap-2">
             <Link to="/">
               <ArrowRight className="h-4 w-4" />
@@ -47,7 +49,7 @@ const Shop = () => {
           <img
             src={logoShop}
             alt="מטפחות - לוגו החנות"
-            className="mx-auto h-64 sm:h-80 md:h-96 w-auto max-w-[86vw] object-contain drop-shadow-[0_0_14px_hsl(var(--gold)/0.18)] [image-rendering:auto]"
+            className="mx-auto h-40 sm:h-52 w-auto object-contain"
             loading="eager"
           />
           <h1 className="text-4xl md:text-5xl font-bold text-gradient-gold">
