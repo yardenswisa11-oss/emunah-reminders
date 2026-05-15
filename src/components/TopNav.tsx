@@ -3,10 +3,14 @@ import { useLocation } from "react-router-dom";
 import UserMenu from "@/components/UserMenu";
 import MainMenu from "@/components/MainMenu";
 import logo from "@/assets/logo.png";
+import logoShop from "@/assets/logo-shop.png";
 
 const TopNav = () => {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const isShop = location.pathname.startsWith("/shop") || location.pathname.startsWith("/product");
+  const currentLogo = isShop ? logoShop : logo;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -30,12 +34,12 @@ const TopNav = () => {
         >
           <div className="relative">
             <img
-              src={logo}
+              src={currentLogo}
               alt="באמונה שלמה"
               width={200}
               height={112}
               style={{ mixBlendMode: "lighten" }}
-              className="relative h-24 sm:h-28 w-auto object-contain transition-all duration-500"
+              className={`relative ${isShop ? "h-32 sm:h-36" : "h-24 sm:h-28"} w-auto object-contain transition-all duration-500`}
             />
           </div>
         </button>
