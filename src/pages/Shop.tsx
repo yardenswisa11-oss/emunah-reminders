@@ -10,7 +10,7 @@ import {
   storefrontApiRequest,
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
-import logoShop from "@/assets/logo-shop.png";
+import logoShop from "@/assets/logo-shop-crisp.png";
 
 const Shop = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
@@ -47,7 +47,7 @@ const Shop = () => {
           <img
             src={logoShop}
             alt="מטפחות - לוגו החנות"
-            className="mx-auto h-72 sm:h-96 w-auto object-contain"
+            className="mx-auto h-64 sm:h-80 md:h-96 w-auto max-w-[86vw] object-contain drop-shadow-[0_0_14px_hsl(var(--gold)/0.18)] [image-rendering:auto]"
             loading="eager"
           />
           <h1 className="text-4xl md:text-5xl font-bold text-gradient-gold">
