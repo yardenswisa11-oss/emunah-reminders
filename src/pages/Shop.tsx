@@ -32,8 +32,8 @@ const Shop = () => {
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <main className="max-w-7xl mx-auto px-4 py-8" dir="rtl">
-        <div className="flex items-center justify-between mb-8">
+      <main className="max-w-7xl mx-auto px-4 py-4" dir="rtl">
+        <div className="flex items-center justify-between mb-2">
           <Button asChild variant="ghost" className="gap-2">
             <Link to="/">
               <ArrowRight className="h-4 w-4" />
@@ -47,7 +47,7 @@ const Shop = () => {
           <img
             src={logoShop}
             alt="מטפחות - לוגו החנות"
-            className="mx-auto h-44 sm:h-56 w-auto object-contain"
+            className="mx-auto h-72 sm:h-96 w-auto object-contain"
             loading="eager"
           />
           <h1 className="text-4xl md:text-5xl font-bold text-gradient-gold">
