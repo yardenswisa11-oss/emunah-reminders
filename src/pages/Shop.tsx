@@ -31,7 +31,7 @@ const Shop = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-black text-white">
       <main className="max-w-7xl mx-auto px-4 py-8" dir="rtl">
         <div className="flex items-center justify-between mb-8">
           <Button asChild variant="ghost" className="gap-2">
@@ -44,14 +44,12 @@ const Shop = () => {
         </div>
 
         <header className="text-center mb-8 space-y-4">
-          <div className="bg-black rounded-2xl p-4 inline-block">
-            <img
-              src={logoShop}
-              alt="מטפחות - לוגו החנות"
-              className="mx-auto h-40 sm:h-52 w-auto object-contain"
-              loading="eager"
-            />
-          </div>
+          <img
+            src={logoShop}
+            alt="מטפחות - לוגו החנות"
+            className="mx-auto h-44 sm:h-56 w-auto object-contain"
+            loading="eager"
+          />
           <h1 className="text-4xl md:text-5xl font-bold text-gradient-gold">
             חנות כיסויי ראש
           </h1>
