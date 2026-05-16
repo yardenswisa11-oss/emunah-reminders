@@ -47,8 +47,11 @@ const Shop = () => {
 
         <header className="text-center mb-12 space-y-4">
           <h1 className="text-4xl md:text-5xl font-bold text-gradient-gold">
-            חנות כיסויי ראש
+            מטפחות מעוצבות
           </h1>
+          <p className="text-xl md:text-2xl text-gold font-heading">
+            המטפחת שלך היא הכתר שלך 👑
+          </p>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             מבחר כיסויי ראש איכותיים לאישה היהודייה - בצניעות ובאהבה
           </p>

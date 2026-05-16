@@ -41,16 +41,6 @@ const TopNav = () => {
               className="relative h-20 sm:h-24 w-auto object-contain transition-all duration-500"
             />
           </div>
-          {isShop && (
-            <span className="flex flex-col text-right leading-tight">
-              <span className="font-display text-base sm:text-xl font-bold text-gradient-gold">
-                מטפחות מעוצבות
-              </span>
-              <span className="font-heading text-[10px] sm:text-xs text-gold/80">
-                המטפחת שלך היא הכתר שלך
-              </span>
-            </span>
-          )}
         </button>
 
         <div className="flex items-center gap-2">
