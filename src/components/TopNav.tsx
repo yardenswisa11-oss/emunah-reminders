@@ -3,14 +3,13 @@ import { useLocation } from "react-router-dom";
 import UserMenu from "@/components/UserMenu";
 import MainMenu from "@/components/MainMenu";
 import logo from "@/assets/logo.png";
-import logoShop from "@/assets/logo-shop.png";
 
 const TopNav = () => {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const isShop = location.pathname.startsWith("/shop") || location.pathname.startsWith("/product");
-  const currentLogo = isShop ? logoShop : logo;
+  const currentLogo = logo;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -43,8 +42,13 @@ const TopNav = () => {
             />
           </div>
           {isShop && (
-            <span className="font-display text-lg sm:text-2xl font-bold text-gradient-gold leading-tight">
-              חנות כיסויי ראש
+            <span className="flex flex-col text-right leading-tight">
+              <span className="font-display text-base sm:text-xl font-bold text-gradient-gold">
+                מטפחות מעוצבות
+              </span>
+              <span className="font-heading text-[10px] sm:text-xs text-gold/80">
+                המטפחת שלך היא הכתר שלך
+              </span>
             </span>
           )}
         </button>
