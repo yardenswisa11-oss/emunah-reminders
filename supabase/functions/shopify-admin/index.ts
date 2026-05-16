@@ -10,8 +10,18 @@ interface ProductInput {
   description?: string;
   price?: string;
   imageUrl?: string;
+  imageBase64?: string; // base64 (no data URL prefix) for direct upload
+  imageFilename?: string;
   status?: "active" | "draft";
 }
+
+const buildImage = (p: ProductInput) => {
+  if (p.imageBase64) {
+    return { attachment: p.imageBase64, filename: p.imageFilename ?? "product.jpg" };
+  }
+  if (p.imageUrl) return { src: p.imageUrl };
+  return null;
+};
 
 const adminFetch = async (path: string, init: RequestInit = {}) => {
   const token = Deno.env.get("SHOPIFY_ACCESS_TOKEN");
@@ -74,7 +84,8 @@ Deno.serve(async (req) => {
         status: p.status ?? "active",
         variants: [{ price: p.price ?? "0.00" }],
       };
-      if (p.imageUrl) productPayload.images = [{ src: p.imageUrl }];
+      const img = buildImage(p);
+      if (img) productPayload.images = [img];
       const data = await adminFetch(`/products.json`, {
         method: "POST",
         body: JSON.stringify({ product: productPayload }),
@@ -99,8 +110,9 @@ Deno.serve(async (req) => {
           body: JSON.stringify({ variant: { id: existing.product.variants[0].id, price: p.price } }),
         });
       }
-      if (p.imageUrl) {
-        productPayload.images = [{ src: p.imageUrl }];
+      const imgU = buildImage(p);
+      if (imgU) {
+        productPayload.images = [imgU];
       }
       const data = await adminFetch(`/products/${p.id}.json`, {
         method: "PUT",
