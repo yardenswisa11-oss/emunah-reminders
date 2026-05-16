@@ -29,19 +29,24 @@ const TopNav = () => {
       <div className="relative max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <button
           onClick={scrollTop}
-          className="flex items-center gap-2 group"
+          className="flex items-center gap-3 group"
           aria-label="באמונה שלמה - בית"
         >
-          <div className="relative">
+          <div className="relative shrink-0">
             <img
               src={currentLogo}
               alt="באמונה שלמה"
               width={200}
               height={112}
               style={{ mixBlendMode: "lighten" }}
-              className={`relative ${isShop ? "h-32 sm:h-36" : "h-24 sm:h-28"} w-auto object-contain transition-all duration-500`}
+              className="relative h-20 sm:h-24 w-auto object-contain transition-all duration-500"
             />
           </div>
+          {isShop && (
+            <span className="font-display text-lg sm:text-2xl font-bold text-gradient-gold leading-tight">
+              חנות כיסויי ראש
+            </span>
+          )}
         </button>
 
         <div className="flex items-center gap-2">
