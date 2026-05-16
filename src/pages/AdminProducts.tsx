@@ -27,6 +27,9 @@ interface FormState {
   description: string;
   price: string;
   imageUrl: string;
+  imageBase64?: string;
+  imageFilename?: string;
+  imagePreview?: string;
 }
 
 interface InventoryItem {
@@ -126,7 +129,9 @@ const AdminProducts = () => {
           title: form.title,
           description: form.description,
           price: form.price || "0.00",
-          imageUrl: form.imageUrl || undefined,
+          imageUrl: form.imageBase64 ? undefined : (form.imageUrl || undefined),
+          imageBase64: form.imageBase64,
+          imageFilename: form.imageFilename,
           status: "active",
         },
       });
@@ -311,13 +316,46 @@ const AdminProducts = () => {
                     />
                   </div>
                   <div>
-                    <Label>קישור לתמונה</Label>
+                    <Label>תמונת המוצר</Label>
+                    <Input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        if (file.size > 5 * 1024 * 1024) {
+                          toast({ title: "התמונה גדולה מדי (מקס׳ 5MB)", variant: "destructive" });
+                          return;
+                        }
+                        const reader = new FileReader();
+                        reader.onload = () => {
+                          const result = reader.result as string;
+                          const base64 = result.split(",")[1];
+                          setForm((f) => ({
+                            ...f,
+                            imageBase64: base64,
+                            imageFilename: file.name,
+                            imagePreview: result,
+                            imageUrl: "",
+                          }));
+                        };
+                        reader.readAsDataURL(file);
+                      }}
+                    />
                     <Input
                       type="url"
+                      className="mt-2"
                       value={form.imageUrl}
-                      onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
-                      placeholder="https://..."
+                      onChange={(e) => setForm({ ...form, imageUrl: e.target.value, imageBase64: undefined, imagePreview: undefined })}
+                      placeholder="או הדביקי קישור לתמונה..."
                     />
+                    {(form.imagePreview || form.imageUrl) && (
+                      <img
+                        src={form.imagePreview || form.imageUrl}
+                        alt="תצוגה מקדימה"
+                        className="mt-2 w-24 h-24 object-cover rounded border border-gold/30"
+                      />
+                    )}
                   </div>
                 </div>
                 <div className="flex gap-2 pt-2">
