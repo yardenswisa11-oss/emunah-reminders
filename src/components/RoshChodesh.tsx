@@ -1,6 +1,9 @@
 import { useMemo } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { getRoshChodeshDates } from "@/lib/parashaDates";
+import { useBrowserReminders } from "@/hooks/useBrowserReminders";
+import { Bell, BellRing } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
 
 const MONTHS = [
   { name: "ניסן", icon: "🐑", info: "חודש הגאולה והאביב" },
