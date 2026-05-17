@@ -7,7 +7,7 @@ type NavItem = { id: string; label: string; icon: any; route?: string };
 const NAV_ITEMS: NavItem[] = [
   { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop" },
   { id: "candles", label: "הדלקת נרות", icon: Flame },
-  { id: "prayers", label: "תהילים יומי", icon: BookMarked },
+  
   { id: "omer", label: "ספירת העומר", icon: Sparkles },
   { id: "parasha", label: "פרשת השבוע", icon: BookOpen },
   { id: "rosh-chodesh", label: "ראש חודש", icon: Moon },
