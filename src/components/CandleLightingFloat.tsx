@@ -1,5 +1,14 @@
-import { useEffect, useState } from "react";
-import { Flame, Sparkles, X, ChevronLeft } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Flame, MapPin, Sparkles, X, ChevronLeft } from "lucide-react";
+
+const LOCATIONS = [
+  { name: "ירושלים", geonameid: 281184 },
+  { name: "תל אביב", geonameid: 293397 },
+  { name: "חיפה", geonameid: 294801 },
+  { name: "באר שבע", geonameid: 295530 },
+  { name: "אילת", geonameid: 295277 },
+  { name: "צפת", geonameid: 293100 },
+];
 
 interface HebcalEvent {
   title: string;
@@ -36,7 +45,12 @@ const CandleLightingFloat = () => {
   const [havdalah, setHavdalah] = useState<HebcalEvent | null>(null);
   const [parasha, setParasha] = useState<HebcalEvent | null>(null);
   const [open, setOpen] = useState(true);
-  const [hidden, setHidden] = useState(false);
+  const [hidden] = useState(false);
+  const [locationId, setLocationId] = useState<number>(() => {
+    const saved = localStorage.getItem("candle_geonameid");
+    return saved ? Number(saved) : 281184;
+  });
+  const [showLocations, setShowLocations] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem("candle_float_open");
@@ -48,7 +62,7 @@ const CandleLightingFloat = () => {
   }, [open]);
 
   useEffect(() => {
-    const geonameid = Number(localStorage.getItem("candle_geonameid") || 281184);
+    localStorage.setItem("candle_geonameid", String(locationId));
     const today = new Date();
     const start = today.toISOString().slice(0, 10);
     const endDate = new Date(today);
@@ -56,7 +70,7 @@ const CandleLightingFloat = () => {
     const end = endDate.toISOString().slice(0, 10);
 
     fetch(
-      `https://www.hebcal.com/shabbat?cfg=json&geonameid=${geonameid}&M=on&lg=he&start=${start}&end=${end}`
+      `https://www.hebcal.com/shabbat?cfg=json&geonameid=${locationId}&M=on&lg=he&start=${start}&end=${end}`
     )
       .then((r) => r.json())
       .then((json) => {
@@ -77,7 +91,7 @@ const CandleLightingFloat = () => {
         setParasha(items.find((i) => i.category === "parashat") || null);
       })
       .catch(() => {});
-  }, []);
+  }, [locationId]);
 
   if (hidden || (!candles && !havdalah)) return null;
 
@@ -100,6 +114,39 @@ const CandleLightingFloat = () => {
               שבת קודש
             </span>
             <div className="h-px flex-1 bg-gradient-to-r from-gold/60 to-transparent" />
+          </div>
+
+          {/* Location selector */}
+          <div className="mb-2">
+            <button
+              onClick={() => setShowLocations((v) => !v)}
+              className="w-full flex items-center justify-center gap-1 px-2 py-1 rounded-md border border-gold/30 bg-card/40 hover:bg-gold/10 transition-colors"
+            >
+              <MapPin className="w-3 h-3 text-gold" />
+              <span className="text-[10px] font-semibold text-foreground">
+                {LOCATIONS.find((l) => l.geonameid === locationId)?.name || "אזור"}
+              </span>
+            </button>
+            {showLocations && (
+              <div className="grid grid-cols-2 gap-1 mt-1.5 animate-fade-in">
+                {LOCATIONS.map((loc) => (
+                  <button
+                    key={loc.geonameid}
+                    onClick={() => {
+                      setLocationId(loc.geonameid);
+                      setShowLocations(false);
+                    }}
+                    className={`text-[10px] py-1 rounded-md transition-colors ${
+                      locationId === loc.geonameid
+                        ? "bg-gradient-gold text-navy-deep font-bold"
+                        : "border border-gold/20 text-foreground/80 hover:bg-gold/10"
+                    }`}
+                  >
+                    {loc.name}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {parasha && (
