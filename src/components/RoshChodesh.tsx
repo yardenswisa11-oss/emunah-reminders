@@ -22,6 +22,15 @@ const MONTHS = [
 
 const RoshChodesh = () => {
   const rcDates = useMemo(() => getRoshChodeshDates(), []);
+  const { permission, requestPermission } = useBrowserReminders();
+
+  const handleEnable = async () => {
+    if (permission === "granted") {
+      toast({ title: "ההתראות כבר פעילות 🔔", description: "נשלח לך תזכורת לפני כל ראש חודש" });
+      return;
+    }
+    await requestPermission();
+  };
 
   return (
     <section className="py-16 px-4 bg-card/50">
