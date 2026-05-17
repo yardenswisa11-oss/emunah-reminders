@@ -109,7 +109,7 @@ const CandleLightingFloat = () => {
   return (
     <div className="fixed left-2 md:left-3 top-20 md:top-24 z-40 select-none">
       {open ? (
-        <div className="relative w-44 rounded-xl border border-gold/40 bg-gradient-to-br from-navy-deep/95 to-card/95 backdrop-blur-md shadow-gold-lg p-3 animate-fade-in">
+        <div className="relative w-36 md:w-44 rounded-xl border border-gold/40 bg-gradient-to-br from-navy-deep/95 to-card/95 backdrop-blur-md shadow-gold-lg p-2 md:p-3 animate-fade-in">
           {/* Close (collapse) */}
           <button
             onClick={() => setOpen(false)}
