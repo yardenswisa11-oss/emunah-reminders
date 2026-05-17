@@ -9,8 +9,8 @@ const corsHeaders = {
 // Allow-list of supported channels. Keys are short slugs used by the client.
 const CHANNELS: Record<string, { id: string; label: string }> = {
   "ronen-haziza": { id: "UCTeF9xIOw1Ulf-z-bzNmllw", label: "הרב רונן חזיזה" },
-  "yigal-cohen": { id: "UCpeYqb8DPkVWplxuL6b3sAw", label: "הרב יגאל כהן" },
-  "zamir-cohen": { id: "UC8hmcV9q7gUTjUJRoK6ecAQ", label: "הרב זמיר כהן" },
+  "yigal-cohen": { id: "UCJj9rLYpGAVZm8ZJHB46Tmw", label: "הרב יגאל כהן" },
+  "zamir-cohen": { id: "UCQDDeGFnMl4Wj7QogO_5Gvg", label: "הרב זמיר כהן" },
   "meir-eliyahu": { id: "UCLlBotitx4zAGffm_Wdh7Bg", label: "הרב מאיר אליהו" },
   "ben-porat-yosef": { id: "UCeNNZ1262dVNZgErdDk4RUg", label: "הרב יוסף בן פורת" },
   "yosef-mizrachi": { id: "UCY_RXl0nXVp4w3VpEwsNhUg", label: "הרב יוסף מזרחי" },
