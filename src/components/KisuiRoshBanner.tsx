@@ -38,15 +38,10 @@ const KisuiRoshBanner = () => {
               גלי קולקציית כיסויי ראש מהממים, מעוצבים בקפידה במיוחד עבורך.
             </p>
 
-            <Link to="/shop">
-              <Button
-                size="lg"
-                className="bg-gradient-gold text-navy-deep hover:opacity-90 font-semibold shadow-gold-lg group/btn"
-              >
-                לכניסה לחנות
-                <ArrowLeft className="h-5 w-5 mr-2 group-hover/btn:-translate-x-1 transition-transform" />
-              </Button>
-            </Link>
+            <div className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-gold text-navy-deep font-semibold shadow-gold-lg">
+              <Crown className="h-5 w-5" />
+              <span>החנות תיפתח בקרוב...</span>
+            </div>
           </div>
         </div>
       </div>
