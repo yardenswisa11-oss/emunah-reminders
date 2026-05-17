@@ -34,6 +34,7 @@ const formatShortDate = (iso: string) => {
 const CandleLightingFloat = () => {
   const [candles, setCandles] = useState<HebcalEvent | null>(null);
   const [havdalah, setHavdalah] = useState<HebcalEvent | null>(null);
+  const [parasha, setParasha] = useState<HebcalEvent | null>(null);
   const [open, setOpen] = useState(true);
   const [hidden, setHidden] = useState(false);
 
