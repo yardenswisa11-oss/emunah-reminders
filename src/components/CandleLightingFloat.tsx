@@ -104,7 +104,7 @@ const CandleLightingFloat = () => {
   if (hidden || !atTop || (!candles && !havdalah)) return null;
 
   return (
-    <div className="fixed left-3 top-24 z-40 select-none">
+    <div className="fixed left-3 top-24 z-40 select-none hidden md:block">
       {open ? (
         <div className="relative w-44 rounded-xl border border-gold/40 bg-gradient-to-br from-navy-deep/95 to-card/95 backdrop-blur-md shadow-gold-lg p-3 animate-fade-in">
           {/* Close (collapse) */}
