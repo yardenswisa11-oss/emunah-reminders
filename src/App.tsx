@@ -8,6 +8,7 @@ import { useCartSync } from "@/hooks/useCartSync";
 import Index from "./pages/Index.tsx";
 import Auth from "./pages/Auth.tsx";
 import Terms from "./pages/Terms.tsx";
+import Privacy from "./pages/Privacy.tsx";
 import Accessibility from "./pages/Accessibility.tsx";
 import Admin from "./pages/Admin.tsx";
 import AdminProducts from "./pages/AdminProducts.tsx";
@@ -28,6 +29,7 @@ const AppInner = () => {
         <Route path="/" element={<Index />} />
         <Route path="/auth" element={<Auth />} />
         <Route path="/terms" element={<Terms />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="/accessibility" element={<Accessibility />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="/admin/products" element={<AdminProducts />} />
