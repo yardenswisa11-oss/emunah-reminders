@@ -253,7 +253,7 @@ const RemindersSection = () => {
   };
 
   return (
-    <section className="py-16 px-4 bg-card/50">
+    <section className="pt-16 pb-6 px-4 bg-card/50">
       <div className="container max-w-5xl mx-auto">
         <div className="text-center mb-3">
           <span className="inline-block text-xs font-bold tracking-wider uppercase text-primary bg-primary/10 px-3 py-1 rounded-full mb-3">
