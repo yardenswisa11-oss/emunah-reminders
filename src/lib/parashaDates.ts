@@ -3,6 +3,7 @@ import { HebrewCalendar, HDate, ParshaEvent, Locale } from "@hebcal/core";
 export interface ParashaDateInfo {
   gregorian: string; // e.g. "שבת 12/04/2025"
   hebrew: string;    // e.g. "י״ד בניסן ה׳תשפ״ה"
+  iso: string;       // e.g. "2025-04-12"
 }
 
 /**
