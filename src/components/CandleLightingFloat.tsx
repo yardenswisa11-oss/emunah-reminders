@@ -51,6 +51,14 @@ const CandleLightingFloat = () => {
     return saved ? Number(saved) : 281184;
   });
   const [showLocations, setShowLocations] = useState(false);
+  const [atTop, setAtTop] = useState(true);
+
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < 200);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const saved = localStorage.getItem("candle_float_open");
@@ -93,7 +101,7 @@ const CandleLightingFloat = () => {
       .catch(() => {});
   }, [locationId]);
 
-  if (hidden || (!candles && !havdalah)) return null;
+  if (hidden || !atTop || (!candles && !havdalah)) return null;
 
   return (
     <div className="fixed left-3 top-24 z-40 select-none">
