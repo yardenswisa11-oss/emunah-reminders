@@ -235,7 +235,10 @@ const StrengthChallenges = () => {
   return (
     <section
       id="challenges"
-      className="px-4 py-8 max-w-4xl mx-auto scroll-mt-24"
+      className={cn(
+        "scroll-mt-24",
+        embedded ? "mt-8" : "px-4 py-8 max-w-4xl mx-auto"
+      )}
     >
       {/* Header */}
       <div className="text-center mb-5">
