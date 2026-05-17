@@ -16,6 +16,7 @@ import ProductDetail from "./pages/ProductDetail.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import FeedbackButton from "./components/FeedbackButton";
 import ScrollToTopButton from "./components/ScrollToTopButton";
+import AccessibilityButton from "./components/AccessibilityButton";
 
 const queryClient = new QueryClient();
 
@@ -37,6 +38,7 @@ const AppInner = () => {
       </Routes>
       <FeedbackButton />
       <ScrollToTopButton />
+      <AccessibilityButton />
     </>
   );
 };
