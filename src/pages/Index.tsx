@@ -47,6 +47,7 @@ const Index = () => {
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <QuickNav />
         <DailyCompanion />
+        <section id="challenges" className="scroll-mt-24"><StrengthChallenges /></section>
         <KisuiRoshBanner />
         <TodayReminderBanner />
         <HalachaChat />
