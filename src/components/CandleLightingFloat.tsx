@@ -34,6 +34,7 @@ const formatShortDate = (iso: string) => {
 const CandleLightingFloat = () => {
   const [candles, setCandles] = useState<HebcalEvent | null>(null);
   const [havdalah, setHavdalah] = useState<HebcalEvent | null>(null);
+  const [parasha, setParasha] = useState<HebcalEvent | null>(null);
   const [open, setOpen] = useState(true);
   const [hidden, setHidden] = useState(false);
 
@@ -73,6 +74,7 @@ const CandleLightingFloat = () => {
           ) || null;
         setCandles(c);
         setHavdalah(h);
+        setParasha(items.find((i) => i.category === "parashat") || null);
       })
       .catch(() => {});
   }, []);
@@ -99,6 +101,17 @@ const CandleLightingFloat = () => {
             </span>
             <div className="h-px flex-1 bg-gradient-to-r from-gold/60 to-transparent" />
           </div>
+
+          {parasha && (
+            <div className="text-center mb-2 px-1">
+              <p className="text-[9px] text-muted-foreground uppercase tracking-wider">
+                פרשת השבוע
+              </p>
+              <p className="font-display text-sm font-bold text-gradient-gold leading-tight">
+                {parasha.hebrew || parasha.title}
+              </p>
+            </div>
+          )}
 
           <div className="space-y-2">
             {candles && (
