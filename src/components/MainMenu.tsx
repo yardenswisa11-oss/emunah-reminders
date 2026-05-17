@@ -29,7 +29,7 @@ const ITEMS: Item[] = [
   { id: "halacha-chat", label: "שאל את הרב", icon: MessageCircle },
   { id: "torah-lessons", label: "שיעורי תורה", icon: GraduationCap },
   { id: "candles", label: "הדלקת נרות", icon: Flame },
-  { id: "prayers", label: "תהילים יומי", icon: BookMarked },
+  
   { id: "omer", label: "ספירת העומר", icon: Sparkles },
   { id: "parasha", label: "פרשת השבוע", icon: BookOpen },
   { id: "rosh-chodesh", label: "ראש חודש", icon: Moon },
