@@ -63,6 +63,9 @@ const CandleLightingFloat = () => {
   useEffect(() => {
     const saved = localStorage.getItem("candle_float_open");
     if (saved === "0") setOpen(false);
+    else if (saved === null && typeof window !== "undefined" && window.innerWidth < 768) {
+      setOpen(false);
+    }
   }, []);
 
   useEffect(() => {
