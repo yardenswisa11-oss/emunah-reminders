@@ -212,46 +212,75 @@ const DailyCompanion = () => {
             </div>
           </div>
 
-          {/* Reminders toggle */}
-          <button
-            onClick={() => permission !== "granted" && enable()}
-            disabled={permission === "granted" || permission === "unsupported"}
-            className={cn(
-              "w-full mb-4 p-3 rounded-lg border flex items-center justify-between gap-3 text-right transition-all",
-              permission === "granted"
-                ? "bg-gradient-to-r from-gold/20 to-transparent border-gold/50"
-                : "bg-black/30 border-gold/30 hover:bg-black/50 active:scale-[0.99]"
-            )}
-          >
-            <div className="flex items-center gap-2">
-              {permission === "granted" ? (
-                <BellRing className="w-5 h-5 text-gold" />
-              ) : permission === "denied" || permission === "unsupported" ? (
-                <BellOff className="w-5 h-5 text-gold/60" />
-              ) : (
-                <Bell className="w-5 h-5 text-gold animate-pulse" />
-              )}
-              <div>
-                <p className="text-xs font-bold text-gold">
-                  {permission === "granted"
-                    ? "✦ תזכורות פעילות ✦"
-                    : permission === "denied"
-                    ? "ההתראות חסומות"
-                    : permission === "unsupported"
-                    ? "הדפדפן לא תומך"
-                    : "הפעילי תזכורות יומיות"}
-                </p>
-                <p className="text-[11px] text-white/80 leading-tight">
-                  {COMPANION_TIMES.map((t) => `${t.hour.toString().padStart(2, "0")}:${t.minute.toString().padStart(2, "0")}`).join(" · ")}
-                </p>
+          {/* Reminders toggle / status */}
+          {permission === "granted" ? (
+            <div className="w-full mb-4 p-3 rounded-lg border border-gold/60 bg-gradient-to-br from-gold/25 via-gold/10 to-transparent shadow-gold">
+              <div className="flex items-center gap-2 mb-2">
+                <div className="relative">
+                  <div className="absolute inset-0 bg-gold/40 rounded-full blur-md animate-pulse-glow" />
+                  <div className="relative w-8 h-8 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold">
+                    <Check className="w-4 h-4 text-navy-deep" strokeWidth={3} />
+                  </div>
+                </div>
+                <div className="flex-1">
+                  <p className="text-sm font-bold text-gradient-gold leading-tight">
+                    ✦ את כבר רשומה לתזכורות ✦
+                  </p>
+                  <p className="text-[11px] text-warm-white/80 leading-tight">
+                    אקבלי התראה ב-4 השלבים האלה כל יום:
+                  </p>
+                </div>
+                <BellRing className="w-5 h-5 text-gold shrink-0" />
+              </div>
+              <div className="flex flex-wrap gap-1.5 justify-center">
+                {COMPANION_TIMES.map((t, i) => {
+                  const labels = ["בוקר", "צהריים", "ערב", "לילה"];
+                  return (
+                    <div
+                      key={i}
+                      className="flex items-center gap-1 px-2 py-1 rounded-full bg-navy-deep/60 border border-gold/40"
+                    >
+                      <span className="text-[10px] text-gold/80">{labels[i]}</span>
+                      <span className="text-[11px] font-bold text-white">
+                        {t.hour.toString().padStart(2, "0")}:{t.minute.toString().padStart(2, "0")}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
-            {permission !== "granted" && permission !== "unsupported" && (
-              <span className="text-xs font-bold text-navy-deep bg-gradient-gold px-3 py-1.5 rounded-md whitespace-nowrap">
-                הפעל
-              </span>
-            )}
-          </button>
+          ) : (
+            <button
+              onClick={() => permission !== "unsupported" && enable()}
+              disabled={permission === "unsupported"}
+              className="w-full mb-4 p-3 rounded-lg border bg-black/30 border-gold/30 hover:bg-black/50 active:scale-[0.99] flex items-center justify-between gap-3 text-right transition-all"
+            >
+              <div className="flex items-center gap-2">
+                {permission === "denied" || permission === "unsupported" ? (
+                  <BellOff className="w-5 h-5 text-gold/60" />
+                ) : (
+                  <Bell className="w-5 h-5 text-gold animate-pulse" />
+                )}
+                <div>
+                  <p className="text-xs font-bold text-gold">
+                    {permission === "denied"
+                      ? "ההתראות חסומות"
+                      : permission === "unsupported"
+                      ? "הדפדפן לא תומך"
+                      : "הפעילי תזכורות יומיות"}
+                  </p>
+                  <p className="text-[11px] text-white/80 leading-tight">
+                    {COMPANION_TIMES.map((t) => `${t.hour.toString().padStart(2, "0")}:${t.minute.toString().padStart(2, "0")}`).join(" · ")}
+                  </p>
+                </div>
+              </div>
+              {permission !== "unsupported" && permission !== "denied" && (
+                <span className="text-xs font-bold text-navy-deep bg-gradient-gold px-3 py-1.5 rounded-md whitespace-nowrap">
+                  הפעל
+                </span>
+              )}
+            </button>
+          )}
 
 
           <div className="mb-5 p-4 rounded-lg bg-black/30 border border-gold/20">
