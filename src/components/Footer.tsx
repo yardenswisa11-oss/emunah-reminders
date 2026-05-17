@@ -13,6 +13,10 @@ const Footer = () => (
           תקנון השימוש
         </Link>
         <span className="text-warm-white/40">·</span>
+        <Link to="/privacy" className="text-gold hover:text-gold/80 underline-offset-4 hover:underline">
+          מדיניות פרטיות
+        </Link>
+        <span className="text-warm-white/40">·</span>
         <Link to="/accessibility" className="text-gold hover:text-gold/80 underline-offset-4 hover:underline">
           הצהרת נגישות
         </Link>
