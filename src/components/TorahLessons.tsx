@@ -23,14 +23,14 @@ const CHANNELS: ChannelConfig[] = [
     key: "yigal-cohen",
     rabbi: "הרב יגאל כהן",
     fallbackPlaylist:
-      "https://www.youtube.com/embed/videoseries?list=UUpeYqb8DPkVWplxuL6b3sAw&rel=0&modestbranding=1",
+      "https://www.youtube.com/embed/videoseries?list=UUJj9rLYpGAVZm8ZJHB46Tmw&rel=0&modestbranding=1",
     highlight: true,
   },
   {
     key: "zamir-cohen",
     rabbi: "הרב זמיר כהן",
     fallbackPlaylist:
-      "https://www.youtube.com/embed/videoseries?list=UU8hmcV9q7gUTjUJRoK6ecAQ&rel=0&modestbranding=1",
+      "https://www.youtube.com/embed/videoseries?list=UUQDDeGFnMl4Wj7QogO_5Gvg&rel=0&modestbranding=1",
     highlight: true,
   },
   {
