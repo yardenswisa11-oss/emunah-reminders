@@ -19,7 +19,7 @@ import TopNav from "@/components/TopNav";
 import QuickNav from "@/components/QuickNav";
 import CandleLighting from "@/components/CandleLighting";
 import KisuiRoshBanner from "@/components/KisuiRoshBanner";
-import StrengthChallenges from "@/components/StrengthChallenges";
+
 import DailyLearning from "@/components/DailyLearning";
 import { useEffect } from "react";
 
@@ -49,7 +49,6 @@ const Index = () => {
         <QuickNav />
         <DailyCompanion />
         <section id="daily-learning" className="scroll-mt-24"><DailyLearning /></section>
-        <section id="challenges" className="scroll-mt-24"><StrengthChallenges /></section>
         <KisuiRoshBanner />
         <TodayReminderBanner />
         <HalachaChat />
