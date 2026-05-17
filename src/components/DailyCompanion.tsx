@@ -3,6 +3,7 @@ import { Sun, Coffee, Sunset, Moon, Heart, Check, Sparkles, Bell, BellOff, BellR
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { useDailyCompanionReminders, COMPANION_TIMES } from "@/hooks/useDailyCompanionReminders";
+import StrengthChallenges from "@/components/StrengthChallenges";
 
 type StageId = "morning" | "midday" | "evening" | "night";
 
@@ -311,6 +312,9 @@ const DailyCompanion = () => {
           ✦ השלמת {completedCount} מתוך 4 שלבי היום ✦
         </p>
       )}
+
+      {/* Strength challenges — integrated */}
+      <StrengthChallenges embedded />
     </section>
   );
 };
