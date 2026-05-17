@@ -20,9 +20,22 @@ const MONTHS = [
   { name: "אדר", icon: "🎭", info: "חודש פורים - משנכנס אדר מרבים בשמחה" },
 ];
 
+const getCurrentHebrewMonth = (): string => {
+  try {
+    const raw = new Intl.DateTimeFormat("he-u-ca-hebrew", { month: "long" }).format(new Date());
+    // Normalize variants
+    if (raw.includes("מרחשוון")) return "חשוון";
+    if (raw.includes("אדר")) return "אדר";
+    return raw;
+  } catch {
+    return "";
+  }
+};
+
 const RoshChodesh = () => {
   const rcDates = useMemo(() => getRoshChodeshDates(), []);
   const { permission, requestPermission } = useBrowserReminders();
+  const currentMonth = useMemo(() => getCurrentHebrewMonth(), []);
 
   const handleEnable = async () => {
     if (permission === "granted") {
@@ -42,20 +55,36 @@ const RoshChodesh = () => {
           החודשים העבריים, משמעותם ותאריכי ראש חודש הקרובים
         </p>
 
+        {currentMonth && (
+          <p className="text-center text-sm text-primary font-bold mb-6">
+            ✨ אנחנו בחודש <span className="text-gradient-gold">{currentMonth}</span> ✨
+          </p>
+        )}
+
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {MONTHS.map((month, i) => {
             const date = rcDates[month.name];
+            const isCurrent = month.name === currentMonth;
             return (
               <Card
                 key={month.name}
-                className="bg-card border-border hover:border-primary/50 hover:shadow-gold transition-all duration-300 hover:-translate-y-1 cursor-pointer group"
+                className={`bg-card transition-all duration-300 hover:-translate-y-1 cursor-pointer group ${
+                  isCurrent
+                    ? "border-2 border-primary shadow-gold-lg ring-2 ring-primary/40 bg-gradient-to-br from-primary/10 to-card"
+                    : "border-border hover:border-primary/50 hover:shadow-gold"
+                }`}
                 style={{ animationDelay: `${i * 0.05}s` }}
               >
-                <CardContent className="p-5 text-center">
+                <CardContent className="p-5 text-center relative">
+                  {isCurrent && (
+                    <span className="absolute -top-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 bg-gradient-gold text-navy-deep text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-gold whitespace-nowrap">
+                      ✦ החודש הנוכחי ✦
+                    </span>
+                  )}
                   <span className="text-4xl mb-3 block group-hover:scale-110 transition-transform">
                     {month.icon}
                   </span>
-                  <h3 className="text-xl font-heading font-bold text-foreground mb-1">
+                  <h3 className={`text-xl font-heading font-bold mb-1 ${isCurrent ? "text-primary" : "text-foreground"}`}>
                     {month.name}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-3">
