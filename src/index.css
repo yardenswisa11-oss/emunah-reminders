@@ -49,6 +49,11 @@
     --navy-light: 0 0% 14%;
     --royal-purple: 42 60% 35%;
     --royal-purple-light: 45 70% 50%;
+    /* Royal sapphire — accent color that complements gold + black */
+    --sapphire: 218 75% 42%;
+    --sapphire-light: 212 80% 60%;
+    --sapphire-dark: 222 70% 26%;
+    --sapphire-glow: 210 90% 65%;
     --cream: 42 40% 88%;
     --cream-dark: 42 30% 75%;
     --warm-white: 42 60% 92%;
@@ -58,13 +63,16 @@
     --gradient-gold: linear-gradient(135deg, hsl(48 95% 70%), hsl(42 80% 55%) 50%, hsl(38 70% 38%));
     --gradient-gold-soft: linear-gradient(135deg, hsl(45 85% 70%), hsl(42 80% 55%));
     --gradient-night: linear-gradient(180deg, hsl(0 0% 2%), hsl(0 0% 6%) 50%, hsl(0 0% 10%));
-    --gradient-royal: linear-gradient(135deg, hsl(0 0% 6%), hsl(42 50% 18%));
+    --gradient-royal: linear-gradient(135deg, hsl(0 0% 6%), hsl(218 70% 22%));
+    --gradient-sapphire: linear-gradient(135deg, hsl(222 70% 26%), hsl(212 80% 50%));
+    --gradient-sapphire-gold: linear-gradient(135deg, hsl(218 75% 42%), hsl(48 100% 62%));
     --gradient-divine: radial-gradient(ellipse at center, hsl(48 95% 65% / 0.25), transparent 70%);
     --gradient-parchment: linear-gradient(180deg, hsl(0 0% 7%), hsl(0 0% 4%));
 
     /* Sophisticated shadows */
     --shadow-gold: 0 4px 24px -4px hsl(38 65% 48% / 0.35), 0 2px 8px -2px hsl(35 70% 32% / 0.2);
     --shadow-gold-lg: 0 20px 60px -15px hsl(38 65% 48% / 0.45), 0 8px 24px -8px hsl(35 70% 32% / 0.3);
+    --shadow-sapphire: 0 4px 24px -4px hsl(218 75% 42% / 0.45), 0 2px 8px -2px hsl(218 75% 30% / 0.25);
     --shadow-divine: 0 0 40px hsl(45 90% 60% / 0.3), 0 0 80px hsl(38 65% 48% / 0.15);
     --shadow-elegant: 0 10px 40px -12px hsl(225 55% 16% / 0.25);
 
@@ -99,6 +107,8 @@
     @apply bg-background text-foreground font-body;
     background-image: 
       radial-gradient(ellipse at top, hsl(48 100% 62% / 0.10), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 15% 40%, hsl(var(--sapphire) / 0.14), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 85% 70%, hsl(var(--sapphire-glow) / 0.10), transparent 70%),
       radial-gradient(ellipse at bottom, hsl(48 100% 62% / 0.06), transparent 60%);
     background-color: hsl(0 0% 3%);
     background-attachment: fixed;
@@ -157,6 +167,23 @@
 
   .bg-gradient-royal {
     background-image: var(--gradient-royal);
+  }
+
+  .bg-gradient-sapphire {
+    background-image: var(--gradient-sapphire);
+  }
+
+  .bg-gradient-sapphire-gold {
+    background-image: var(--gradient-sapphire-gold);
+  }
+
+  .text-gradient-sapphire {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--sapphire-light)), hsl(var(--sapphire-glow)));
+  }
+
+  .shadow-sapphire {
+    box-shadow: var(--shadow-sapphire);
   }
 
   .bg-gradient-parchment {
