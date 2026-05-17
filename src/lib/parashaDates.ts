@@ -33,6 +33,8 @@ export function getParashaDatesForYear(
 
     const gregorian = formatGregorian(date);
     const hebrew = formatHebrew(date);
+    const g = date.greg();
+    const iso = `${g.getFullYear()}-${String(g.getMonth() + 1).padStart(2, "0")}-${String(g.getDate()).padStart(2, "0")}`;
 
     for (const enName of parshaNames) {
       const heName = Locale.lookupTranslation(`Parashat ${enName}`, "he") ||
@@ -40,7 +42,7 @@ export function getParashaDatesForYear(
         enName;
       const cleanName = heName.replace(/^פרשת\s+/, "").trim();
       if (!map[cleanName]) {
-        map[cleanName] = { gregorian, hebrew };
+        map[cleanName] = { gregorian, hebrew, iso };
       }
     }
   }
