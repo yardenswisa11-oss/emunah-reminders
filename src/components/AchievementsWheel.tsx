@@ -185,13 +185,17 @@ const AchievementsWheel = () => {
             <div className="flex items-center justify-center gap-2 mb-2">
               <Trophy className="w-5 h-5 text-gold" />
               <h2 className="font-display text-2xl sm:text-3xl font-semibold text-gradient-gold">
-                גלגל ההישגים שלך
+                גלגל הברכות שלך
               </h2>
               <Trophy className="w-5 h-5 text-gold" />
             </div>
-            <p className="text-sm text-muted-foreground">
-              כל מה שסימנת שלמדת מופיע כאן — סובבי את הגלגל וקבלי ברכה
+            <p className="text-sm text-warm-white/85 max-w-md mx-auto">
+              כל הישג שסימנת היום נכנס לגלגל. סובבי — וקבלי <strong className="text-gold">ברכה רוחנית אישית</strong> ליום שלך 🙏
             </p>
+            <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gold/40 bg-black/40 text-[11px] text-warm-white/80">
+              <Sparkles className="w-3 h-3 text-gold" />
+              הפרס הוא ברכה / סגולה רוחנית — לא פרס פיזי
+            </div>
           </div>
 
           {n === 0 ? (
