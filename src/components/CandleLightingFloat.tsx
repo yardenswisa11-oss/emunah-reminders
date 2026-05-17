@@ -62,7 +62,7 @@ const CandleLightingFloat = () => {
   }, [open]);
 
   useEffect(() => {
-    const geonameid = Number(localStorage.getItem("candle_geonameid") || 281184);
+    localStorage.setItem("candle_geonameid", String(locationId));
     const today = new Date();
     const start = today.toISOString().slice(0, 10);
     const endDate = new Date(today);
@@ -70,7 +70,7 @@ const CandleLightingFloat = () => {
     const end = endDate.toISOString().slice(0, 10);
 
     fetch(
-      `https://www.hebcal.com/shabbat?cfg=json&geonameid=${geonameid}&M=on&lg=he&start=${start}&end=${end}`
+      `https://www.hebcal.com/shabbat?cfg=json&geonameid=${locationId}&M=on&lg=he&start=${start}&end=${end}`
     )
       .then((r) => r.json())
       .then((json) => {
@@ -91,7 +91,7 @@ const CandleLightingFloat = () => {
         setParasha(items.find((i) => i.category === "parashat") || null);
       })
       .catch(() => {});
-  }, []);
+  }, [locationId]);
 
   if (hidden || (!candles && !havdalah)) return null;
 
