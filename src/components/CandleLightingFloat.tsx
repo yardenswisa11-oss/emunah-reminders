@@ -1,5 +1,14 @@
-import { useEffect, useState } from "react";
-import { Flame, Sparkles, X, ChevronLeft } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Flame, MapPin, Sparkles, X, ChevronLeft } from "lucide-react";
+
+const LOCATIONS = [
+  { name: "ירושלים", geonameid: 281184 },
+  { name: "תל אביב", geonameid: 293397 },
+  { name: "חיפה", geonameid: 294801 },
+  { name: "באר שבע", geonameid: 295530 },
+  { name: "אילת", geonameid: 295277 },
+  { name: "צפת", geonameid: 293100 },
+];
 
 interface HebcalEvent {
   title: string;
