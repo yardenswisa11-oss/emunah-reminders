@@ -203,19 +203,39 @@ const RemindersSection = () => {
     if (perm !== "granted") {
       toast({
         title: "ההתראות לא מאופשרות",
-        description: "לחצי קודם על 'הפעילי תזכורות' ואשרי את הבקשה",
+        description: "לחצי קודם על 'הפעילי תזכורות' ואשרי את הבקשה בדפדפן",
         variant: "destructive",
       });
       return;
     }
+    const title = "🔔 בדיקת התראה";
+    const options: NotificationOptions = {
+      body: "מעולה! ההתראות עובדות. ככה תקבלי תזכורות בזמן 💫",
+      icon: "/favicon.ico",
+      badge: "/favicon.ico",
+      tag: "test-notification",
+    };
     try {
-      new Notification("🔔 בדיקת התראה", {
-        body: "מעולה! ההתראות עובדות. ככה תקבלי תזכורות בזמן 💫",
-        icon: "/favicon.ico",
-      });
+      // Prefer service worker (required on mobile / iOS / Android Chrome)
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg) {
+          await reg.showNotification(title, options);
+          toast({ title: "נשלחה התראת בדיקה ✨" });
+          return;
+        }
+      }
+      // Fallback to direct Notification (desktop)
+      new Notification(title, options);
       toast({ title: "נשלחה התראת בדיקה ✨" });
-    } catch {
-      toast({ title: "שליחת ההתראה נכשלה", variant: "destructive" });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error("Test notification failed:", err);
+      toast({
+        title: "שליחת ההתראה נכשלה",
+        description: msg || "ייתכן שהדפדפן חוסם התראות במכשיר זה",
+        variant: "destructive",
+      });
     }
   };
 
