@@ -22,6 +22,7 @@ import CandleLightingFloat from "@/components/CandleLightingFloat";
 import KisuiRoshBanner from "@/components/KisuiRoshBanner";
 
 import DailyLearning from "@/components/DailyLearning";
+import AchievementsWheel from "@/components/AchievementsWheel";
 import { useEffect } from "react";
 
 const Index = () => {
