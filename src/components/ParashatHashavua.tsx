@@ -502,6 +502,18 @@ const ParashatHashavua = () => {
   const currentYear = new Date().getFullYear();
   const parashaDates = useMemo(() => getParashaDatesForYear(currentYear), [currentYear]);
 
+  // פרשת השבוע הקרובה - השבת הבאה
+  const upcomingParashaName = useMemo(() => {
+    const todayIso = new Date().toISOString().slice(0, 10);
+    let best: { name: string; iso: string } | null = null;
+    for (const [name, info] of Object.entries(parashaDates)) {
+      if (info.iso >= todayIso && (!best || info.iso < best.iso)) {
+        best = { name, iso: info.iso };
+      }
+    }
+    return best?.name ?? null;
+  }, [parashaDates]);
+
   // פתיחה אוטומטית של פרשת השבוע הנוכחית בכניסה לדף
   useEffect(() => {
     if (didAutoOpen.current) return;
