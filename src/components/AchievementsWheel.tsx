@@ -185,13 +185,17 @@ const AchievementsWheel = () => {
             <div className="flex items-center justify-center gap-2 mb-2">
               <Trophy className="w-5 h-5 text-gold" />
               <h2 className="font-display text-2xl sm:text-3xl font-semibold text-gradient-gold">
-                גלגל ההישגים שלך
+                גלגל הברכות שלך
               </h2>
               <Trophy className="w-5 h-5 text-gold" />
             </div>
-            <p className="text-sm text-muted-foreground">
-              כל מה שסימנת שלמדת מופיע כאן — סובבי את הגלגל וקבלי ברכה
+            <p className="text-sm text-warm-white/85 max-w-md mx-auto">
+              כל הישג שסימנת היום נכנס לגלגל. סובבי — וקבלי <strong className="text-gold">ברכה רוחנית אישית</strong> ליום שלך 🙏
             </p>
+            <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gold/40 bg-black/40 text-[11px] text-warm-white/80">
+              <Sparkles className="w-3 h-3 text-gold" />
+              הפרס הוא ברכה / סגולה רוחנית — לא פרס פיזי
+            </div>
           </div>
 
           {n === 0 ? (
@@ -272,15 +276,21 @@ const AchievementsWheel = () => {
               {winner && !spinning && (
                 <div className="w-full max-w-md rounded-xl border border-gold/40 bg-gradient-to-br from-navy-deep to-card p-5 text-center shadow-gold-lg animate-fade-in">
                   <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">
-                    זכית בברכה על
+                    בזכות ההישג
                   </p>
                   <p className="font-display text-2xl font-bold text-gradient-gold mb-1">
                     {winner.label}
                   </p>
                   <p className="text-xs text-foreground/60 mb-3">{winner.source}</p>
+                  <p className="text-[11px] uppercase tracking-widest text-gold/80 mb-2">
+                    הברכה שלך להיום
+                  </p>
                   <div className="inline-block rounded-full bg-gradient-sapphire-gold px-4 py-1.5 text-sm font-bold text-navy-deep shadow-sapphire">
                     {winner.reward}
                   </div>
+                  <p className="text-[11px] text-warm-white/70 mt-3 leading-relaxed">
+                    קחי את הברכה איתך ליום — אמרי אותה בלב, ותני לה ללוות אותך ✨
+                  </p>
                 </div>
               )}
 
