@@ -101,7 +101,7 @@ const CandleLightingFloat = () => {
       .catch(() => {});
   }, [locationId]);
 
-  if (hidden || (!candles && !havdalah)) return null;
+  if (hidden || !atTop || (!candles && !havdalah)) return null;
 
   return (
     <div className="fixed left-3 top-24 z-40 select-none">
