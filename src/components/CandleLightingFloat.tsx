@@ -102,6 +102,17 @@ const CandleLightingFloat = () => {
             <div className="h-px flex-1 bg-gradient-to-r from-gold/60 to-transparent" />
           </div>
 
+          {parasha && (
+            <div className="text-center mb-2 px-1">
+              <p className="text-[9px] text-muted-foreground uppercase tracking-wider">
+                פרשת השבוע
+              </p>
+              <p className="font-display text-sm font-bold text-gradient-gold leading-tight">
+                {parasha.hebrew || parasha.title}
+              </p>
+            </div>
+          )}
+
           <div className="space-y-2">
             {candles && (
               <div className="rounded-lg border border-gold/30 bg-card/50 p-2 text-center">
