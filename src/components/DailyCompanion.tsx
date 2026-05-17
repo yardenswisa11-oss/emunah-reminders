@@ -333,6 +333,33 @@ const DailyCompanion = () => {
         </p>
       )}
 
+      {/* Chapter divider */}
+      <div className="relative mt-12 mb-6">
+        <div className="flex items-center gap-3" aria-hidden>
+          <div className="h-px flex-1 bg-gradient-to-l from-gold/60 to-transparent" />
+          <span className="text-gold text-lg">✦</span>
+          <div className="h-px flex-1 bg-gradient-to-r from-gold/60 to-transparent" />
+        </div>
+        <div className="relative mt-4 rounded-2xl overflow-hidden border-2 border-gold/60 bg-gradient-to-br from-bordeaux via-navy-deep to-royal-purple shadow-gold-lg">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,hsl(var(--gold)/0.25),transparent_50%),radial-gradient(circle_at_20%_80%,hsl(var(--gold)/0.2),transparent_50%)]" />
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent" />
+          <div className="relative px-5 py-6 text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gradient-gold text-navy-deep font-bold text-[11px] tracking-[0.2em] shadow-gold mb-3">
+              <Sparkles className="w-3.5 h-3.5" />
+              פרק חיזוק
+              <Sparkles className="w-3.5 h-3.5" />
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-gradient-gold leading-tight mb-1">
+              ✦ אתגרי החיזוק שלך ✦
+            </h2>
+            <p className="text-sm sm:text-base text-warm-white/85 max-w-md mx-auto">
+              סמני, צברי רצף, ובני קומה בבית הקדושה
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Strength challenges — integrated */}
       <StrengthChallenges embedded />
     </section>
