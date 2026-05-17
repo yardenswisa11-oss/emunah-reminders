@@ -44,12 +44,12 @@ const Index = () => {
       <main className="scroll-smooth">
         <section id="hero"><HeroSection /></section>
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
+        <QuickNav />
         <DailyCompanion />
         <KisuiRoshBanner />
         <TodayReminderBanner />
         <HalachaChat />
         <section id="torah-lessons" className="scroll-mt-24"><TorahLessons /></section>
-        <QuickNav />
         <section id="candles" className="scroll-mt-24"><CandleLighting /></section>
         <DailyPrayers />
         <section id="omer" className="scroll-mt-24"><SefiratHaOmer /></section>
