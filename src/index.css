@@ -82,6 +82,8 @@
 @layer base {
   * {
     @apply border-border;
+    forced-color-adjust: none;
+    -webkit-tap-highlight-color: hsl(var(--gold) / 0.25);
   }
 
   html {
@@ -89,6 +91,7 @@
     scroll-behavior: smooth;
     color-scheme: dark;
     background-color: hsl(var(--background));
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -98,6 +101,8 @@
       radial-gradient(ellipse at bottom, hsl(42 80% 55% / 0.06), transparent 60%);
     background-color: hsl(0 0% 3%);
     background-attachment: fixed;
+    color-scheme: dark;
+    forced-color-adjust: none;
   }
 
   #root {
