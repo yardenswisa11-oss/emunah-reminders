@@ -22,6 +22,7 @@ import CandleLightingFloat from "@/components/CandleLightingFloat";
 import KisuiRoshBanner from "@/components/KisuiRoshBanner";
 
 import DailyLearning from "@/components/DailyLearning";
+import AchievementsWheel from "@/components/AchievementsWheel";
 import { useEffect } from "react";
 
 const Index = () => {
@@ -51,6 +52,7 @@ const Index = () => {
         <QuickNav />
         <DailyCompanion />
         <section id="daily-learning" className="scroll-mt-24"><DailyLearning /></section>
+        <AchievementsWheel />
         <KisuiRoshBanner />
         <TodayReminderBanner />
         <HalachaChat />
