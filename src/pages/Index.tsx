@@ -2,7 +2,7 @@ import HeroSection from "@/components/HeroSection";
 import TodayReminderBanner from "@/components/TodayReminderBanner";
 import InstallAppBanner from "@/components/InstallAppBanner";
 import DailyCompanion from "@/components/DailyCompanion";
-import DailyPrayers from "@/components/DailyPrayers";
+
 import SefiratHaOmer from "@/components/SefiratHaOmer";
 import ParashatHashavua from "@/components/ParashatHashavua";
 import RoshChodesh from "@/components/RoshChodesh";
