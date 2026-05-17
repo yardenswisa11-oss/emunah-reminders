@@ -1,6 +1,9 @@
 import { useMemo } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { getRoshChodeshDates } from "@/lib/parashaDates";
+import { useBrowserReminders } from "@/hooks/useBrowserReminders";
+import { Bell, BellRing } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
 
 const MONTHS = [
   { name: "ניסן", icon: "🐑", info: "חודש הגאולה והאביב" },
@@ -19,6 +22,15 @@ const MONTHS = [
 
 const RoshChodesh = () => {
   const rcDates = useMemo(() => getRoshChodeshDates(), []);
+  const { permission, requestPermission } = useBrowserReminders();
+
+  const handleEnable = async () => {
+    if (permission === "granted") {
+      toast({ title: "ההתראות כבר פעילות 🔔", description: "נשלח לך תזכורת לפני כל ראש חודש" });
+      return;
+    }
+    await requestPermission();
+  };
 
   return (
     <section className="py-16 px-4 bg-card/50">
@@ -66,13 +78,21 @@ const RoshChodesh = () => {
         </div>
 
         <div className="mt-10 text-center">
-          <Card className="bg-secondary text-primary-foreground inline-block">
-            <CardContent className="p-6">
-              <p className="text-lg font-heading">
-                🔔 הפעל התראות כדי לקבל תזכורת לפני כל ראש חודש
-              </p>
-            </CardContent>
-          </Card>
+          <button
+            type="button"
+            onClick={handleEnable}
+            disabled={permission === "unsupported"}
+            className="inline-flex items-center gap-2 bg-secondary text-primary-foreground px-6 py-4 rounded-lg text-lg font-heading shadow-gold hover:shadow-divine hover:scale-105 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            {permission === "granted" ? <BellRing className="w-5 h-5" /> : <Bell className="w-5 h-5" />}
+            {permission === "granted"
+              ? "ההתראות פעילות — תקבלי תזכורת לפני כל ראש חודש"
+              : permission === "denied"
+              ? "ההתראות חסומות — אפשרי אותן בהגדרות הדפדפן"
+              : permission === "unsupported"
+              ? "הדפדפן לא תומך בהתראות"
+              : "🔔 הפעילי התראות לתזכורת לפני כל ראש חודש"}
+          </button>
         </div>
       </div>
     </section>
