@@ -107,9 +107,23 @@ const CandleLightingFloat = () => {
   if (hidden || !atTop || (!candles && !havdalah)) return null;
 
   return (
-    <div className="fixed left-2 md:left-3 top-20 md:top-24 z-40 select-none">
-      {open ? (
-        <div className="relative w-36 md:w-44 rounded-xl border border-gold/40 bg-gradient-to-br from-navy-deep/95 to-card/95 backdrop-blur-md shadow-gold-lg p-2 md:p-3 animate-fade-in">
+    <div className="fixed left-1 top-2 md:left-3 md:top-24 z-40 select-none">
+      <div className="md:hidden">
+        <button
+          onClick={() => setOpen(false)}
+          aria-label="זמני הדלקת נרות"
+          className="flex items-center gap-1 rounded-r-full border border-gold/40 bg-gradient-to-br from-navy-deep/95 to-card/95 px-1.5 py-1 shadow-gold backdrop-blur-md"
+        >
+          <Flame className="w-3 h-3 text-gold" />
+          <span className="text-[9px] font-bold text-gradient-gold leading-none">
+            {candles ? formatTime(candles.date) : "שבת"}
+          </span>
+        </button>
+      </div>
+
+      <div className="hidden md:block">
+        {open ? (
+        <div className="relative w-44 rounded-xl border border-gold/40 bg-gradient-to-br from-navy-deep/95 to-card/95 backdrop-blur-md shadow-gold-lg p-3 animate-fade-in">
           {/* Close (collapse) */}
           <button
             onClick={() => setOpen(false)}
@@ -217,6 +231,7 @@ const CandleLightingFloat = () => {
           <ChevronLeft className="w-3.5 h-3.5" />
         </button>
       )}
+      </div>
     </div>
   );
 };
