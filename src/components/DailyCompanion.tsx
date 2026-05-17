@@ -144,6 +144,26 @@ const DailyCompanion = () => {
 
   return (
     <section id="companion" className="px-4 py-8 max-w-4xl mx-auto scroll-mt-24">
+      {/* Intro / How-to */}
+      <div className="mb-4 rounded-xl border border-gold/40 bg-gradient-to-br from-gold/10 via-black/40 to-transparent p-4 sm:p-5">
+        <div className="flex items-center gap-2 mb-2">
+          <Sparkles className="w-5 h-5 text-gold" />
+          <h2 className="font-heading text-lg sm:text-xl font-bold text-gold">
+            איך עובד הליווי היומי?
+          </h2>
+        </div>
+        <p className="text-sm sm:text-base text-warm-white/90 leading-relaxed mb-3">
+          הליווי היומי מחולק ל-4 שלבים — <strong className="text-gold">בוקר, צהריים, ערב ולילה</strong>.
+          בכל שלב מחכה לך תפילה קצרה, משפט של חיזוק ופעולה אחת קטנה לסמן ✓.
+        </p>
+        <ul className="space-y-1.5 text-xs sm:text-sm text-warm-white/85">
+          <li className="flex gap-2"><span className="text-gold">1.</span> הפעילי <strong>תזכורות יומיות</strong> כדי לקבל התראה בכל שלב.</li>
+          <li className="flex gap-2"><span className="text-gold">2.</span> קראי את התפילה והמשפט להיום.</li>
+          <li className="flex gap-2"><span className="text-gold">3.</span> סמני <strong>"ביצעתי"</strong> וצברי 4 שלבים ביום ✦</li>
+          <li className="flex gap-2"><span className="text-gold">4.</span> אפשר לדפדף בין השלבים גם בלוח התחתון.</li>
+        </ul>
+      </div>
+
       {/* Hero card — current stage */}
       <Card className="relative overflow-hidden border-0 bg-gradient-night shadow-gold-lg animate-fade-in-up">
         <div className="absolute inset-0 rounded-lg border border-gold/40 pointer-events-none" />
@@ -162,7 +182,7 @@ const DailyCompanion = () => {
             </div>
             <div>
               <p className="text-xs font-bold text-gold tracking-[0.2em] uppercase">
-                ✦ ליווי יומי ✦
+                ✦ שלב נוכחי ✦
               </p>
               <h2 className="font-display text-2xl font-bold text-white" style={{ textShadow: "0 2px 8px rgba(0,0,0,0.6)" }}>
                 {stage.title}
