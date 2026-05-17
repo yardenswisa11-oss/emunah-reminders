@@ -146,7 +146,7 @@ const DailyCompanion = () => {
   return (
     <section id="companion" className="px-4 py-8 max-w-4xl mx-auto scroll-mt-24">
       {/* Prominent section banner */}
-      <div className="relative mb-6 rounded-2xl overflow-hidden border-2 border-gold/60 bg-gradient-to-br from-royal-purple via-navy-deep to-bordeaux shadow-gold-lg">
+      <div className="relative mb-6 rounded-2xl overflow-hidden border-2 border-gold/60 bg-gradient-to-br from-royal-purple via-navy-deep to-sapphire shadow-gold-lg">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,hsl(var(--gold)/0.25),transparent_50%),radial-gradient(circle_at_80%_80%,hsl(var(--gold)/0.2),transparent_50%)]" />
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent" />
@@ -340,7 +340,7 @@ const DailyCompanion = () => {
           <span className="text-gold text-lg">✦</span>
           <div className="h-px flex-1 bg-gradient-to-r from-gold/60 to-transparent" />
         </div>
-        <div className="relative mt-4 rounded-2xl overflow-hidden border-2 border-gold/60 bg-gradient-to-br from-bordeaux via-navy-deep to-royal-purple shadow-gold-lg">
+        <div className="relative mt-4 rounded-2xl overflow-hidden border-2 border-gold/60 bg-gradient-to-br from-sapphire via-navy-deep to-royal-purple shadow-gold-lg">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,hsl(var(--gold)/0.25),transparent_50%),radial-gradient(circle_at_20%_80%,hsl(var(--gold)/0.2),transparent_50%)]" />
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent" />
