@@ -107,15 +107,15 @@ const CandleLightingFloat = () => {
   if (hidden || !atTop || (!candles && !havdalah)) return null;
 
   return (
-    <div className="fixed left-1 top-2 md:left-3 md:top-24 z-40 select-none">
+    <div className="fixed left-2 top-20 md:left-3 md:top-24 z-50 select-none">
       <div className="md:hidden">
         <button
-          onClick={() => setOpen(false)}
+          onClick={() => setOpen((v) => !v)}
           aria-label="זמני הדלקת נרות"
-          className="flex items-center gap-1 rounded-r-full border border-gold/40 bg-gradient-to-br from-navy-deep/95 to-card/95 px-1.5 py-1 shadow-gold backdrop-blur-md"
+          className="flex items-center gap-1.5 rounded-full border border-gold/50 bg-gradient-gold text-navy-deep px-2.5 py-1.5 shadow-gold-lg"
         >
-          <Flame className="w-3 h-3 text-gold" />
-          <span className="text-[9px] font-bold text-gradient-gold leading-none">
+          <Flame className="w-3.5 h-3.5" />
+          <span className="text-[11px] font-bold leading-none">
             {candles ? formatTime(candles.date) : "שבת"}
           </span>
         </button>
