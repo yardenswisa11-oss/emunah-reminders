@@ -62,50 +62,56 @@ const InstallAppBanner = () => {
   if (isStandalone || dismissed) return null;
 
   return (
-    <div className="px-4 pt-4 pb-1">
+    <div className="sticky top-[88px] sm:top-[104px] z-40 px-3 pt-3">
       <div className="container max-w-4xl mx-auto">
-        <div className="relative rounded-xl border border-primary/30 bg-gradient-to-r from-primary/10 via-card to-primary/5 p-4">
+        <div
+          className="relative rounded-2xl p-4 shadow-2xl ring-2 ring-white/20"
+          style={{
+            background:
+              "linear-gradient(135deg, hsl(160 84% 39%) 0%, hsl(180 84% 35%) 50%, hsl(200 90% 45%) 100%)",
+          }}
+        >
           <button
             onClick={handleDismiss}
-            className="absolute top-2 left-2 p-1 text-muted-foreground hover:text-foreground transition"
+            className="absolute top-2 left-2 p-1.5 rounded-full bg-black/20 text-white/90 hover:bg-black/40 hover:text-white transition"
             aria-label="סגור"
           >
             <X className="w-4 h-4" />
           </button>
 
-          <div className="flex items-center gap-4">
-            <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
-              <Smartphone className="w-6 h-6 text-primary" />
+          <div className="flex items-center gap-3 sm:gap-4">
+            <div className="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/25 backdrop-blur flex items-center justify-center shadow-inner">
+              <Smartphone className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
             </div>
+
             <div className="flex-1 min-w-0 text-right">
-              <h3 className="font-heading font-bold text-foreground text-sm mb-1">
-                הורידי את האפליקציה למסך הבית 📱
+              <h3 className="font-heading font-extrabold text-white text-base sm:text-lg leading-tight drop-shadow">
+                התקינו את האפליקציה למסך הבית
               </h3>
               {isIOS ? (
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  לחצי על כפתור השיתוף{" "}
-                  <span className="inline-block align-middle text-base leading-none">⬆️</span>{" "}
-                  למטה ← "הוסף למסך הבית" ← "הוסף".
+                <p className="text-xs sm:text-sm text-white/95 mt-1 leading-snug">
+                  כפתור שיתוף ⬆️ ← "הוסף למסך הבית" ← "הוסף"
                 </p>
-              ) : deferredPrompt ? (
-                <div className="flex items-center gap-3">
-                  <p className="text-xs text-muted-foreground flex-1">
-                    התקיני כאייקון בנייד וקבלי התראות כמו אפליקציה רגילה
-                  </p>
-                  <button
-                    onClick={handleInstall}
-                    className="flex-shrink-0 inline-flex items-center gap-1.5 bg-gradient-gold text-foreground font-bold text-xs px-4 py-2 rounded-lg shadow-gold hover:shadow-gold-lg transition hover:scale-105"
-                  >
-                    <Download className="w-4 h-4" />
-                    התקנה
-                  </button>
-                </div>
+              ) : !deferredPrompt ? (
+                <p className="text-xs sm:text-sm text-white/95 mt-1 leading-snug">
+                  תפריט הדפדפן (⋮) ← <span className="font-bold">"הוסף למסך הבית"</span>
+                </p>
               ) : (
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  פתחי את תפריט הדפדפן (⋮) ← <span className="text-primary font-medium">"הוסף למסך הבית"</span> כדי להתקין כאייקון בנייד.
+                <p className="text-xs sm:text-sm text-white/95 mt-1 leading-snug">
+                  לחיצה אחת — והאפליקציה אצלכם בנייד
                 </p>
               )}
             </div>
+
+            {deferredPrompt && !isIOS && (
+              <button
+                onClick={handleInstall}
+                className="flex-shrink-0 inline-flex items-center gap-2 bg-white text-emerald-700 font-extrabold text-sm sm:text-base px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-xl hover:scale-105 hover:shadow-2xl transition ring-2 ring-white/60"
+              >
+                <Download className="w-5 h-5" />
+                התקנה
+              </button>
+            )}
           </div>
         </div>
       </div>
