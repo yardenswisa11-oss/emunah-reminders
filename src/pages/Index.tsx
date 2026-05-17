@@ -54,7 +54,7 @@ const Index = () => {
         <HalachaChat />
         <section id="torah-lessons" className="scroll-mt-24"><TorahLessons /></section>
         <section id="candles" className="scroll-mt-24"><CandleLighting /></section>
-        <DailyPrayers />
+        
         <section id="omer" className="scroll-mt-24"><SefiratHaOmer /></section>
         <section id="parasha" className="scroll-mt-24"><ParashatHashavua /></section>
         <section id="rosh-chodesh" className="scroll-mt-24"><RoshChodesh /></section>
