@@ -43,6 +43,7 @@ const Index = () => {
       <InstallAppBanner />
       <main className="scroll-smooth">
         <section id="hero"><HeroSection /></section>
+        <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <DailyCompanion />
         <KisuiRoshBanner />
         <TodayReminderBanner />
@@ -56,7 +57,6 @@ const Index = () => {
         <section id="rosh-chodesh" className="scroll-mt-24"><RoshChodesh /></section>
         <section id="tahara" className="scroll-mt-24"><SefiratTahara /></section>
         <section id="halachot" className="scroll-mt-24"><HalachotSection /></section>
-        <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <section id="calendar" className="scroll-mt-24"><HebrewCalendar /></section>
         <section id="segulot" className="scroll-mt-24"><Segulot /></section>
         <section id="pidyon" className="scroll-mt-24"><PidyonTzedaka /></section>
