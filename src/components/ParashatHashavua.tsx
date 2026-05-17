@@ -607,16 +607,25 @@ const ParashatHashavua = () => {
         <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mb-8">
           {parshiot.map((p, i) => {
             const date = parashaDates[p.name];
+            const isUpcoming = upcomingParashaName === p.name;
+            const isSelected = selectedParasha?.name === p.name;
             return (
               <button
                 key={p.name}
-                onClick={() => { setSelectedParasha(selectedParasha?.name === p.name ? null : p); setDetailTab("summary"); }}
-                className={`p-4 rounded-lg text-center font-heading font-bold transition-all duration-300 hover:-translate-y-0.5 ${
-                  selectedParasha?.name === p.name
+                onClick={() => { setSelectedParasha(isSelected ? null : p); setDetailTab("summary"); }}
+                className={`relative p-4 rounded-lg text-center font-heading font-bold transition-all duration-300 hover:-translate-y-0.5 ${
+                  isSelected
                     ? "bg-gradient-gold text-foreground shadow-gold-lg scale-105"
-                    : "bg-card text-foreground border border-border hover:border-primary/40 hover:shadow-gold"
+                    : isUpcoming
+                      ? "bg-gradient-to-br from-primary/10 to-card text-foreground border-2 border-primary shadow-gold-lg ring-2 ring-primary/40"
+                      : "bg-card text-foreground border border-border hover:border-primary/40 hover:shadow-gold"
                 }`}
               >
+                {isUpcoming && (
+                  <span className="absolute -top-2 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-gradient-gold text-foreground shadow-md whitespace-nowrap">
+                    ✦ פרשת השבוע ✦
+                  </span>
+                )}
                 <span className="text-xs text-muted-foreground block mb-1">פרשה {i + 1}</span>
                 <span className="block">{p.name}</span>
                 <span className="text-[10px] text-muted-foreground block mt-1">{p.reference}</span>
