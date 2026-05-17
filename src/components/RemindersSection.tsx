@@ -253,7 +253,7 @@ const RemindersSection = () => {
   };
 
   return (
-    <section className="py-16 px-4 bg-card/50">
+    <section className="pt-16 pb-6 px-4 bg-card/50">
       <div className="container max-w-5xl mx-auto">
         <div className="text-center mb-3">
           <span className="inline-block text-xs font-bold tracking-wider uppercase text-primary bg-primary/10 px-3 py-1 rounded-full mb-3">
@@ -368,7 +368,7 @@ const RemindersSection = () => {
               const catInfo = CATEGORY_INFO[catKey];
               const items = REMINDERS.filter((r) => r.category === catKey);
               return (
-                <div key={catKey} className="mb-10">
+                <div key={catKey} className="mb-6 last:mb-0">
                   <h3 className="text-2xl font-heading font-bold text-foreground mb-4 flex items-center gap-2">
                     <span>{catInfo.icon}</span> {catInfo.label}
                   </h3>
