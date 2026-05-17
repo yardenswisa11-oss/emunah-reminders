@@ -107,6 +107,8 @@
     @apply bg-background text-foreground font-body;
     background-image: 
       radial-gradient(ellipse at top, hsl(48 100% 62% / 0.10), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 15% 40%, hsl(var(--sapphire) / 0.14), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 85% 70%, hsl(var(--sapphire-glow) / 0.10), transparent 70%),
       radial-gradient(ellipse at bottom, hsl(48 100% 62% / 0.06), transparent 60%);
     background-color: hsl(0 0% 3%);
     background-attachment: fixed;
