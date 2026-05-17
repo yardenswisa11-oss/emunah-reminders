@@ -29,7 +29,7 @@ const HeroSection = () => {
         </div>
 
         <p className="font-display italic text-xl md:text-2xl text-gold-bright mb-6 tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-          "וְצַדִּיק בֶּאֱמוּנָתוֹ יִחְיֶה"
+          "וְעָשׂוּ לִי מִשְׁכָּן וְשָׁכַנְתִּי בְּתוֹכָם"
         </p>
 
         <h1 className="font-heading font-extrabold text-4xl sm:text-5xl md:text-6xl text-gradient-gold leading-tight mb-5 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
