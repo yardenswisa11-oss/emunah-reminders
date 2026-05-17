@@ -40,10 +40,10 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <TopNav />
+      <InstallAppBanner />
       <main className="scroll-smooth">
         <section id="hero"><HeroSection /></section>
         <DailyCompanion />
-        <InstallAppBanner />
         <KisuiRoshBanner />
         <TodayReminderBanner />
         <HalachaChat />
