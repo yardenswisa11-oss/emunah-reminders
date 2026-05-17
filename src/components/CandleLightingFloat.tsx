@@ -116,6 +116,39 @@ const CandleLightingFloat = () => {
             <div className="h-px flex-1 bg-gradient-to-r from-gold/60 to-transparent" />
           </div>
 
+          {/* Location selector */}
+          <div className="mb-2">
+            <button
+              onClick={() => setShowLocations((v) => !v)}
+              className="w-full flex items-center justify-center gap-1 px-2 py-1 rounded-md border border-gold/30 bg-card/40 hover:bg-gold/10 transition-colors"
+            >
+              <MapPin className="w-3 h-3 text-gold" />
+              <span className="text-[10px] font-semibold text-foreground">
+                {LOCATIONS.find((l) => l.geonameid === locationId)?.name || "אזור"}
+              </span>
+            </button>
+            {showLocations && (
+              <div className="grid grid-cols-2 gap-1 mt-1.5 animate-fade-in">
+                {LOCATIONS.map((loc) => (
+                  <button
+                    key={loc.geonameid}
+                    onClick={() => {
+                      setLocationId(loc.geonameid);
+                      setShowLocations(false);
+                    }}
+                    className={`text-[10px] py-1 rounded-md transition-colors ${
+                      locationId === loc.geonameid
+                        ? "bg-gradient-gold text-navy-deep font-bold"
+                        : "border border-gold/20 text-foreground/80 hover:bg-gold/10"
+                    }`}
+                  >
+                    {loc.name}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
           {parasha && (
             <div className="text-center mb-2 px-1">
               <p className="text-[9px] text-muted-foreground uppercase tracking-wider">
