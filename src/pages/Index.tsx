@@ -19,6 +19,7 @@ import TopNav from "@/components/TopNav";
 import QuickNav from "@/components/QuickNav";
 import CandleLighting from "@/components/CandleLighting";
 import KisuiRoshBanner from "@/components/KisuiRoshBanner";
+import StrengthChallenges from "@/components/StrengthChallenges";
 import { useEffect } from "react";
 
 const Index = () => {
@@ -46,6 +47,7 @@ const Index = () => {
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <QuickNav />
         <DailyCompanion />
+        <section id="challenges" className="scroll-mt-24"><StrengthChallenges /></section>
         <KisuiRoshBanner />
         <TodayReminderBanner />
         <HalachaChat />
