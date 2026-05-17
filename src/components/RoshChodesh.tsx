@@ -82,7 +82,7 @@ const RoshChodesh = () => {
             type="button"
             onClick={handleEnable}
             disabled={permission === "unsupported"}
-            className="inline-flex items-center gap-2 bg-secondary text-primary-foreground px-6 py-4 rounded-lg text-lg font-heading shadow-gold hover:shadow-divine hover:scale-105 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-2 bg-gradient-gold text-navy-deep font-bold px-8 py-4 rounded-lg text-lg shadow-gold-lg hover:shadow-divine hover:scale-105 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {permission === "granted" ? <BellRing className="w-5 h-5" /> : <Bell className="w-5 h-5" />}
             {permission === "granted"
