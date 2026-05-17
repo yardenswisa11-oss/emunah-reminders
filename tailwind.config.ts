@@ -67,6 +67,12 @@ export default {
           DEFAULT: "hsl(var(--royal-purple))",
           light: "hsl(var(--royal-purple-light))",
         },
+        sapphire: {
+          DEFAULT: "hsl(var(--sapphire))",
+          light: "hsl(var(--sapphire-light))",
+          dark: "hsl(var(--sapphire-dark))",
+          glow: "hsl(var(--sapphire-glow))",
+        },
         cream: {
           DEFAULT: "hsl(var(--cream))",
           dark: "hsl(var(--cream-dark))",
