@@ -78,13 +78,21 @@ const RoshChodesh = () => {
         </div>
 
         <div className="mt-10 text-center">
-          <Card className="bg-secondary text-primary-foreground inline-block">
-            <CardContent className="p-6">
-              <p className="text-lg font-heading">
-                🔔 הפעל התראות כדי לקבל תזכורת לפני כל ראש חודש
-              </p>
-            </CardContent>
-          </Card>
+          <button
+            type="button"
+            onClick={handleEnable}
+            disabled={permission === "unsupported"}
+            className="inline-flex items-center gap-2 bg-secondary text-primary-foreground px-6 py-4 rounded-lg text-lg font-heading shadow-gold hover:shadow-divine hover:scale-105 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            {permission === "granted" ? <BellRing className="w-5 h-5" /> : <Bell className="w-5 h-5" />}
+            {permission === "granted"
+              ? "ההתראות פעילות — תקבלי תזכורת לפני כל ראש חודש"
+              : permission === "denied"
+              ? "ההתראות חסומות — אפשרי אותן בהגדרות הדפדפן"
+              : permission === "unsupported"
+              ? "הדפדפן לא תומך בהתראות"
+              : "🔔 הפעילי התראות לתזכורת לפני כל ראש חודש"}
+          </button>
         </div>
       </div>
     </section>
