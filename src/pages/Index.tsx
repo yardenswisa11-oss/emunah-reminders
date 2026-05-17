@@ -19,6 +19,7 @@ import TopNav from "@/components/TopNav";
 import QuickNav from "@/components/QuickNav";
 import CandleLighting from "@/components/CandleLighting";
 import KisuiRoshBanner from "@/components/KisuiRoshBanner";
+import StrengthChallenges from "@/components/StrengthChallenges";
 import { useEffect } from "react";
 
 const Index = () => {
