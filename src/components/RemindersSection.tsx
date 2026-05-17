@@ -368,7 +368,7 @@ const RemindersSection = () => {
               const catInfo = CATEGORY_INFO[catKey];
               const items = REMINDERS.filter((r) => r.category === catKey);
               return (
-                <div key={catKey} className="mb-10">
+                <div key={catKey} className="mb-6 last:mb-0">
                   <h3 className="text-2xl font-heading font-bold text-foreground mb-4 flex items-center gap-2">
                     <span>{catInfo.icon}</span> {catInfo.label}
                   </h3>
