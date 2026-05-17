@@ -43,6 +43,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <TopNav />
+      <CandleLightingFloat />
       <InstallAppBanner />
       <main className="scroll-smooth">
         <section id="hero"><HeroSection /></section>
