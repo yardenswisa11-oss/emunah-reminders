@@ -45,7 +45,12 @@ const CandleLightingFloat = () => {
   const [havdalah, setHavdalah] = useState<HebcalEvent | null>(null);
   const [parasha, setParasha] = useState<HebcalEvent | null>(null);
   const [open, setOpen] = useState(true);
-  const [hidden, setHidden] = useState(false);
+  const [hidden] = useState(false);
+  const [locationId, setLocationId] = useState<number>(() => {
+    const saved = localStorage.getItem("candle_geonameid");
+    return saved ? Number(saved) : 281184;
+  });
+  const [showLocations, setShowLocations] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem("candle_float_open");
