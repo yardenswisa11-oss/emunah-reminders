@@ -87,6 +87,8 @@
   html {
     direction: rtl;
     scroll-behavior: smooth;
+    color-scheme: dark;
+    background-color: hsl(var(--background));
   }
 
   body {
@@ -96,6 +98,11 @@
       radial-gradient(ellipse at bottom, hsl(42 80% 55% / 0.06), transparent 60%);
     background-color: hsl(0 0% 3%);
     background-attachment: fixed;
+  }
+
+  #root {
+    min-height: 100vh;
+    background-color: hsl(var(--background));
   }
 
   h1, h2, h3, h4, h5, h6 {
