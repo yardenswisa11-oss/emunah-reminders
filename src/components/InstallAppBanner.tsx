@@ -62,7 +62,7 @@ const InstallAppBanner = () => {
   if (isStandalone || dismissed) return null;
 
   return (
-    <div className="sticky top-[88px] sm:top-[104px] z-40 px-3 pt-3">
+    <div className="md:hidden sticky top-[88px] sm:top-[104px] z-40 px-3 pt-3">
       <div className="container max-w-4xl mx-auto">
         <div
           className="relative rounded-2xl p-4 shadow-2xl ring-2 ring-white/20"
