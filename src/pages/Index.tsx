@@ -51,8 +51,11 @@ const Index = () => {
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <QuickNav />
         <DailyCompanion />
+        {/* Mobile: wheel directly after challenges */}
+        <div className="md:hidden"><AchievementsWheel /></div>
         <section id="daily-learning" className="scroll-mt-24"><DailyLearning /></section>
-        <AchievementsWheel />
+        {/* Desktop: wheel after daily learning */}
+        <div className="hidden md:block"><AchievementsWheel /></div>
         <KisuiRoshBanner />
         <TodayReminderBanner />
         <HalachaChat />
