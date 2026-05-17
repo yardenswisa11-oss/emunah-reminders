@@ -74,6 +74,7 @@ const CandleLightingFloat = () => {
           ) || null;
         setCandles(c);
         setHavdalah(h);
+        setParasha(items.find((i) => i.category === "parashat") || null);
       })
       .catch(() => {});
   }, []);
