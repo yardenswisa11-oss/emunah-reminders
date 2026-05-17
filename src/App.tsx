@@ -8,6 +8,7 @@ import { useCartSync } from "@/hooks/useCartSync";
 import Index from "./pages/Index.tsx";
 import Auth from "./pages/Auth.tsx";
 import Terms from "./pages/Terms.tsx";
+import Privacy from "./pages/Privacy.tsx";
 import Accessibility from "./pages/Accessibility.tsx";
 import Admin from "./pages/Admin.tsx";
 import AdminProducts from "./pages/AdminProducts.tsx";
