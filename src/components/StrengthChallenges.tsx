@@ -152,7 +152,7 @@ const loadStreak = (): Streak => {
   return { count: 0, lastDay: "" };
 };
 
-const StrengthChallenges = () => {
+const StrengthChallenges = ({ embedded = false }: { embedded?: boolean } = {}) => {
   const [progress, setProgress] = useState<Progress>({});
   const [streak, setStreak] = useState<Streak>({ count: 0, lastDay: "" });
   const [filter, setFilter] = useState<"all" | Period>("all");
