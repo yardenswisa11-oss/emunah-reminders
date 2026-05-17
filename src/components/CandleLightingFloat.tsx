@@ -1,0 +1,153 @@
+import { useEffect, useState } from "react";
+import { Flame, Sparkles, X, ChevronLeft } from "lucide-react";
+
+interface HebcalEvent {
+  title: string;
+  date: string;
+  category: string;
+  hebrew?: string;
+}
+
+const formatTime = (iso: string) => {
+  try {
+    return new Date(iso).toLocaleTimeString("he-IL", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  } catch {
+    return "";
+  }
+};
+
+const formatShortDate = (iso: string) => {
+  try {
+    return new Date(iso).toLocaleDateString("he-IL", {
+      weekday: "short",
+      day: "numeric",
+      month: "numeric",
+    });
+  } catch {
+    return "";
+  }
+};
+
+const CandleLightingFloat = () => {
+  const [candles, setCandles] = useState<HebcalEvent | null>(null);
+  const [havdalah, setHavdalah] = useState<HebcalEvent | null>(null);
+  const [open, setOpen] = useState(true);
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("candle_float_open");
+    if (saved === "0") setOpen(false);
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem("candle_float_open", open ? "1" : "0");
+  }, [open]);
+
+  useEffect(() => {
+    const geonameid = Number(localStorage.getItem("candle_geonameid") || 281184);
+    const today = new Date();
+    const start = today.toISOString().slice(0, 10);
+    const endDate = new Date(today);
+    endDate.setDate(endDate.getDate() + 8);
+    const end = endDate.toISOString().slice(0, 10);
+
+    fetch(
+      `https://www.hebcal.com/shabbat?cfg=json&geonameid=${geonameid}&M=on&lg=he&start=${start}&end=${end}`
+    )
+      .then((r) => r.json())
+      .then((json) => {
+        const items: HebcalEvent[] = json.items || [];
+        const now = Date.now();
+        const c =
+          items.find(
+            (i) => i.category === "candles" && new Date(i.date).getTime() >= now
+          ) || null;
+        const h =
+          items.find(
+            (i) =>
+              i.category === "havdalah" &&
+              (!c || new Date(i.date).getTime() > new Date(c.date).getTime())
+          ) || null;
+        setCandles(c);
+        setHavdalah(h);
+      })
+      .catch(() => {});
+  }, []);
+
+  if (hidden || (!candles && !havdalah)) return null;
+
+  return (
+    <div className="fixed left-3 top-24 z-40 select-none">
+      {open ? (
+        <div className="relative w-44 rounded-xl border border-gold/40 bg-gradient-to-br from-navy-deep/95 to-card/95 backdrop-blur-md shadow-gold-lg p-3 animate-fade-in">
+          {/* Close (collapse) */}
+          <button
+            onClick={() => setOpen(false)}
+            aria-label="צמצם"
+            className="absolute -left-2 -top-2 w-6 h-6 rounded-full bg-gradient-gold text-navy-deep flex items-center justify-center shadow-gold hover:scale-110 transition-transform"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+
+          <div className="flex items-center justify-center gap-1.5 mb-2">
+            <div className="h-px flex-1 bg-gradient-to-l from-gold/60 to-transparent" />
+            <span className="text-[10px] font-bold text-gradient-gold tracking-widest uppercase">
+              שבת קודש
+            </span>
+            <div className="h-px flex-1 bg-gradient-to-r from-gold/60 to-transparent" />
+          </div>
+
+          <div className="space-y-2">
+            {candles && (
+              <div className="rounded-lg border border-gold/30 bg-card/50 p-2 text-center">
+                <div className="flex items-center justify-center gap-1 mb-0.5">
+                  <Flame className="w-3 h-3 text-gold" />
+                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                    הדלקת נרות
+                  </p>
+                </div>
+                <p className="text-[10px] text-foreground/70">
+                  {formatShortDate(candles.date)}
+                </p>
+                <p className="font-display text-xl font-bold text-gradient-gold leading-tight">
+                  {formatTime(candles.date)}
+                </p>
+              </div>
+            )}
+
+            {havdalah && (
+              <div className="rounded-lg border border-gold/30 bg-card/50 p-2 text-center">
+                <div className="flex items-center justify-center gap-1 mb-0.5">
+                  <Sparkles className="w-3 h-3 text-gold" />
+                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                    צאת השבת
+                  </p>
+                </div>
+                <p className="text-[10px] text-foreground/70">
+                  {formatShortDate(havdalah.date)}
+                </p>
+                <p className="font-display text-xl font-bold text-gradient-gold leading-tight">
+                  {formatTime(havdalah.date)}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      ) : (
+        <button
+          onClick={() => setOpen(true)}
+          aria-label="זמני הדלקת נרות"
+          className="flex items-center gap-1.5 px-2 py-2 rounded-r-full bg-gradient-gold text-navy-deep shadow-gold-lg hover:scale-105 transition-transform"
+        >
+          <Flame className="w-4 h-4" />
+          <ChevronLeft className="w-3.5 h-3.5" />
+        </button>
+      )}
+    </div>
+  );
+};
+
+export default CandleLightingFloat;
