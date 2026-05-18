@@ -183,13 +183,11 @@ export const useBrowserReminders = () => {
           if (firedRef.current.has(key)) continue;
           firedRef.current.add(key);
           persistFired();
-          try {
-            new Notification(r.title, {
-              body: sched.body,
-              icon: "/favicon.ico",
-              tag: key,
-            });
-          } catch {}
+          await showNotif(r.title, {
+            body: sched.body,
+            icon: "/favicon.ico",
+            tag: key,
+          });
         }
       }
     };
