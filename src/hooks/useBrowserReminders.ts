@@ -91,6 +91,22 @@ export const useBrowserReminders = () => {
     } catch {}
   };
 
+  // Show notification via Service Worker (works on mobile) with fallback to direct Notification (desktop)
+  const showNotif = async (title: string, options: NotificationOptions) => {
+    try {
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg) {
+          await reg.showNotification(title, options);
+          return;
+        }
+      }
+      new Notification(title, options);
+    } catch (e) {
+      console.warn("Notification failed:", e);
+    }
+  };
+
   const requestPermission = async () => {
     if (typeof Notification === "undefined") {
       toast({
