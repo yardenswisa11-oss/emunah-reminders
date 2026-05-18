@@ -91,6 +91,22 @@ export const useBrowserReminders = () => {
     } catch {}
   };
 
+  // Show notification via Service Worker (works on mobile) with fallback to direct Notification (desktop)
+  const showNotif = async (title: string, options: NotificationOptions) => {
+    try {
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg) {
+          await reg.showNotification(title, options);
+          return;
+        }
+      }
+      new Notification(title, options);
+    } catch (e) {
+      console.warn("Notification failed:", e);
+    }
+  };
+
   const requestPermission = async () => {
     if (typeof Notification === "undefined") {
       toast({
@@ -107,7 +123,7 @@ export const useBrowserReminders = () => {
     const result = await Notification.requestPermission();
     setPermission(result);
     if (result === "granted") {
-      new Notification("באמונה שלמה ✨", {
+      await showNotif("באמונה שלמה ✨", {
         body: "ההתראות הופעלו! נשלח לך תזכורות בזמנים המתאימים 🔔",
         icon: "/favicon.ico",
       });
@@ -167,13 +183,11 @@ export const useBrowserReminders = () => {
           if (firedRef.current.has(key)) continue;
           firedRef.current.add(key);
           persistFired();
-          try {
-            new Notification(r.title, {
-              body: sched.body,
-              icon: "/favicon.ico",
-              tag: key,
-            });
-          } catch {}
+          await showNotif(r.title, {
+            body: sched.body,
+            icon: "/favicon.ico",
+            tag: key,
+          });
         }
       }
     };
