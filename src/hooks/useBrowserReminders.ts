@@ -107,7 +107,7 @@ export const useBrowserReminders = () => {
     const result = await Notification.requestPermission();
     setPermission(result);
     if (result === "granted") {
-      new Notification("באמונה שלמה ✨", {
+      await showNotif("באמונה שלמה ✨", {
         body: "ההתראות הופעלו! נשלח לך תזכורות בזמנים המתאימים 🔔",
         icon: "/favicon.ico",
       });
