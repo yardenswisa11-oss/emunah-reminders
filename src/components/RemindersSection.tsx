@@ -6,6 +6,7 @@ import { LogIn, Lock, Loader2, Sparkles, Bell, BellOff } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { useBrowserReminders } from "@/hooks/useBrowserReminders";
+import { subscribeUserToPush, isPushSupported } from "@/lib/push";
 
 interface Reminder {
   title: string;
