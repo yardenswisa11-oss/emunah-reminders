@@ -160,9 +160,10 @@ const DailyCompanion = () => {
         <ul className="space-y-1.5 text-xs sm:text-sm text-warm-white/85">
           <li className="flex gap-2"><span className="text-gold">1.</span> הפעילי <strong>תזכורות יומיות</strong> כדי לקבל התראה בכל שלב.</li>
           <li className="flex gap-2"><span className="text-gold">2.</span> קראי את התפילה והמשפט להיום.</li>
-          <li className="flex gap-2"><span className="text-gold">3.</span> סמני <strong>"ביצעתי"</strong> וצברי 4 שלבים ביום ✦</li>
+          <li className="flex gap-2"><span className="text-gold">3.</span> סימון הביצוע נעשה רק באתגרי החיזוק ✦</li>
           <li className="flex gap-2"><span className="text-gold">4.</span> אפשר לדפדף בין השלבים גם בלוח התחתון.</li>
         </ul>
+
       </div>
 
       {/* Hero card — current stage */}
