@@ -161,8 +161,8 @@ const HalachaChat = () => {
         >
           {/* Avatar */}
           <span className="relative">
-            <span className="absolute inset-0 rounded-full bg-sapphire/40 blur-md animate-pulse-glow" />
-            <span className="relative block w-16 h-16 rounded-full bg-sapphire p-[3px] shadow-elegant hover:shadow-divine transition hover:scale-105 active:scale-95 ring-2 ring-sapphire-light/50">
+            <span className="absolute inset-0 rounded-full bg-primary/40 blur-md animate-pulse-glow" />
+            <span className="relative block w-16 h-16 rounded-full bg-gradient-gold p-[3px] shadow-gold-lg hover:shadow-divine transition hover:scale-105 active:scale-95">
               <img
                 src={rabbiAvatar}
                 alt={RABBI_NAME}
@@ -179,10 +179,10 @@ const HalachaChat = () => {
           </span>
 
           {/* Connector */}
-          <span aria-hidden="true" className="w-px h-2 bg-sapphire-light/70" />
+          <span aria-hidden="true" className="w-px h-2 bg-gold/60" />
 
           {/* Speech bubble */}
-          <span className="relative bg-sapphire text-warm-white text-[11px] font-bold px-2.5 py-1.5 rounded-2xl shadow-elegant whitespace-nowrap border border-sapphire-light/60">
+          <span className="relative bg-primary text-primary-foreground text-[11px] font-bold px-2.5 py-1.5 rounded-2xl shadow-gold-lg whitespace-nowrap border border-gold/40">
             <span className="block leading-tight">שאל את {RABBI_NAME}</span>
             <span className="block text-[9px] opacity-90 leading-tight mt-0.5">✨ נציג AI</span>
           </span>
