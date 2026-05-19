@@ -84,6 +84,8 @@ const SefiratTahara = () => {
     return `נותרו עוד ${daysRemaining} ימים עד ליל הטבילה`;
   };
 
+  if (profile?.gender === "male") return null;
+
   return (
     <section className="py-16 px-4">
       <div className="container max-w-4xl mx-auto">
