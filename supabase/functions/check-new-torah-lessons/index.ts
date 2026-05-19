@@ -119,16 +119,9 @@ Deno.serve(async (req) => {
       const latest = latestByChannel.get(sub.channel_key);
       if (!latest) continue;
 
-      // First time seeing this subscription — set baseline, do NOT notify
-      if (!sub.last_video_id) {
-        await supabase
-          .from("rabbi_subscriptions")
-          .update({ last_video_id: latest.videoId, last_checked_at: nowIso })
-          .eq("id", sub.id);
-        continue;
-      }
+      const isFirstTime = !sub.last_video_id;
 
-      if (latest.videoId === sub.last_video_id) {
+      if (!isFirstTime && latest.videoId === sub.last_video_id) {
         await supabase
           .from("rabbi_subscriptions")
           .update({ last_checked_at: nowIso })
