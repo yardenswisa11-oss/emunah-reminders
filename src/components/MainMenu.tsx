@@ -24,11 +24,11 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-type Item = { id: string; label: string; icon: LucideIcon; route?: string };
+type Item = { id: string; label: string; icon: LucideIcon; route?: string; comingSoon?: boolean };
 
 const ITEMS: Item[] = [
   { id: "home", label: "דף הבית", icon: Home, route: "/" },
-  { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop" },
+  { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop", comingSoon: true },
   { id: "halacha-chat", label: "שאל את הרב", icon: MessageCircle },
   { id: "daily-companion", label: "ליווי יומי", icon: Sun },
   { id: "daily-learning", label: "דף יומי", icon: BookOpenCheck },
