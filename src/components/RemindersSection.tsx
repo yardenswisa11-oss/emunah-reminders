@@ -233,16 +233,26 @@ const RemindersSection = () => {
       tag: "test-notification",
     };
     try {
-      // Prefer service worker (required on mobile / iOS / Android Chrome)
+      // Always prefer service worker (works on mobile, iOS PWA, and desktop)
       if ("serviceWorker" in navigator) {
-        const reg = await navigator.serviceWorker.getRegistration();
+        // Make sure a SW is registered (register on demand if missing)
+        let reg = await navigator.serviceWorker.getRegistration();
+        if (!reg) {
+          try {
+            reg = await navigator.serviceWorker.register("/sw.js");
+          } catch {}
+        }
+        // Wait for it to be active
+        try {
+          reg = await navigator.serviceWorker.ready;
+        } catch {}
         if (reg) {
           await reg.showNotification(title, options);
           toast({ title: "נשלחה התראת בדיקה ✨" });
           return;
         }
       }
-      // Fallback to direct Notification (desktop)
+      // Fallback to direct Notification (desktop only, may fail in iframes)
       new Notification(title, options);
       toast({ title: "נשלחה התראת בדיקה ✨" });
     } catch (err) {
