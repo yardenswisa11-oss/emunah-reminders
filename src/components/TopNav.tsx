@@ -45,6 +45,7 @@ const TopNav = () => {
         </button>
 
         <div className="flex items-center gap-2">
+          <NotificationsBell />
           <UserMenu />
           <MainMenu />
         </div>
