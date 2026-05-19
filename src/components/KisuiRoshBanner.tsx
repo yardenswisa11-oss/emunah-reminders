@@ -1,26 +1,26 @@
-import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Crown, ArrowLeft } from "lucide-react";
+import { Crown } from "lucide-react";
 import bannerImg from "@/assets/kisui-rosh-banner.jpg";
 
 const KisuiRoshBanner = () => {
   return (
     <section className="container max-w-5xl mx-auto px-4 my-8">
-      <div className="relative overflow-hidden rounded-2xl shadow-elegant border border-gold/30 group">
-        <img
-          src={bannerImg}
-          alt="אישה מכוסת ראש בכיסוי זהב מהודר"
-          loading="lazy"
-          width={1920}
-          height={1080}
-          className="w-full h-[320px] sm:h-[420px] md:h-[480px] object-cover object-center transition-transform duration-700 group-hover:scale-105"
-        />
-        {/* Dark overlay for text readability (RTL: gradient from right) */}
-        <div className="absolute inset-0 bg-gradient-to-l from-navy-deep/95 via-navy-deep/70 to-navy-deep/10" />
+      <div className="relative overflow-hidden rounded-2xl shadow-elegant border border-gold/30 bg-navy-deep">
+        <div className="grid md:grid-cols-2 gap-0">
+          {/* Image side */}
+          <div className="relative h-[260px] sm:h-[340px] md:h-auto md:min-h-[420px] overflow-hidden">
+            <img
+              src={bannerImg}
+              alt="אישה מכוסת ראש בכיסוי זהב מהודר"
+              loading="lazy"
+              width={1920}
+              height={1080}
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
 
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full md:w-3/5 p-6 sm:p-10 text-right text-warm-white" dir="rtl">
-            <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-gold/20 border border-gold/40 backdrop-blur-sm">
+          {/* Text side */}
+          <div className="p-6 sm:p-10 text-right text-warm-white flex flex-col justify-center" dir="rtl">
+            <div className="inline-flex w-fit items-center gap-2 mb-4 px-3 py-1 rounded-full bg-gold/20 border border-gold/40 backdrop-blur-sm">
               <Crown className="h-4 w-4 text-gold" />
               <span className="text-xs font-medium text-gold">מצוות כיסוי ראש</span>
             </div>
@@ -33,12 +33,12 @@ const KisuiRoshBanner = () => {
               את בת של מלך 👑
             </p>
 
-            <p className="text-sm sm:text-base text-white mb-6 max-w-md leading-relaxed">
+            <p className="text-sm sm:text-base text-white mb-6 leading-relaxed">
               קחי על עצמך מצווה יקרה זו בשמחה ובאהבה.
               גלי קולקציית כיסויי ראש מהממים, מעוצבים בקפידה במיוחד עבורך.
             </p>
 
-            <div className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-gold text-navy-deep font-semibold shadow-gold-lg">
+            <div className="inline-flex w-fit items-center gap-2 px-5 py-3 rounded-full bg-gradient-gold text-navy-deep font-semibold shadow-gold-lg">
               <Crown className="h-5 w-5" />
               <span>החנות תיפתח בקרוב...</span>
             </div>
