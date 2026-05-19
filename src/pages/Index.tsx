@@ -20,6 +20,8 @@ import QuickNav from "@/components/QuickNav";
 import CandleLighting from "@/components/CandleLighting";
 import CandleLightingFloat from "@/components/CandleLightingFloat";
 import KisuiRoshBanner from "@/components/KisuiRoshBanner";
+import PersonalizedBanner from "@/components/PersonalizedBanner";
+
 
 import DailyLearning from "@/components/DailyLearning";
 import AchievementsWheel from "@/components/AchievementsWheel";
@@ -56,7 +58,7 @@ const Index = () => {
         <section id="daily-learning" className="scroll-mt-24"><DailyLearning /></section>
         {/* Desktop: wheel after daily learning */}
         <div className="hidden lg:block"><AchievementsWheel /></div>
-        <KisuiRoshBanner />
+        <PersonalizedBanner />
         <TodayReminderBanner />
         <HalachaChat />
         <section id="torah-lessons" className="scroll-mt-24"><TorahLessons /></section>
