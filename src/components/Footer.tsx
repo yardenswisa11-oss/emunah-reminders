@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import FeedbackButton from "./FeedbackButton";
 
 const Footer = () => (
   <footer className="bg-secondary text-warm-white py-10 px-4">
@@ -28,6 +29,10 @@ const Footer = () => (
           הצהרת נגישות
         </Link>
       </nav>
+      <div className="mb-4 flex justify-center">
+        <FeedbackButton />
+      </div>
+
 
       <p className="text-sm text-warm-white/70">
         © {new Date().getFullYear()} כל הזכויות שמורות לקבוצת צ.י תוכנה ודיגיטל בע"מ | ט.ל.ח

@@ -74,7 +74,7 @@ const FeedbackButton = () => {
       <DialogTrigger asChild>
         <Button
           aria-label="דיווח על טעות"
-          className="fixed bottom-40 left-4 md:bottom-4 md:left-20 z-50 h-auto py-1.5 px-3 rounded-full bg-royal-purple text-warm-white border border-royal-purple-light/60 shadow-elegant hover:bg-royal-purple-light transition-colors flex items-center gap-1.5 font-medium whitespace-nowrap transform-gpu will-change-transform [backface-visibility:hidden]"
+          className="h-auto py-1.5 px-3 rounded-full bg-royal-purple text-warm-white border border-royal-purple-light/60 shadow-elegant hover:bg-royal-purple-light transition-colors inline-flex items-center gap-1.5 font-medium whitespace-nowrap"
         >
           <MessageSquareWarning className="h-4 w-4 shrink-0" />
           <span className="text-xs whitespace-nowrap">מצאתם טעות?</span>
