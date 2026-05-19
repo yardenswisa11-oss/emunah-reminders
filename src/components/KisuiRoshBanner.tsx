@@ -17,6 +17,7 @@ const KisuiRoshBanner = ({ showImage = true }: { showImage?: boolean }) => {
               className="w-full h-full object-cover object-center"
             />
           </div>
+          )}
 
           {/* Text side */}
           <div className="p-6 sm:p-10 text-right text-warm-white flex flex-col justify-center" dir="rtl">
