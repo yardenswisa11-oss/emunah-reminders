@@ -108,18 +108,115 @@ const CandleLightingFloat = () => {
 
   return (
     <div className="fixed left-2 top-20 md:left-3 md:top-24 z-50 select-none">
-      <div className="md:hidden">
+      <div className="md:hidden relative">
         <button
           onClick={() => setOpen((v) => !v)}
           aria-label="זמני הדלקת נרות"
+          aria-expanded={open}
           className="flex items-center gap-1.5 rounded-full border border-gold/50 bg-gradient-gold text-navy-deep px-2.5 py-1.5 shadow-gold-lg"
         >
           <Flame className="w-3.5 h-3.5" />
           <span className="text-[11px] font-bold leading-none">
             {candles ? formatTime(candles.date) : "שבת"}
           </span>
+          <MapPin className="w-3 h-3" />
         </button>
+
+        {open && (
+          <div
+            dir="rtl"
+            className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-gold/40 bg-gradient-to-br from-navy-deep/95 to-card/95 backdrop-blur-md shadow-gold-lg p-3 animate-fade-in z-50"
+          >
+            <button
+              onClick={() => setOpen(false)}
+              aria-label="סגור"
+              className="absolute -left-2 -top-2 w-6 h-6 rounded-full bg-gradient-gold text-navy-deep flex items-center justify-center shadow-gold"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+
+            <div className="flex items-center justify-center gap-1.5 mb-2">
+              <div className="h-px flex-1 bg-gradient-to-l from-gold/60 to-transparent" />
+              <span className="text-[10px] font-bold text-gradient-gold tracking-widest uppercase">
+                שבת קודש
+              </span>
+              <div className="h-px flex-1 bg-gradient-to-r from-gold/60 to-transparent" />
+            </div>
+
+            <div className="mb-2">
+              <div className="flex items-center justify-center gap-1 mb-1">
+                <MapPin className="w-3 h-3 text-gold" />
+                <span className="text-[10px] font-semibold text-foreground">
+                  בחרי אזור
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-1">
+                {LOCATIONS.map((loc) => (
+                  <button
+                    key={loc.geonameid}
+                    onClick={() => setLocationId(loc.geonameid)}
+                    className={`text-[10px] py-1 rounded-md transition-colors ${
+                      locationId === loc.geonameid
+                        ? "bg-gradient-gold text-navy-deep font-bold"
+                        : "border border-gold/20 text-foreground/80 hover:bg-gold/10"
+                    }`}
+                  >
+                    {loc.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {parasha && (
+              <div className="text-center mb-2 px-1">
+                <p className="text-[9px] text-muted-foreground uppercase tracking-wider">
+                  פרשת השבוע
+                </p>
+                <p className="font-display text-sm font-bold text-gradient-gold leading-tight">
+                  {parasha.hebrew || parasha.title}
+                </p>
+              </div>
+            )}
+
+            <div className="space-y-2">
+              {candles && (
+                <div className="rounded-lg border border-gold/30 bg-card/50 p-2 text-center">
+                  <div className="flex items-center justify-center gap-1 mb-0.5">
+                    <Flame className="w-3 h-3 text-gold" />
+                    <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                      הדלקת נרות
+                    </p>
+                  </div>
+                  <p className="text-[10px] text-foreground/70">
+                    {formatShortDate(candles.date)}
+                  </p>
+                  <p className="font-display text-xl font-bold text-gradient-gold leading-tight">
+                    {formatTime(candles.date)}
+                  </p>
+                </div>
+              )}
+
+              {havdalah && (
+                <div className="rounded-lg border border-gold/30 bg-card/50 p-2 text-center">
+                  <div className="flex items-center justify-center gap-1 mb-0.5">
+                    <Sparkles className="w-3 h-3 text-gold" />
+                    <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                      צאת השבת
+                    </p>
+                  </div>
+                  <p className="text-[10px] text-foreground/70">
+                    {formatShortDate(havdalah.date)}
+                  </p>
+                  <p className="font-display text-xl font-bold text-gradient-gold leading-tight">
+                    {formatTime(havdalah.date)}
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </div>
+
 
       <div className="hidden md:block">
         {open ? (
