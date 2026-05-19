@@ -315,7 +315,6 @@ const DailyCompanion = () => {
         {STAGES.map((s, i) => {
           const SIcon = s.icon;
           const isCurrent = i === currentIdx;
-          const isDone = done[s.id];
           return (
             <button
               key={s.id}
@@ -327,14 +326,8 @@ const DailyCompanion = () => {
                   : "bg-card/40 border-border hover:border-gold/50",
               )}
             >
-              <div className={cn(
-                "relative w-9 h-9 rounded-full flex items-center justify-center",
-                isDone ? "bg-gradient-gold" : "bg-black/30 border border-gold/30"
-              )}>
-                <SIcon className={cn("w-4 h-4", isDone ? "text-navy-deep" : "text-gold")} />
-                {isDone && (
-                  <Check className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-gold rounded-full text-navy-deep p-0.5" strokeWidth={3} />
-                )}
+              <div className="relative w-9 h-9 rounded-full flex items-center justify-center bg-black/30 border border-gold/30">
+                <SIcon className="w-4 h-4 text-gold" />
               </div>
               <span className="text-[10px] font-bold text-foreground leading-tight text-center">
                 {s.title}
@@ -344,11 +337,7 @@ const DailyCompanion = () => {
         })}
       </div>
 
-      {completedCount > 0 && (
-        <p className="mt-3 text-center text-xs text-gold font-semibold">
-          ✦ השלמת {completedCount} מתוך 4 שלבי היום ✦
-        </p>
-      )}
+
 
       {/* Chapter divider */}
       <div className="relative mt-12 mb-6">
