@@ -167,12 +167,28 @@ const RemindersSection = () => {
       return;
     }
 
-    // Step 2: send an immediate test notification so the user SEES it works
+    // Step 2: subscribe to Web Push (so notifications also arrive when the app is closed)
+    let pushOk = false;
+    if (isPushSupported()) {
+      pushOk = await subscribeUserToPush();
+    }
+
+    // Step 3: send an immediate test notification so the user SEES it works
     try {
-      new Notification("🔔 התזכורות פעילות!", {
-        body: "מעכשיו תקבלי תזכורות לתפילות, חגים וצומות בזמן הנכון ✨",
-        icon: "/favicon.ico",
-      });
+      const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null;
+      if (reg) {
+        await reg.showNotification("🔔 התזכורות פעילות!", {
+          body: pushOk
+            ? "מעכשיו תקבלי תזכורות גם כשהאתר סגור ✨"
+            : "מעכשיו תקבלי תזכורות בזמן הנכון ✨",
+          icon: "/favicon.ico",
+        });
+      } else {
+        new Notification("🔔 התזכורות פעילות!", {
+          body: "מעכשיו תקבלי תזכורות לתפילות, חגים וצומות בזמן הנכון ✨",
+          icon: "/favicon.ico",
+        });
+      }
     } catch {}
 
     // Step 3: enable all reminders in the DB
