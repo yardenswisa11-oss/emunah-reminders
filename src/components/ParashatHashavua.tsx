@@ -514,6 +514,15 @@ const ParashatHashavua = () => {
     return best?.name ?? null;
   }, [parashaDates]);
 
+  const upcomingInfo = upcomingParashaName ? parashaDates[upcomingParashaName] : null;
+  const upcomingBook = useMemo(() => {
+    if (!upcomingParashaName) return null;
+    for (const book of BOOKS) {
+      if ((PARSHIOT[book] || []).some((p) => p.name === upcomingParashaName)) return book;
+    }
+    return null;
+  }, [upcomingParashaName]);
+
   // פתיחה אוטומטית של פרשת השבוע הנוכחית בכניסה לדף
   useEffect(() => {
     if (didAutoOpen.current) return;
