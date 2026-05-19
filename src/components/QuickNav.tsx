@@ -2,10 +2,10 @@ import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, Ha
 import { Card } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
 
-type NavItem = { id: string; label: string; icon: any; route?: string };
+type NavItem = { id: string; label: string; icon: any; route?: string; comingSoon?: boolean };
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop" },
+  { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop", comingSoon: true },
   { id: "daily-companion", label: "ליווי יומי", icon: Sun },
   { id: "daily-learning", label: "דף יומי", icon: BookOpenCheck },
   { id: "wheel", label: "גלגל הברכות", icon: Trophy },
@@ -26,6 +26,7 @@ const QuickNav = () => {
   const navigate = useNavigate();
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>, item: NavItem) => {
     e.preventDefault();
+    if (item.comingSoon) return;
     if (item.route) {
       navigate(item.route);
       return;
@@ -69,7 +70,12 @@ const QuickNav = () => {
                 <button
                   key={item.id}
                   onClick={(e) => handleClick(e, item)}
-                  className="group relative flex flex-col items-center justify-center gap-2.5 p-3 rounded-xl border border-gold/20 bg-card/60 backdrop-blur-sm hover:border-gold hover:bg-card hover:shadow-gold transition-all duration-300 hover:-translate-y-1 active:scale-95"
+                  disabled={item.comingSoon}
+                  className={`group relative flex flex-col items-center justify-center gap-2.5 p-3 rounded-xl border border-gold/20 bg-card/60 backdrop-blur-sm transition-all duration-300 active:scale-95 ${
+                    item.comingSoon
+                      ? "opacity-60 cursor-not-allowed"
+                      : "hover:border-gold hover:bg-card hover:shadow-gold hover:-translate-y-1"
+                  }`}
                   aria-label={item.label}
                 >
                   <div className="relative">
@@ -81,6 +87,11 @@ const QuickNav = () => {
                   <span className="text-xs font-semibold text-foreground text-center leading-tight">
                     {item.label}
                   </span>
+                  {item.comingSoon && (
+                    <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold text-navy-deep shadow whitespace-nowrap">
+                      בקרוב
+                    </span>
+                  )}
                 </button>
               );
             })}
