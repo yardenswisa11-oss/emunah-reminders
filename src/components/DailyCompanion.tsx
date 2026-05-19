@@ -145,26 +145,14 @@ const DailyCompanion = () => {
         </div>
       </div>
 
-      {/* Intro / How-to */}
-      <div className="mb-4 rounded-xl border border-gold/40 bg-gradient-to-br from-gold/10 via-black/40 to-transparent p-4 sm:p-5">
-        <div className="flex items-center gap-2 mb-2">
-          <Sparkles className="w-5 h-5 text-gold" />
-          <h2 className="font-heading text-lg sm:text-xl font-bold text-gold">
-            איך עובד הליווי היומי?
-          </h2>
-        </div>
-        <p className="text-sm sm:text-base text-warm-white/90 leading-relaxed mb-3">
-          הליווי היומי מחולק ל-4 שלבים — <strong className="text-gold">בוקר, צהריים, ערב ולילה</strong>.
-          בכל שלב מחכה לך תפילה קצרה, משפט של חיזוק ופעולה אחת קטנה לסמן ✓.
+      {/* Intro */}
+      <div className="mb-4 rounded-xl border border-gold/40 bg-gradient-to-br from-gold/10 via-black/40 to-transparent p-3 sm:p-4 flex items-center gap-2">
+        <Sparkles className="w-4 h-4 text-gold shrink-0" />
+        <p className="text-xs sm:text-sm text-warm-white/90 leading-relaxed">
+          4 שלבים ביום — <strong className="text-gold">בוקר, צהריים, ערב, לילה</strong>. בכל שלב תפילה קצרה ומשפט של חיזוק.
         </p>
-        <ul className="space-y-1.5 text-xs sm:text-sm text-warm-white/85">
-          <li className="flex gap-2"><span className="text-gold">1.</span> הפעילי <strong>תזכורות יומיות</strong> כדי לקבל התראה בכל שלב.</li>
-          <li className="flex gap-2"><span className="text-gold">2.</span> קראי את התפילה והמשפט להיום.</li>
-          <li className="flex gap-2"><span className="text-gold">3.</span> סימון הביצוע נעשה רק באתגרי החיזוק ✦</li>
-          <li className="flex gap-2"><span className="text-gold">4.</span> אפשר לדפדף בין השלבים גם בלוח התחתון.</li>
-        </ul>
-
       </div>
+
 
       {/* Hero card — current stage */}
       <Card className="relative overflow-hidden border-0 bg-gradient-night shadow-gold-lg animate-fade-in-up">
