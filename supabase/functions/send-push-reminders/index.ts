@@ -133,6 +133,8 @@ Deno.serve(async (req) => {
       if (diff < 0 || diff > 5) continue;
       if (sched.dateCheck === "roshChodesh" && !isRoshChodesh(now)) continue;
       if (sched.dateCheck === "erevRoshChodesh" && !isErevRoshChodesh(now)) continue;
+      if (sched.dateCheck === "shabbat" && !isShabbat(now)) continue;
+      if (sched.dateCheck === "friday" && !isFriday(now)) continue;
       dueTitles.push(title);
     }
 
