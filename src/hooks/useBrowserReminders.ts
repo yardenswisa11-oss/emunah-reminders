@@ -13,6 +13,9 @@ const isRoshChodesh = (d: Date): boolean => {
   return false;
 };
 
+const isFriday = (d: Date): boolean => d.getDay() === 5;
+const isSaturday = (d: Date): boolean => d.getDay() === 6;
+
 const isErevRoshChodesh = (d: Date): boolean => {
   // Reminder the day before RC
   const tomorrow = new Date(d);
