@@ -21,7 +21,7 @@ import CandleLighting from "@/components/CandleLighting";
 import CandleLightingFloat from "@/components/CandleLightingFloat";
 import KisuiRoshBanner from "@/components/KisuiRoshBanner";
 import PersonalizedBanner from "@/components/PersonalizedBanner";
-import GenderSelectDialog from "@/components/GenderSelectDialog";
+
 
 import DailyLearning from "@/components/DailyLearning";
 import AchievementsWheel from "@/components/AchievementsWheel";
