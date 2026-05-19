@@ -17,6 +17,9 @@ import {
   ShoppingBag,
   MessageCircle,
   GraduationCap,
+  Sun,
+  BookOpenCheck,
+  Trophy,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
