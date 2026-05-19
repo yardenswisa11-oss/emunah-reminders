@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import UserMenu from "@/components/UserMenu";
+import NotificationsBell from "@/components/NotificationsBell";
 import MainMenu from "@/components/MainMenu";
 import logo from "@/assets/logo.png";
 
@@ -44,6 +45,7 @@ const TopNav = () => {
         </button>
 
         <div className="flex items-center gap-2">
+          <NotificationsBell />
           <UserMenu />
           <MainMenu />
         </div>
