@@ -5,32 +5,14 @@ import { maybeRedirectSamsungToChrome } from "./lib/samsungRedirect";
 
 maybeRedirectSamsungToChrome();
 
-// Register Service Worker for notifications (required on mobile Chrome/Android).
-// Skip inside Lovable preview iframes — SW interferes with preview reloads.
+// Register Service Worker for notifications (required on mobile Chrome/Android
+// and for Web Push). Safe in preview because the SW has no fetch handler.
 if ("serviceWorker" in navigator) {
-  const isInIframe = (() => {
-    try {
-      return window.self !== window.top;
-    } catch {
-      return true;
-    }
-  })();
-  const isPreviewHost =
-    window.location.hostname.includes("id-preview--") ||
-    window.location.hostname.includes("lovableproject.com");
-
-  if (isInIframe || isPreviewHost) {
-    // Clean any previously registered SW in preview contexts
-    navigator.serviceWorker.getRegistrations().then((regs) => {
-      regs.forEach((r) => r.unregister());
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch((err) => {
+      console.warn("SW registration failed:", err);
     });
-  } else {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js").catch((err) => {
-        console.warn("SW registration failed:", err);
-      });
-    });
-  }
+  });
 }
 
 createRoot(document.getElementById("root")!).render(<App />);
