@@ -33,7 +33,10 @@ const getCurrentHebrewMonth = (): string => {
 };
 
 const RoshChodesh = () => {
-  const rcDates = useMemo(() => getRoshChodeshDates(), []);
+  const rcDates = useMemo(() => {
+    const startOfYear = new Date(new Date().getFullYear(), 0, 1);
+    return getRoshChodeshDates(startOfYear);
+  }, []);
   const { permission, requestPermission } = useBrowserReminders();
   const currentMonth = useMemo(() => getCurrentHebrewMonth(), []);
 
