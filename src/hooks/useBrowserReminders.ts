@@ -46,10 +46,10 @@ const REMINDER_SCHEDULE: Record<string, ScheduleEntry> = {
   "תפילת ערבית": { hour: 20, minute: 0, body: "זמן תפילת ערבית 🌙" },
   "תיקון חצות": { hour: 0, minute: 0, body: "זמן תיקון חצות 🕛" },
   "ברכת המזון": { hour: 13, minute: 0, body: "זכרי לברך ברכת המזון 🍞" },
-  "הדלקת נרות שבת": { hour: 17, minute: 30, body: "התקרבי להדלקת נרות 🕯️" },
+  "הדלקת נרות שבת": { hour: 17, minute: 30, body: "התקרבי להדלקת נרות 🕯️", dateCheck: isFriday },
   "פרשת השבוע": { hour: 10, minute: 0, body: "שניים מקרא ואחד תרגום 📜" },
-  "הבדלה": { hour: 20, minute: 30, body: "זמן הבדלה 🍷" },
-  "סעודה שלישית": { hour: 16, minute: 0, body: "סעודה שלישית 🥖" },
+  "הבדלה": { hour: 20, minute: 30, body: "זמן הבדלה 🍷", dateCheck: isSaturday },
+  "סעודה שלישית": { hour: 16, minute: 0, body: "סעודה שלישית 🥖", dateCheck: isSaturday },
   "ראש חודש": {
     hour: 7,
     minute: 30,
