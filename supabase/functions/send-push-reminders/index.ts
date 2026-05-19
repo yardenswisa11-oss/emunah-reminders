@@ -14,7 +14,7 @@ interface ScheduleEntry {
   hour: number;
   minute: number;
   body: string;
-  dateCheck?: "roshChodesh" | "erevRoshChodesh";
+  dateCheck?: "roshChodesh" | "erevRoshChodesh" | "shabbat" | "friday";
 }
 
 const REMINDER_SCHEDULE: Record<string, ScheduleEntry> = {
@@ -26,7 +26,7 @@ const REMINDER_SCHEDULE: Record<string, ScheduleEntry> = {
   "הדלקת נרות שבת": { hour: 17, minute: 30, body: "התקרבי להדלקת נרות 🕯️" },
   "פרשת השבוע": { hour: 10, minute: 0, body: "שניים מקרא ואחד תרגום 📜" },
   "הבדלה": { hour: 20, minute: 30, body: "זמן הבדלה 🍷" },
-  "סעודה שלישית": { hour: 16, minute: 0, body: "סעודה שלישית 🥖" },
+  "סעודה שלישית": { hour: 16, minute: 0, body: "סעודה שלישית 🥖", dateCheck: "shabbat" },
   "ראש חודש": {
     hour: 7,
     minute: 30,
@@ -61,6 +61,18 @@ const isErevRoshChodesh = (d: Date): boolean => {
   const day = hebrewDay(t);
   return day === 1 || day === 30;
 };
+
+const israelWeekday = (d: Date): number => {
+  // 0=Sun ... 6=Sat in Israel time
+  const s = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Jerusalem",
+    weekday: "short",
+  }).format(d);
+  return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(s);
+};
+
+const isShabbat = (d: Date): boolean => israelWeekday(d) === 6;
+const isFriday = (d: Date): boolean => israelWeekday(d) === 5;
 
 // Get current time-of-day in Israel
 const getIsraelNow = (): { hour: number; minute: number; ymd: string } => {
@@ -121,6 +133,8 @@ Deno.serve(async (req) => {
       if (diff < 0 || diff > 5) continue;
       if (sched.dateCheck === "roshChodesh" && !isRoshChodesh(now)) continue;
       if (sched.dateCheck === "erevRoshChodesh" && !isErevRoshChodesh(now)) continue;
+      if (sched.dateCheck === "shabbat" && !isShabbat(now)) continue;
+      if (sched.dateCheck === "friday" && !isFriday(now)) continue;
       dueTitles.push(title);
     }
 
