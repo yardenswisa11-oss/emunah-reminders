@@ -14,7 +14,7 @@ interface ScheduleEntry {
   hour: number;
   minute: number;
   body: string;
-  dateCheck?: "roshChodesh" | "erevRoshChodesh";
+  dateCheck?: "roshChodesh" | "erevRoshChodesh" | "shabbat" | "friday";
 }
 
 const REMINDER_SCHEDULE: Record<string, ScheduleEntry> = {
