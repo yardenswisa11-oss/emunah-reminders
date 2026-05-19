@@ -62,6 +62,18 @@ const isErevRoshChodesh = (d: Date): boolean => {
   return day === 1 || day === 30;
 };
 
+const israelWeekday = (d: Date): number => {
+  // 0=Sun ... 6=Sat in Israel time
+  const s = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Jerusalem",
+    weekday: "short",
+  }).format(d);
+  return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(s);
+};
+
+const isShabbat = (d: Date): boolean => israelWeekday(d) === 6;
+const isFriday = (d: Date): boolean => israelWeekday(d) === 5;
+
 // Get current time-of-day in Israel
 const getIsraelNow = (): { hour: number; minute: number; ymd: string } => {
   const now = new Date();
