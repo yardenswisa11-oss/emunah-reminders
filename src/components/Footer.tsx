@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import FeedbackButton from "./FeedbackButton";
 
 const Footer = () => (
   <footer className="bg-secondary text-warm-white py-10 px-4">
