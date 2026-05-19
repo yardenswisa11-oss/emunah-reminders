@@ -124,6 +124,18 @@ Deno.serve(async (req) => {
     const now = new Date();
     const { hour, minute, ymd } = getIsraelNow();
     const currentMin = hour * 60 + minute;
+    const weekday = israelWeekday(now); // 0=Sun..6=Sat
+
+    // Shomer Shabbat: skip all pushes from Friday 18:00 IL until Saturday 20:30 IL
+    const isShabbatWindow =
+      (weekday === 5 && currentMin >= 18 * 60) ||
+      (weekday === 6 && currentMin < 20 * 60 + 30);
+    if (isShabbatWindow) {
+      return new Response(
+        JSON.stringify({ ok: true, skipped: "shabbat", sent: 0 }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
 
     // Find titles whose scheduled time is within the last 5 minutes
     const dueTitles: string[] = [];
