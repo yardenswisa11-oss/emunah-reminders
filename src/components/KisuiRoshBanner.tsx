@@ -1,12 +1,12 @@
 import { Crown } from "lucide-react";
 import bannerImg from "@/assets/kisui-rosh-banner.jpg";
 
-const KisuiRoshBanner = () => {
+const KisuiRoshBanner = ({ showImage = true }: { showImage?: boolean }) => {
   return (
     <section className="container max-w-5xl mx-auto px-4 my-8">
       <div className="relative overflow-hidden rounded-2xl shadow-elegant border border-gold/30 bg-navy-deep">
-        <div className="grid md:grid-cols-2 gap-0">
-          {/* Image side */}
+        <div className={showImage ? "grid md:grid-cols-2 gap-0" : "grid grid-cols-1"}>
+          {showImage && (
           <div className="relative h-[260px] sm:h-[340px] md:h-auto md:min-h-[420px] overflow-hidden">
             <img
               src={bannerImg}
