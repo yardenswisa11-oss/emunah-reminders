@@ -90,7 +90,10 @@ Deno.serve(async (req) => {
     const VAPID_PUBLIC_KEY =
       "BGTNKMmLweNFH4dUH6lRx6LwzuiORNtPPTLwjknp6rvX9j54o-6bdXtFR1L2W5kWYnwhnenb7rCaT0C8V9csn1E";
     const VAPID_PRIVATE_KEY = Deno.env.get("VAPID_PRIVATE_KEY") || "";
-    const VAPID_SUBJECT = Deno.env.get("VAPID_SUBJECT") || "mailto:admin@example.com";
+    const rawSubject = Deno.env.get("VAPID_SUBJECT") || "";
+    const VAPID_SUBJECT = /^(mailto:|https?:\/\/)/.test(rawSubject)
+      ? rawSubject
+      : "mailto:Tslil157@gmail.com";
 
     if (!VAPID_PRIVATE_KEY) {
       return new Response(JSON.stringify({ error: "VAPID_PRIVATE_KEY missing" }), {
