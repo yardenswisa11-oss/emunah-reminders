@@ -107,31 +107,11 @@ const todayKey = () => new Date().toISOString().slice(0, 10);
 const DailyCompanion = () => {
   const [currentIdx, setCurrentIdx] = useState(getCurrentStageIdx());
   const { permission, enable } = useDailyCompanionReminders();
-  const [done, setDone] = useState<Record<StageId, boolean>>({
-    morning: false,
-    midday: false,
-    evening: false,
-    night: false,
-  });
 
-  // Load today's progress from localStorage
   useEffect(() => {
-    const key = `daily_companion_${todayKey()}`;
-    const saved = localStorage.getItem(key);
-    if (saved) {
-      try {
-        setDone(JSON.parse(saved));
-      } catch {}
-    }
     const interval = setInterval(() => setCurrentIdx(getCurrentStageIdx()), 60_000);
     return () => clearInterval(interval);
   }, []);
-
-  const toggleDone = (id: StageId) => {
-    const next = { ...done, [id]: !done[id] };
-    setDone(next);
-    localStorage.setItem(`daily_companion_${todayKey()}`, JSON.stringify(next));
-  };
 
   const stage = STAGES[currentIdx];
   const Icon = stage.icon;
@@ -141,7 +121,7 @@ const DailyCompanion = () => {
     return stage.quotes[seed % stage.quotes.length];
   }, [stage]);
 
-  const completedCount = Object.values(done).filter(Boolean).length;
+
 
   return (
     <section id="companion" className="px-4 py-8 max-w-4xl mx-auto scroll-mt-24">
@@ -180,9 +160,10 @@ const DailyCompanion = () => {
         <ul className="space-y-1.5 text-xs sm:text-sm text-warm-white/85">
           <li className="flex gap-2"><span className="text-gold">1.</span> הפעילי <strong>תזכורות יומיות</strong> כדי לקבל התראה בכל שלב.</li>
           <li className="flex gap-2"><span className="text-gold">2.</span> קראי את התפילה והמשפט להיום.</li>
-          <li className="flex gap-2"><span className="text-gold">3.</span> סמני <strong>"ביצעתי"</strong> וצברי 4 שלבים ביום ✦</li>
+          <li className="flex gap-2"><span className="text-gold">3.</span> סימון הביצוע נעשה רק באתגרי החיזוק ✦</li>
           <li className="flex gap-2"><span className="text-gold">4.</span> אפשר לדפדף בין השלבים גם בלוח התחתון.</li>
         </ul>
+
       </div>
 
       {/* Hero card — current stage */}
@@ -304,20 +285,8 @@ const DailyCompanion = () => {
             </p>
           </div>
 
-          {/* Action */}
-          <button
-            onClick={() => toggleDone(stage.id)}
-            className={cn(
-              "w-full py-3 rounded-lg font-bold text-sm transition-all active:scale-95 flex items-center justify-center gap-2",
-              done[stage.id]
-                ? "bg-gradient-gold text-navy-deep shadow-gold"
-                : "bg-black/40 text-gold border-2 border-gold/40 hover:bg-black/60"
-            )}
-          >
-            {done[stage.id] && <Check className="w-4 h-4" strokeWidth={3} />}
-            {done[stage.id] ? "✦ יישר כוח! ✦" : stage.action}
-          </button>
         </div>
+
 
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-32 bg-gradient-to-r from-transparent via-gold to-transparent" />
       </Card>
@@ -327,7 +296,6 @@ const DailyCompanion = () => {
         {STAGES.map((s, i) => {
           const SIcon = s.icon;
           const isCurrent = i === currentIdx;
-          const isDone = done[s.id];
           return (
             <button
               key={s.id}
@@ -339,14 +307,8 @@ const DailyCompanion = () => {
                   : "bg-card/40 border-border hover:border-gold/50",
               )}
             >
-              <div className={cn(
-                "relative w-9 h-9 rounded-full flex items-center justify-center",
-                isDone ? "bg-gradient-gold" : "bg-black/30 border border-gold/30"
-              )}>
-                <SIcon className={cn("w-4 h-4", isDone ? "text-navy-deep" : "text-gold")} />
-                {isDone && (
-                  <Check className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-gold rounded-full text-navy-deep p-0.5" strokeWidth={3} />
-                )}
+              <div className="relative w-9 h-9 rounded-full flex items-center justify-center bg-black/30 border border-gold/30">
+                <SIcon className="w-4 h-4 text-gold" />
               </div>
               <span className="text-[10px] font-bold text-foreground leading-tight text-center">
                 {s.title}
@@ -356,11 +318,7 @@ const DailyCompanion = () => {
         })}
       </div>
 
-      {completedCount > 0 && (
-        <p className="mt-3 text-center text-xs text-gold font-semibold">
-          ✦ השלמת {completedCount} מתוך 4 שלבי היום ✦
-        </p>
-      )}
+
 
       {/* Chapter divider */}
       <div className="relative mt-12 mb-6">
