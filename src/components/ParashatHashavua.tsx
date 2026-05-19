@@ -514,6 +514,15 @@ const ParashatHashavua = () => {
     return best?.name ?? null;
   }, [parashaDates]);
 
+  const upcomingInfo = upcomingParashaName ? parashaDates[upcomingParashaName] : null;
+  const upcomingBook = useMemo(() => {
+    if (!upcomingParashaName) return null;
+    for (const book of BOOKS) {
+      if ((PARSHIOT[book] || []).some((p) => p.name === upcomingParashaName)) return book;
+    }
+    return null;
+  }, [upcomingParashaName]);
+
   // פתיחה אוטומטית של פרשת השבוע הנוכחית בכניסה לדף
   useEffect(() => {
     if (didAutoOpen.current) return;
@@ -558,9 +567,39 @@ const ParashatHashavua = () => {
         <h2 className="text-4xl font-heading font-bold text-center text-foreground mb-2">
           📜 פרשות השבוע
         </h2>
-        <p className="text-center text-muted-foreground mb-8">
+        <p className="text-center text-muted-foreground mb-6">
           כל 54 פרשות התורה - תקציר מלא, פסוקי מפתח, לקחים והפטרה • תאריכים לשנת {currentYear}
         </p>
+
+        {/* באנר פרשת השבוע הקרובה */}
+        {upcomingParashaName && (
+          <div className="max-w-2xl mx-auto mb-8">
+            <button
+              onClick={() => {
+                if (upcomingBook) setSelectedBook(upcomingBook);
+                const p = (PARSHIOT[upcomingBook || ""] || []).find((x) => x.name === upcomingParashaName);
+                if (p) {
+                  setSelectedParasha(p);
+                  setDetailTab("summary");
+                }
+              }}
+              className="w-full rounded-2xl border-2 border-primary bg-gradient-to-br from-primary/15 via-card to-card p-5 shadow-gold-lg hover:scale-[1.01] transition-transform text-center"
+            >
+              <div className="text-[11px] font-bold tracking-widest text-primary mb-1">
+                ✦ פרשת השבוע הקרובה ✦
+              </div>
+              <div className="text-3xl font-heading font-bold text-foreground mb-1">
+                פרשת {upcomingParashaName}
+              </div>
+              {upcomingInfo && (
+                <div className="text-sm text-muted-foreground">
+                  {upcomingInfo.gregorian} • {upcomingInfo.hebrew}
+                </div>
+              )}
+              <div className="text-[11px] text-primary/80 mt-2">לחצי לפתיחת פרטי הפרשה</div>
+            </button>
+          </div>
+        )}
 
         {/* נוסח */}
         <div className="flex justify-center gap-4 mb-6">
