@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
 const SefiratTahara = () => {
-  const { user, loading: authLoading } = useAuth();
+  const { user, profile, loading: authLoading } = useAuth();
   const [startDate, setStartDate] = useState<string | null>(null);
   const [recordId, setRecordId] = useState<string | null>(null);
   const [isActive, setIsActive] = useState(false);
@@ -83,6 +83,8 @@ const SefiratTahara = () => {
     if (currentDay === 7) return "מחר בערב בע\"ה - ליל טבילה 🌙";
     return `נותרו עוד ${daysRemaining} ימים עד ליל הטבילה`;
   };
+
+  if (profile?.gender === "male") return null;
 
   return (
     <section className="py-16 px-4">
