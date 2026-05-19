@@ -236,6 +236,12 @@ const TorahLessons = () => {
           </p>
         </div>
 
+        <FollowRabbiPanel
+          rabbis={CHANNELS.map((c) => ({ key: c.key, label: c.rabbi }))}
+        />
+
+
+
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {CHANNELS.map((channel) => (
             <LessonCard key={channel.key} channel={channel} />
