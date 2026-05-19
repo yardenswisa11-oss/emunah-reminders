@@ -107,31 +107,11 @@ const todayKey = () => new Date().toISOString().slice(0, 10);
 const DailyCompanion = () => {
   const [currentIdx, setCurrentIdx] = useState(getCurrentStageIdx());
   const { permission, enable } = useDailyCompanionReminders();
-  const [done, setDone] = useState<Record<StageId, boolean>>({
-    morning: false,
-    midday: false,
-    evening: false,
-    night: false,
-  });
 
-  // Load today's progress from localStorage
   useEffect(() => {
-    const key = `daily_companion_${todayKey()}`;
-    const saved = localStorage.getItem(key);
-    if (saved) {
-      try {
-        setDone(JSON.parse(saved));
-      } catch {}
-    }
     const interval = setInterval(() => setCurrentIdx(getCurrentStageIdx()), 60_000);
     return () => clearInterval(interval);
   }, []);
-
-  const toggleDone = (id: StageId) => {
-    const next = { ...done, [id]: !done[id] };
-    setDone(next);
-    localStorage.setItem(`daily_companion_${todayKey()}`, JSON.stringify(next));
-  };
 
   const stage = STAGES[currentIdx];
   const Icon = stage.icon;
@@ -141,7 +121,7 @@ const DailyCompanion = () => {
     return stage.quotes[seed % stage.quotes.length];
   }, [stage]);
 
-  const completedCount = Object.values(done).filter(Boolean).length;
+
 
   return (
     <section id="companion" className="px-4 py-8 max-w-4xl mx-auto scroll-mt-24">
