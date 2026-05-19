@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Flame, MapPin, Sparkles, X, ChevronLeft } from "lucide-react";
+import { Flame, MapPin, Sparkles, X, ChevronLeft, ChevronDown } from "lucide-react";
 
 const LOCATIONS = [
   { name: "ירושלים", geonameid: 281184 },
