@@ -65,8 +65,11 @@ const MainMenu = () => {
     if (location.pathname !== "/") {
       navigate(`/#${item.id}`);
     } else {
-      // wait for sheet close animation
-      window.history.replaceState(null, "", `#${item.id}`);
+      // assign hash so listeners (e.g. HalachaChat) react to hashchange
+      if (window.location.hash === `#${item.id}`) {
+        window.location.hash = "";
+      }
+      window.location.hash = item.id;
       setTimeout(scrollToSection, 350);
     }
   };
