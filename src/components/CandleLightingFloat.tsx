@@ -125,7 +125,7 @@ const CandleLightingFloat = () => {
         {open && (
           <div
             dir="rtl"
-            className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-gold/40 bg-gradient-to-br from-navy-deep/95 to-card/95 backdrop-blur-md shadow-gold-lg p-3 animate-fade-in z-50"
+            className="fixed left-2 right-2 top-32 w-auto max-w-xs mx-auto rounded-xl border border-gold/40 bg-gradient-to-br from-navy-deep/95 to-card/95 backdrop-blur-md shadow-gold-lg p-3 animate-fade-in z-50"
           >
             <button
               onClick={() => setOpen(false)}
