@@ -162,6 +162,13 @@ export const useBrowserReminders = () => {
       const today = now.toISOString().slice(0, 10);
       const currentMin = now.getHours() * 60 + now.getMinutes();
 
+      // Shomer Shabbat: no reminders at all from Friday 18:00 until Saturday 20:30
+      const dow = now.getDay(); // 0=Sun..6=Sat
+      const isShabbatWindow =
+        (dow === 5 && currentMin >= 18 * 60) ||
+        (dow === 6 && currentMin < 20 * 60 + 30);
+      if (isShabbatWindow) return;
+
       // Reset fired set if day changed
       const lastDate = (() => {
         try {
