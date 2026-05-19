@@ -351,7 +351,7 @@ const RemindersSection = () => {
               {permission === "granted" ? (
                 <div className="flex items-center justify-center gap-2 text-primary font-bold">
                   <Bell className="w-4 h-4" />
-                  ההתראות פעילות ✨ — תקבלי תזכורות בזמן הנכון כשהאתר פתוח
+                  ההתראות פעילות ✨ — תקבלי תזכורות בזמן הנכון, גם כשהאתר סגור
                 </div>
               ) : permission === "denied" ? (
                 <div className="space-y-2">
