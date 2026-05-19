@@ -26,7 +26,7 @@ const REMINDER_SCHEDULE: Record<string, ScheduleEntry> = {
   "הדלקת נרות שבת": { hour: 17, minute: 30, body: "התקרבי להדלקת נרות 🕯️" },
   "פרשת השבוע": { hour: 10, minute: 0, body: "שניים מקרא ואחד תרגום 📜" },
   "הבדלה": { hour: 20, minute: 30, body: "זמן הבדלה 🍷" },
-  "סעודה שלישית": { hour: 16, minute: 0, body: "סעודה שלישית 🥖" },
+  "סעודה שלישית": { hour: 16, minute: 0, body: "סעודה שלישית 🥖", dateCheck: "shabbat" },
   "ראש חודש": {
     hour: 7,
     minute: 30,
