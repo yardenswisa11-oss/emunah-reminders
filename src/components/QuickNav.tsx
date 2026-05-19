@@ -2,10 +2,10 @@ import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, Ha
 import { Card } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
 
-type NavItem = { id: string; label: string; icon: any; route?: string };
+type NavItem = { id: string; label: string; icon: any; route?: string; comingSoon?: boolean };
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop" },
+  { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop", comingSoon: true },
   { id: "daily-companion", label: "ליווי יומי", icon: Sun },
   { id: "daily-learning", label: "דף יומי", icon: BookOpenCheck },
   { id: "wheel", label: "גלגל הברכות", icon: Trophy },
