@@ -175,7 +175,6 @@ Deno.serve(async (req) => {
         .from("push_subscriptions")
         .select("user_id, endpoint, p256dh, auth")
         .in("user_id", userIds);
-      if (!subs || subs.length === 0) continue;
 
       // Try to dedupe by inserting into push_send_log first
       for (const r of reminders) {
@@ -188,7 +187,15 @@ Deno.serve(async (req) => {
           continue;
         }
 
-        const userSubs = subs.filter((s) => s.user_id === r.user_id);
+        // Always create in-app notification (bell)
+        await supabase.from("in_app_notifications").insert({
+          user_id: r.user_id,
+          title: r.title,
+          body: sched.body,
+          url: "/",
+        });
+
+        const userSubs = (subs || []).filter((s) => s.user_id === r.user_id);
         const payload = JSON.stringify({
           title: r.title,
           body: sched.body,
