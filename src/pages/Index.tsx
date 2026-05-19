@@ -50,7 +50,7 @@ const Index = () => {
         <section id="hero"><HeroSection /></section>
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <QuickNav />
-        <DailyCompanion />
+        <section id="daily-companion" className="scroll-mt-24"><DailyCompanion /></section>
         {/* Mobile/tablet: wheel directly after challenges */}
         <div className="lg:hidden"><AchievementsWheel /></div>
         <section id="daily-learning" className="scroll-mt-24"><DailyLearning /></section>
