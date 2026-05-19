@@ -164,6 +164,36 @@ export type Database = {
         }
         Relationships: []
       }
+      rabbi_subscriptions: {
+        Row: {
+          channel_key: string
+          created_at: string
+          id: string
+          last_checked_at: string | null
+          last_video_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          channel_key: string
+          created_at?: string
+          id?: string
+          last_checked_at?: string | null
+          last_video_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          channel_key?: string
+          created_at?: string
+          id?: string
+          last_checked_at?: string | null
+          last_video_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       reminders: {
         Row: {
           created_at: string
