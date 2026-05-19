@@ -23,12 +23,13 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { useAuth } from "@/hooks/useAuth";
 
-type Item = { id: string; label: string; icon: LucideIcon; route?: string; comingSoon?: boolean };
+type Item = { id: string; label: string; icon: LucideIcon; route?: string; comingSoon?: boolean; femaleOnly?: boolean };
 
 const ITEMS: Item[] = [
   { id: "home", label: "דף הבית", icon: Home, route: "/" },
-  { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop", comingSoon: true },
+  { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop", comingSoon: true, femaleOnly: true },
   { id: "halacha-chat", label: "שאל את הרב", icon: MessageCircle },
   { id: "daily-companion", label: "ליווי יומי", icon: Sun },
   { id: "daily-learning", label: "דף יומי", icon: BookOpenCheck },
@@ -39,7 +40,7 @@ const ITEMS: Item[] = [
   { id: "omer", label: "ספירת העומר", icon: Sparkles },
   { id: "parasha", label: "פרשת השבוע", icon: BookOpen },
   { id: "rosh-chodesh", label: "ראש חודש", icon: Moon },
-  { id: "tahara", label: "ספירת טהרה", icon: Droplet },
+  { id: "tahara", label: "ספירת טהרה", icon: Droplet, femaleOnly: true },
   { id: "halachot", label: "הלכות", icon: ScrollText },
   { id: "reminders", label: "תזכורות", icon: Bell },
   { id: "calendar", label: "יומן עברי", icon: Calendar },
@@ -51,6 +52,9 @@ const MainMenu = () => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const { profile } = useAuth();
+  const isMale = profile?.gender === "male";
+  const items = ITEMS.filter((i) => !(isMale && i.femaleOnly));
 
   const handleClick = (item: Item) => {
     if (item.comingSoon) return;
@@ -101,7 +105,7 @@ const MainMenu = () => {
         </SheetHeader>
 
         <div className="mt-6 grid grid-cols-2 gap-2">
-          {ITEMS.map((item) => {
+          {items.map((item) => {
             const Icon = item.icon;
             return (
               <button

@@ -1,11 +1,12 @@
 import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, HandCoins, BookMarked, Flame, ShoppingBag, Sun, BookOpenCheck, Trophy } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
 
-type NavItem = { id: string; label: string; icon: any; route?: string; comingSoon?: boolean };
+type NavItem = { id: string; label: string; icon: any; route?: string; comingSoon?: boolean; femaleOnly?: boolean };
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop", comingSoon: true },
+  { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop", comingSoon: true, femaleOnly: true },
   { id: "daily-companion", label: "ליווי יומי", icon: Sun },
   { id: "daily-learning", label: "דף יומי", icon: BookOpenCheck },
   { id: "wheel", label: "גלגל הברכות", icon: Trophy },
@@ -14,7 +15,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: "omer", label: "ספירת העומר", icon: Sparkles },
   { id: "parasha", label: "פרשת השבוע", icon: BookOpen },
   { id: "rosh-chodesh", label: "ראש חודש", icon: Moon },
-  { id: "tahara", label: "ספירת טהרה", icon: Droplet },
+  { id: "tahara", label: "ספירת טהרה", icon: Droplet, femaleOnly: true },
   { id: "halachot", label: "הלכות", icon: ScrollText },
   { id: "reminders", label: "תזכורות", icon: Bell },
   { id: "calendar", label: "יומן עברי", icon: Calendar },
@@ -24,6 +25,9 @@ const NAV_ITEMS: NavItem[] = [
 
 const QuickNav = () => {
   const navigate = useNavigate();
+  const { profile } = useAuth();
+  const isMale = profile?.gender === "male";
+  const items = NAV_ITEMS.filter((i) => !(isMale && i.femaleOnly));
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>, item: NavItem) => {
     e.preventDefault();
     if (item.comingSoon) return;
@@ -64,7 +68,7 @@ const QuickNav = () => {
           </div>
 
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
-            {NAV_ITEMS.map((item) => {
+            {items.map((item) => {
               const Icon = item.icon;
               return (
                 <button
