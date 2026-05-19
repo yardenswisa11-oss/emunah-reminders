@@ -156,7 +156,7 @@ const HalachaChat = () => {
         <button
           onClick={() => setOpen(true)}
           aria-label={`פתח שיחה עם ${RABBI_NAME}`}
-          className="fixed left-3 bottom-40 md:top-1/2 md:bottom-auto md:-translate-y-1/2 z-40 flex flex-col items-center animate-fade-in-up"
+          className="fixed right-3 bottom-4 md:top-1/2 md:bottom-auto md:-translate-y-1/2 z-40 flex flex-col items-center animate-fade-in-up"
           dir="rtl"
         >
           {/* Avatar */}
