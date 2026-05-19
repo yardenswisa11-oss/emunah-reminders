@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Flame, MapPin, Sparkles, X, ChevronLeft } from "lucide-react";
+import { Flame, MapPin, Sparkles, X, ChevronLeft, ChevronDown } from "lucide-react";
 
 const LOCATIONS = [
   { name: "ירושלים", geonameid: 281184 },
@@ -113,13 +113,15 @@ const CandleLightingFloat = () => {
           onClick={() => setOpen((v) => !v)}
           aria-label="זמני הדלקת נרות"
           aria-expanded={open}
-          className="flex items-center gap-1.5 rounded-full border border-gold/50 bg-gradient-gold text-navy-deep px-2.5 py-1.5 shadow-gold-lg"
+          className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gradient-gold text-navy-deep px-3 py-1.5 shadow-gold-lg leading-none"
         >
-          <Flame className="w-3.5 h-3.5" />
-          <span className="text-[11px] font-bold leading-none">
+          <Flame className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-[11px] font-bold">
             {candles ? formatTime(candles.date) : "שבת"}
           </span>
-          <MapPin className="w-3 h-3" />
+          <ChevronDown
+            className={`w-3.5 h-3.5 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
+          />
         </button>
 
         {open && (
