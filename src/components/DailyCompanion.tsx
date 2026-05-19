@@ -242,11 +242,12 @@ const DailyCompanion = () => {
                       ? "ההתראות חסומות"
                       : permission === "unsupported"
                       ? "הדפדפן לא תומך"
-                      : "הפעילי תזכורות יומיות"}
+                      : "הפעילי תזכורות לתפילות"}
                   </p>
                   <p className="text-[11px] text-white/80 leading-tight">
-                    {COMPANION_TIMES.map((t) => `${t.hour.toString().padStart(2, "0")}:${t.minute.toString().padStart(2, "0")}`).join(" · ")}
+                    מודה אני · מנחה · ערבית · ק"ש על המיטה
                   </p>
+
                 </div>
               </div>
               {permission !== "unsupported" && permission !== "denied" && (
