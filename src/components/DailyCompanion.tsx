@@ -196,27 +196,33 @@ const DailyCompanion = () => {
                     ✦ את כבר רשומה לתזכורות ✦
                   </p>
                   <p className="text-[11px] text-warm-white/80 leading-tight">
-                    אקבלי התראה ב-4 השלבים האלה כל יום:
+                    תזכורות לתפילות היום:
                   </p>
                 </div>
                 <BellRing className="w-5 h-5 text-gold shrink-0" />
               </div>
-              <div className="flex flex-wrap gap-1.5 justify-center">
+              <div className="flex flex-col gap-1.5">
                 {COMPANION_TIMES.map((t, i) => {
-                  const labels = ["בוקר", "צהריים", "ערב", "לילה"];
+                  const desc = [
+                    "מודה אני וברכות השחר",
+                    "תפילת מנחה",
+                    "תפילת ערבית והודיה",
+                    "קריאת שמע על המיטה",
+                  ];
                   return (
                     <div
                       key={i}
-                      className="flex items-center gap-1 px-2 py-1 rounded-full bg-navy-deep/60 border border-gold/40"
+                      className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md bg-navy-deep/60 border border-gold/40"
                     >
-                      <span className="text-[10px] text-gold/80">{labels[i]}</span>
-                      <span className="text-[11px] font-bold text-white">
+                      <span className="text-[11px] text-warm-white/90">{desc[i]}</span>
+                      <span className="text-[11px] font-bold text-gold whitespace-nowrap">
                         {t.hour.toString().padStart(2, "0")}:{t.minute.toString().padStart(2, "0")}
                       </span>
                     </div>
                   );
                 })}
               </div>
+
             </div>
           ) : (
             <button
