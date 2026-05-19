@@ -26,6 +26,7 @@ const QuickNav = () => {
   const navigate = useNavigate();
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>, item: NavItem) => {
     e.preventDefault();
+    if (item.comingSoon) return;
     if (item.route) {
       navigate(item.route);
       return;
