@@ -3,6 +3,8 @@ import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Play, Youtube, Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import FollowRabbiPanel from "@/components/FollowRabbiPanel";
+
 
 interface ChannelConfig {
   key: string;
@@ -233,6 +235,12 @@ const TorahLessons = () => {
             עצור הכל, פתח את הלב והקדש כמה דקות לשיעור – הזכות שלך מתחילה כאן
           </p>
         </div>
+
+        <FollowRabbiPanel
+          rabbis={CHANNELS.map((c) => ({ key: c.key, label: c.rabbi }))}
+        />
+
+
 
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {CHANNELS.map((channel) => (
