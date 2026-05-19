@@ -107,7 +107,12 @@ const MainMenu = () => {
               <button
                 key={item.id}
                 onClick={() => handleClick(item)}
-                className="group flex flex-col items-center gap-2 p-3 rounded-lg border border-gold/20 bg-card/10 hover:bg-gold/20 hover:border-gold transition-all"
+                disabled={item.comingSoon}
+                className={`group relative flex flex-col items-center gap-2 p-3 rounded-lg border border-gold/20 bg-card/10 transition-all ${
+                  item.comingSoon
+                    ? "opacity-60 cursor-not-allowed"
+                    : "hover:bg-gold/20 hover:border-gold"
+                }`}
               >
                 <div className="w-10 h-10 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold">
                   <Icon className="w-4 h-4 text-navy-deep" strokeWidth={2.2} />
@@ -115,6 +120,11 @@ const MainMenu = () => {
                 <span className="text-sm font-bold text-white text-center leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
                   {item.label}
                 </span>
+                {item.comingSoon && (
+                  <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold text-navy-deep shadow whitespace-nowrap">
+                    בקרוב
+                  </span>
+                )}
               </button>
             );
           })}
