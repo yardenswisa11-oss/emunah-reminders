@@ -29,6 +29,10 @@ const Footer = () => (
           הצהרת נגישות
         </Link>
       </nav>
+      <div className="mb-4 flex justify-center">
+        <FeedbackButton />
+      </div>
+
 
       <p className="text-sm text-warm-white/70">
         © {new Date().getFullYear()} כל הזכויות שמורות לקבוצת צ.י תוכנה ודיגיטל בע"מ | ט.ל.ח
