@@ -3,6 +3,8 @@ import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Play, Youtube, Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import FollowRabbiPanel from "@/components/FollowRabbiPanel";
+
 
 interface ChannelConfig {
   key: string;
