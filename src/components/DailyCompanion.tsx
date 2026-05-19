@@ -304,20 +304,8 @@ const DailyCompanion = () => {
             </p>
           </div>
 
-          {/* Action */}
-          <button
-            onClick={() => toggleDone(stage.id)}
-            className={cn(
-              "w-full py-3 rounded-lg font-bold text-sm transition-all active:scale-95 flex items-center justify-center gap-2",
-              done[stage.id]
-                ? "bg-gradient-gold text-navy-deep shadow-gold"
-                : "bg-black/40 text-gold border-2 border-gold/40 hover:bg-black/60"
-            )}
-          >
-            {done[stage.id] && <Check className="w-4 h-4" strokeWidth={3} />}
-            {done[stage.id] ? "✦ יישר כוח! ✦" : stage.action}
-          </button>
         </div>
+
 
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-32 bg-gradient-to-r from-transparent via-gold to-transparent" />
       </Card>
