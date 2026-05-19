@@ -53,6 +53,7 @@ const MainMenu = () => {
   const location = useLocation();
 
   const handleClick = (item: Item) => {
+    if (item.comingSoon) return;
     setOpen(false);
     if (item.route) {
       navigate(item.route);
