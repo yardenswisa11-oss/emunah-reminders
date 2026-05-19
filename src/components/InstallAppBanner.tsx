@@ -94,7 +94,7 @@ const InstallAppBanner = () => {
                 </p>
               ) : !deferredPrompt ? (
                 <p className="text-xs sm:text-sm text-white/95 mt-1 leading-snug">
-                  תפריט הדפדפן (⋮) ← <span className="font-bold">"הוסף למסך הבית"</span>
+                  <span className="font-bold">הקליקו כאן להתקין</span>
                 </p>
               ) : (
                 <p className="text-xs sm:text-sm text-white/95 mt-1 leading-snug">
