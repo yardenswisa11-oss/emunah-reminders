@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent } from "@/components/ui/card";
-import { LogIn, Lock, Loader2, Sparkles, Bell, BellOff } from "lucide-react";
+import { LogIn, Lock, Loader2, Sparkles, Bell, BellOff, Plus, Minus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { useBrowserReminders } from "@/hooks/useBrowserReminders";
@@ -69,7 +69,17 @@ const RemindersSection = () => {
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(false);
   const [busyTitle, setBusyTitle] = useState<string | null>(null);
+  const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
   const { permission, requestPermission } = useBrowserReminders();
+
+  const toggleCategory = (cat: string) => {
+    setOpenCategories((prev) => {
+      const next = new Set(prev);
+      if (next.has(cat)) next.delete(cat);
+      else next.add(cat);
+      return next;
+    });
+  };
 
   // Load existing reminders for this user
   useEffect(() => {
@@ -394,56 +404,76 @@ const RemindersSection = () => {
             {CATEGORY_ORDER.map((catKey) => {
               const catInfo = CATEGORY_INFO[catKey];
               const items = REMINDERS.filter((r) => r.category === catKey);
+              const isOpen = openCategories.has(catKey);
+              const activeCount = items.filter((r) => enabled.has(r.title)).length;
               return (
-                <div key={catKey} className="mb-6 last:mb-0">
-                  <h3 className="text-2xl font-heading font-bold text-foreground mb-4 flex items-center gap-2">
-                    <span>{catInfo.icon}</span> {catInfo.label}
-                  </h3>
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {items.map((reminder) => {
-                      const isOn = enabled.has(reminder.title);
-                      const isBusy = busyTitle === reminder.title;
-                      return (
-                        <Card
-                          key={reminder.title}
-                          onClick={() => toggle(reminder)}
-                          aria-disabled={isBusy}
-                          className={`cursor-pointer transition-all duration-300 hover:-translate-y-0.5 ${
-                            isOn
-                              ? "border-primary shadow-gold bg-card"
-                              : "border-border bg-card hover:border-primary/30"
-                          } ${isBusy ? "opacity-70 pointer-events-none" : ""}`}
-                        >
-                          <CardContent className="p-4 flex items-start gap-3">
-                            <span className="text-2xl mt-0.5">{reminder.icon}</span>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center justify-between gap-2 mb-1">
-                                <h4 className="font-heading font-bold text-foreground text-sm truncate">
-                                  {reminder.title}
-                                </h4>
-                                <div
-                                  className={`w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center text-xs transition-all ${
-                                    isOn
-                                      ? "bg-gradient-gold text-foreground"
-                                      : "border-2 border-border"
-                                  }`}
-                                >
-                                  {isBusy ? (
-                                    <Loader2 className="w-3 h-3 animate-spin" />
-                                  ) : (
-                                    isOn && "✓"
-                                  )}
+                <div key={catKey} className="mb-3 last:mb-0">
+                  <button
+                    type="button"
+                    onClick={() => toggleCategory(catKey)}
+                    aria-expanded={isOpen}
+                    className="w-full flex items-center justify-between gap-3 p-4 rounded-xl border border-border bg-card hover:border-primary/40 hover:shadow-gold transition-all text-right"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-full bg-gradient-gold text-navy-deep flex items-center justify-center shadow-gold">
+                        {isOpen ? <Minus className="w-4 h-4" strokeWidth={3} /> : <Plus className="w-4 h-4" strokeWidth={3} />}
+                      </div>
+                      <h3 className="text-xl font-heading font-bold text-foreground flex items-center gap-2">
+                        <span>{catInfo.icon}</span> {catInfo.label}
+                      </h3>
+                    </div>
+                    <span className="text-xs text-muted-foreground">
+                      {activeCount > 0 ? `${activeCount}/${items.length} פעילות` : `${items.length} נושאים`}
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3 animate-fade-in">
+                      {items.map((reminder) => {
+                        const isOn = enabled.has(reminder.title);
+                        const isBusy = busyTitle === reminder.title;
+                        return (
+                          <Card
+                            key={reminder.title}
+                            onClick={() => toggle(reminder)}
+                            aria-disabled={isBusy}
+                            className={`cursor-pointer transition-all duration-300 hover:-translate-y-0.5 ${
+                              isOn
+                                ? "border-primary shadow-gold bg-card"
+                                : "border-border bg-card hover:border-primary/30"
+                            } ${isBusy ? "opacity-70 pointer-events-none" : ""}`}
+                          >
+                            <CardContent className="p-4 flex items-start gap-3">
+                              <span className="text-2xl mt-0.5">{reminder.icon}</span>
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center justify-between gap-2 mb-1">
+                                  <h4 className="font-heading font-bold text-foreground text-sm truncate">
+                                    {reminder.title}
+                                  </h4>
+                                  <div
+                                    className={`w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center text-xs transition-all ${
+                                      isOn
+                                        ? "bg-gradient-gold text-foreground"
+                                        : "border-2 border-border"
+                                    }`}
+                                  >
+                                    {isBusy ? (
+                                      <Loader2 className="w-3 h-3 animate-spin" />
+                                    ) : (
+                                      isOn && "✓"
+                                    )}
+                                  </div>
                                 </div>
+                                <p className="text-xs text-muted-foreground leading-relaxed">
+                                  {reminder.description}
+                                </p>
                               </div>
-                              <p className="text-xs text-muted-foreground leading-relaxed">
-                                {reminder.description}
-                              </p>
-                            </div>
-                          </CardContent>
-                        </Card>
-                      );
-                    })}
-                  </div>
+                            </CardContent>
+                          </Card>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               );
             })}
