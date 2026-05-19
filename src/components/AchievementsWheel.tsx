@@ -177,8 +177,8 @@ const AchievementsWheel = () => {
       <Card className="relative border-0 shadow-gold-lg bg-gradient-parchment overflow-hidden">
         <div className="absolute inset-0 rounded-lg border border-gold/40 pointer-events-none" />
         <div className="absolute inset-[4px] rounded-lg border border-sapphire/30 pointer-events-none" />
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-gold/15 rounded-full blur-3xl" />
-        <div className="absolute -bottom-24 right-0 w-72 h-72 bg-sapphire/15 rounded-full blur-3xl" />
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-gold/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 right-0 w-72 h-72 bg-sapphire/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative p-6 sm:p-8">
           <div className="text-center mb-6">
