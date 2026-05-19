@@ -17,6 +17,9 @@ import {
   ShoppingBag,
   MessageCircle,
   GraduationCap,
+  Sun,
+  BookOpenCheck,
+  Trophy,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -27,6 +30,9 @@ const ITEMS: Item[] = [
   { id: "home", label: "דף הבית", icon: Home, route: "/" },
   { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop" },
   { id: "halacha-chat", label: "שאל את הרב", icon: MessageCircle },
+  { id: "daily-companion", label: "ליווי יומי", icon: Sun },
+  { id: "daily-learning", label: "דף יומי", icon: BookOpenCheck },
+  { id: "wheel", label: "גלגל הברכות", icon: Trophy },
   { id: "torah-lessons", label: "שיעורי תורה", icon: GraduationCap },
   { id: "candles", label: "הדלקת נרות", icon: Flame },
   

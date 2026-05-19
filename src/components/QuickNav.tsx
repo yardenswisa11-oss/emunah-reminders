@@ -1,4 +1,4 @@
-import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, HandCoins, BookMarked, Flame, ShoppingBag } from "lucide-react";
+import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, HandCoins, BookMarked, Flame, ShoppingBag, Sun, BookOpenCheck, Trophy } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
 
@@ -6,6 +6,9 @@ type NavItem = { id: string; label: string; icon: any; route?: string };
 
 const NAV_ITEMS: NavItem[] = [
   { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop" },
+  { id: "daily-companion", label: "ליווי יומי", icon: Sun },
+  { id: "daily-learning", label: "דף יומי", icon: BookOpenCheck },
+  { id: "wheel", label: "גלגל הברכות", icon: Trophy },
   { id: "candles", label: "הדלקת נרות", icon: Flame },
   
   { id: "omer", label: "ספירת העומר", icon: Sparkles },
