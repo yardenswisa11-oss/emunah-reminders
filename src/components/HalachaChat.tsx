@@ -156,15 +156,9 @@ const HalachaChat = () => {
         <button
           onClick={() => setOpen(true)}
           aria-label={`פתח שיחה עם ${RABBI_NAME}`}
-          className="fixed left-3 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center gap-2 animate-fade-in-up"
+          className="fixed left-3 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center animate-fade-in-up"
           dir="rtl"
         >
-          {/* Speech bubble */}
-          <span className="relative bg-primary text-primary-foreground text-[11px] font-bold px-2.5 py-1.5 rounded-2xl shadow-gold-lg whitespace-nowrap order-2">
-            <span className="block leading-tight">שאל את {RABBI_NAME}</span>
-            <span className="block text-[9px] opacity-90 leading-tight mt-0.5">✨ נציג AI</span>
-          </span>
-
           {/* Avatar */}
           <span className="relative">
             <span className="absolute inset-0 rounded-full bg-primary/40 blur-md animate-pulse-glow" />
@@ -182,6 +176,15 @@ const HalachaChat = () => {
                 ✨AI
               </span>
             </span>
+          </span>
+
+          {/* Connector */}
+          <span aria-hidden="true" className="w-px h-2 bg-gold/60" />
+
+          {/* Speech bubble */}
+          <span className="relative bg-primary text-primary-foreground text-[11px] font-bold px-2.5 py-1.5 rounded-2xl shadow-gold-lg whitespace-nowrap border border-gold/40">
+            <span className="block leading-tight">שאל את {RABBI_NAME}</span>
+            <span className="block text-[9px] opacity-90 leading-tight mt-0.5">✨ נציג AI</span>
           </span>
         </button>
       )}
