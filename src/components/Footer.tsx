@@ -8,6 +8,13 @@ const Footer = () => (
         "אני מאמין באמונה שלמה בביאת המשיח, ואף על פי שיתמהמה, עם כל זה אחכה לו בכל יום שיבוא"
       </p>
 
+      <div className="max-w-2xl mx-auto mb-5 p-3 rounded-lg border border-gold/30 bg-gold/5">
+        <p className="text-xs sm:text-sm text-warm-white/90 leading-relaxed">
+          <strong className="text-gold">שימו לב:</strong> כלל התכנים באתר זה (הלכות, תפילות, שיעורים, תזכורות ותשובות הצ'אט) נוצרים בסיוע בינה מלאכותית ועשויים להכיל אי-דיוקים.
+          אין להסתמך עליהם באופן בלעדי — בכל שאלה הלכתית או אישית יש להתייעץ עם רב מוסמך.
+        </p>
+      </div>
+
       <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mb-4 text-sm">
         <Link to="/terms" className="text-gold hover:text-gold/80 underline-offset-4 hover:underline">
           תקנון השימוש
@@ -25,6 +32,7 @@ const Footer = () => (
       <p className="text-sm text-warm-white/70">
         © {new Date().getFullYear()} כל הזכויות שמורות לקבוצת צ.י תוכנה ודיגיטל בע"מ | ט.ל.ח
       </p>
+
     </div>
   </footer>
 );
