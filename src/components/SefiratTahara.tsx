@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
 const SefiratTahara = () => {
-  const { user, loading: authLoading } = useAuth();
+  const { user, profile, loading: authLoading } = useAuth();
   const [startDate, setStartDate] = useState<string | null>(null);
   const [recordId, setRecordId] = useState<string | null>(null);
   const [isActive, setIsActive] = useState(false);
