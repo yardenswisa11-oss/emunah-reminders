@@ -9,36 +9,24 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
-// Must match the client schedule in src/hooks/useBrowserReminders.ts
+// Body text + date-check per title. The fire time is per-user (`reminders.remind_at`).
 interface ScheduleEntry {
-  hour: number;
-  minute: number;
   body: string;
   dateCheck?: "roshChodesh" | "erevRoshChodesh" | "shabbat" | "friday" | "saturday";
 }
 
-const REMINDER_SCHEDULE: Record<string, ScheduleEntry> = {
-  "קריאת שמע בזמן": { hour: 8, minute: 0, body: "זמן קריאת שמע מתקרב 🌅" },
-  "תפילת מנחה": { hour: 14, minute: 30, body: "זמן תפילת מנחה 🌤️" },
-  "תפילת ערבית": { hour: 20, minute: 0, body: "זמן תפילת ערבית 🌙" },
-  "תיקון חצות": { hour: 0, minute: 0, body: "זמן תיקון חצות 🕛" },
-  "ברכת המזון": { hour: 13, minute: 0, body: "זכרי לברך ברכת המזון 🍞" },
-  "הדלקת נרות שבת": { hour: 17, minute: 30, body: "התקרבי להדלקת נרות 🕯️", dateCheck: "friday" },
-  "פרשת השבוע": { hour: 10, minute: 0, body: "שניים מקרא ואחד תרגום 📜" },
-  "הבדלה": { hour: 20, minute: 30, body: "זמן הבדלה 🍷", dateCheck: "saturday" },
-  "סעודה שלישית": { hour: 16, minute: 0, body: "סעודה שלישית 🥖", dateCheck: "shabbat" },
-  "ראש חודש": {
-    hour: 7,
-    minute: 30,
-    body: "היום ראש חודש — תפילת מוסף והלל 🌑",
-    dateCheck: "roshChodesh",
-  },
-  "יום כיפור קטן": {
-    hour: 13,
-    minute: 0,
-    body: "היום ערב ראש חודש — תפילת יום כיפור קטן 📖",
-    dateCheck: "erevRoshChodesh",
-  },
+const REMINDER_META: Record<string, ScheduleEntry> = {
+  "קריאת שמע בזמן": { body: "זמן קריאת שמע מתקרב 🌅" },
+  "תפילת מנחה": { body: "זמן תפילת מנחה 🌤️" },
+  "תפילת ערבית": { body: "זמן תפילת ערבית 🌙" },
+  "תיקון חצות": { body: "זמן תיקון חצות 🕛" },
+  "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞" },
+  "הדלקת נרות שבת": { body: "התקרבי להדלקת נרות 🕯️", dateCheck: "friday" },
+  "פרשת השבוע": { body: "שניים מקרא ואחד תרגום 📜" },
+  "הבדלה": { body: "זמן הבדלה 🍷", dateCheck: "saturday" },
+  "סעודה שלישית": { body: "סעודה שלישית 🥖", dateCheck: "shabbat" },
+  "ראש חודש": { body: "היום ראש חודש — תפילת מוסף והלל 🌑", dateCheck: "roshChodesh" },
+  "יום כיפור קטן": { body: "היום ערב ראש חודש — תפילת יום כיפור קטן 📖", dateCheck: "erevRoshChodesh" },
 };
 
 // Lightweight Hebrew-date check using Intl with hebrew calendar.
