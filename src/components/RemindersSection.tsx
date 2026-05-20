@@ -13,7 +13,7 @@ interface Reminder {
   description: string;
   icon: string;
   category: "daily" | "weekly" | "monthly" | "yearly";
-  defaultTime: string; // HH:MM (Israel time)
+  defaultTime?: string;
 }
 
 // Default times per reminder (Israel local time, HH:MM)
