@@ -117,9 +117,11 @@ const chanukahNight = (d: Date): boolean => {
 // Body text + per-title date filter. The fire time is per-user (`reminders.remind_at`).
 const REMINDER_META: Record<string, ScheduleEntry> = {
   // ---- Daily (no dateCheck) ----
+  "תפילת שחרית": { body: "זמן תפילת שחרית 🌅" },
   "קריאת שמע בזמן": { body: "זמן קריאת שמע מתקרב 🌅" },
   "תפילת מנחה": { body: "זמן תפילת מנחה 🌤️" },
   "תפילת ערבית": { body: "זמן תפילת ערבית 🌙" },
+  "קריאת שמע על המיטה": { body: "זמן קריאת שמע על המיטה 🛏️" },
   "תיקון חצות": { body: "זמן תיקון חצות 🕛" },
   "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞" },
 
