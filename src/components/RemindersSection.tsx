@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { useBrowserReminders } from "@/hooks/useBrowserReminders";
 import { subscribeUserToPush, isPushSupported } from "@/lib/push";
+import DigitalTimePicker from "@/components/DigitalTimePicker";
 
 interface Reminder {
   title: string;
