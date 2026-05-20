@@ -15,10 +15,10 @@ export const COMPANION_TIMES: Array<{
   title: string;
   body: string;
 }> = [
-  { id: "morning", hour: 7, minute: 0, title: "פתיחת היום ✨", body: "בוקר טוב — הגיע הזמן ל'מודה אני' ולפתיחת היום באור" },
-  { id: "midday", hour: 13, minute: 0, title: "אמצע היום 💫", body: "רגע של עצירה — קחי נשימה והתפללי מנחה" },
-  { id: "evening", hour: 18, minute: 0, title: "ערב 🌙", body: "סיכום היום ותפילת ערבית — תני לעצמך רגע של הודיה" },
-  { id: "night", hour: 22, minute: 0, title: "סיום יום 🌌", body: "קריאת שמע על המיטה — לילה טוב ומבורך" },
+  { id: "morning", hour: 7, minute: 0, title: "פתיחת היום ✨", body: "בוקר טוב — שיהיה יום מואר ומבורך" },
+  { id: "midday", hour: 13, minute: 0, title: "אמצע היום 💫", body: "רגע של עצירה — קחי נשימה ותחייכי" },
+  { id: "evening", hour: 18, minute: 0, title: "ערב 🌙", body: "סיכום היום — תני לעצמך רגע של הודיה" },
+  { id: "night", hour: 22, minute: 0, title: "סיום יום 🌌", body: "לילה טוב ומבורך 💫" },
 ];
 
 const STORAGE_KEY = "daily_companion_fired";
