@@ -480,6 +480,16 @@ const RemindersSection = () => {
                 )}
                 {enabled.size > 0 && (
                   <button
+                    onClick={resetTimesToDefaults}
+                    disabled={loading}
+                    className="text-xs inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 transition disabled:opacity-60"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    החזירי שעות לברירת מחדל
+                  </button>
+                )}
+                {enabled.size > 0 && (
+                  <button
                     onClick={disableAll}
                     disabled={loading}
                     className="text-xs text-muted-foreground hover:text-destructive transition underline disabled:opacity-60"
