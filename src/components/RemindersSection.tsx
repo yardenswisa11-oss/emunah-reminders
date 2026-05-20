@@ -93,9 +93,11 @@ const isoToTimeIsrael = (iso: string): string => {
 
 const REMINDERS: Reminder[] = [
   // יומי
+  { title: "תפילת שחרית", description: "תזכורת לתפילת שחרית בבוקר", icon: "🌅", category: "daily" },
   { title: "קריאת שמע בזמן", description: "תזכורת לקריאת שמע של שחרית לפני סוף זמנה (מגן אברהם / גר\"א)", icon: "🌅", category: "daily" },
   { title: "תפילת מנחה", description: "תזכורת לתפילת מנחה לפני השקיעה", icon: "🌤️", category: "daily" },
   { title: "תפילת ערבית", description: "תזכורת לתפילת ערבית אחרי צאת הכוכבים", icon: "🌙", category: "daily" },
+  { title: "קריאת שמע על המיטה", description: "תזכורת לקריאת שמע על המיטה לפני השינה", icon: "🛏️", category: "daily" },
   { title: "תיקון חצות", description: "תזכורת לאמירת תיקון חצות בחצות הלילה", icon: "🕛", category: "daily" },
   { title: "ברכת המזון", description: "תזכורת לברך ברכת המזון בכוונה אחרי סעודה עם לחם", icon: "🍞", category: "daily" },
 
