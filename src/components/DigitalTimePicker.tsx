@@ -19,7 +19,7 @@ const DigitalTimePicker = ({ value, onChange }: DigitalTimePickerProps) => {
   };
 
   return (
-    <div className="inline-flex items-center gap-2 rounded-xl border border-primary/30 bg-gradient-to-b from-navy-deep to-navy-deep/90 px-3 py-2 shadow-inner">
+    <div dir="ltr" className="inline-flex items-center gap-2 rounded-xl border border-primary/30 bg-gradient-to-b from-navy-deep to-navy-deep/90 px-3 py-2 shadow-inner">
       <Clock className="w-3.5 h-3.5 text-gold/80 flex-shrink-0" />
 
       {/* Hours */}
