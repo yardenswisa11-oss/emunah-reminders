@@ -34,31 +34,27 @@ const isErevRoshChodesh = (d: Date): boolean => {
  * If a title is missing here it won't auto-fire (user can still see it in the list).
  */
 interface ScheduleEntry {
-  hour: number;
-  minute: number;
   body: string;
   dateCheck?: (d: Date) => boolean; // if defined, only fire when true
 }
 
-const REMINDER_SCHEDULE: Record<string, ScheduleEntry> = {
-  "קריאת שמע בזמן": { hour: 8, minute: 0, body: "זמן קריאת שמע מתקרב 🌅" },
-  "תפילת מנחה": { hour: 14, minute: 30, body: "זמן תפילת מנחה 🌤️" },
-  "תפילת ערבית": { hour: 20, minute: 0, body: "זמן תפילת ערבית 🌙" },
-  "תיקון חצות": { hour: 0, minute: 0, body: "זמן תיקון חצות 🕛" },
-  "ברכת המזון": { hour: 13, minute: 0, body: "זכרי לברך ברכת המזון 🍞" },
-  "הדלקת נרות שבת": { hour: 17, minute: 30, body: "התקרבי להדלקת נרות 🕯️", dateCheck: isFriday },
-  "פרשת השבוע": { hour: 10, minute: 0, body: "שניים מקרא ואחד תרגום 📜" },
-  "הבדלה": { hour: 20, minute: 30, body: "זמן הבדלה 🍷", dateCheck: isSaturday },
-  "סעודה שלישית": { hour: 16, minute: 0, body: "סעודה שלישית 🥖", dateCheck: isSaturday },
+// Body text + date-check per reminder title. Time is now chosen by the user
+// and stored in the DB (`remind_at`), not hardcoded here.
+const REMINDER_META: Record<string, ScheduleEntry> = {
+  "קריאת שמע בזמן": { body: "זמן קריאת שמע מתקרב 🌅" },
+  "תפילת מנחה": { body: "זמן תפילת מנחה 🌤️" },
+  "תפילת ערבית": { body: "זמן תפילת ערבית 🌙" },
+  "תיקון חצות": { body: "זמן תיקון חצות 🕛" },
+  "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞" },
+  "הדלקת נרות שבת": { body: "התקרבי להדלקת נרות 🕯️", dateCheck: isFriday },
+  "פרשת השבוע": { body: "שניים מקרא ואחד תרגום 📜" },
+  "הבדלה": { body: "זמן הבדלה 🍷", dateCheck: isSaturday },
+  "סעודה שלישית": { body: "סעודה שלישית 🥖", dateCheck: isSaturday },
   "ראש חודש": {
-    hour: 7,
-    minute: 30,
     body: "היום ראש חודש — תפילת מוסף והלל 🌑",
     dateCheck: isRoshChodesh,
   },
   "יום כיפור קטן": {
-    hour: 13,
-    minute: 0,
     body: "היום ערב ראש חודש — תפילת יום כיפור קטן 📖",
     dateCheck: isErevRoshChodesh,
   },
@@ -154,7 +150,7 @@ export const useBrowserReminders = () => {
 
       const { data: reminders, error } = await supabase
         .from("reminders")
-        .select("title")
+        .select("title, remind_at")
         .eq("user_id", user.id);
       if (error || !reminders || stopped) return;
 
@@ -183,10 +179,11 @@ export const useBrowserReminders = () => {
       }
 
       for (const r of reminders) {
-        const sched = REMINDER_SCHEDULE[r.title];
-        if (!sched) continue;
-        if (sched.dateCheck && !sched.dateCheck(now)) continue;
-        const targetMin = sched.hour * 60 + sched.minute;
+        const meta = REMINDER_META[r.title] || { body: r.title };
+        if (meta.dateCheck && !meta.dateCheck(now)) continue;
+        // Read user-chosen time from remind_at
+        const remindDate = new Date(r.remind_at);
+        const targetMin = remindDate.getHours() * 60 + remindDate.getMinutes();
         // Fire if current time is within the target minute (or up to 5 min after, in case tab was hidden)
         if (currentMin >= targetMin && currentMin <= targetMin + 5) {
           const key = `${r.title}|${today}`;
@@ -194,7 +191,7 @@ export const useBrowserReminders = () => {
           firedRef.current.add(key);
           persistFired();
           await showNotif(r.title, {
-            body: sched.body,
+            body: meta.body,
             icon: "/favicon.ico",
             tag: key,
           });

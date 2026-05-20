@@ -13,7 +13,79 @@ interface Reminder {
   description: string;
   icon: string;
   category: "daily" | "weekly" | "monthly" | "yearly";
+  defaultTime?: string;
 }
+
+// Default times per reminder (Israel local time, HH:MM)
+const DEFAULT_TIMES: Record<string, string> = {
+  "קריאת שמע בזמן": "08:00",
+  "תפילת מנחה": "14:30",
+  "תפילת ערבית": "20:00",
+  "תיקון חצות": "00:00",
+  "ברכת המזון": "13:00",
+  "הדלקת נרות שבת": "17:30",
+  "פרשת השבוע": "10:00",
+  "הבדלה": "20:30",
+  "סעודה שלישית": "16:00",
+  "ברכת הלבנה": "21:00",
+  "יום כיפור קטן": "13:00",
+  "ראש חודש": "07:30",
+  "צום גדליה": "07:00",
+  "צום עשרה בטבת": "07:00",
+  "תענית אסתר": "07:00",
+  "צום י\"ז בתמוז": "07:00",
+  "צום תשעה באב": "18:00",
+  "סליחות": "05:00",
+  "כפרות": "06:00",
+  "ארבעת המינים": "10:00",
+  "הושענא רבה": "22:00",
+  "חנוכה - הדלקת נרות": "17:30",
+  "משלוח מנות ומתנות לאביונים": "10:00",
+  "בדיקת חמץ": "20:00",
+  "ספירת העומר": "21:00",
+  "תיקון ליל שבועות": "22:00",
+  "משיב הרוח / טל": "08:00",
+  "ותן טל ומטר": "08:00",
+};
+
+// Build an ISO timestamp for today at HH:MM in Israel timezone
+const timeToIsoIsrael = (hhmm: string): string => {
+  const [h, m] = hhmm.split(":").map((x) => parseInt(x, 10));
+  // Get Israel offset for now
+  const now = new Date();
+  const ilNow = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jerusalem",
+    year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(now);
+  const y = ilNow.find((p) => p.type === "year")!.value;
+  const mo = ilNow.find((p) => p.type === "month")!.value;
+  const d = ilNow.find((p) => p.type === "day")!.value;
+  // Construct date as local + adjust to IL — simpler: build as UTC then offset.
+  // We'll just store a date whose HH:MM in Israel TZ matches the chosen time.
+  // Use a naive approach: create Date from "YYYY-MM-DDTHH:MM:00+02:00/+03:00" depending on DST.
+  // Compute offset:
+  const test = new Date(`${y}-${mo}-${d}T12:00:00Z`);
+  const ilHour = parseInt(
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jerusalem", hour: "2-digit", hour12: false }).format(test),
+    10,
+  );
+  const offset = ilHour - 12; // +2 or +3
+  const sign = offset >= 0 ? "+" : "-";
+  const off = `${sign}${String(Math.abs(offset)).padStart(2, "0")}:00`;
+  return new Date(`${y}-${mo}-${d}T${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:00${off}`).toISOString();
+};
+
+// Extract HH:MM (Israel time) from an ISO timestamp
+const isoToTimeIsrael = (iso: string): string => {
+  const d = new Date(iso);
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Jerusalem",
+    hour: "2-digit", minute: "2-digit", hour12: false,
+  }).formatToParts(d);
+  const h = parts.find((p) => p.type === "hour")!.value;
+  const m = parts.find((p) => p.type === "minute")!.value;
+  return `${h}:${m}`;
+};
 
 const REMINDERS: Reminder[] = [
   // יומי
@@ -67,6 +139,7 @@ const CATEGORY_ORDER: Array<"daily" | "weekly" | "monthly" | "yearly"> = ["daily
 const RemindersSection = () => {
   const { user, loading: authLoading } = useAuth();
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
+  const [times, setTimes] = useState<Record<string, string>>({}); // title -> HH:MM
   const [loading, setLoading] = useState(false);
   const [busyTitle, setBusyTitle] = useState<string | null>(null);
   const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
@@ -85,6 +158,7 @@ const RemindersSection = () => {
   useEffect(() => {
     if (!user) {
       setEnabled(new Set());
+      setTimes({});
       return;
     }
     let cancelled = false;
@@ -92,13 +166,16 @@ const RemindersSection = () => {
       setLoading(true);
       const { data, error } = await supabase
         .from("reminders")
-        .select("title")
+        .select("title, remind_at")
         .eq("user_id", user.id);
       if (cancelled) return;
       if (error) {
         toast({ title: "שגיאה בטעינת תזכורות", description: error.message, variant: "destructive" });
       } else if (data) {
         setEnabled(new Set(data.map((r) => r.title)));
+        const t: Record<string, string> = {};
+        data.forEach((r) => { t[r.title] = isoToTimeIsrael(r.remind_at); });
+        setTimes(t);
       }
       setLoading(false);
     })();
@@ -131,11 +208,12 @@ const RemindersSection = () => {
         setEnabled((prev) => new Set(prev).add(reminder.title));
       }
     } else {
+      const timeStr = times[reminder.title] || DEFAULT_TIMES[reminder.title] || "08:00";
       const { error } = await supabase.from("reminders").insert({
         user_id: user.id,
         title: reminder.title,
         description: reminder.description,
-        remind_at: new Date().toISOString(),
+        remind_at: timeToIsoIsrael(timeStr),
       });
       if (error) {
         toast({ title: "לא ניתן לשמור תזכורת", description: error.message, variant: "destructive" });
@@ -144,9 +222,25 @@ const RemindersSection = () => {
           next.delete(reminder.title);
           return next;
         });
+      } else {
+        setTimes((prev) => ({ ...prev, [reminder.title]: timeStr }));
       }
     }
     setBusyTitle(null);
+  };
+
+  const updateTime = async (title: string, newTime: string) => {
+    if (!user) return;
+    setTimes((prev) => ({ ...prev, [title]: newTime }));
+    if (!enabled.has(title)) return;
+    const { error } = await supabase
+      .from("reminders")
+      .update({ remind_at: timeToIsoIsrael(newTime) })
+      .eq("user_id", user.id)
+      .eq("title", title);
+    if (error) {
+      toast({ title: "לא ניתן לעדכן שעה", description: error.message, variant: "destructive" });
+    }
   };
 
   const enableAll = async () => {
@@ -212,13 +306,16 @@ const RemindersSection = () => {
       user_id: user.id,
       title: r.title,
       description: r.description,
-      remind_at: new Date().toISOString(),
+      remind_at: timeToIsoIsrael(times[r.title] || DEFAULT_TIMES[r.title] || "08:00"),
     }));
     const { error } = await supabase.from("reminders").insert(rows);
     if (error) {
       toast({ title: "שגיאה בהפעלת התזכורות", description: error.message, variant: "destructive" });
     } else {
       setEnabled(new Set(REMINDERS.map((r) => r.title)));
+      const newTimes = { ...times };
+      missing.forEach((r) => { newTimes[r.title] = times[r.title] || DEFAULT_TIMES[r.title] || "08:00"; });
+      setTimes(newTimes);
       toast({ title: `🎉 הופעלו ${missing.length} תזכורות — בדקי שקיבלת התראה!` });
     }
     setLoading(false);
@@ -467,6 +564,18 @@ const RemindersSection = () => {
                                 <p className="text-xs text-muted-foreground leading-relaxed">
                                   {reminder.description}
                                 </p>
+                                <div
+                                  className="mt-2 flex items-center gap-2"
+                                  onClick={(e) => e.stopPropagation()}
+                                >
+                                  <label className="text-[11px] text-muted-foreground">שעת התראה:</label>
+                                  <input
+                                    type="time"
+                                    value={times[reminder.title] || DEFAULT_TIMES[reminder.title] || "08:00"}
+                                    onChange={(e) => updateTime(reminder.title, e.target.value)}
+                                    className="text-xs bg-background border border-border rounded px-2 py-1 text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                                  />
+                                </div>
                               </div>
                             </CardContent>
                           </Card>

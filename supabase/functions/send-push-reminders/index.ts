@@ -9,36 +9,24 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
-// Must match the client schedule in src/hooks/useBrowserReminders.ts
+// Body text + date-check per title. The fire time is per-user (`reminders.remind_at`).
 interface ScheduleEntry {
-  hour: number;
-  minute: number;
   body: string;
   dateCheck?: "roshChodesh" | "erevRoshChodesh" | "shabbat" | "friday" | "saturday";
 }
 
-const REMINDER_SCHEDULE: Record<string, ScheduleEntry> = {
-  "קריאת שמע בזמן": { hour: 8, minute: 0, body: "זמן קריאת שמע מתקרב 🌅" },
-  "תפילת מנחה": { hour: 14, minute: 30, body: "זמן תפילת מנחה 🌤️" },
-  "תפילת ערבית": { hour: 20, minute: 0, body: "זמן תפילת ערבית 🌙" },
-  "תיקון חצות": { hour: 0, minute: 0, body: "זמן תיקון חצות 🕛" },
-  "ברכת המזון": { hour: 13, minute: 0, body: "זכרי לברך ברכת המזון 🍞" },
-  "הדלקת נרות שבת": { hour: 17, minute: 30, body: "התקרבי להדלקת נרות 🕯️", dateCheck: "friday" },
-  "פרשת השבוע": { hour: 10, minute: 0, body: "שניים מקרא ואחד תרגום 📜" },
-  "הבדלה": { hour: 20, minute: 30, body: "זמן הבדלה 🍷", dateCheck: "saturday" },
-  "סעודה שלישית": { hour: 16, minute: 0, body: "סעודה שלישית 🥖", dateCheck: "shabbat" },
-  "ראש חודש": {
-    hour: 7,
-    minute: 30,
-    body: "היום ראש חודש — תפילת מוסף והלל 🌑",
-    dateCheck: "roshChodesh",
-  },
-  "יום כיפור קטן": {
-    hour: 13,
-    minute: 0,
-    body: "היום ערב ראש חודש — תפילת יום כיפור קטן 📖",
-    dateCheck: "erevRoshChodesh",
-  },
+const REMINDER_META: Record<string, ScheduleEntry> = {
+  "קריאת שמע בזמן": { body: "זמן קריאת שמע מתקרב 🌅" },
+  "תפילת מנחה": { body: "זמן תפילת מנחה 🌤️" },
+  "תפילת ערבית": { body: "זמן תפילת ערבית 🌙" },
+  "תיקון חצות": { body: "זמן תיקון חצות 🕛" },
+  "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞" },
+  "הדלקת נרות שבת": { body: "התקרבי להדלקת נרות 🕯️", dateCheck: "friday" },
+  "פרשת השבוע": { body: "שניים מקרא ואחד תרגום 📜" },
+  "הבדלה": { body: "זמן הבדלה 🍷", dateCheck: "saturday" },
+  "סעודה שלישית": { body: "סעודה שלישית 🥖", dateCheck: "shabbat" },
+  "ראש חודש": { body: "היום ראש חודש — תפילת מוסף והלל 🌑", dateCheck: "roshChodesh" },
+  "יום כיפור קטן": { body: "היום ערב ראש חודש — תפילת יום כיפור קטן 📖", dateCheck: "erevRoshChodesh" },
 };
 
 // Lightweight Hebrew-date check using Intl with hebrew calendar.
@@ -137,88 +125,100 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Find titles whose scheduled time is within the last 5 minutes
-    const dueTitles: string[] = [];
-    for (const [title, sched] of Object.entries(REMINDER_SCHEDULE)) {
-      const target = sched.hour * 60 + sched.minute;
-      const diff = currentMin - target;
-      if (diff < 0 || diff > 5) continue;
-      if (sched.dateCheck === "roshChodesh" && !isRoshChodesh(now)) continue;
-      if (sched.dateCheck === "erevRoshChodesh" && !isErevRoshChodesh(now)) continue;
-      if (sched.dateCheck === "shabbat" && !isShabbat(now)) continue;
-      if (sched.dateCheck === "friday" && !isFriday(now)) continue;
-      if (sched.dateCheck === "saturday" && !isShabbat(now)) continue;
-      dueTitles.push(title);
-    }
+    // Helper: extract HH:MM in Israel timezone from a timestamp
+    const ilHourMin = (iso: string): { h: number; m: number } => {
+      const d = new Date(iso);
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Jerusalem",
+        hour: "2-digit", minute: "2-digit", hour12: false,
+      }).formatToParts(d);
+      return {
+        h: parseInt(parts.find((p) => p.type === "hour")!.value, 10),
+        m: parseInt(parts.find((p) => p.type === "minute")!.value, 10),
+      };
+    };
 
-    if (dueTitles.length === 0) {
-      return new Response(JSON.stringify({ ok: true, dueTitles: [], sent: 0 }), {
+    // Fetch all reminders and filter by their per-user remind_at vs Israel current time
+    const { data: allReminders } = await supabase
+      .from("reminders")
+      .select("id, user_id, title, remind_at");
+    if (!allReminders || allReminders.length === 0) {
+      return new Response(JSON.stringify({ ok: true, due: 0, sent: 0 }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    // For each due title, get all reminders + subscriptions, send & log
+    const dueReminders = allReminders.filter((r) => {
+      const meta = REMINDER_META[r.title];
+      // Apply date-check if known
+      if (meta?.dateCheck === "roshChodesh" && !isRoshChodesh(now)) return false;
+      if (meta?.dateCheck === "erevRoshChodesh" && !isErevRoshChodesh(now)) return false;
+      if (meta?.dateCheck === "shabbat" && !isShabbat(now)) return false;
+      if (meta?.dateCheck === "friday" && !isFriday(now)) return false;
+      if (meta?.dateCheck === "saturday" && !isShabbat(now)) return false;
+      const { h, m } = ilHourMin(r.remind_at);
+      const target = h * 60 + m;
+      const diff = currentMin - target;
+      return diff >= 0 && diff <= 5;
+    });
+
+    if (dueReminders.length === 0) {
+      return new Response(JSON.stringify({ ok: true, due: 0, sent: 0 }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // For each due reminder, get all subscriptions, send & log
     let sent = 0;
     let skipped = 0;
     let failed = 0;
     const invalidEndpoints: string[] = [];
 
-    for (const title of dueTitles) {
-      const sched = REMINDER_SCHEDULE[title];
-      const { data: reminders } = await supabase
-        .from("reminders")
-        .select("id, user_id, title")
-        .eq("title", title);
-      if (!reminders || reminders.length === 0) continue;
+    const userIds = Array.from(new Set(dueReminders.map((r) => r.user_id)));
+    const { data: subs } = await supabase
+      .from("push_subscriptions")
+      .select("user_id, endpoint, p256dh, auth")
+      .in("user_id", userIds);
 
-      const userIds = Array.from(new Set(reminders.map((r) => r.user_id)));
-      const { data: subs } = await supabase
-        .from("push_subscriptions")
-        .select("user_id, endpoint, p256dh, auth")
-        .in("user_id", userIds);
+    for (const r of dueReminders) {
+      const body = REMINDER_META[r.title]?.body || r.title;
+      const { error: logErr } = await supabase
+        .from("push_send_log")
+        .insert({ user_id: r.user_id, reminder_id: r.id, sent_for_date: ymd });
+      if (logErr) {
+        skipped++;
+        continue;
+      }
 
-      // Try to dedupe by inserting into push_send_log first
-      for (const r of reminders) {
-        const { error: logErr } = await supabase
-          .from("push_send_log")
-          .insert({ user_id: r.user_id, reminder_id: r.id, sent_for_date: ymd });
-        if (logErr) {
-          // Unique violation = already sent today
-          skipped++;
-          continue;
-        }
+      await supabase.from("in_app_notifications").insert({
+        user_id: r.user_id,
+        title: r.title,
+        body,
+        url: "/",
+      });
 
-        // Always create in-app notification (bell)
-        await supabase.from("in_app_notifications").insert({
-          user_id: r.user_id,
-          title: r.title,
-          body: sched.body,
-          url: "/",
-        });
+      const userSubs = (subs || []).filter((s) => s.user_id === r.user_id);
+      const payload = JSON.stringify({
+        title: r.title,
+        body,
+        tag: `${r.title}-${ymd}`,
+        url: "/",
+      });
 
-        const userSubs = (subs || []).filter((s) => s.user_id === r.user_id);
-        const payload = JSON.stringify({
-          title: r.title,
-          body: sched.body,
-          tag: `${r.title}-${ymd}`,
-          url: "/",
-        });
-
-        for (const s of userSubs) {
-          try {
-            await webpush.sendNotification(
-              { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
-              payload
-            );
-            sent++;
-          } catch (e: any) {
-            failed++;
-            const code = e?.statusCode;
-            if (code === 404 || code === 410) {
-              invalidEndpoints.push(s.endpoint);
-            }
-            console.error("push failed", code, e?.body || e?.message);
+      for (const s of userSubs) {
+        try {
+          await webpush.sendNotification(
+            { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+            payload
+          );
+          sent++;
+        } catch (e: any) {
+          failed++;
+          const code = e?.statusCode;
+          if (code === 404 || code === 410) {
+            invalidEndpoints.push(s.endpoint);
           }
+          console.error("push failed", code, e?.body || e?.message);
         }
       }
     }
@@ -232,7 +232,7 @@ Deno.serve(async (req) => {
     }
 
     return new Response(
-      JSON.stringify({ ok: true, dueTitles, sent, skipped, failed }),
+      JSON.stringify({ ok: true, due: dueReminders.length, sent, skipped, failed }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (e: any) {
