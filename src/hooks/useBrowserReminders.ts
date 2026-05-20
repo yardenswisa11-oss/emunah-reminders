@@ -222,7 +222,8 @@ export const useBrowserReminders = () => {
       }
 
       for (const r of reminders) {
-        const meta = REMINDER_META[r.title] || { body: r.title };
+        const meta = REMINDER_META[r.title];
+        if (!meta) continue; // unknown title — don't auto-fire
         if (meta.dateCheck && !meta.dateCheck(now)) continue;
         // Read user-chosen time from remind_at
         const remindDate = new Date(r.remind_at);
