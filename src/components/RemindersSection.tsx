@@ -564,6 +564,18 @@ const RemindersSection = () => {
                                 <p className="text-xs text-muted-foreground leading-relaxed">
                                   {reminder.description}
                                 </p>
+                                <div
+                                  className="mt-2 flex items-center gap-2"
+                                  onClick={(e) => e.stopPropagation()}
+                                >
+                                  <label className="text-[11px] text-muted-foreground">שעת התראה:</label>
+                                  <input
+                                    type="time"
+                                    value={times[reminder.title] || DEFAULT_TIMES[reminder.title] || "08:00"}
+                                    onChange={(e) => updateTime(reminder.title, e.target.value)}
+                                    className="text-xs bg-background border border-border rounded px-2 py-1 text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                                  />
+                                </div>
                               </div>
                             </CardContent>
                           </Card>
