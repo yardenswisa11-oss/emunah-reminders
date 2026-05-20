@@ -129,7 +129,6 @@ const REMINDER_META: Record<string, ScheduleEntry> = {
   "הדלקת נרות שבת": { body: "התקרבי להדלקת נרות 🕯️", dateCheck: onWeekday(5) }, // Friday
   "פרשת השבוע": { body: "שניים מקרא ואחד תרגום 📜", dateCheck: onWeekday(4) }, // Thursday — יום לפני שבת
   "הבדלה": { body: "זמן הבדלה 🍷", dateCheck: onWeekday(6) }, // Saturday
-  "סעודה שלישית": { body: "סעודה שלישית 🥖", dateCheck: onWeekday(6) }, // Saturday
 
   // ---- Monthly (Hebrew calendar) ----
   "ברכת הלבנה": { body: "זכרי לברך ברכת הלבנה 🌕", dateCheck: birkatLevanaWindow },
