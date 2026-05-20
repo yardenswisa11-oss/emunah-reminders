@@ -232,7 +232,7 @@ Deno.serve(async (req) => {
     }
 
     return new Response(
-      JSON.stringify({ ok: true, dueTitles, sent, skipped, failed }),
+      JSON.stringify({ ok: true, due: dueReminders.length, sent, skipped, failed }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (e: any) {
