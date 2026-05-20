@@ -150,7 +150,7 @@ export const useBrowserReminders = () => {
 
       const { data: reminders, error } = await supabase
         .from("reminders")
-        .select("title")
+        .select("title, remind_at")
         .eq("user_id", user.id);
       if (error || !reminders || stopped) return;
 
@@ -179,10 +179,11 @@ export const useBrowserReminders = () => {
       }
 
       for (const r of reminders) {
-        const sched = REMINDER_SCHEDULE[r.title];
-        if (!sched) continue;
-        if (sched.dateCheck && !sched.dateCheck(now)) continue;
-        const targetMin = sched.hour * 60 + sched.minute;
+        const meta = REMINDER_META[r.title] || { body: r.title };
+        if (meta.dateCheck && !meta.dateCheck(now)) continue;
+        // Read user-chosen time from remind_at
+        const remindDate = new Date(r.remind_at);
+        const targetMin = remindDate.getHours() * 60 + remindDate.getMinutes();
         // Fire if current time is within the target minute (or up to 5 min after, in case tab was hidden)
         if (currentMin >= targetMin && currentMin <= targetMin + 5) {
           const key = `${r.title}|${today}`;
@@ -190,7 +191,7 @@ export const useBrowserReminders = () => {
           firedRef.current.add(key);
           persistFired();
           await showNotif(r.title, {
-            body: sched.body,
+            body: meta.body,
             icon: "/favicon.ico",
             tag: key,
           });
