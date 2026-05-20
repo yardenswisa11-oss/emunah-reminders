@@ -1,62 +1,106 @@
 import { useEffect, useRef, useState } from "react";
-import { HDate } from "@hebcal/core";
+import { HDate, months } from "@hebcal/core";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
-// Date-aware checks: only fire on dates matching the rule
-const isRoshChodesh = (d: Date): boolean => {
-  const h = new HDate(d);
-  const day = h.getDate();
-  // RC = 1st of month, or 30th of previous month (when month has 30 days)
-  if (day === 1) return true;
-  if (day === 30) return true;
+// ---------- Date helpers ----------
+const hd = (d: Date) => new HDate(d);
+const addDays = (d: Date, n: number) => {
+  const x = new Date(d);
+  x.setDate(x.getDate() + n);
+  return x;
+};
+
+const isRoshChodesh = (d: Date) => {
+  const day = hd(d).getDate();
+  return day === 1 || day === 30;
+};
+const isErevRoshChodesh = (d: Date) => isRoshChodesh(addDays(d, 1));
+const isFriday = (d: Date) => d.getDay() === 5;
+const isSaturday = (d: Date) => d.getDay() === 6;
+const isThursday = (d: Date) => d.getDay() === 4;
+
+const onHeb = (day: number, month: number) => (d: Date) => {
+  const h = hd(d);
+  if (h.getDate() !== day) return false;
+  if (h.getMonth() === month) return true;
+  // For Adar targets, accept both Adar I and Adar II
+  if (month === months.ADAR_II && h.getMonth() === months.ADAR_I) return true;
+  return false;
+};
+const dayBeforeHeb = (day: number, month: number) => (d: Date) =>
+  onHeb(day, month)(addDays(d, 1));
+
+const birkatLevanaWindow = (d: Date) => {
+  const day = hd(d).getDate();
+  return day >= 3 && day <= 15;
+};
+const sefiratHaOmerWindow = (d: Date) => {
+  const h = hd(d);
+  const m = h.getMonth(), day = h.getDate();
+  if (m === months.NISAN && day >= 16) return true;
+  if (m === months.IYYAR) return true;
+  if (m === months.SIVAN && day <= 5) return true;
+  return false;
+};
+const selichotWindow = (d: Date) => {
+  const h = hd(d);
+  if (h.getMonth() === months.ELUL) return true;
+  if (h.getMonth() === months.TISHREI && h.getDate() <= 9) return true;
+  return false;
+};
+const chanukahNight = (d: Date) => {
+  const h = hd(d);
+  if (h.getMonth() === months.KISLEV && h.getDate() >= 25) return true;
+  if (h.getMonth() === months.TEVET && h.getDate() <= 3) return true;
   return false;
 };
 
-const isFriday = (d: Date): boolean => d.getDay() === 5;
-const isSaturday = (d: Date): boolean => d.getDay() === 6;
-
-const isErevRoshChodesh = (d: Date): boolean => {
-  // Reminder the day before RC
-  const tomorrow = new Date(d);
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const h = new HDate(tomorrow);
-  return h.getDate() === 1 || h.getDate() === 30;
-};
-
-/**
- * Browser-based reminders (no API needed).
- * - Asks for Notification permission once
- * - Polls active reminders every minute while the app is open
- * - Fires a native browser notification at the configured time for each reminder title
- *
- * Default schedule per reminder title (HH:MM, 24h, local time).
- * If a title is missing here it won't auto-fire (user can still see it in the list).
- */
 interface ScheduleEntry {
   body: string;
-  dateCheck?: (d: Date) => boolean; // if defined, only fire when true
+  dateCheck?: (d: Date) => boolean;
+  dailyDefault?: boolean; // if true and no dateCheck → fire every day
 }
 
-// Body text + date-check per reminder title. Time is now chosen by the user
-// and stored in the DB (`remind_at`), not hardcoded here.
 const REMINDER_META: Record<string, ScheduleEntry> = {
-  "קריאת שמע בזמן": { body: "זמן קריאת שמע מתקרב 🌅" },
-  "תפילת מנחה": { body: "זמן תפילת מנחה 🌤️" },
-  "תפילת ערבית": { body: "זמן תפילת ערבית 🌙" },
-  "תיקון חצות": { body: "זמן תיקון חצות 🕛" },
-  "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞" },
+  // Daily
+  "תפילת שחרית": { body: "זמן תפילת שחרית 🌅", dailyDefault: true },
+  "קריאת שמע בזמן": { body: "זמן קריאת שמע מתקרב 🌅", dailyDefault: true },
+  "תפילת מנחה": { body: "זמן תפילת מנחה 🌤️", dailyDefault: true },
+  "תפילת ערבית": { body: "זמן תפילת ערבית 🌙", dailyDefault: true },
+  "קריאת שמע על המיטה": { body: "זמן קריאת שמע על המיטה 🛏️", dailyDefault: true },
+  "תיקון חצות": { body: "זמן תיקון חצות 🕛", dailyDefault: true },
+  "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞", dailyDefault: true },
+
+  // Weekly
   "הדלקת נרות שבת": { body: "התקרבי להדלקת נרות 🕯️", dateCheck: isFriday },
-  "פרשת השבוע": { body: "שניים מקרא ואחד תרגום 📜" },
+  "פרשת השבוע": { body: "שניים מקרא ואחד תרגום 📜", dateCheck: isThursday },
   "הבדלה": { body: "זמן הבדלה 🍷", dateCheck: isSaturday },
-  "ראש חודש": {
-    body: "היום ראש חודש — תפילת מוסף והלל 🌑",
-    dateCheck: isRoshChodesh,
-  },
-  "יום כיפור קטן": {
-    body: "היום ערב ראש חודש — תפילת יום כיפור קטן 📖",
-    dateCheck: isErevRoshChodesh,
-  },
+
+  // Monthly
+  "ברכת הלבנה": { body: "זכרי לברך ברכת הלבנה 🌕", dateCheck: birkatLevanaWindow },
+  "יום כיפור קטן": { body: "מחר ראש חודש — תפילת יום כיפור קטן 📖", dateCheck: isErevRoshChodesh },
+  "ראש חודש": { body: "היום ראש חודש — תפילת מוסף והלל 🌑", dateCheck: isRoshChodesh },
+
+  // Yearly — צומות (יום לפני)
+  "צום גדליה": { body: "מחר צום גדליה ⚡", dateCheck: dayBeforeHeb(3, months.TISHREI) },
+  "צום עשרה בטבת": { body: "מחר צום עשרה בטבת ⚡", dateCheck: dayBeforeHeb(10, months.TEVET) },
+  "תענית אסתר": { body: "מחר תענית אסתר ⚡", dateCheck: dayBeforeHeb(13, months.ADAR_II) },
+  "צום י\"ז בתמוז": { body: "מחר צום י\"ז בתמוז ⚡", dateCheck: dayBeforeHeb(17, months.TAMUZ) },
+  "צום תשעה באב": { body: "מחר תשעה באב — סעודה מפסקת 🕯️", dateCheck: dayBeforeHeb(9, months.AV) },
+
+  // Yearly — חגים ומועדים
+  "סליחות": { body: "תקופת הסליחות 📯", dateCheck: selichotWindow },
+  "כפרות": { body: "מחר ערב יום כיפור — זמן כפרות 🐓", dateCheck: dayBeforeHeb(9, months.TISHREI) },
+  "ארבעת המינים": { body: "מחר ערב סוכות 🌿", dateCheck: dayBeforeHeb(14, months.TISHREI) },
+  "הושענא רבה": { body: "מחר הושענא רבה 🌿", dateCheck: dayBeforeHeb(21, months.TISHREI) },
+  "חנוכה - הדלקת נרות": { body: "זמן הדלקת נרות חנוכה 🕎", dateCheck: chanukahNight },
+  "משלוח מנות ומתנות לאביונים": { body: "מחר פורים 🎭", dateCheck: dayBeforeHeb(14, months.ADAR_II) },
+  "בדיקת חמץ": { body: "הערב בדיקת חמץ 🔍", dateCheck: dayBeforeHeb(14, months.NISAN) },
+  "ספירת העומר": { body: "זמן ספירת העומר ✨", dateCheck: sefiratHaOmerWindow },
+  "תיקון ליל שבועות": { body: "מחר שבועות 📚", dateCheck: dayBeforeHeb(6, months.SIVAN) },
+  "משיב הרוח / טל": { body: "מחר שמיני עצרת — 'משיב הרוח' 🌧️", dateCheck: dayBeforeHeb(22, months.TISHREI) },
+  "ותן טל ומטר": { body: "מחר ז' במרחשוון — 'ותן טל ומטר' 💧", dateCheck: dayBeforeHeb(7, months.CHESHVAN) },
 };
 
 type FireKey = string; // `${title}|${YYYY-MM-DD}`
@@ -178,7 +222,8 @@ export const useBrowserReminders = () => {
       }
 
       for (const r of reminders) {
-        const meta = REMINDER_META[r.title] || { body: r.title };
+        const meta = REMINDER_META[r.title];
+        if (!meta) continue; // unknown title — don't auto-fire
         if (meta.dateCheck && !meta.dateCheck(now)) continue;
         // Read user-chosen time from remind_at
         const remindDate = new Date(r.remind_at);
