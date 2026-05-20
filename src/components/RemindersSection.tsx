@@ -174,10 +174,31 @@ const RemindersSection = () => {
       if (error) {
         toast({ title: "שגיאה בטעינת תזכורות", description: error.message, variant: "destructive" });
       } else if (data) {
-        setEnabled(new Set(data.map((r) => r.title)));
-        const t: Record<string, string> = {};
-        data.forEach((r) => { t[r.title] = isoToTimeIsrael(r.remind_at); });
-        setTimes(t);
+        const flagKey = `emuna_defaults_v2_${user.id}`;
+        const alreadyReset = localStorage.getItem(flagKey) === "1";
+
+        if (!alreadyReset && data.length > 0) {
+          // Auto-reset existing reminders to new default times (one-time per user)
+          const updates = data.map((r) => {
+            const def = DEFAULT_TIMES[r.title] || "08:00";
+            return supabase
+              .from("reminders")
+              .update({ remind_at: timeToIsoIsrael(def) })
+              .eq("user_id", user.id)
+              .eq("title", r.title);
+          });
+          await Promise.all(updates);
+          localStorage.setItem(flagKey, "1");
+          setEnabled(new Set(data.map((r) => r.title)));
+          const t: Record<string, string> = {};
+          data.forEach((r) => { t[r.title] = DEFAULT_TIMES[r.title] || "08:00"; });
+          setTimes(t);
+        } else {
+          setEnabled(new Set(data.map((r) => r.title)));
+          const t: Record<string, string> = {};
+          data.forEach((r) => { t[r.title] = isoToTimeIsrael(r.remind_at); });
+          setTimes(t);
+        }
       }
       setLoading(false);
     })();
