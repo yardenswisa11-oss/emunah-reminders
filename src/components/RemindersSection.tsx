@@ -306,13 +306,16 @@ const RemindersSection = () => {
       user_id: user.id,
       title: r.title,
       description: r.description,
-      remind_at: new Date().toISOString(),
+      remind_at: timeToIsoIsrael(times[r.title] || DEFAULT_TIMES[r.title] || "08:00"),
     }));
     const { error } = await supabase.from("reminders").insert(rows);
     if (error) {
       toast({ title: "שגיאה בהפעלת התזכורות", description: error.message, variant: "destructive" });
     } else {
       setEnabled(new Set(REMINDERS.map((r) => r.title)));
+      const newTimes = { ...times };
+      missing.forEach((r) => { newTimes[r.title] = times[r.title] || DEFAULT_TIMES[r.title] || "08:00"; });
+      setTimes(newTimes);
       toast({ title: `🎉 הופעלו ${missing.length} תזכורות — בדקי שקיבלת התראה!` });
     }
     setLoading(false);
