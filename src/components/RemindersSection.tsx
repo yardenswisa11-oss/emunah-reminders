@@ -13,7 +13,79 @@ interface Reminder {
   description: string;
   icon: string;
   category: "daily" | "weekly" | "monthly" | "yearly";
+  defaultTime: string; // HH:MM (Israel time)
 }
+
+// Default times per reminder (Israel local time, HH:MM)
+const DEFAULT_TIMES: Record<string, string> = {
+  "קריאת שמע בזמן": "08:00",
+  "תפילת מנחה": "14:30",
+  "תפילת ערבית": "20:00",
+  "תיקון חצות": "00:00",
+  "ברכת המזון": "13:00",
+  "הדלקת נרות שבת": "17:30",
+  "פרשת השבוע": "10:00",
+  "הבדלה": "20:30",
+  "סעודה שלישית": "16:00",
+  "ברכת הלבנה": "21:00",
+  "יום כיפור קטן": "13:00",
+  "ראש חודש": "07:30",
+  "צום גדליה": "07:00",
+  "צום עשרה בטבת": "07:00",
+  "תענית אסתר": "07:00",
+  "צום י\"ז בתמוז": "07:00",
+  "צום תשעה באב": "18:00",
+  "סליחות": "05:00",
+  "כפרות": "06:00",
+  "ארבעת המינים": "10:00",
+  "הושענא רבה": "22:00",
+  "חנוכה - הדלקת נרות": "17:30",
+  "משלוח מנות ומתנות לאביונים": "10:00",
+  "בדיקת חמץ": "20:00",
+  "ספירת העומר": "21:00",
+  "תיקון ליל שבועות": "22:00",
+  "משיב הרוח / טל": "08:00",
+  "ותן טל ומטר": "08:00",
+};
+
+// Build an ISO timestamp for today at HH:MM in Israel timezone
+const timeToIsoIsrael = (hhmm: string): string => {
+  const [h, m] = hhmm.split(":").map((x) => parseInt(x, 10));
+  // Get Israel offset for now
+  const now = new Date();
+  const ilNow = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jerusalem",
+    year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(now);
+  const y = ilNow.find((p) => p.type === "year")!.value;
+  const mo = ilNow.find((p) => p.type === "month")!.value;
+  const d = ilNow.find((p) => p.type === "day")!.value;
+  // Construct date as local + adjust to IL — simpler: build as UTC then offset.
+  // We'll just store a date whose HH:MM in Israel TZ matches the chosen time.
+  // Use a naive approach: create Date from "YYYY-MM-DDTHH:MM:00+02:00/+03:00" depending on DST.
+  // Compute offset:
+  const test = new Date(`${y}-${mo}-${d}T12:00:00Z`);
+  const ilHour = parseInt(
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jerusalem", hour: "2-digit", hour12: false }).format(test),
+    10,
+  );
+  const offset = ilHour - 12; // +2 or +3
+  const sign = offset >= 0 ? "+" : "-";
+  const off = `${sign}${String(Math.abs(offset)).padStart(2, "0")}:00`;
+  return new Date(`${y}-${mo}-${d}T${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:00${off}`).toISOString();
+};
+
+// Extract HH:MM (Israel time) from an ISO timestamp
+const isoToTimeIsrael = (iso: string): string => {
+  const d = new Date(iso);
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Jerusalem",
+    hour: "2-digit", minute: "2-digit", hour12: false,
+  }).formatToParts(d);
+  const h = parts.find((p) => p.type === "hour")!.value;
+  const m = parts.find((p) => p.type === "minute")!.value;
+  return `${h}:${m}`;
+};
 
 const REMINDERS: Reminder[] = [
   // יומי
