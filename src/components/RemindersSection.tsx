@@ -174,10 +174,31 @@ const RemindersSection = () => {
       if (error) {
         toast({ title: "שגיאה בטעינת תזכורות", description: error.message, variant: "destructive" });
       } else if (data) {
-        setEnabled(new Set(data.map((r) => r.title)));
-        const t: Record<string, string> = {};
-        data.forEach((r) => { t[r.title] = isoToTimeIsrael(r.remind_at); });
-        setTimes(t);
+        const flagKey = `emuna_defaults_v2_${user.id}`;
+        const alreadyReset = localStorage.getItem(flagKey) === "1";
+
+        if (!alreadyReset && data.length > 0) {
+          // Auto-reset existing reminders to new default times (one-time per user)
+          const updates = data.map((r) => {
+            const def = DEFAULT_TIMES[r.title] || "08:00";
+            return supabase
+              .from("reminders")
+              .update({ remind_at: timeToIsoIsrael(def) })
+              .eq("user_id", user.id)
+              .eq("title", r.title);
+          });
+          await Promise.all(updates);
+          localStorage.setItem(flagKey, "1");
+          setEnabled(new Set(data.map((r) => r.title)));
+          const t: Record<string, string> = {};
+          data.forEach((r) => { t[r.title] = DEFAULT_TIMES[r.title] || "08:00"; });
+          setTimes(t);
+        } else {
+          setEnabled(new Set(data.map((r) => r.title)));
+          const t: Record<string, string> = {};
+          data.forEach((r) => { t[r.title] = isoToTimeIsrael(r.remind_at); });
+          setTimes(t);
+        }
       }
       setLoading(false);
     })();
@@ -478,16 +499,7 @@ const RemindersSection = () => {
                     שלחי לי התראת בדיקה
                   </button>
                 )}
-                {enabled.size > 0 && (
-                  <button
-                    onClick={resetTimesToDefaults}
-                    disabled={loading}
-                    className="text-xs inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 transition disabled:opacity-60"
-                  >
-                    <Sparkles className="w-3.5 h-3.5" />
-                    החזירי שעות לברירת מחדל
-                  </button>
-                )}
+                {/* כפתור איפוס הוסר — השעות מתעדכנות אוטומטית לברירת מחדל */}
                 {enabled.size > 0 && (
                   <button
                     onClick={disableAll}
