@@ -104,7 +104,6 @@ const REMINDERS: Reminder[] = [
   { title: "הדלקת נרות שבת", description: "תזכורת להדלקת נרות 18-40 דקות לפני השקיעה בערב שבת", icon: "🕯️", category: "weekly" },
   { title: "פרשת השבוע", description: "תזכורת לקריאת שניים מקרא ואחד תרגום לפני שבת", icon: "📜", category: "weekly" },
   { title: "הבדלה", description: "תזכורת להבדלה במוצאי שבת אחרי צאת הכוכבים", icon: "🍷", category: "weekly" },
-  { title: "סעודה שלישית", description: "תזכורת לסעודה שלישית בשבת אחר הצהריים", icon: "🥖", category: "weekly" },
 
   // חודשי
   { title: "ברכת הלבנה", description: "תזכורת לברכת הלבנה בין ג' לט\"ו בכל חודש עברי, במוצאי שבת", icon: "🌕", category: "monthly" },
