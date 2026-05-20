@@ -565,15 +565,13 @@ const RemindersSection = () => {
                                   {reminder.description}
                                 </p>
                                 <div
-                                  className="mt-2 flex items-center gap-2"
+                                  className="mt-3 flex items-center justify-between gap-2 flex-wrap"
                                   onClick={(e) => e.stopPropagation()}
                                 >
                                   <label className="text-[11px] text-muted-foreground">שעת התראה:</label>
-                                  <input
-                                    type="time"
+                                  <DigitalTimePicker
                                     value={times[reminder.title] || DEFAULT_TIMES[reminder.title] || "08:00"}
-                                    onChange={(e) => updateTime(reminder.title, e.target.value)}
-                                    className="text-xs bg-background border border-border rounded px-2 py-1 text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                                    onChange={(v) => updateTime(reminder.title, v)}
                                   />
                                 </div>
                               </div>
