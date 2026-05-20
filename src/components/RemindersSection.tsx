@@ -208,11 +208,12 @@ const RemindersSection = () => {
         setEnabled((prev) => new Set(prev).add(reminder.title));
       }
     } else {
+      const timeStr = times[reminder.title] || DEFAULT_TIMES[reminder.title] || "08:00";
       const { error } = await supabase.from("reminders").insert({
         user_id: user.id,
         title: reminder.title,
         description: reminder.description,
-        remind_at: new Date().toISOString(),
+        remind_at: timeToIsoIsrael(timeStr),
       });
       if (error) {
         toast({ title: "לא ניתן לשמור תזכורת", description: error.message, variant: "destructive" });
@@ -221,9 +222,25 @@ const RemindersSection = () => {
           next.delete(reminder.title);
           return next;
         });
+      } else {
+        setTimes((prev) => ({ ...prev, [reminder.title]: timeStr }));
       }
     }
     setBusyTitle(null);
+  };
+
+  const updateTime = async (title: string, newTime: string) => {
+    if (!user) return;
+    setTimes((prev) => ({ ...prev, [title]: newTime }));
+    if (!enabled.has(title)) return;
+    const { error } = await supabase
+      .from("reminders")
+      .update({ remind_at: timeToIsoIsrael(newTime) })
+      .eq("user_id", user.id)
+      .eq("title", title);
+    if (error) {
+      toast({ title: "לא ניתן לעדכן שעה", description: error.message, variant: "destructive" });
+    }
   };
 
   const enableAll = async () => {
