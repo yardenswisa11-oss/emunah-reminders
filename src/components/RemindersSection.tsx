@@ -388,6 +388,30 @@ const RemindersSection = () => {
     setLoading(false);
   };
 
+  const resetTimesToDefaults = async () => {
+    if (!user || loading || enabled.size === 0) return;
+    setLoading(true);
+    const updates = Array.from(enabled).map((title) => {
+      const def = DEFAULT_TIMES[title] || "08:00";
+      return supabase
+        .from("reminders")
+        .update({ remind_at: timeToIsoIsrael(def) })
+        .eq("user_id", user.id)
+        .eq("title", title);
+    });
+    const results = await Promise.all(updates);
+    const firstErr = results.find((r) => r.error);
+    if (firstErr?.error) {
+      toast({ title: "שגיאה באיפוס שעות", description: firstErr.error.message, variant: "destructive" });
+    } else {
+      const newTimes: Record<string, string> = { ...times };
+      enabled.forEach((title) => { newTimes[title] = DEFAULT_TIMES[title] || "08:00"; });
+      setTimes(newTimes);
+      toast({ title: "✨ השעות הוחזרו לברירת מחדל" });
+    }
+    setLoading(false);
+  };
+
   return (
     <section className="pt-16 pb-6 px-4 bg-card/50">
       <div className="container max-w-5xl mx-auto">
