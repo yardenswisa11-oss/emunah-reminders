@@ -139,6 +139,7 @@ const CATEGORY_ORDER: Array<"daily" | "weekly" | "monthly" | "yearly"> = ["daily
 const RemindersSection = () => {
   const { user, loading: authLoading } = useAuth();
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
+  const [times, setTimes] = useState<Record<string, string>>({}); // title -> HH:MM
   const [loading, setLoading] = useState(false);
   const [busyTitle, setBusyTitle] = useState<string | null>(null);
   const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
@@ -157,6 +158,7 @@ const RemindersSection = () => {
   useEffect(() => {
     if (!user) {
       setEnabled(new Set());
+      setTimes({});
       return;
     }
     let cancelled = false;
@@ -164,13 +166,16 @@ const RemindersSection = () => {
       setLoading(true);
       const { data, error } = await supabase
         .from("reminders")
-        .select("title")
+        .select("title, remind_at")
         .eq("user_id", user.id);
       if (cancelled) return;
       if (error) {
         toast({ title: "שגיאה בטעינת תזכורות", description: error.message, variant: "destructive" });
       } else if (data) {
         setEnabled(new Set(data.map((r) => r.title)));
+        const t: Record<string, string> = {};
+        data.forEach((r) => { t[r.title] = isoToTimeIsrael(r.remind_at); });
+        setTimes(t);
       }
       setLoading(false);
     })();
