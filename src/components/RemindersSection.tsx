@@ -388,6 +388,30 @@ const RemindersSection = () => {
     setLoading(false);
   };
 
+  const resetTimesToDefaults = async () => {
+    if (!user || loading || enabled.size === 0) return;
+    setLoading(true);
+    const updates = Array.from(enabled).map((title) => {
+      const def = DEFAULT_TIMES[title] || "08:00";
+      return supabase
+        .from("reminders")
+        .update({ remind_at: timeToIsoIsrael(def) })
+        .eq("user_id", user.id)
+        .eq("title", title);
+    });
+    const results = await Promise.all(updates);
+    const firstErr = results.find((r) => r.error);
+    if (firstErr?.error) {
+      toast({ title: "שגיאה באיפוס שעות", description: firstErr.error.message, variant: "destructive" });
+    } else {
+      const newTimes: Record<string, string> = { ...times };
+      enabled.forEach((title) => { newTimes[title] = DEFAULT_TIMES[title] || "08:00"; });
+      setTimes(newTimes);
+      toast({ title: "✨ השעות הוחזרו לברירת מחדל" });
+    }
+    setLoading(false);
+  };
+
   return (
     <section className="pt-16 pb-6 px-4 bg-card/50">
       <div className="container max-w-5xl mx-auto">
@@ -452,6 +476,16 @@ const RemindersSection = () => {
                   >
                     <Bell className="w-3.5 h-3.5" />
                     שלחי לי התראת בדיקה
+                  </button>
+                )}
+                {enabled.size > 0 && (
+                  <button
+                    onClick={resetTimesToDefaults}
+                    disabled={loading}
+                    className="text-xs inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 transition disabled:opacity-60"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    החזירי שעות לברירת מחדל
                   </button>
                 )}
                 {enabled.size > 0 && (
