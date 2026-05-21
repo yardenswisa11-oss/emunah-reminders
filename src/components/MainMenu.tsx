@@ -53,8 +53,8 @@ const MainMenu = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { profile } = useAuth();
-  const isMale = profile?.gender === "male";
-  const items = ITEMS.filter((i) => !(isMale && i.femaleOnly));
+  const isFemale = profile?.gender === "female";
+  const items = ITEMS.filter((i) => !i.femaleOnly || isFemale);
 
   const handleClick = (item: Item) => {
     if (item.comingSoon) return;

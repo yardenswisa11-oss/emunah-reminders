@@ -26,8 +26,8 @@ const NAV_ITEMS: NavItem[] = [
 const QuickNav = () => {
   const navigate = useNavigate();
   const { profile } = useAuth();
-  const isMale = profile?.gender === "male";
-  const items = NAV_ITEMS.filter((i) => !(isMale && i.femaleOnly));
+  const isFemale = profile?.gender === "female";
+  const items = NAV_ITEMS.filter((i) => !i.femaleOnly || isFemale);
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>, item: NavItem) => {
     e.preventDefault();
     if (item.comingSoon) return;
