@@ -30,6 +30,8 @@ import DailyVerseModal from "@/components/DailyVerseModal";
 import PrayerWall from "@/components/PrayerWall";
 import GratitudeJournal from "@/components/GratitudeJournal";
 import BedtimeMode from "@/components/BedtimeMode";
+import PersonalPrayer from "@/components/PersonalPrayer";
+import SevenDayJourney from "@/components/SevenDayJourney";
 import { useEffect } from "react";
 
 const Index = () => {
@@ -56,7 +58,9 @@ const Index = () => {
       <main className="scroll-smooth">
         <section id="hero"><HeroSection /></section>
         <DailyMission />
+        <PersonalPrayer />
         <GratitudeJournal />
+        <SevenDayJourney />
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <QuickNav />
         <section id="daily-companion" className="scroll-mt-24"><DailyCompanion /></section>

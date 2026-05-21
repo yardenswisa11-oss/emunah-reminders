@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { Heart, Plus, Loader2, Trash2 } from "lucide-react";
+import { Heart, Plus, Loader2, Trash2, Share2 } from "lucide-react";
+import LivePrayerCount from "@/components/LivePrayerCount";
+import { shareNative } from "@/lib/share";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
@@ -181,6 +183,9 @@ const PrayerWall = () => {
         <p className="text-warm-white/80 text-sm mt-1">
           נשים מתפללות אחת על השנייה. תני שם, או לחצי "התפללתי" 🙏
         </p>
+        <div className="mt-3 flex justify-center">
+          <LivePrayerCount />
+        </div>
       </div>
 
       <button
@@ -241,19 +246,34 @@ const PrayerWall = () => {
                       ? `${p.prayer_count} ${p.prayer_count === 1 ? "התפללה" : "התפללו"}`
                       : "תהיי הראשונה להתפלל"}
                   </span>
-                  <button
-                    onClick={() => ack(p)}
-                    disabled={acked || ackingId === p.id}
-                    className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold border transition-all active:scale-95",
-                      acked
-                        ? "bg-emerald-600/20 text-emerald-200 border-emerald-500/40 cursor-default"
-                        : "bg-gold/15 hover:bg-gold/25 text-gold border-gold/40",
-                    )}
-                  >
-                    <Heart className={cn("w-3.5 h-3.5", acked && "fill-emerald-300")} />
-                    {acked ? "התפללתי היום" : "התפללתי"}
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      onClick={() =>
+                        shareNative(
+                          `אנא הצטרפו לתפילה עבור ${p.name_for_prayer} — ${CATEGORY_LABEL[p.category]}${p.note ? `\n${p.note}` : ""}`,
+                          "תפילה",
+                          window.location.origin + "/#prayer-wall",
+                        )
+                      }
+                      className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-bold border border-emerald-400/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25"
+                      aria-label="שתפי בוואטסאפ"
+                    >
+                      <Share2 className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      onClick={() => ack(p)}
+                      disabled={acked || ackingId === p.id}
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold border transition-all active:scale-95",
+                        acked
+                          ? "bg-emerald-600/20 text-emerald-200 border-emerald-500/40 cursor-default"
+                          : "bg-gold/15 hover:bg-gold/25 text-gold border-gold/40",
+                      )}
+                    >
+                      <Heart className={cn("w-3.5 h-3.5", acked && "fill-emerald-300")} />
+                      {acked ? "התפללתי היום" : "התפללתי"}
+                    </button>
+                  </div>
                 </div>
               </li>
             );

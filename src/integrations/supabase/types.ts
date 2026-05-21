@@ -228,29 +228,41 @@ export type Database = {
       }
       profiles: {
         Row: {
+          children_names: string | null
           created_at: string
           first_name: string | null
           gender: string | null
           id: string
           last_name: string | null
+          life_stage: string | null
+          prayer_names: string | null
+          spouse_name: string | null
           updated_at: string
           user_id: string
         }
         Insert: {
+          children_names?: string | null
           created_at?: string
           first_name?: string | null
           gender?: string | null
           id?: string
           last_name?: string | null
+          life_stage?: string | null
+          prayer_names?: string | null
+          spouse_name?: string | null
           updated_at?: string
           user_id: string
         }
         Update: {
+          children_names?: string | null
           created_at?: string
           first_name?: string | null
           gender?: string | null
           id?: string
           last_name?: string | null
+          life_stage?: string | null
+          prayer_names?: string | null
+          spouse_name?: string | null
           updated_at?: string
           user_id?: string
         }
@@ -403,6 +415,45 @@ export type Database = {
         }
         Relationships: []
       }
+      user_journeys: {
+        Row: {
+          created_at: string
+          current_day: number
+          id: string
+          is_completed: boolean
+          journey_key: string
+          last_completed_date: string | null
+          last_completed_day: number
+          started_at: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          current_day?: number
+          id?: string
+          is_completed?: boolean
+          journey_key: string
+          last_completed_date?: string | null
+          last_completed_day?: number
+          started_at?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          current_day?: number
+          id?: string
+          is_completed?: boolean
+          journey_key?: string
+          last_completed_date?: string | null
+          last_completed_day?: number
+          started_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -468,6 +519,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      live_prayer_count: { Args: { window_minutes?: number }; Returns: number }
       touch_streak: {
         Args: never
         Returns: {
