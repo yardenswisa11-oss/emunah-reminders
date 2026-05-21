@@ -12,14 +12,8 @@ const isNightHour = () => {
 
 const BedtimeMode = () => {
   const [open, setOpen] = useState(false);
-  const [show, setShow] = useState(isNightHour());
+  const isNight = isNightHour();
 
-  useEffect(() => {
-    const t = setInterval(() => setShow(isNightHour()), 60_000);
-    return () => clearInterval(t);
-  }, []);
-
-  if (!show && !open) return null;
 
   return (
     <>
