@@ -140,24 +140,24 @@ const REMINDER_META: Record<string, ScheduleEntry> = {
   "ראש חודש": { body: "היום ראש חודש — תפילת מוסף והלל 🌑", dateCheck: isRoshChodesh, scheduleLabel: "א׳/ל׳ בחודש עברי" },
 
   // ---- Yearly: צומות — תזכורת יום לפני ----
-  "צום גדליה": { body: "מחר צום גדליה (ג' בתשרי) ⚡", dateCheck: dayBeforeHeb(3, "Tishri") },
-  "צום עשרה בטבת": { body: "מחר צום עשרה בטבת ⚡", dateCheck: dayBeforeHeb(10, "Tevet") },
-  "תענית אסתר": { body: "מחר תענית אסתר ⚡", dateCheck: dayBeforeHeb(13, "Adar") },
-  "צום י\"ז בתמוז": { body: "מחר צום י\"ז בתמוז — תחילת ימי בין המצרים ⚡", dateCheck: dayBeforeHeb(17, "Tammuz") },
-  "צום תשעה באב": { body: "מחר תשעה באב — הכיני סעודה מפסקת 🕯️", dateCheck: dayBeforeHeb(9, "Av") },
+  "צום גדליה": { body: "מחר צום גדליה (ג' בתשרי) ⚡", dateCheck: dayBeforeHeb(3, months.TISHREI), scheduleLabel: "ב׳ בתשרי" },
+  "צום עשרה בטבת": { body: "מחר צום עשרה בטבת ⚡", dateCheck: dayBeforeHeb(10, months.TEVET), scheduleLabel: "ט׳ בטבת" },
+  "תענית אסתר": { body: "מחר תענית אסתר ⚡", dateCheck: dayBeforeHeb(13, months.ADAR_II), scheduleLabel: "י״ב באדר / אדר ב׳" },
+  "צום י\"ז בתמוז": { body: "מחר צום י\"ז בתמוז — תחילת ימי בין המצרים ⚡", dateCheck: dayBeforeHeb(17, months.TAMUZ), scheduleLabel: "ט״ז בתמוז" },
+  "צום תשעה באב": { body: "מחר תשעה באב — הכיני סעודה מפסקת 🕯️", dateCheck: dayBeforeHeb(9, months.AV), scheduleLabel: "ח׳ באב" },
 
   // ---- Yearly: חגים ומועדים — תזכורת יום לפני ----
-  "סליחות": { body: "תקופת הסליחות — הכיני את עצמך 📯", dateCheck: selichotWindow },
-  "כפרות": { body: "מחר ערב יום כיפור — זמן כפרות 🐓", dateCheck: dayBeforeHeb(9, "Tishri") },
-  "ארבעת המינים": { body: "מחר ערב סוכות — הכיני לולב, אתרוג, הדס וערבה 🌿", dateCheck: dayBeforeHeb(14, "Tishri") },
-  "הושענא רבה": { body: "מחר הושענא רבה — תיקון ליל ואמירת תהילים 🌿", dateCheck: dayBeforeHeb(21, "Tishri") },
-  "חנוכה - הדלקת נרות": { body: "זמן הדלקת נרות חנוכה 🕎", dateCheck: chanukahNight },
-  "משלוח מנות ומתנות לאביונים": { body: "מחר פורים — הכיני משלוחי מנות ומתנות לאביונים 🎭", dateCheck: dayBeforeHeb(14, "Adar") },
-  "בדיקת חמץ": { body: "הערב בדיקת חמץ (ליל י\"ד בניסן) 🔍", dateCheck: dayBeforeHeb(14, "Nisan") },
-  "ספירת העומר": { body: "זמן ספירת העומר ✨", dateCheck: sefiratHaOmerWindow },
-  "תיקון ליל שבועות": { body: "מחר שבועות — תיקון ליל ולימוד 📚", dateCheck: dayBeforeHeb(6, "Sivan") },
-  "משיב הרוח / טל": { body: "מחר שמיני עצרת — מתחילים 'משיב הרוח ומוריד הגשם' 🌧️", dateCheck: dayBeforeHeb(22, "Tishri") },
-  "ותן טל ומטר": { body: "מחר ז' במרחשוון — מתחילים 'ותן טל ומטר לברכה' 💧", dateCheck: dayBeforeHeb(7, "Heshvan") },
+  "סליחות": { body: "תקופת הסליחות — הכיני את עצמך 📯", dateCheck: selichotWindow, scheduleLabel: "אלול עד ערב יום כיפור" },
+  "כפרות": { body: "מחר ערב יום כיפור — זמן כפרות 🐓", dateCheck: dayBeforeHeb(9, months.TISHREI), scheduleLabel: "ח׳ בתשרי" },
+  "ארבעת המינים": { body: "מחר ערב סוכות — הכיני לולב, אתרוג, הדס וערבה 🌿", dateCheck: dayBeforeHeb(14, months.TISHREI), scheduleLabel: "י״ג בתשרי" },
+  "הושענא רבה": { body: "מחר הושענא רבה — תיקון ליל ואמירת תהילים 🌿", dateCheck: dayBeforeHeb(21, months.TISHREI), scheduleLabel: "כ׳ בתשרי" },
+  "חנוכה - הדלקת נרות": { body: "זמן הדלקת נרות חנוכה 🕎", dateCheck: chanukahNight, scheduleLabel: "ימי חנוכה בלבד" },
+  "משלוח מנות ומתנות לאביונים": { body: "מחר פורים — הכיני משלוחי מנות ומתנות לאביונים 🎭", dateCheck: dayBeforeHeb(14, months.ADAR_II), scheduleLabel: "י״ג באדר / אדר ב׳" },
+  "בדיקת חמץ": { body: "הערב בדיקת חמץ (ליל י\"ד בניסן) 🔍", dateCheck: dayBeforeHeb(14, months.NISAN), scheduleLabel: "י״ג בניסן" },
+  "ספירת העומר": { body: "זמן ספירת העומר ✨", dateCheck: sefiratHaOmerWindow, scheduleLabel: "ט״ז ניסן–ה׳ סיוון" },
+  "תיקון ליל שבועות": { body: "מחר שבועות — תיקון ליל ולימוד 📚", dateCheck: dayBeforeHeb(6, months.SIVAN), scheduleLabel: "ה׳ בסיוון" },
+  "משיב הרוח / טל": { body: "מחר שמיני עצרת — מתחילים 'משיב הרוח ומוריד הגשם' 🌧️", dateCheck: dayBeforeHeb(22, months.TISHREI), scheduleLabel: "כ״א בתשרי" },
+  "ותן טל ומטר": { body: "מחר ז' במרחשוון — מתחילים 'ותן טל ומטר לברכה' 💧", dateCheck: dayBeforeHeb(7, months.CHESHVAN), scheduleLabel: "ו׳ במרחשוון" },
 };
 
 // Get current time-of-day in Israel
