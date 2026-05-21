@@ -164,7 +164,9 @@ const CATEGORY_ORDER: Array<"daily" | "weekly" | "monthly" | "yearly"> = ["daily
 const RemindersSection = () => {
   const { user, loading: authLoading } = useAuth();
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
-  const [times, setTimes] = useState<Record<string, string>>({}); // title -> HH:MM
+  const [times, setTimes] = useState<Record<string, string>>({}); // title -> HH:MM (local edit)
+  const [savedTimes, setSavedTimes] = useState<Record<string, string>>({}); // title -> persisted HH:MM
+  const [savingTime, setSavingTime] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [busyTitle, setBusyTitle] = useState<string | null>(null);
   const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
