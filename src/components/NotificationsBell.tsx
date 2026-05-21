@@ -120,6 +120,16 @@ const NotificationsBell = () => {
     }
   };
 
+  const hasSectionTarget = (url: string | null): boolean => {
+    if (!url) return false;
+    if (url.startsWith("/#") || url.startsWith("#")) {
+      const id = url.replace(/^\/?#/, "");
+      return !!document.getElementById(id);
+    }
+    return url.startsWith("/") || url.startsWith("http");
+  };
+
+
   const removeAll = async () => {
     if (!user || items.length === 0) return;
     setItems([]);
