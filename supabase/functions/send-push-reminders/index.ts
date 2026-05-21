@@ -2,6 +2,7 @@
 // Invoked by a cron job every minute. Uses Israel local time + Hebrew calendar.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
+import { HDate, months } from "npm:@hebcal/core";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -20,26 +21,23 @@ const israelWeekday = (d: Date): number => {
   return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(s);
 };
 
-interface HebDate {
-  day: number;
-  month: string; // English Hebrew month name from Intl: Tishri, Heshvan, Kislev, Tevet, Shevat, Adar, Adar II, Nisan, Iyar, Sivan, Tammuz, Av, Elul
-}
-
-const getHebrewDate = (d: Date): HebDate => {
+const israelDateOnly = (d: Date): Date => {
   const parts = new Intl.DateTimeFormat("en-u-ca-hebrew", {
     timeZone: "Asia/Jerusalem",
+    year: "numeric",
     day: "numeric",
     month: "long",
   }).formatToParts(d);
-  const day = parseInt(parts.find((p) => p.type === "day")!.value, 10);
-  let month = parts.find((p) => p.type === "month")!.value;
-  // Normalize Adar in a non-leap year — Intl returns "Adar"; in leap year "Adar I"/"Adar II"
-  if (month === "Adar I") month = "Adar";
-  return { day, month };
+  const year = Number(parts.find((p) => p.type === "relatedYear")?.value || parts.find((p) => p.type === "year")?.value || 1);
+  const month = Number(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem", month: "2-digit" }).format(d));
+  const day = Number(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem", day: "2-digit" }).format(d));
+  return new Date(year, month - 1, day, 12);
 };
 
+const hd = (d: Date) => new HDate(israelDateOnly(d));
+
 const addDays = (d: Date, n: number): Date =>
-  new Date(d.getTime() + n * 24 * 60 * 60 * 1000);
+  new Date(israelDateOnly(d).getTime() + n * 24 * 60 * 60 * 1000);
 
 // ---------- Reminder schedule meta ----------
 
@@ -48,28 +46,32 @@ type DateCheck = (now: Date) => boolean;
 interface ScheduleEntry {
   body: string;
   dateCheck?: DateCheck;
+  dailyDefault?: boolean;
+  scheduleLabel: string;
 }
+
+const bodyWithSchedule = (entry: ScheduleEntry) =>
+  `${entry.body}\n${entry.dailyDefault ? "תדירות: יומי" : `תאריך התראה: ${entry.scheduleLabel}`}`;
 
 // Match a Hebrew date in Israel TZ. For non-leap years Adar==Adar; for leap years
 // Purim/Ta'anit Esther live in Adar II — accept both.
-const onHebDate = (day: number, month: string) => (d: Date) => {
-  const hd = getHebrewDate(d);
-  if (hd.day !== day) return false;
-  if (hd.month === month) return true;
-  // For Adar-targeted holidays, also match Adar II (leap year)
-  if (month === "Adar" && hd.month === "Adar II") return true;
+const onHebDate = (day: number, month: number) => (d: Date) => {
+  const h = hd(d);
+  if (h.getDate() !== day) return false;
+  if (h.getMonth() === month) return true;
+  if (month === months.ADAR_II && h.getMonth() === months.ADAR_I && !h.isLeapYear()) return true;
   return false;
 };
 
 // One day before a Hebrew date
-const dayBeforeHeb = (day: number, month: string) => (d: Date) =>
+const dayBeforeHeb = (day: number, month: number) => (d: Date) =>
   onHebDate(day, month)(addDays(d, 1));
 
 // On a specific weekday (0=Sun..6=Sat) in Israel time
 const onWeekday = (wd: number) => (d: Date) => israelWeekday(d) === wd;
 
 // Hebrew day numeric (in Asia/Jerusalem)
-const hebrewDay = (d: Date): number => getHebrewDate(d).day;
+const hebrewDay = (d: Date): number => hd(d).getDate();
 
 const isRoshChodesh = (d: Date): boolean => {
   const day = hebrewDay(d);
