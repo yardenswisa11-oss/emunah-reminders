@@ -30,6 +30,8 @@ import DailyVerseModal from "@/components/DailyVerseModal";
 import PrayerWall from "@/components/PrayerWall";
 import GratitudeJournal from "@/components/GratitudeJournal";
 import BedtimeMode from "@/components/BedtimeMode";
+import PersonalPrayer from "@/components/PersonalPrayer";
+import SevenDayJourney from "@/components/SevenDayJourney";
 import { useEffect } from "react";
 
 const Index = () => {
