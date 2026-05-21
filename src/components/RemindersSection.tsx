@@ -218,11 +218,13 @@ const RemindersSection = () => {
           const t: Record<string, string> = {};
           data.forEach((r) => { t[r.title] = DEFAULT_TIMES[r.title] || "08:00"; });
           setTimes(t);
+          setSavedTimes(t);
         } else {
           setEnabled(new Set(data.map((r) => r.title)));
           const t: Record<string, string> = {};
           data.forEach((r) => { t[r.title] = isoToTimeIsrael(r.remind_at); });
           setTimes(t);
+          setSavedTimes(t);
         }
       }
       setLoading(false);
