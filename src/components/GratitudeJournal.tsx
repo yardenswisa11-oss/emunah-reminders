@@ -181,7 +181,7 @@ export default function GratitudeJournal() {
                           {items.map((e) => (
                             <div
                               key={e.id}
-                              className="group flex items-start gap-2 rounded-lg bg-muted/40 p-2.5 text-sm"
+                              className="group flex items-start gap-2 rounded-lg bg-amber-50 dark:bg-slate-800 border border-amber-200 dark:border-slate-700 p-2.5 text-sm text-slate-900 dark:text-slate-50"
                             >
                               <Heart className="h-3.5 w-3.5 text-rose-400 fill-rose-400 mt-0.5 shrink-0" />
                               <p className="flex-1">{e.content}</p>
