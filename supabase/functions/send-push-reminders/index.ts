@@ -2,6 +2,7 @@
 // Invoked by a cron job every minute. Uses Israel local time + Hebrew calendar.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
+import { HDate, months } from "npm:@hebcal/core";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -20,26 +21,24 @@ const israelWeekday = (d: Date): number => {
   return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(s);
 };
 
-interface HebDate {
-  day: number;
-  month: string; // English Hebrew month name from Intl: Tishri, Heshvan, Kislev, Tevet, Shevat, Adar, Adar II, Nisan, Iyar, Sivan, Tammuz, Av, Elul
-}
-
-const getHebrewDate = (d: Date): HebDate => {
-  const parts = new Intl.DateTimeFormat("en-u-ca-hebrew", {
+const israelDateOnly = (d: Date): Date => {
+  const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Jerusalem",
-    day: "numeric",
-    month: "long",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
   }).formatToParts(d);
-  const day = parseInt(parts.find((p) => p.type === "day")!.value, 10);
-  let month = parts.find((p) => p.type === "month")!.value;
-  // Normalize Adar in a non-leap year — Intl returns "Adar"; in leap year "Adar I"/"Adar II"
-  if (month === "Adar I") month = "Adar";
-  return { day, month };
+  const get = (type: string) => parts.find((p) => p.type === type)?.value || "1";
+  const year = Number(get("year"));
+  const month = Number(get("month"));
+  const day = Number(get("day"));
+  return new Date(Date.UTC(year, month - 1, day, 12));
 };
 
+const hd = (d: Date) => new HDate(israelDateOnly(d));
+
 const addDays = (d: Date, n: number): Date =>
-  new Date(d.getTime() + n * 24 * 60 * 60 * 1000);
+  new Date(israelDateOnly(d).getTime() + n * 24 * 60 * 60 * 1000);
 
 // ---------- Reminder schedule meta ----------
 
@@ -48,28 +47,32 @@ type DateCheck = (now: Date) => boolean;
 interface ScheduleEntry {
   body: string;
   dateCheck?: DateCheck;
+  dailyDefault?: boolean;
+  scheduleLabel: string;
 }
+
+const bodyWithSchedule = (entry: ScheduleEntry) =>
+  `${entry.body}\n${entry.dailyDefault ? "תדירות: יומי" : `תאריך התראה: ${entry.scheduleLabel}`}`;
 
 // Match a Hebrew date in Israel TZ. For non-leap years Adar==Adar; for leap years
 // Purim/Ta'anit Esther live in Adar II — accept both.
-const onHebDate = (day: number, month: string) => (d: Date) => {
-  const hd = getHebrewDate(d);
-  if (hd.day !== day) return false;
-  if (hd.month === month) return true;
-  // For Adar-targeted holidays, also match Adar II (leap year)
-  if (month === "Adar" && hd.month === "Adar II") return true;
+const onHebDate = (day: number, month: number) => (d: Date) => {
+  const h = hd(d);
+  if (h.getDate() !== day) return false;
+  if (h.getMonth() === month) return true;
+  if (month === months.ADAR_II && h.getMonth() === months.ADAR_I && !h.isLeapYear()) return true;
   return false;
 };
 
 // One day before a Hebrew date
-const dayBeforeHeb = (day: number, month: string) => (d: Date) =>
+const dayBeforeHeb = (day: number, month: number) => (d: Date) =>
   onHebDate(day, month)(addDays(d, 1));
 
 // On a specific weekday (0=Sun..6=Sat) in Israel time
 const onWeekday = (wd: number) => (d: Date) => israelWeekday(d) === wd;
 
 // Hebrew day numeric (in Asia/Jerusalem)
-const hebrewDay = (d: Date): number => getHebrewDate(d).day;
+const hebrewDay = (d: Date): number => hd(d).getDate();
 
 const isRoshChodesh = (d: Date): boolean => {
   const day = hebrewDay(d);
@@ -88,72 +91,73 @@ const birkatLevanaWindow = (d: Date): boolean => {
 
 // Sefirat HaOmer: 16 Nisan through 5 Sivan
 const sefiratHaOmerWindow = (d: Date): boolean => {
-  const hd = getHebrewDate(d);
-  if (hd.month === "Nisan" && hd.day >= 16) return true;
-  if (hd.month === "Iyar") return true;
-  if (hd.month === "Sivan" && hd.day <= 5) return true;
+  const h = hd(d);
+  const month = h.getMonth(), day = h.getDate();
+  if (month === months.NISAN && day >= 16) return true;
+  if (month === months.IYYAR) return true;
+  if (month === months.SIVAN && day <= 5) return true;
   return false;
 };
 
 // Selichot window (Sephardic from Rosh Chodesh Elul through 9 Tishri)
 const selichotWindow = (d: Date): boolean => {
-  const hd = getHebrewDate(d);
-  if (hd.month === "Elul") return true;
-  if (hd.month === "Tishri" && hd.day <= 9) return true;
+  const h = hd(d);
+  if (h.getMonth() === months.ELUL) return true;
+  if (h.getMonth() === months.TISHREI && h.getDate() <= 9) return true;
   return false;
 };
 
 // Chanukah lighting: nights 1-8 (i.e. evenings of 24 Kislev .. 1/2 Tevet)
 // Reminder fires on the day each candle should be lit at sunset.
 const chanukahNight = (d: Date): boolean => {
-  const hd = getHebrewDate(d);
+  const h = hd(d);
   // Night 1 = evening of 24 Kislev → reminder during day 24 Kislev (we fire whole 25 etc.)
   // Simplify: 25-30 Kislev OR 1-3 Tevet (covers all 8 nights in both 29/30-day Kislev)
-  if (hd.month === "Kislev" && hd.day >= 25) return true;
-  if (hd.month === "Tevet" && hd.day <= 3) return true;
+  if (h.getMonth() === months.KISLEV && h.getDate() >= 25) return true;
+  if (h.getMonth() === months.TEVET && h.getDate() <= 3) return true;
   return false;
 };
 
 // Body text + per-title date filter. The fire time is per-user (`reminders.remind_at`).
 const REMINDER_META: Record<string, ScheduleEntry> = {
   // ---- Daily (no dateCheck) ----
-  "תפילת שחרית": { body: "זמן תפילת שחרית 🌅" },
-  "קריאת שמע בזמן": { body: "זמן קריאת שמע מתקרב 🌅" },
-  "תפילת מנחה": { body: "זמן תפילת מנחה 🌤️" },
-  "תפילת ערבית": { body: "זמן תפילת ערבית 🌙" },
-  "קריאת שמע על המיטה": { body: "זמן קריאת שמע על המיטה 🛏️" },
-  "תיקון חצות": { body: "זמן תיקון חצות 🕛" },
-  "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞" },
+  "תפילת שחרית": { body: "זמן תפילת שחרית 🌅", dailyDefault: true, scheduleLabel: "יומי" },
+  "קריאת שמע בזמן": { body: "זמן קריאת שמע מתקרב 🌅", dailyDefault: true, scheduleLabel: "יומי" },
+  "תפילת מנחה": { body: "זמן תפילת מנחה 🌤️", dailyDefault: true, scheduleLabel: "יומי" },
+  "תפילת ערבית": { body: "זמן תפילת ערבית 🌙", dailyDefault: true, scheduleLabel: "יומי" },
+  "קריאת שמע על המיטה": { body: "זמן קריאת שמע על המיטה 🛏️", dailyDefault: true, scheduleLabel: "יומי" },
+  "תיקון חצות": { body: "זמן תיקון חצות 🕛", dailyDefault: true, scheduleLabel: "יומי" },
+  "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞", dailyDefault: true, scheduleLabel: "יומי" },
 
   // ---- Weekly ----
-  "הדלקת נרות שבת": { body: "התקרבי להדלקת נרות 🕯️", dateCheck: onWeekday(5) }, // Friday
-  "פרשת השבוע": { body: "שניים מקרא ואחד תרגום 📜", dateCheck: onWeekday(4) }, // Thursday — יום לפני שבת
-  "הבדלה": { body: "זמן הבדלה 🍷", dateCheck: onWeekday(6) }, // Saturday
+  "הדלקת נרות שבת": { body: "התקרבי להדלקת נרות 🕯️", dateCheck: onWeekday(5), scheduleLabel: "כל ערב שבת" },
+  "פרשת השבוע": { body: "שניים מקרא ואחד תרגום 📜", dateCheck: onWeekday(4), scheduleLabel: "כל יום חמישי" },
+  "הבדלה": { body: "זמן הבדלה 🍷", dateCheck: onWeekday(6), scheduleLabel: "כל מוצאי שבת" },
 
   // ---- Monthly (Hebrew calendar) ----
-  "ברכת הלבנה": { body: "זכרי לברך ברכת הלבנה 🌕", dateCheck: birkatLevanaWindow },
-  "יום כיפור קטן": { body: "מחר ראש חודש — תפילת יום כיפור קטן 📖", dateCheck: isErevRoshChodesh },
-  "ראש חודש": { body: "היום ראש חודש — תפילת מוסף והלל 🌑", dateCheck: isRoshChodesh },
+  "ברכת הלבנה": { body: "זכרי לברך ברכת הלבנה 🌕", dateCheck: birkatLevanaWindow, scheduleLabel: "ג׳–ט״ו בכל חודש עברי" },
+  "יום כיפור קטן": { body: "מחר ראש חודש — תפילת יום כיפור קטן 📖", dateCheck: isErevRoshChodesh, scheduleLabel: "ערב ראש חודש" },
+  "ראש חודש": { body: "היום ראש חודש — תפילת מוסף והלל 🌑", dateCheck: isRoshChodesh, scheduleLabel: "א׳/ל׳ בחודש עברי" },
 
   // ---- Yearly: צומות — תזכורת יום לפני ----
-  "צום גדליה": { body: "מחר צום גדליה (ג' בתשרי) ⚡", dateCheck: dayBeforeHeb(3, "Tishri") },
-  "צום עשרה בטבת": { body: "מחר צום עשרה בטבת ⚡", dateCheck: dayBeforeHeb(10, "Tevet") },
-  "תענית אסתר": { body: "מחר תענית אסתר ⚡", dateCheck: dayBeforeHeb(13, "Adar") },
-  "צום י\"ז בתמוז": { body: "מחר צום י\"ז בתמוז — תחילת ימי בין המצרים ⚡", dateCheck: dayBeforeHeb(17, "Tammuz") },
-  "צום תשעה באב": { body: "מחר תשעה באב — הכיני סעודה מפסקת 🕯️", dateCheck: dayBeforeHeb(9, "Av") },
+  "צום גדליה": { body: "מחר צום גדליה (ג' בתשרי) ⚡", dateCheck: dayBeforeHeb(3, months.TISHREI), scheduleLabel: "ב׳ בתשרי" },
+  "צום עשרה בטבת": { body: "מחר צום עשרה בטבת ⚡", dateCheck: dayBeforeHeb(10, months.TEVET), scheduleLabel: "ט׳ בטבת" },
+  "תענית אסתר": { body: "מחר תענית אסתר ⚡", dateCheck: dayBeforeHeb(13, months.ADAR_II), scheduleLabel: "י״ב באדר / אדר ב׳" },
+  "צום י\"ז בתמוז": { body: "מחר צום י\"ז בתמוז — תחילת ימי בין המצרים ⚡", dateCheck: dayBeforeHeb(17, months.TAMUZ), scheduleLabel: "ט״ז בתמוז" },
+  "צום תשעה באב": { body: "מחר תשעה באב — הכיני סעודה מפסקת 🕯️", dateCheck: dayBeforeHeb(9, months.AV), scheduleLabel: "ח׳ באב" },
 
   // ---- Yearly: חגים ומועדים — תזכורת יום לפני ----
-  "סליחות": { body: "תקופת הסליחות — הכיני את עצמך 📯", dateCheck: selichotWindow },
-  "כפרות": { body: "מחר ערב יום כיפור — זמן כפרות 🐓", dateCheck: dayBeforeHeb(9, "Tishri") },
-  "ארבעת המינים": { body: "מחר ערב סוכות — הכיני לולב, אתרוג, הדס וערבה 🌿", dateCheck: dayBeforeHeb(14, "Tishri") },
-  "הושענא רבה": { body: "מחר הושענא רבה — תיקון ליל ואמירת תהילים 🌿", dateCheck: dayBeforeHeb(21, "Tishri") },
-  "חנוכה - הדלקת נרות": { body: "זמן הדלקת נרות חנוכה 🕎", dateCheck: chanukahNight },
-  "משלוח מנות ומתנות לאביונים": { body: "מחר פורים — הכיני משלוחי מנות ומתנות לאביונים 🎭", dateCheck: dayBeforeHeb(14, "Adar") },
-  "בדיקת חמץ": { body: "הערב בדיקת חמץ (ליל י\"ד בניסן) 🔍", dateCheck: dayBeforeHeb(14, "Nisan") },
-  "ספירת העומר": { body: "זמן ספירת העומר ✨", dateCheck: sefiratHaOmerWindow },
-  "תיקון ליל שבועות": { body: "מחר שבועות — תיקון ליל ולימוד 📚", dateCheck: dayBeforeHeb(6, "Sivan") },
-  "משיב הרוח / טל": { body: "מחר שמיני עצרת — מתחילים 'משיב הרוח ומוריד הגשם' 🌧️", dateCheck: dayBeforeHeb(22, "Tishri") },
-  "ותן טל ומטר": { body: "מחר ז' במרחשוון — מתחילים 'ותן טל ומטר לברכה' 💧", dateCheck: dayBeforeHeb(7, "Heshvan") },
+  "סליחות": { body: "תקופת הסליחות — הכיני את עצמך 📯", dateCheck: selichotWindow, scheduleLabel: "אלול עד ערב יום כיפור" },
+  "כפרות": { body: "מחר ערב יום כיפור — זמן כפרות 🐓", dateCheck: dayBeforeHeb(9, months.TISHREI), scheduleLabel: "ח׳ בתשרי" },
+  "ארבעת המינים": { body: "מחר ערב סוכות — הכיני לולב, אתרוג, הדס וערבה 🌿", dateCheck: dayBeforeHeb(14, months.TISHREI), scheduleLabel: "י״ג בתשרי" },
+  "הושענא רבה": { body: "מחר הושענא רבה — תיקון ליל ואמירת תהילים 🌿", dateCheck: dayBeforeHeb(21, months.TISHREI), scheduleLabel: "כ׳ בתשרי" },
+  "חנוכה - הדלקת נרות": { body: "זמן הדלקת נרות חנוכה 🕎", dateCheck: chanukahNight, scheduleLabel: "ימי חנוכה בלבד" },
+  "משלוח מנות ומתנות לאביונים": { body: "מחר פורים — הכיני משלוחי מנות ומתנות לאביונים 🎭", dateCheck: dayBeforeHeb(14, months.ADAR_II), scheduleLabel: "י״ג באדר / אדר ב׳" },
+  "בדיקת חמץ": { body: "הערב בדיקת חמץ (ליל י\"ד בניסן) 🔍", dateCheck: dayBeforeHeb(14, months.NISAN), scheduleLabel: "י״ג בניסן" },
+  "ספירת העומר": { body: "זמן ספירת העומר ✨", dateCheck: sefiratHaOmerWindow, scheduleLabel: "ט״ז ניסן–ה׳ סיוון" },
+  "תיקון ליל שבועות": { body: "מחר שבועות — תיקון ליל ולימוד 📚", dateCheck: dayBeforeHeb(6, months.SIVAN), scheduleLabel: "ה׳ בסיוון" },
+  "משיב הרוח / טל": { body: "מחר שמיני עצרת — מתחילים 'משיב הרוח ומוריד הגשם' 🌧️", dateCheck: dayBeforeHeb(22, months.TISHREI), scheduleLabel: "כ״א בתשרי" },
+  "ותן טל ומטר": { body: "מחר ז' במרחשוון — מתחילים 'ותן טל ומטר לברכה' 💧", dateCheck: dayBeforeHeb(7, months.CHESHVAN), scheduleLabel: "ו׳ במרחשוון" },
 };
 
 // Get current time-of-day in Israel
@@ -244,8 +248,10 @@ Deno.serve(async (req) => {
 
     const dueReminders = allReminders.filter((r) => {
       const meta = REMINDER_META[r.title];
+      if (!meta) return false;
       // Apply per-title date filter if defined
-      if (meta?.dateCheck && !meta.dateCheck(now)) return false;
+      if (meta.dateCheck && !meta.dateCheck(now)) return false;
+      if (!meta.dateCheck && !meta.dailyDefault) return false;
       const { h, m } = ilHourMin(r.remind_at);
       const target = h * 60 + m;
       const diff = currentMin - target;
@@ -271,7 +277,7 @@ Deno.serve(async (req) => {
       .in("user_id", userIds);
 
     for (const r of dueReminders) {
-      const body = REMINDER_META[r.title]?.body || r.title;
+      const body = bodyWithSchedule(REMINDER_META[r.title]);
       const { error: logErr } = await supabase
         .from("push_send_log")
         .insert({ user_id: r.user_id, reminder_id: r.id, sent_for_date: ymd });

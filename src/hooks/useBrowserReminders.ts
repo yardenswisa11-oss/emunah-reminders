@@ -4,11 +4,41 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
 // ---------- Date helpers ----------
-const hd = (d: Date) => new HDate(d);
+const israelDateOnly = (d: Date) => {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jerusalem",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(d);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value || "1";
+  return new Date(Date.UTC(Number(get("year")), Number(get("month")) - 1, Number(get("day")), 12));
+};
+const hd = (d: Date) => new HDate(israelDateOnly(d));
 const addDays = (d: Date, n: number) => {
-  const x = new Date(d);
+  const x = israelDateOnly(d);
   x.setDate(x.getDate() + n);
   return x;
+};
+
+const israelTimeParts = (d: Date) => {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jerusalem",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    weekday: "short",
+    hour12: false,
+  }).formatToParts(d);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value || "0";
+  return {
+    hour: Number(get("hour")),
+    minute: Number(get("minute")),
+    ymd: `${get("year")}-${get("month")}-${get("day")}`,
+    weekday: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday")),
+  };
 };
 
 const isRoshChodesh = (d: Date) => {
@@ -16,16 +46,16 @@ const isRoshChodesh = (d: Date) => {
   return day === 1 || day === 30;
 };
 const isErevRoshChodesh = (d: Date) => isRoshChodesh(addDays(d, 1));
-const isFriday = (d: Date) => d.getDay() === 5;
-const isSaturday = (d: Date) => d.getDay() === 6;
-const isThursday = (d: Date) => d.getDay() === 4;
+const isFriday = (d: Date) => israelTimeParts(d).weekday === 5;
+const isSaturday = (d: Date) => israelTimeParts(d).weekday === 6;
+const isThursday = (d: Date) => israelTimeParts(d).weekday === 4;
 
 const onHeb = (day: number, month: number) => (d: Date) => {
   const h = hd(d);
   if (h.getDate() !== day) return false;
   if (h.getMonth() === month) return true;
-  // For Adar targets, accept both Adar I and Adar II
-  if (month === months.ADAR_II && h.getMonth() === months.ADAR_I) return true;
+  // In non-leap years Hebcal represents Adar as ADAR_I; in leap years Purim dates are ADAR_II.
+  if (month === months.ADAR_II && h.getMonth() === months.ADAR_I && !h.isLeapYear()) return true;
   return false;
 };
 const dayBeforeHeb = (day: number, month: number) => (d: Date) =>
@@ -60,50 +90,55 @@ interface ScheduleEntry {
   body: string;
   dateCheck?: (d: Date) => boolean;
   dailyDefault?: boolean; // if true and no dateCheck → fire every day
+  scheduleLabel: string;
 }
+
+const bodyWithSchedule = (entry: ScheduleEntry) =>
+  `${entry.body}\n${entry.dailyDefault ? "תדירות: יומי" : `תאריך התראה: ${entry.scheduleLabel}`}`;
 
 const REMINDER_META: Record<string, ScheduleEntry> = {
   // Daily
-  "תפילת שחרית": { body: "זמן תפילת שחרית 🌅", dailyDefault: true },
-  "קריאת שמע בזמן": { body: "זמן קריאת שמע מתקרב 🌅", dailyDefault: true },
-  "תפילת מנחה": { body: "זמן תפילת מנחה 🌤️", dailyDefault: true },
-  "תפילת ערבית": { body: "זמן תפילת ערבית 🌙", dailyDefault: true },
-  "קריאת שמע על המיטה": { body: "זמן קריאת שמע על המיטה 🛏️", dailyDefault: true },
-  "תיקון חצות": { body: "זמן תיקון חצות 🕛", dailyDefault: true },
-  "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞", dailyDefault: true },
+  "תפילת שחרית": { body: "זמן תפילת שחרית 🌅", dailyDefault: true, scheduleLabel: "יומי" },
+  "קריאת שמע בזמן": { body: "זמן קריאת שמע מתקרב 🌅", dailyDefault: true, scheduleLabel: "יומי" },
+  "תפילת מנחה": { body: "זמן תפילת מנחה 🌤️", dailyDefault: true, scheduleLabel: "יומי" },
+  "תפילת ערבית": { body: "זמן תפילת ערבית 🌙", dailyDefault: true, scheduleLabel: "יומי" },
+  "קריאת שמע על המיטה": { body: "זמן קריאת שמע על המיטה 🛏️", dailyDefault: true, scheduleLabel: "יומי" },
+  "תיקון חצות": { body: "זמן תיקון חצות 🕛", dailyDefault: true, scheduleLabel: "יומי" },
+  "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞", dailyDefault: true, scheduleLabel: "יומי" },
 
   // Weekly
-  "הדלקת נרות שבת": { body: "התקרבי להדלקת נרות 🕯️", dateCheck: isFriday },
-  "פרשת השבוע": { body: "שניים מקרא ואחד תרגום 📜", dateCheck: isThursday },
-  "הבדלה": { body: "זמן הבדלה 🍷", dateCheck: isSaturday },
+  "הדלקת נרות שבת": { body: "התקרבי להדלקת נרות 🕯️", dateCheck: isFriday, scheduleLabel: "כל ערב שבת" },
+  "פרשת השבוע": { body: "שניים מקרא ואחד תרגום 📜", dateCheck: isThursday, scheduleLabel: "כל יום חמישי" },
+  "הבדלה": { body: "זמן הבדלה 🍷", dateCheck: isSaturday, scheduleLabel: "כל מוצאי שבת" },
 
   // Monthly
-  "ברכת הלבנה": { body: "זכרי לברך ברכת הלבנה 🌕", dateCheck: birkatLevanaWindow },
-  "יום כיפור קטן": { body: "מחר ראש חודש — תפילת יום כיפור קטן 📖", dateCheck: isErevRoshChodesh },
-  "ראש חודש": { body: "היום ראש חודש — תפילת מוסף והלל 🌑", dateCheck: isRoshChodesh },
+  "ברכת הלבנה": { body: "זכרי לברך ברכת הלבנה 🌕", dateCheck: birkatLevanaWindow, scheduleLabel: "ג׳–ט״ו בכל חודש עברי" },
+  "יום כיפור קטן": { body: "מחר ראש חודש — תפילת יום כיפור קטן 📖", dateCheck: isErevRoshChodesh, scheduleLabel: "ערב ראש חודש" },
+  "ראש חודש": { body: "היום ראש חודש — תפילת מוסף והלל 🌑", dateCheck: isRoshChodesh, scheduleLabel: "א׳/ל׳ בחודש עברי" },
 
   // Yearly — צומות (יום לפני)
-  "צום גדליה": { body: "מחר צום גדליה ⚡", dateCheck: dayBeforeHeb(3, months.TISHREI) },
-  "צום עשרה בטבת": { body: "מחר צום עשרה בטבת ⚡", dateCheck: dayBeforeHeb(10, months.TEVET) },
-  "תענית אסתר": { body: "מחר תענית אסתר ⚡", dateCheck: dayBeforeHeb(13, months.ADAR_II) },
-  "צום י\"ז בתמוז": { body: "מחר צום י\"ז בתמוז ⚡", dateCheck: dayBeforeHeb(17, months.TAMUZ) },
-  "צום תשעה באב": { body: "מחר תשעה באב — סעודה מפסקת 🕯️", dateCheck: dayBeforeHeb(9, months.AV) },
+  "צום גדליה": { body: "מחר צום גדליה ⚡", dateCheck: dayBeforeHeb(3, months.TISHREI), scheduleLabel: "ב׳ בתשרי" },
+  "צום עשרה בטבת": { body: "מחר צום עשרה בטבת ⚡", dateCheck: dayBeforeHeb(10, months.TEVET), scheduleLabel: "ט׳ בטבת" },
+  "תענית אסתר": { body: "מחר תענית אסתר ⚡", dateCheck: dayBeforeHeb(13, months.ADAR_II), scheduleLabel: "י״ב באדר / אדר ב׳" },
+  "צום י\"ז בתמוז": { body: "מחר צום י\"ז בתמוז ⚡", dateCheck: dayBeforeHeb(17, months.TAMUZ), scheduleLabel: "ט״ז בתמוז" },
+  "צום תשעה באב": { body: "מחר תשעה באב — סעודה מפסקת 🕯️", dateCheck: dayBeforeHeb(9, months.AV), scheduleLabel: "ח׳ באב" },
 
   // Yearly — חגים ומועדים
-  "סליחות": { body: "תקופת הסליחות 📯", dateCheck: selichotWindow },
-  "כפרות": { body: "מחר ערב יום כיפור — זמן כפרות 🐓", dateCheck: dayBeforeHeb(9, months.TISHREI) },
-  "ארבעת המינים": { body: "מחר ערב סוכות 🌿", dateCheck: dayBeforeHeb(14, months.TISHREI) },
-  "הושענא רבה": { body: "מחר הושענא רבה 🌿", dateCheck: dayBeforeHeb(21, months.TISHREI) },
-  "חנוכה - הדלקת נרות": { body: "זמן הדלקת נרות חנוכה 🕎", dateCheck: chanukahNight },
-  "משלוח מנות ומתנות לאביונים": { body: "מחר פורים 🎭", dateCheck: dayBeforeHeb(14, months.ADAR_II) },
-  "בדיקת חמץ": { body: "הערב בדיקת חמץ 🔍", dateCheck: dayBeforeHeb(14, months.NISAN) },
-  "ספירת העומר": { body: "זמן ספירת העומר ✨", dateCheck: sefiratHaOmerWindow },
-  "תיקון ליל שבועות": { body: "מחר שבועות 📚", dateCheck: dayBeforeHeb(6, months.SIVAN) },
-  "משיב הרוח / טל": { body: "מחר שמיני עצרת — 'משיב הרוח' 🌧️", dateCheck: dayBeforeHeb(22, months.TISHREI) },
-  "ותן טל ומטר": { body: "מחר ז' במרחשוון — 'ותן טל ומטר' 💧", dateCheck: dayBeforeHeb(7, months.CHESHVAN) },
+  "סליחות": { body: "תקופת הסליחות 📯", dateCheck: selichotWindow, scheduleLabel: "אלול עד ערב יום כיפור" },
+  "כפרות": { body: "מחר ערב יום כיפור — זמן כפרות 🐓", dateCheck: dayBeforeHeb(9, months.TISHREI), scheduleLabel: "ח׳ בתשרי" },
+  "ארבעת המינים": { body: "מחר ערב סוכות 🌿", dateCheck: dayBeforeHeb(14, months.TISHREI), scheduleLabel: "י״ג בתשרי" },
+  "הושענא רבה": { body: "מחר הושענא רבה 🌿", dateCheck: dayBeforeHeb(21, months.TISHREI), scheduleLabel: "כ׳ בתשרי" },
+  "חנוכה - הדלקת נרות": { body: "זמן הדלקת נרות חנוכה 🕎", dateCheck: chanukahNight, scheduleLabel: "ימי חנוכה בלבד" },
+  "משלוח מנות ומתנות לאביונים": { body: "מחר פורים 🎭", dateCheck: dayBeforeHeb(14, months.ADAR_II), scheduleLabel: "י״ג באדר / אדר ב׳" },
+  "בדיקת חמץ": { body: "הערב בדיקת חמץ 🔍", dateCheck: dayBeforeHeb(14, months.NISAN), scheduleLabel: "י״ג בניסן" },
+  "ספירת העומר": { body: "זמן ספירת העומר ✨", dateCheck: sefiratHaOmerWindow, scheduleLabel: "ט״ז ניסן–ה׳ סיוון" },
+  "תיקון ליל שבועות": { body: "מחר שבועות 📚", dateCheck: dayBeforeHeb(6, months.SIVAN), scheduleLabel: "ה׳ בסיוון" },
+  "משיב הרוח / טל": { body: "מחר שמיני עצרת — 'משיב הרוח' 🌧️", dateCheck: dayBeforeHeb(22, months.TISHREI), scheduleLabel: "כ״א בתשרי" },
+  "ותן טל ומטר": { body: "מחר ז' במרחשוון — 'ותן טל ומטר' 💧", dateCheck: dayBeforeHeb(7, months.CHESHVAN), scheduleLabel: "ו׳ במרחשוון" },
 };
 
 type FireKey = string; // `${title}|${YYYY-MM-DD}`
+let browserReminderLoopActive = false;
 
 export const useBrowserReminders = () => {
   const [permission, setPermission] = useState<NotificationPermission | "unsupported">(
@@ -117,7 +152,7 @@ export const useBrowserReminders = () => {
       const raw = localStorage.getItem("emuna_fired_reminders");
       if (raw) {
         const parsed = JSON.parse(raw) as { date: string; keys: string[] };
-        const today = new Date().toISOString().slice(0, 10);
+        const today = israelTimeParts(new Date()).ymd;
         if (parsed.date === today) firedRef.current = new Set(parsed.keys);
       }
     } catch {}
@@ -125,7 +160,7 @@ export const useBrowserReminders = () => {
 
   const persistFired = () => {
     try {
-      const today = new Date().toISOString().slice(0, 10);
+      const today = israelTimeParts(new Date()).ymd;
       localStorage.setItem(
         "emuna_fired_reminders",
         JSON.stringify({ date: today, keys: Array.from(firedRef.current) }),
@@ -183,6 +218,8 @@ export const useBrowserReminders = () => {
   // Polling loop
   useEffect(() => {
     if (permission !== "granted") return;
+    if (browserReminderLoopActive) return;
+    browserReminderLoopActive = true;
 
     let stopped = false;
 
@@ -198,14 +235,13 @@ export const useBrowserReminders = () => {
       if (error || !reminders || stopped) return;
 
       const now = new Date();
-      const today = now.toISOString().slice(0, 10);
-      const currentMin = now.getHours() * 60 + now.getMinutes();
+      const { hour, minute, ymd: today, weekday } = israelTimeParts(now);
+      const currentMin = hour * 60 + minute;
 
       // Shomer Shabbat: no reminders at all from Friday 18:00 until Saturday 20:30
-      const dow = now.getDay(); // 0=Sun..6=Sat
       const isShabbatWindow =
-        (dow === 5 && currentMin >= 18 * 60) ||
-        (dow === 6 && currentMin < 20 * 60 + 30);
+        (weekday === 5 && currentMin >= 18 * 60) ||
+        (weekday === 6 && currentMin < 20 * 60 + 30);
       if (isShabbatWindow) return;
 
       // Reset fired set if day changed
@@ -225,9 +261,11 @@ export const useBrowserReminders = () => {
         const meta = REMINDER_META[r.title];
         if (!meta) continue; // unknown title — don't auto-fire
         if (meta.dateCheck && !meta.dateCheck(now)) continue;
+        if (!meta.dateCheck && !meta.dailyDefault) continue;
         // Read user-chosen time from remind_at
         const remindDate = new Date(r.remind_at);
-        const targetMin = remindDate.getHours() * 60 + remindDate.getMinutes();
+        const reminderTime = israelTimeParts(remindDate);
+        const targetMin = reminderTime.hour * 60 + reminderTime.minute;
         // Fire if current time is within the target minute (or up to 5 min after, in case tab was hidden)
         if (currentMin >= targetMin && currentMin <= targetMin + 5) {
           const key = `${r.title}|${today}`;
@@ -235,7 +273,7 @@ export const useBrowserReminders = () => {
           firedRef.current.add(key);
           persistFired();
           await showNotif(r.title, {
-            body: meta.body,
+            body: bodyWithSchedule(meta),
             icon: "/favicon.ico",
             tag: key,
           });
@@ -248,6 +286,7 @@ export const useBrowserReminders = () => {
     const id = window.setInterval(checkReminders, 60_000);
     return () => {
       stopped = true;
+      browserReminderLoopActive = false;
       window.clearInterval(id);
     };
   }, [permission]);

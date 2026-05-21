@@ -15,6 +15,7 @@ interface Reminder {
   icon: string;
   category: "daily" | "weekly" | "monthly" | "yearly";
   defaultTime?: string;
+  scheduleLabel: string;
 }
 
 // Default times per reminder (Israel local time, HH:MM)
@@ -92,43 +93,43 @@ const isoToTimeIsrael = (iso: string): string => {
 
 const REMINDERS: Reminder[] = [
   // יומי
-  { title: "תפילת שחרית", description: "תזכורת לתפילת שחרית בבוקר", icon: "🌅", category: "daily" },
-  { title: "קריאת שמע בזמן", description: "תזכורת לקריאת שמע של שחרית לפני סוף זמנה (מגן אברהם / גר\"א)", icon: "🌅", category: "daily" },
-  { title: "תפילת מנחה", description: "תזכורת לתפילת מנחה לפני השקיעה", icon: "🌤️", category: "daily" },
-  { title: "תפילת ערבית", description: "תזכורת לתפילת ערבית אחרי צאת הכוכבים", icon: "🌙", category: "daily" },
-  { title: "קריאת שמע על המיטה", description: "תזכורת לקריאת שמע על המיטה לפני השינה", icon: "🛏️", category: "daily" },
-  { title: "תיקון חצות", description: "תזכורת לאמירת תיקון חצות בחצות הלילה", icon: "🕛", category: "daily" },
-  { title: "ברכת המזון", description: "תזכורת לברך ברכת המזון בכוונה אחרי סעודה עם לחם", icon: "🍞", category: "daily" },
+  { title: "תפילת שחרית", description: "תזכורת לתפילת שחרית בבוקר", icon: "🌅", category: "daily", scheduleLabel: "יומי" },
+  { title: "קריאת שמע בזמן", description: "תזכורת לקריאת שמע של שחרית לפני סוף זמנה (מגן אברהם / גר\"א)", icon: "🌅", category: "daily", scheduleLabel: "יומי" },
+  { title: "תפילת מנחה", description: "תזכורת לתפילת מנחה לפני השקיעה", icon: "🌤️", category: "daily", scheduleLabel: "יומי" },
+  { title: "תפילת ערבית", description: "תזכורת לתפילת ערבית אחרי צאת הכוכבים", icon: "🌙", category: "daily", scheduleLabel: "יומי" },
+  { title: "קריאת שמע על המיטה", description: "תזכורת לקריאת שמע על המיטה לפני השינה", icon: "🛏️", category: "daily", scheduleLabel: "יומי" },
+  { title: "תיקון חצות", description: "תזכורת לאמירת תיקון חצות בחצות הלילה", icon: "🕛", category: "daily", scheduleLabel: "יומי" },
+  { title: "ברכת המזון", description: "תזכורת לברך ברכת המזון בכוונה אחרי סעודה עם לחם", icon: "🍞", category: "daily", scheduleLabel: "יומי" },
 
   // שבועי
-  { title: "הדלקת נרות שבת", description: "תזכורת להדלקת נרות 18-40 דקות לפני השקיעה בערב שבת", icon: "🕯️", category: "weekly" },
-  { title: "פרשת השבוע", description: "תזכורת לקריאת שניים מקרא ואחד תרגום לפני שבת", icon: "📜", category: "weekly" },
-  { title: "הבדלה", description: "תזכורת להבדלה במוצאי שבת אחרי צאת הכוכבים", icon: "🍷", category: "weekly" },
+  { title: "הדלקת נרות שבת", description: "תזכורת להדלקת נרות 18-40 דקות לפני השקיעה בערב שבת", icon: "🕯️", category: "weekly", scheduleLabel: "כל ערב שבת" },
+  { title: "פרשת השבוע", description: "תזכורת לקריאת שניים מקרא ואחד תרגום לפני שבת", icon: "📜", category: "weekly", scheduleLabel: "כל יום חמישי" },
+  { title: "הבדלה", description: "תזכורת להבדלה במוצאי שבת אחרי צאת הכוכבים", icon: "🍷", category: "weekly", scheduleLabel: "כל מוצאי שבת" },
 
   // חודשי
-  { title: "ברכת הלבנה", description: "תזכורת לברכת הלבנה בין ג' לט\"ו בכל חודש עברי, במוצאי שבת", icon: "🌕", category: "monthly" },
-  { title: "יום כיפור קטן", description: "תזכורת לתפילת יום כיפור קטן בערב ראש חודש", icon: "📖", category: "monthly" },
-  { title: "ראש חודש", description: "תזכורת לתפילת מוסף והלל בראש חודש", icon: "🌑", category: "monthly" },
+  { title: "ברכת הלבנה", description: "תזכורת לברכת הלבנה בין ג' לט\"ו בכל חודש עברי, במוצאי שבת", icon: "🌕", category: "monthly", scheduleLabel: "ג׳–ט״ו בכל חודש עברי" },
+  { title: "יום כיפור קטן", description: "תזכורת לתפילת יום כיפור קטן בערב ראש חודש", icon: "📖", category: "monthly", scheduleLabel: "ערב ראש חודש" },
+  { title: "ראש חודש", description: "תזכורת לתפילת מוסף והלל בראש חודש", icon: "🌑", category: "monthly", scheduleLabel: "א׳/ל׳ בחודש עברי" },
 
   // שנתי - צומות
-  { title: "צום גדליה", description: "ג' בתשרי - תזכורת יום לפני הצום", icon: "⚡", category: "yearly" },
-  { title: "צום עשרה בטבת", description: "י' בטבת - תזכורת לצום על חורבן ירושלים", icon: "⚡", category: "yearly" },
-  { title: "תענית אסתר", description: "י\"ג באדר - תזכורת לצום לפני פורים", icon: "⚡", category: "yearly" },
-  { title: "צום י\"ז בתמוז", description: "תזכורת לתחילת ימי בין המצרים", icon: "⚡", category: "yearly" },
-  { title: "צום תשעה באב", description: "תזכורת להכנות לצום ולסעודה מפסקת", icon: "⚡", category: "yearly" },
+  { title: "צום גדליה", description: "ג' בתשרי - תזכורת יום לפני הצום", icon: "⚡", category: "yearly", scheduleLabel: "ב׳ בתשרי" },
+  { title: "צום עשרה בטבת", description: "י' בטבת - תזכורת לצום על חורבן ירושלים", icon: "⚡", category: "yearly", scheduleLabel: "ט׳ בטבת" },
+  { title: "תענית אסתר", description: "י\"ג באדר - תזכורת לצום לפני פורים", icon: "⚡", category: "yearly", scheduleLabel: "י״ב באדר / אדר ב׳" },
+  { title: "צום י\"ז בתמוז", description: "תזכורת לתחילת ימי בין המצרים", icon: "⚡", category: "yearly", scheduleLabel: "ט״ז בתמוז" },
+  { title: "צום תשעה באב", description: "תזכורת להכנות לצום ולסעודה מפסקת", icon: "⚡", category: "yearly", scheduleLabel: "ח׳ באב" },
 
   // שנתי - חגים ומועדים
-  { title: "סליחות", description: "תזכורת לתקופת הסליחות לפני ראש השנה (ספרדים מר\"ח אלול, אשכנזים ממוצ\"ש לפני ר\"ה)", icon: "📯", category: "yearly" },
-  { title: "כפרות", description: "תזכורת לכפרות בערב יום כיפור", icon: "🐓", category: "yearly" },
-  { title: "ארבעת המינים", description: "תזכורת להכין לולב, אתרוג, הדס וערבה לפני סוכות", icon: "🌿", category: "yearly" },
-  { title: "הושענא רבה", description: "תזכורת לתיקון ליל הושענא רבה ואמירת תהילים", icon: "🌿", category: "yearly" },
-  { title: "חנוכה - הדלקת נרות", description: "תזכורת להדלקת נרות חנוכה בזמן - בשקיעה או בצאת הכוכבים", icon: "🕎", category: "yearly" },
-  { title: "משלוח מנות ומתנות לאביונים", description: "תזכורת למצוות פורים", icon: "🎭", category: "yearly" },
-  { title: "בדיקת חמץ", description: "תזכורת לבדיקת חמץ בליל י\"ד בניסן", icon: "🔍", category: "yearly" },
-  { title: "ספירת העומר", description: "תזכורת יומית לספירת העומר בין פסח לשבועות", icon: "✨", category: "yearly" },
-  { title: "תיקון ליל שבועות", description: "תזכורת ללימוד כל הלילה בליל שבועות", icon: "📚", category: "yearly" },
-  { title: "משיב הרוח / טל", description: "תזכורת להתחלת אמירת 'משיב הרוח ומוריד הגשם' בשמיני עצרת ו'מוריד הטל' בפסח", icon: "🌧️", category: "yearly" },
-  { title: "ותן טל ומטר", description: "תזכורת להתחיל לומר 'ותן טל ומטר' בז' במרחשוון (בארץ ישראל)", icon: "💧", category: "yearly" },
+  { title: "סליחות", description: "תזכורת לתקופת הסליחות לפני ראש השנה (ספרדים מר\"ח אלול, אשכנזים ממוצ\"ש לפני ר\"ה)", icon: "📯", category: "yearly", scheduleLabel: "אלול עד ערב יום כיפור" },
+  { title: "כפרות", description: "תזכורת לכפרות בערב יום כיפור", icon: "🐓", category: "yearly", scheduleLabel: "ח׳ בתשרי" },
+  { title: "ארבעת המינים", description: "תזכורת להכין לולב, אתרוג, הדס וערבה לפני סוכות", icon: "🌿", category: "yearly", scheduleLabel: "י״ג בתשרי" },
+  { title: "הושענא רבה", description: "תזכורת לתיקון ליל הושענא רבה ואמירת תהילים", icon: "🌿", category: "yearly", scheduleLabel: "כ׳ בתשרי" },
+  { title: "חנוכה - הדלקת נרות", description: "תזכורת להדלקת נרות חנוכה בזמן - בשקיעה או בצאת הכוכבים", icon: "🕎", category: "yearly", scheduleLabel: "ימי חנוכה בלבד" },
+  { title: "משלוח מנות ומתנות לאביונים", description: "תזכורת למצוות פורים", icon: "🎭", category: "yearly", scheduleLabel: "י״ג באדר / אדר ב׳" },
+  { title: "בדיקת חמץ", description: "תזכורת לבדיקת חמץ בליל י\"ד בניסן", icon: "🔍", category: "yearly", scheduleLabel: "י״ג בניסן" },
+  { title: "ספירת העומר", description: "תזכורת יומית לספירת העומר בין פסח לשבועות", icon: "✨", category: "yearly", scheduleLabel: "ט״ז ניסן–ה׳ סיוון" },
+  { title: "תיקון ליל שבועות", description: "תזכורת ללימוד כל הלילה בליל שבועות", icon: "📚", category: "yearly", scheduleLabel: "ה׳ בסיוון" },
+  { title: "משיב הרוח / טל", description: "תזכורת להתחלת אמירת 'משיב הרוח ומוריד הגשם' בשמיני עצרת ו'מוריד הטל' בפסח", icon: "🌧️", category: "yearly", scheduleLabel: "כ״א בתשרי" },
+  { title: "ותן טל ומטר", description: "תזכורת להתחיל לומר 'ותן טל ומטר' בז' במרחשוון (בארץ ישראל)", icon: "💧", category: "yearly", scheduleLabel: "ו׳ במרחשוון" },
 ];
 
 const CATEGORY_INFO: Record<string, { label: string; icon: string }> = {
@@ -613,6 +614,9 @@ const RemindersSection = () => {
                                 </div>
                                 <p className="text-xs text-muted-foreground leading-relaxed">
                                   {reminder.description}
+                                </p>
+                                <p className="mt-2 text-[11px] font-semibold text-primary bg-primary/10 rounded-full px-2 py-1 inline-flex">
+                                  {reminder.scheduleLabel === "יומי" ? "תדירות: יומי" : `תאריך התראה: ${reminder.scheduleLabel}`}
                                 </p>
                                 <div
                                   className="mt-3 flex items-center justify-between gap-2 flex-wrap"
