@@ -668,6 +668,26 @@ const RemindersSection = () => {
                                     onChange={(v) => updateTime(reminder.title, v)}
                                   />
                                 </div>
+                                {(() => {
+                                  const current = times[reminder.title] || DEFAULT_TIMES[reminder.title] || "08:00";
+                                  const saved = savedTimes[reminder.title] || DEFAULT_TIMES[reminder.title] || "08:00";
+                                  const dirty = current !== saved;
+                                  if (!dirty) return null;
+                                  const isSaving = savingTime === reminder.title;
+                                  return (
+                                    <div className="mt-2 flex justify-end" onClick={(e) => e.stopPropagation()}>
+                                      <button
+                                        type="button"
+                                        onClick={() => saveTime(reminder.title)}
+                                        disabled={isSaving}
+                                        className="text-[11px] font-bold px-3 py-1.5 rounded-full bg-gradient-gold text-navy-deep shadow-gold hover:shadow-gold-lg transition disabled:opacity-60 inline-flex items-center gap-1.5"
+                                      >
+                                        {isSaving ? <Loader2 className="w-3 h-3 animate-spin" /> : "💾"}
+                                        שמרי שעה
+                                      </button>
+                                    </div>
+                                  );
+                                })()}
                               </div>
                             </CardContent>
                           </Card>
