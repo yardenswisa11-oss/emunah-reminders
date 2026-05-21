@@ -274,23 +274,37 @@ const RemindersSection = () => {
         });
       } else {
         setTimes((prev) => ({ ...prev, [reminder.title]: timeStr }));
+        setSavedTimes((prev) => ({ ...prev, [reminder.title]: timeStr }));
       }
     }
     setBusyTitle(null);
   };
 
-  const updateTime = async (title: string, newTime: string) => {
-    if (!user) return;
+  const updateTime = (title: string, newTime: string) => {
+    // Local edit only — saved via the save button
     setTimes((prev) => ({ ...prev, [title]: newTime }));
-    if (!enabled.has(title)) return;
-    const { error } = await supabase
-      .from("reminders")
-      .update({ remind_at: timeToIsoIsrael(newTime) })
-      .eq("user_id", user.id)
-      .eq("title", title);
-    if (error) {
-      toast({ title: "לא ניתן לעדכן שעה", description: error.message, variant: "destructive" });
+  };
+
+  const saveTime = async (title: string) => {
+    if (!user) return;
+    const newTime = times[title];
+    if (!newTime) return;
+    setSavingTime(title);
+    if (enabled.has(title)) {
+      const { error } = await supabase
+        .from("reminders")
+        .update({ remind_at: timeToIsoIsrael(newTime) })
+        .eq("user_id", user.id)
+        .eq("title", title);
+      if (error) {
+        toast({ title: "לא ניתן לעדכן שעה", description: error.message, variant: "destructive" });
+        setSavingTime(null);
+        return;
+      }
     }
+    setSavedTimes((prev) => ({ ...prev, [title]: newTime }));
+    toast({ title: "השעה נשמרה ✨" });
+    setSavingTime(null);
   };
 
   const enableAll = async () => {
