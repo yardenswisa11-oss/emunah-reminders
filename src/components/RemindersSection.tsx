@@ -107,29 +107,29 @@ const REMINDERS: Reminder[] = [
   { title: "הבדלה", description: "תזכורת להבדלה במוצאי שבת אחרי צאת הכוכבים", icon: "🍷", category: "weekly", scheduleLabel: "כל מוצאי שבת" },
 
   // חודשי
-  { title: "ברכת הלבנה", description: "תזכורת לברכת הלבנה בין ג' לט\"ו בכל חודש עברי, במוצאי שבת", icon: "🌕", category: "monthly" },
-  { title: "יום כיפור קטן", description: "תזכורת לתפילת יום כיפור קטן בערב ראש חודש", icon: "📖", category: "monthly" },
-  { title: "ראש חודש", description: "תזכורת לתפילת מוסף והלל בראש חודש", icon: "🌑", category: "monthly" },
+  { title: "ברכת הלבנה", description: "תזכורת לברכת הלבנה בין ג' לט\"ו בכל חודש עברי, במוצאי שבת", icon: "🌕", category: "monthly", scheduleLabel: "ג׳–ט״ו בכל חודש עברי" },
+  { title: "יום כיפור קטן", description: "תזכורת לתפילת יום כיפור קטן בערב ראש חודש", icon: "📖", category: "monthly", scheduleLabel: "ערב ראש חודש" },
+  { title: "ראש חודש", description: "תזכורת לתפילת מוסף והלל בראש חודש", icon: "🌑", category: "monthly", scheduleLabel: "א׳/ל׳ בחודש עברי" },
 
   // שנתי - צומות
-  { title: "צום גדליה", description: "ג' בתשרי - תזכורת יום לפני הצום", icon: "⚡", category: "yearly" },
-  { title: "צום עשרה בטבת", description: "י' בטבת - תזכורת לצום על חורבן ירושלים", icon: "⚡", category: "yearly" },
-  { title: "תענית אסתר", description: "י\"ג באדר - תזכורת לצום לפני פורים", icon: "⚡", category: "yearly" },
-  { title: "צום י\"ז בתמוז", description: "תזכורת לתחילת ימי בין המצרים", icon: "⚡", category: "yearly" },
-  { title: "צום תשעה באב", description: "תזכורת להכנות לצום ולסעודה מפסקת", icon: "⚡", category: "yearly" },
+  { title: "צום גדליה", description: "ג' בתשרי - תזכורת יום לפני הצום", icon: "⚡", category: "yearly", scheduleLabel: "ב׳ בתשרי" },
+  { title: "צום עשרה בטבת", description: "י' בטבת - תזכורת לצום על חורבן ירושלים", icon: "⚡", category: "yearly", scheduleLabel: "ט׳ בטבת" },
+  { title: "תענית אסתר", description: "י\"ג באדר - תזכורת לצום לפני פורים", icon: "⚡", category: "yearly", scheduleLabel: "י״ב באדר / אדר ב׳" },
+  { title: "צום י\"ז בתמוז", description: "תזכורת לתחילת ימי בין המצרים", icon: "⚡", category: "yearly", scheduleLabel: "ט״ז בתמוז" },
+  { title: "צום תשעה באב", description: "תזכורת להכנות לצום ולסעודה מפסקת", icon: "⚡", category: "yearly", scheduleLabel: "ח׳ באב" },
 
   // שנתי - חגים ומועדים
-  { title: "סליחות", description: "תזכורת לתקופת הסליחות לפני ראש השנה (ספרדים מר\"ח אלול, אשכנזים ממוצ\"ש לפני ר\"ה)", icon: "📯", category: "yearly" },
-  { title: "כפרות", description: "תזכורת לכפרות בערב יום כיפור", icon: "🐓", category: "yearly" },
-  { title: "ארבעת המינים", description: "תזכורת להכין לולב, אתרוג, הדס וערבה לפני סוכות", icon: "🌿", category: "yearly" },
-  { title: "הושענא רבה", description: "תזכורת לתיקון ליל הושענא רבה ואמירת תהילים", icon: "🌿", category: "yearly" },
-  { title: "חנוכה - הדלקת נרות", description: "תזכורת להדלקת נרות חנוכה בזמן - בשקיעה או בצאת הכוכבים", icon: "🕎", category: "yearly" },
-  { title: "משלוח מנות ומתנות לאביונים", description: "תזכורת למצוות פורים", icon: "🎭", category: "yearly" },
-  { title: "בדיקת חמץ", description: "תזכורת לבדיקת חמץ בליל י\"ד בניסן", icon: "🔍", category: "yearly" },
-  { title: "ספירת העומר", description: "תזכורת יומית לספירת העומר בין פסח לשבועות", icon: "✨", category: "yearly" },
-  { title: "תיקון ליל שבועות", description: "תזכורת ללימוד כל הלילה בליל שבועות", icon: "📚", category: "yearly" },
-  { title: "משיב הרוח / טל", description: "תזכורת להתחלת אמירת 'משיב הרוח ומוריד הגשם' בשמיני עצרת ו'מוריד הטל' בפסח", icon: "🌧️", category: "yearly" },
-  { title: "ותן טל ומטר", description: "תזכורת להתחיל לומר 'ותן טל ומטר' בז' במרחשוון (בארץ ישראל)", icon: "💧", category: "yearly" },
+  { title: "סליחות", description: "תזכורת לתקופת הסליחות לפני ראש השנה (ספרדים מר\"ח אלול, אשכנזים ממוצ\"ש לפני ר\"ה)", icon: "📯", category: "yearly", scheduleLabel: "אלול עד ערב יום כיפור" },
+  { title: "כפרות", description: "תזכורת לכפרות בערב יום כיפור", icon: "🐓", category: "yearly", scheduleLabel: "ח׳ בתשרי" },
+  { title: "ארבעת המינים", description: "תזכורת להכין לולב, אתרוג, הדס וערבה לפני סוכות", icon: "🌿", category: "yearly", scheduleLabel: "י״ג בתשרי" },
+  { title: "הושענא רבה", description: "תזכורת לתיקון ליל הושענא רבה ואמירת תהילים", icon: "🌿", category: "yearly", scheduleLabel: "כ׳ בתשרי" },
+  { title: "חנוכה - הדלקת נרות", description: "תזכורת להדלקת נרות חנוכה בזמן - בשקיעה או בצאת הכוכבים", icon: "🕎", category: "yearly", scheduleLabel: "ימי חנוכה בלבד" },
+  { title: "משלוח מנות ומתנות לאביונים", description: "תזכורת למצוות פורים", icon: "🎭", category: "yearly", scheduleLabel: "י״ג באדר / אדר ב׳" },
+  { title: "בדיקת חמץ", description: "תזכורת לבדיקת חמץ בליל י\"ד בניסן", icon: "🔍", category: "yearly", scheduleLabel: "י״ג בניסן" },
+  { title: "ספירת העומר", description: "תזכורת יומית לספירת העומר בין פסח לשבועות", icon: "✨", category: "yearly", scheduleLabel: "ט״ז ניסן–ה׳ סיוון" },
+  { title: "תיקון ליל שבועות", description: "תזכורת ללימוד כל הלילה בליל שבועות", icon: "📚", category: "yearly", scheduleLabel: "ה׳ בסיוון" },
+  { title: "משיב הרוח / טל", description: "תזכורת להתחלת אמירת 'משיב הרוח ומוריד הגשם' בשמיני עצרת ו'מוריד הטל' בפסח", icon: "🌧️", category: "yearly", scheduleLabel: "כ״א בתשרי" },
+  { title: "ותן טל ומטר", description: "תזכורת להתחיל לומר 'ותן טל ומטר' בז' במרחשוון (בארץ ישראל)", icon: "💧", category: "yearly", scheduleLabel: "ו׳ במרחשוון" },
 ];
 
 const CATEGORY_INFO: Record<string, { label: string; icon: string }> = {
