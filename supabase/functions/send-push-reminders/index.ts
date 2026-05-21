@@ -22,15 +22,16 @@ const israelWeekday = (d: Date): number => {
 };
 
 const israelDateOnly = (d: Date): Date => {
-  const parts = new Intl.DateTimeFormat("en-u-ca-hebrew", {
+  const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Jerusalem",
     year: "numeric",
-    day: "numeric",
-    month: "long",
+    month: "2-digit",
+    day: "2-digit",
   }).formatToParts(d);
-  const year = Number(parts.find((p) => p.type === "relatedYear")?.value || parts.find((p) => p.type === "year")?.value || 1);
-  const month = Number(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem", month: "2-digit" }).format(d));
-  const day = Number(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem", day: "2-digit" }).format(d));
+  const get = (type: string) => parts.find((p) => p.type === type)?.value || "1";
+  const year = Number(get("year"));
+  const month = Number(get("month"));
+  const day = Number(get("day"));
   return new Date(year, month - 1, day, 12);
 };
 
@@ -90,29 +91,30 @@ const birkatLevanaWindow = (d: Date): boolean => {
 
 // Sefirat HaOmer: 16 Nisan through 5 Sivan
 const sefiratHaOmerWindow = (d: Date): boolean => {
-  const hd = getHebrewDate(d);
-  if (hd.month === "Nisan" && hd.day >= 16) return true;
-  if (hd.month === "Iyar") return true;
-  if (hd.month === "Sivan" && hd.day <= 5) return true;
+  const h = hd(d);
+  const month = h.getMonth(), day = h.getDate();
+  if (month === months.NISAN && day >= 16) return true;
+  if (month === months.IYYAR) return true;
+  if (month === months.SIVAN && day <= 5) return true;
   return false;
 };
 
 // Selichot window (Sephardic from Rosh Chodesh Elul through 9 Tishri)
 const selichotWindow = (d: Date): boolean => {
-  const hd = getHebrewDate(d);
-  if (hd.month === "Elul") return true;
-  if (hd.month === "Tishri" && hd.day <= 9) return true;
+  const h = hd(d);
+  if (h.getMonth() === months.ELUL) return true;
+  if (h.getMonth() === months.TISHREI && h.getDate() <= 9) return true;
   return false;
 };
 
 // Chanukah lighting: nights 1-8 (i.e. evenings of 24 Kislev .. 1/2 Tevet)
 // Reminder fires on the day each candle should be lit at sunset.
 const chanukahNight = (d: Date): boolean => {
-  const hd = getHebrewDate(d);
+  const h = hd(d);
   // Night 1 = evening of 24 Kislev → reminder during day 24 Kislev (we fire whole 25 etc.)
   // Simplify: 25-30 Kislev OR 1-3 Tevet (covers all 8 nights in both 29/30-day Kislev)
-  if (hd.month === "Kislev" && hd.day >= 25) return true;
-  if (hd.month === "Tevet" && hd.day <= 3) return true;
+  if (h.getMonth() === months.KISLEV && h.getDate() >= 25) return true;
+  if (h.getMonth() === months.TEVET && h.getDate() <= 3) return true;
   return false;
 };
 
