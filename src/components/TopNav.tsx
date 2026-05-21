@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import UserMenu from "@/components/UserMenu";
 import NotificationsBell from "@/components/NotificationsBell";
 import MainMenu from "@/components/MainMenu";
+import StreakBadge from "@/components/StreakBadge";
 import logo from "@/assets/logo.png";
 
 const TopNav = () => {
@@ -44,7 +45,8 @@ const TopNav = () => {
           </div>
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
+          <StreakBadge />
           <NotificationsBell />
           <UserMenu />
           <MainMenu />
