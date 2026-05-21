@@ -32,7 +32,7 @@ const israelDateOnly = (d: Date): Date => {
   const year = Number(get("year"));
   const month = Number(get("month"));
   const day = Number(get("day"));
-  return new Date(year, month - 1, day, 12);
+  return new Date(Date.UTC(year, month - 1, day, 12));
 };
 
 const hd = (d: Date) => new HDate(israelDateOnly(d));
