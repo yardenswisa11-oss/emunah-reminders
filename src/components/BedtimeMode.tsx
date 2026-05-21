@@ -82,7 +82,11 @@ const BedtimeMode = () => {
             </div>
 
             <div className="flex justify-center mb-5">
-              <SpeakButton text={FULL_TEXT} label="הקריאי את הכל" />
+              <SpeakButton
+                text={FULL_TEXT}
+                label="🔊 הקריאי לי את כל קריאת שמע"
+                className="px-5 py-3 text-sm font-bold bg-yellow-400/95 hover:bg-yellow-300 text-indigo-950 border-yellow-200 shadow-gold-lg"
+              />
             </div>
 
             <Section title="ריבונו של עולם" body={BEDTIME_INTRO} />
