@@ -133,7 +133,7 @@ export default function GratitudeJournal() {
             </DialogHeader>
 
             <div className="space-y-4">
-              <div className="rounded-xl bg-amber-50 dark:bg-amber-950/30 p-3 text-sm text-amber-900 dark:text-amber-100">
+              <div className="rounded-xl bg-amber-100 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 p-3 text-sm text-amber-950 dark:text-amber-50 font-medium">
                 {prompt}
               </div>
 
@@ -145,6 +145,7 @@ export default function GratitudeJournal() {
                   maxLength={300}
                   rows={3}
                   disabled={remaining === 0 || submitting}
+                  className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 border-amber-300 dark:border-amber-800 placeholder:text-slate-400"
                 />
                 <div className="flex items-center justify-between text-xs text-muted-foreground">
                   <span>{remaining > 0 ? `נותרו ${remaining} רישומים להיום` : "הגעת למקסימום היומי 💛"}</span>
