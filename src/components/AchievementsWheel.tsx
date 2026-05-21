@@ -230,37 +230,51 @@ interface CrownProps {
 }
 
 const CrownSVG = ({ display, highlightIdx, winnerIdx }: CrownProps) => {
-  // Crown silhouette path: 5 spikes + band
+  // Spike tip ball centers — these match GEM_POSITIONS spike entries
+  const spikeTips = [
+    { x: 45, y: 60, ball: 11 },
+    { x: 110, y: 42, ball: 12 },
+    { x: 180, y: 22, ball: 16 },
+    { x: 250, y: 42, ball: 12 },
+    { x: 315, y: 60, ball: 11 },
+  ];
+
+  // Crown body: smooth scalloped silhouette dipping between spikes, sitting on band top y=150
+  // Uses quadratic curves between spike tips for a classic royal crown shape
   const crownPath = `
-    M 30 150
-    L 30 110
-    L 60 75
-    L 80 110
-    L 110 50
-    L 140 110
-    L 160 30
-    L 180 110
-    L 210 50
-    L 240 110
-    L 260 75
-    L 290 110
-    L 290 150
+    M 30 155
+    L 30 150
+    Q 30 95 ${spikeTips[0].x} ${spikeTips[0].y}
+    Q ${(spikeTips[0].x + spikeTips[1].x) / 2} 145 ${spikeTips[1].x} ${spikeTips[1].y}
+    Q ${(spikeTips[1].x + spikeTips[2].x) / 2} 150 ${spikeTips[2].x} ${spikeTips[2].y}
+    Q ${(spikeTips[2].x + spikeTips[3].x) / 2} 150 ${spikeTips[3].x} ${spikeTips[3].y}
+    Q ${(spikeTips[3].x + spikeTips[4].x) / 2} 145 ${spikeTips[4].x} ${spikeTips[4].y}
+    Q 330 95 330 150
+    L 330 155
     Z
   `;
-  const bandPath = `M 30 145 L 290 145 L 290 195 Q 290 205 280 205 L 40 205 Q 30 205 30 195 Z`;
+
+  // Wide ornate band
+  const bandPath = `M 25 150 L 335 150 L 335 215 Q 335 225 325 225 L 35 225 Q 25 225 25 215 Z`;
 
   return (
     <div className="relative">
-      <svg width="320" height="230" viewBox="0 0 320 230" className="drop-shadow-[0_8px_20px_rgba(0,0,0,0.4)]">
+      <svg width="360" height="260" viewBox="0 0 360 260" className="drop-shadow-[0_10px_24px_rgba(0,0,0,0.5)]">
         <defs>
           <linearGradient id="crownGold" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor="hsl(var(--gold-light))" />
-            <stop offset="50%" stopColor="hsl(var(--gold))" />
-            <stop offset="100%" stopColor="#8a6520" />
+            <stop offset="45%" stopColor="hsl(var(--gold))" />
+            <stop offset="100%" stopColor="#6d4a14" />
           </linearGradient>
           <linearGradient id="bandGold" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="hsl(var(--gold))" />
-            <stop offset="100%" stopColor="#6d4f18" />
+            <stop offset="0%" stopColor="hsl(var(--gold-light))" />
+            <stop offset="50%" stopColor="hsl(var(--gold))" />
+            <stop offset="100%" stopColor="#5a3c10" />
+          </linearGradient>
+          <linearGradient id="ballGold" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#fff2c0" />
+            <stop offset="50%" stopColor="hsl(var(--gold))" />
+            <stop offset="100%" stopColor="#6d4a14" />
           </linearGradient>
           <radialGradient id="gemRuby" cx="35%" cy="35%">
             <stop offset="0%" stopColor="#ffd0d0" />
@@ -286,12 +300,41 @@ const CrownSVG = ({ display, highlightIdx, winnerIdx }: CrownProps) => {
           </filter>
         </defs>
 
-        {/* Crown body */}
-        <path d={crownPath} fill="url(#crownGold)" stroke="#5a3f10" strokeWidth="2" strokeLinejoin="round" />
+        {/* Crown body (scalloped spikes) */}
+        <path d={crownPath} fill="url(#crownGold)" stroke="#4a3208" strokeWidth="2.5" strokeLinejoin="round" />
+
+        {/* Decorative ball at the base of each spike where it meets the band */}
+        {spikeTips.map((t, i) => (
+          <circle key={`base-${i}`} cx={t.x} cy={150} r={5} fill="url(#ballGold)" stroke="#4a3208" strokeWidth="1" />
+        ))}
+
+        {/* Ornament balls at spike tips (the gems sit ON these) */}
+        {spikeTips.map((t, i) => (
+          <circle key={`tip-${i}`} cx={t.x} cy={t.y} r={t.ball} fill="url(#ballGold)" stroke="#4a3208" strokeWidth="1.5" />
+        ))}
+
+        {/* Cross/star on top of center spike — classic crown topper */}
+        <g transform={`translate(${spikeTips[2].x}, ${spikeTips[2].y - spikeTips[2].ball - 8})`}>
+          <path d="M 0 -10 L 2 -2 L 10 0 L 2 2 L 0 10 L -2 2 L -10 0 L -2 -2 Z" fill="url(#ballGold)" stroke="#4a3208" strokeWidth="1" />
+        </g>
+
         {/* Band */}
-        <path d={bandPath} fill="url(#bandGold)" stroke="#5a3f10" strokeWidth="2" />
-        {/* Band decorative line */}
-        <path d="M 40 170 L 280 170" stroke="#8a6520" strokeWidth="1.5" strokeDasharray="3 3" opacity="0.6" />
+        <path d={bandPath} fill="url(#bandGold)" stroke="#4a3208" strokeWidth="2.5" strokeLinejoin="round" />
+        {/* Band top & bottom rims */}
+        <path d="M 25 158 L 335 158" stroke="#fff2c0" strokeWidth="2" opacity="0.7" />
+        <path d="M 30 218 L 330 218" stroke="#fff2c0" strokeWidth="1.5" opacity="0.5" />
+        {/* Band decorative dashed line */}
+        <path d="M 40 200 L 320 200" stroke="#4a3208" strokeWidth="1" strokeDasharray="2 4" opacity="0.6" />
+
+        {/* Diamond-shaped accents between band gems */}
+        {[70, 117, 162, 200, 245, 290].map((cx, i) => (
+          <path
+            key={`acc-${i}`}
+            d={`M ${cx} 175 L ${cx + 5} 180 L ${cx} 185 L ${cx - 5} 180 Z`}
+            fill="#4a3208"
+            opacity="0.45"
+          />
+        ))}
 
         {/* Gems */}
         {GEM_POSITIONS.map((pos, i) => {
@@ -299,7 +342,7 @@ const CrownSVG = ({ display, highlightIdx, winnerIdx }: CrownProps) => {
           const isHighlight = highlightIdx === i;
           const isWinner = winnerIdx === i;
           const gradients = ["url(#gemRuby)", "url(#gemSapphire)", "url(#gemEmerald)"];
-          const fill = hasItem ? gradients[i % 3] : "#3a2810";
+          const fill = hasItem ? gradients[i % 3] : "#2d1f08";
           const r = pos.size;
           return (
             <g key={i} filter={isHighlight || isWinner ? "url(#gemGlow)" : undefined}>
@@ -309,9 +352,9 @@ const CrownSVG = ({ display, highlightIdx, winnerIdx }: CrownProps) => {
                   <animate attributeName="opacity" values="1;0.4;1" dur="0.8s" repeatCount="indefinite" />
                 </circle>
               )}
-              <circle cx={pos.x} cy={pos.y} r={r} fill={fill} stroke="#3a2810" strokeWidth="1.5" />
+              <circle cx={pos.x} cy={pos.y} r={r} fill={fill} stroke="#2d1f08" strokeWidth="1.5" />
               {hasItem && (
-                <circle cx={pos.x - r * 0.3} cy={pos.y - r * 0.3} r={r * 0.3} fill="white" opacity="0.6" />
+                <circle cx={pos.x - r * 0.3} cy={pos.y - r * 0.3} r={r * 0.3} fill="white" opacity="0.65" />
               )}
             </g>
           );
