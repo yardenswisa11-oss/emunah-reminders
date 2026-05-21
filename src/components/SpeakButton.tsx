@@ -19,7 +19,11 @@ const SpeakButton = ({ text, className, label = "הקריאי לי" }: SpeakButt
           window.alert("ההקראה הקולית לא נתמכת בדפדפן הזה. נסי לפתוח את האתר בדפדפן Chrome או Safari.");
           return;
         }
-        speaking ? stop() : speak(text);
+        if (speaking) {
+          stop();
+        } else {
+          speak(text);
+        }
       }}
       aria-label={speaking ? "עצור הקראה" : label}
       className={cn(
