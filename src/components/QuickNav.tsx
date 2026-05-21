@@ -9,7 +9,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop", comingSoon: true, femaleOnly: true },
   { id: "daily-companion", label: "ליווי יומי", icon: Sun },
   { id: "daily-learning", label: "דף יומי", icon: BookOpenCheck },
-  { id: "wheel", label: "גלגל הברכות", icon: Trophy },
+  { id: "wheel", label: "כתר הברכות", icon: Trophy },
   { id: "candles", label: "הדלקת נרות", icon: Flame },
   
   { id: "omer", label: "ספירת העומר", icon: Sparkles },
