@@ -20,6 +20,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: "reminders", label: "תזכורות", icon: Bell },
   { id: "calendar", label: "יומן עברי", icon: Calendar },
   { id: "segulot", label: "סגולות", icon: Star },
+  { id: "prayer-wall", label: "קיר התפילה", icon: Heart },
   { id: "pidyon", label: "פדיון צדקה", icon: HandCoins },
 ];
 
