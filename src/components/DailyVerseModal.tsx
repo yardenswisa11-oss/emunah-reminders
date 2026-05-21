@@ -5,6 +5,7 @@ import {
   DialogContent,
 } from "@/components/ui/dialog";
 import { getVerseOfDay } from "@/lib/dailyVerses";
+import SpeakButton from "@/components/SpeakButton";
 
 const SEEN_KEY = "daily_verse_seen_date";
 
@@ -62,6 +63,10 @@ const DailyVerseModal = () => {
           "{verse.text}"
         </p>
         <p className="text-sm text-gold/80 mb-5">— {verse.source}</p>
+
+        <div className="flex justify-center mb-3">
+          <SpeakButton text={`${verse.text}. ${verse.source}`} label="הקריאי לי" />
+        </div>
 
         <div className="flex flex-col gap-2">
           <button
