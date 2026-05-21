@@ -1,0 +1,344 @@
+import { useEffect, useState } from "react";
+import { Heart, Plus, Loader2, Trash2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { cn } from "@/lib/utils";
+
+type PrayerCategory =
+  | "refuah"
+  | "shidduch"
+  | "parnasa"
+  | "zera"
+  | "shalom_bayit"
+  | "aliyat_neshama"
+  | "other";
+
+const CATEGORY_LABEL: Record<PrayerCategory, string> = {
+  refuah: "רפואה שלמה 💚",
+  shidduch: "זיווג הגון 💍",
+  parnasa: "פרנסה בשפע 🌾",
+  zera: "זרע של קיימא 👶",
+  shalom_bayit: "שלום בית ❤️",
+  aliyat_neshama: "עליית נשמה 🕯️",
+  other: "תפילה כללית ✨",
+};
+
+interface PrayerRequest {
+  id: string;
+  user_id: string;
+  name_for_prayer: string;
+  category: PrayerCategory;
+  note: string | null;
+  prayer_count: number;
+  created_at: string;
+}
+
+const PrayerWall = () => {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [items, setItems] = useState<PrayerRequest[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [myAcks, setMyAcks] = useState<Set<string>>(new Set());
+  const [addOpen, setAddOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [category, setCategory] = useState<PrayerCategory>("refuah");
+  const [note, setNote] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [ackingId, setAckingId] = useState<string | null>(null);
+
+  const todayIso = () =>
+    new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
+
+  useEffect(() => {
+    if (!user) {
+      setItems([]);
+      setLoading(false);
+      return;
+    }
+    let cancelled = false;
+    const load = async () => {
+      const [{ data: prayers }, { data: acks }] = await Promise.all([
+        supabase
+          .from("prayer_requests")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(50),
+        supabase
+          .from("prayer_acknowledgments")
+          .select("prayer_id")
+          .eq("user_id", user.id)
+          .eq("ack_date", todayIso()),
+      ]);
+      if (cancelled) return;
+      if (prayers) setItems(prayers as PrayerRequest[]);
+      if (acks) setMyAcks(new Set(acks.map((a) => a.prayer_id)));
+      setLoading(false);
+    };
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+
+  const submitPrayer = async () => {
+    if (!user || !name.trim() || submitting) return;
+    setSubmitting(true);
+    const { data, error } = await supabase
+      .from("prayer_requests")
+      .insert({
+        user_id: user.id,
+        name_for_prayer: name.trim(),
+        category,
+        note: note.trim() || null,
+      })
+      .select()
+      .single();
+    setSubmitting(false);
+    if (error || !data) {
+      toast({ title: "שגיאה", description: "לא הצלחנו לשמור. נסי שוב.", variant: "destructive" });
+      return;
+    }
+    setItems((prev) => [data as PrayerRequest, ...prev]);
+    setName("");
+    setNote("");
+    setCategory("refuah");
+    setAddOpen(false);
+    toast({ title: "נוסף לקיר 🙏", description: "נשים אחרות יוכלו להתפלל עליו" });
+  };
+
+  const ack = async (prayer: PrayerRequest) => {
+    if (!user || myAcks.has(prayer.id) || ackingId) return;
+    setAckingId(prayer.id);
+    // Optimistic
+    setMyAcks((prev) => new Set(prev).add(prayer.id));
+    setItems((prev) =>
+      prev.map((p) =>
+        p.id === prayer.id ? { ...p, prayer_count: p.prayer_count + 1 } : p,
+      ),
+    );
+    const { error } = await supabase.from("prayer_acknowledgments").insert({
+      prayer_id: prayer.id,
+      user_id: user.id,
+      ack_date: todayIso(),
+    });
+    setAckingId(null);
+    if (error) {
+      // Revert
+      setMyAcks((prev) => {
+        const next = new Set(prev);
+        next.delete(prayer.id);
+        return next;
+      });
+      setItems((prev) =>
+        prev.map((p) =>
+          p.id === prayer.id ? { ...p, prayer_count: Math.max(0, p.prayer_count - 1) } : p,
+        ),
+      );
+    }
+  };
+
+  const removePrayer = async (id: string) => {
+    if (!user) return;
+    setItems((prev) => prev.filter((p) => p.id !== id));
+    await supabase.from("prayer_requests").delete().eq("id", id);
+  };
+
+  if (!user) {
+    return (
+      <section id="prayer-wall" className="mx-auto max-w-2xl px-4 py-10">
+        <div className="rounded-2xl border border-gold/30 bg-gradient-to-br from-navy-deep to-black p-6 text-center">
+          <Heart className="w-7 h-7 text-gold mx-auto mb-2" />
+          <h3 className="text-lg font-bold text-gold mb-1">קיר התפילה</h3>
+          <p className="text-warm-white/80 text-sm">
+            התחברי כדי להוסיף שם לתפילה ולהתפלל על אחרות
+          </p>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section id="prayer-wall" className="mx-auto max-w-2xl px-4 py-10">
+      <div className="text-center mb-6">
+        <Heart className="w-7 h-7 text-gold mx-auto mb-2" />
+        <h2 className="text-2xl font-bold text-gold">קיר התפילה שלנו</h2>
+        <p className="text-warm-white/80 text-sm mt-1">
+          נשים מתפללות אחת על השנייה. תני שם, או לחצי "התפללתי" 🙏
+        </p>
+      </div>
+
+      <button
+        onClick={() => setAddOpen(true)}
+        className="w-full mb-5 inline-flex items-center justify-center gap-2 rounded-xl bg-gold/20 hover:bg-gold/30 text-gold border border-gold/40 px-4 py-3 text-sm font-bold transition-colors"
+      >
+        <Plus className="w-4 h-4" />
+        הוסיפי שם לתפילה
+      </button>
+
+      {loading ? (
+        <div className="text-center text-warm-white/60 py-8">
+          <Loader2 className="w-5 h-5 animate-spin mx-auto" />
+        </div>
+      ) : items.length === 0 ? (
+        <p className="text-center text-warm-white/60 py-8 text-sm">
+          הקיר ריק. תהיי הראשונה להוסיף שם 💛
+        </p>
+      ) : (
+        <ul className="space-y-3">
+          {items.map((p) => {
+            const acked = myAcks.has(p.id);
+            const isMine = p.user_id === user.id;
+            return (
+              <li
+                key={p.id}
+                className="rounded-xl border border-gold/25 bg-navy-deep/80 p-4 backdrop-blur-sm"
+              >
+                <div className="flex items-start justify-between gap-3 mb-1">
+                  <div className="flex-1 min-w-0">
+                    <p className="text-base font-bold text-warm-white truncate">
+                      {p.name_for_prayer}
+                    </p>
+                    <p className="text-xs text-gold/80 mt-0.5">
+                      {CATEGORY_LABEL[p.category]}
+                    </p>
+                  </div>
+                  {isMine && (
+                    <button
+                      onClick={() => removePrayer(p.id)}
+                      className="text-red-300/70 hover:text-red-300 p-1"
+                      aria-label="מחקי"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                {p.note && (
+                  <p className="text-sm text-warm-white/80 leading-snug mb-3 border-r-2 border-gold/30 pr-2">
+                    {p.note}
+                  </p>
+                )}
+
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs text-warm-white/60">
+                    {p.prayer_count > 0
+                      ? `${p.prayer_count} ${p.prayer_count === 1 ? "התפללה" : "התפללו"}`
+                      : "תהיי הראשונה להתפלל"}
+                  </span>
+                  <button
+                    onClick={() => ack(p)}
+                    disabled={acked || ackingId === p.id}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold border transition-all active:scale-95",
+                      acked
+                        ? "bg-emerald-600/20 text-emerald-200 border-emerald-500/40 cursor-default"
+                        : "bg-gold/15 hover:bg-gold/25 text-gold border-gold/40",
+                    )}
+                  >
+                    <Heart className={cn("w-3.5 h-3.5", acked && "fill-emerald-300")} />
+                    {acked ? "התפללתי היום" : "התפללתי"}
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      <Dialog open={addOpen} onOpenChange={setAddOpen}>
+        <DialogContent
+          dir="rtl"
+          className="max-w-md bg-navy-deep border-gold/40 text-warm-white"
+        >
+          <DialogHeader>
+            <DialogTitle className="text-gold text-right">
+              הוסיפי שם לתפילה
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-3 mt-2">
+            <div>
+              <label className="text-xs text-warm-white/80 block mb-1">
+                שם פרטי + שם האם (לדוגמה: שרה בת רחל)
+              </label>
+              <Input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="שרה בת רחל"
+                className="bg-black/40 border-gold/30 text-warm-white text-right"
+                dir="rtl"
+                maxLength={80}
+              />
+            </div>
+
+            <div>
+              <label className="text-xs text-warm-white/80 block mb-1">
+                בשביל מה מתפללים?
+              </label>
+              <Select value={category} onValueChange={(v) => setCategory(v as PrayerCategory)}>
+                <SelectTrigger className="bg-black/40 border-gold/30 text-warm-white">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {(Object.keys(CATEGORY_LABEL) as PrayerCategory[]).map((c) => (
+                    <SelectItem key={c} value={c}>
+                      {CATEGORY_LABEL[c]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <label className="text-xs text-warm-white/80 block mb-1">
+                הוסיפי מילה אישית (אופציונלי)
+              </label>
+              <Textarea
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder="לדוגמה: בניתוח בשבוע הבא"
+                className="bg-black/40 border-gold/30 text-warm-white text-right"
+                dir="rtl"
+                maxLength={200}
+                rows={3}
+              />
+            </div>
+
+            <button
+              onClick={submitPrayer}
+              disabled={!name.trim() || submitting}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gold/20 hover:bg-gold/30 disabled:opacity-50 text-gold border border-gold/40 px-4 py-3 text-sm font-bold transition-colors"
+            >
+              {submitting ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                "הוסיפי לקיר 💛"
+              )}
+            </button>
+            <p className="text-[10px] text-warm-white/50 text-center">
+              השם יוצג לכל הנשים שמחוברות. ימחק אוטומטית אחרי 60 יום.
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
+};
+
+export default PrayerWall;
