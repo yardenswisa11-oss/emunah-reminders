@@ -25,6 +25,9 @@ import PersonalizedBanner from "@/components/PersonalizedBanner";
 
 import DailyLearning from "@/components/DailyLearning";
 import AchievementsWheel from "@/components/AchievementsWheel";
+import DailyMission from "@/components/DailyMission";
+import DailyVerseModal from "@/components/DailyVerseModal";
+import PrayerWall from "@/components/PrayerWall";
 import { useEffect } from "react";
 
 const Index = () => {
@@ -50,6 +53,7 @@ const Index = () => {
       <InstallAppBanner />
       <main className="scroll-smooth">
         <section id="hero"><HeroSection /></section>
+        <DailyMission />
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <QuickNav />
         <section id="daily-companion" className="scroll-mt-24"><DailyCompanion /></section>
@@ -71,8 +75,10 @@ const Index = () => {
         <section id="halachot" className="scroll-mt-24"><HalachotSection /></section>
         <section id="calendar" className="scroll-mt-24"><HebrewCalendar /></section>
         <section id="segulot" className="scroll-mt-24"><Segulot /></section>
+        <PrayerWall />
         <section id="pidyon" className="scroll-mt-24"><PidyonTzedaka /></section>
       </main>
+      <DailyVerseModal />
       <Footer />
     </div>
   );

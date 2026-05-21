@@ -14,6 +14,30 @@ export type Database = {
   }
   public: {
     Tables: {
+      daily_mission_completions: {
+        Row: {
+          created_at: string
+          id: string
+          mission_date: string
+          mission_key: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          mission_date: string
+          mission_key: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          mission_date?: string
+          mission_key?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       daily_prayers: {
         Row: {
           chapter_number: number
@@ -106,6 +130,74 @@ export type Database = {
           is_read?: boolean
           title?: string
           url?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      prayer_acknowledgments: {
+        Row: {
+          ack_date: string
+          created_at: string
+          id: string
+          prayer_id: string
+          user_id: string
+        }
+        Insert: {
+          ack_date?: string
+          created_at?: string
+          id?: string
+          prayer_id: string
+          user_id: string
+        }
+        Update: {
+          ack_date?: string
+          created_at?: string
+          id?: string
+          prayer_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prayer_acknowledgments_prayer_id_fkey"
+            columns: ["prayer_id"]
+            isOneToOne: false
+            referencedRelation: "prayer_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      prayer_requests: {
+        Row: {
+          category: Database["public"]["Enums"]["prayer_category"]
+          created_at: string
+          expires_at: string
+          id: string
+          is_active: boolean
+          name_for_prayer: string
+          note: string | null
+          prayer_count: number
+          user_id: string
+        }
+        Insert: {
+          category?: Database["public"]["Enums"]["prayer_category"]
+          created_at?: string
+          expires_at?: string
+          id?: string
+          is_active?: boolean
+          name_for_prayer: string
+          note?: string | null
+          prayer_count?: number
+          user_id: string
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["prayer_category"]
+          created_at?: string
+          expires_at?: string
+          id?: string
+          is_active?: boolean
+          name_for_prayer?: string
+          note?: string | null
+          prayer_count?: number
           user_id?: string
         }
         Relationships: []
@@ -308,6 +400,30 @@ export type Database = {
         }
         Relationships: []
       }
+      user_streaks: {
+        Row: {
+          current_streak: number
+          last_active_date: string | null
+          longest_streak: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          current_streak?: number
+          last_active_date?: string | null
+          longest_streak?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          current_streak?: number
+          last_active_date?: string | null
+          longest_streak?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -328,9 +444,25 @@ export type Database = {
         }
         Returns: boolean
       }
+      touch_streak: {
+        Args: never
+        Returns: {
+          current_streak: number
+          last_active_date: string
+          longest_streak: number
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "user"
+      prayer_category:
+        | "refuah"
+        | "shidduch"
+        | "parnasa"
+        | "zera"
+        | "shalom_bayit"
+        | "aliyat_neshama"
+        | "other"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -459,6 +591,15 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "user"],
+      prayer_category: [
+        "refuah",
+        "shidduch",
+        "parnasa",
+        "zera",
+        "shalom_bayit",
+        "aliyat_neshama",
+        "other",
+      ],
     },
   },
 } as const

@@ -1,4 +1,4 @@
-import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, HandCoins, BookMarked, Flame, ShoppingBag, Sun, BookOpenCheck, Trophy } from "lucide-react";
+import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, HandCoins, BookMarked, Flame, ShoppingBag, Sun, BookOpenCheck, Trophy, Heart } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -20,6 +20,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: "reminders", label: "תזכורות", icon: Bell },
   { id: "calendar", label: "יומן עברי", icon: Calendar },
   { id: "segulot", label: "סגולות", icon: Star },
+  { id: "prayer-wall", label: "קיר התפילה", icon: Heart },
   { id: "pidyon", label: "פדיון צדקה", icon: HandCoins },
 ];
 
