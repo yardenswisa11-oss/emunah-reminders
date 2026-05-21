@@ -41,6 +41,7 @@ const NotificationsBell = () => {
   const { user } = useAuth();
   const [items, setItems] = useState<InAppNotification[]>([]);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<InAppNotification | null>(null);
 
   const unread = items.filter((n) => !n.is_read).length;
 
