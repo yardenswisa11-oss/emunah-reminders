@@ -132,6 +132,7 @@ const NotificationsBell = () => {
   if (!user) return null;
 
   return (
+    <>
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <button
