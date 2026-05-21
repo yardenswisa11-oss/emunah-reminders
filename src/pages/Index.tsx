@@ -28,6 +28,7 @@ import AchievementsWheel from "@/components/AchievementsWheel";
 import DailyMission from "@/components/DailyMission";
 import DailyVerseModal from "@/components/DailyVerseModal";
 import PrayerWall from "@/components/PrayerWall";
+import GratitudeJournal from "@/components/GratitudeJournal";
 import { useEffect } from "react";
 
 const Index = () => {
