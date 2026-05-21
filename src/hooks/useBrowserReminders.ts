@@ -12,7 +12,7 @@ const israelDateOnly = (d: Date) => {
     day: "2-digit",
   }).formatToParts(d);
   const get = (type: string) => parts.find((p) => p.type === type)?.value || "1";
-  return new Date(Number(get("year")), Number(get("month")) - 1, Number(get("day")), 12);
+  return new Date(Date.UTC(Number(get("year")), Number(get("month")) - 1, Number(get("day")), 12));
 };
 const hd = (d: Date) => new HDate(israelDateOnly(d));
 const addDays = (d: Date, n: number) => {
