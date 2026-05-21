@@ -158,6 +158,45 @@ export type Database = {
         }
         Relationships: []
       }
+      personal_miracles: {
+        Row: {
+          audio_path: string | null
+          created_at: string
+          id: string
+          location: string | null
+          miracle_date: string | null
+          scope: Database["public"]["Enums"]["miracle_scope"]
+          title: string
+          transcript: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          audio_path?: string | null
+          created_at?: string
+          id?: string
+          location?: string | null
+          miracle_date?: string | null
+          scope?: Database["public"]["Enums"]["miracle_scope"]
+          title: string
+          transcript?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          audio_path?: string | null
+          created_at?: string
+          id?: string
+          location?: string | null
+          miracle_date?: string | null
+          scope?: Database["public"]["Enums"]["miracle_scope"]
+          title?: string
+          transcript?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       prayer_acknowledgments: {
         Row: {
           ack_date: string
@@ -531,6 +570,7 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "user"
+      miracle_scope: "private" | "family" | "public"
       prayer_category:
         | "refuah"
         | "shidduch"
@@ -667,6 +707,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "user"],
+      miracle_scope: ["private", "family", "public"],
       prayer_category: [
         "refuah",
         "shidduch",
