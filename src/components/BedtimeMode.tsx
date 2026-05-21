@@ -107,7 +107,11 @@ const Section = ({ title, body, large }: { title: string; body: string; large?: 
   <div className="mb-5 rounded-xl bg-white/5 border border-indigo-400/20 p-4">
     <div className="flex items-center justify-between mb-2">
       <h3 className="text-sm font-bold text-yellow-300">{title}</h3>
-      <SpeakButton text={body} label="הקריאי" />
+      <SpeakButton
+        text={body}
+        label="🔊 הקריאי"
+        className="bg-yellow-400/90 hover:bg-yellow-300 text-indigo-950 border-yellow-200 font-bold"
+      />
     </div>
     <p
       className={cn(
