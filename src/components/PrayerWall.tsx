@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { Heart, Plus, Loader2, Trash2 } from "lucide-react";
+import { Heart, Plus, Loader2, Trash2, Share2 } from "lucide-react";
+import LivePrayerCount from "@/components/LivePrayerCount";
+import { shareNative } from "@/lib/share";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
