@@ -124,17 +124,17 @@ const REMINDER_META: Record<string, ScheduleEntry> = {
   "צום תשעה באב": { body: "מחר תשעה באב — סעודה מפסקת 🕯️", dateCheck: dayBeforeHeb(9, months.AV), scheduleLabel: "ח׳ באב" },
 
   // Yearly — חגים ומועדים
-  "סליחות": { body: "תקופת הסליחות 📯", dateCheck: selichotWindow },
-  "כפרות": { body: "מחר ערב יום כיפור — זמן כפרות 🐓", dateCheck: dayBeforeHeb(9, months.TISHREI) },
-  "ארבעת המינים": { body: "מחר ערב סוכות 🌿", dateCheck: dayBeforeHeb(14, months.TISHREI) },
-  "הושענא רבה": { body: "מחר הושענא רבה 🌿", dateCheck: dayBeforeHeb(21, months.TISHREI) },
-  "חנוכה - הדלקת נרות": { body: "זמן הדלקת נרות חנוכה 🕎", dateCheck: chanukahNight },
-  "משלוח מנות ומתנות לאביונים": { body: "מחר פורים 🎭", dateCheck: dayBeforeHeb(14, months.ADAR_II) },
-  "בדיקת חמץ": { body: "הערב בדיקת חמץ 🔍", dateCheck: dayBeforeHeb(14, months.NISAN) },
-  "ספירת העומר": { body: "זמן ספירת העומר ✨", dateCheck: sefiratHaOmerWindow },
-  "תיקון ליל שבועות": { body: "מחר שבועות 📚", dateCheck: dayBeforeHeb(6, months.SIVAN) },
-  "משיב הרוח / טל": { body: "מחר שמיני עצרת — 'משיב הרוח' 🌧️", dateCheck: dayBeforeHeb(22, months.TISHREI) },
-  "ותן טל ומטר": { body: "מחר ז' במרחשוון — 'ותן טל ומטר' 💧", dateCheck: dayBeforeHeb(7, months.CHESHVAN) },
+  "סליחות": { body: "תקופת הסליחות 📯", dateCheck: selichotWindow, scheduleLabel: "אלול עד ערב יום כיפור" },
+  "כפרות": { body: "מחר ערב יום כיפור — זמן כפרות 🐓", dateCheck: dayBeforeHeb(9, months.TISHREI), scheduleLabel: "ח׳ בתשרי" },
+  "ארבעת המינים": { body: "מחר ערב סוכות 🌿", dateCheck: dayBeforeHeb(14, months.TISHREI), scheduleLabel: "י״ג בתשרי" },
+  "הושענא רבה": { body: "מחר הושענא רבה 🌿", dateCheck: dayBeforeHeb(21, months.TISHREI), scheduleLabel: "כ׳ בתשרי" },
+  "חנוכה - הדלקת נרות": { body: "זמן הדלקת נרות חנוכה 🕎", dateCheck: chanukahNight, scheduleLabel: "ימי חנוכה בלבד" },
+  "משלוח מנות ומתנות לאביונים": { body: "מחר פורים 🎭", dateCheck: dayBeforeHeb(14, months.ADAR_II), scheduleLabel: "י״ג באדר / אדר ב׳" },
+  "בדיקת חמץ": { body: "הערב בדיקת חמץ 🔍", dateCheck: dayBeforeHeb(14, months.NISAN), scheduleLabel: "י״ג בניסן" },
+  "ספירת העומר": { body: "זמן ספירת העומר ✨", dateCheck: sefiratHaOmerWindow, scheduleLabel: "ט״ז ניסן–ה׳ סיוון" },
+  "תיקון ליל שבועות": { body: "מחר שבועות 📚", dateCheck: dayBeforeHeb(6, months.SIVAN), scheduleLabel: "ה׳ בסיוון" },
+  "משיב הרוח / טל": { body: "מחר שמיני עצרת — 'משיב הרוח' 🌧️", dateCheck: dayBeforeHeb(22, months.TISHREI), scheduleLabel: "כ״א בתשרי" },
+  "ותן טל ומטר": { body: "מחר ז' במרחשוון — 'ותן טל ומטר' 💧", dateCheck: dayBeforeHeb(7, months.CHESHVAN), scheduleLabel: "ו׳ במרחשוון" },
 };
 
 type FireKey = string; // `${title}|${YYYY-MM-DD}`
