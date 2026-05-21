@@ -11,22 +11,26 @@ interface SpeakButtonProps {
 const SpeakButton = ({ text, className, label = "הקריאי לי" }: SpeakButtonProps) => {
   const { speak, stop, speaking, supported } = useTextToSpeech();
 
-  if (!supported) return null;
-
   return (
     <button
       type="button"
-      onClick={() => (speaking ? stop() : speak(text))}
+      onClick={() => {
+        if (!supported) {
+          window.alert("ההקראה הקולית לא נתמכת בדפדפן הזה. נסי לפתוח את האתר בדפדפן Chrome או Safari.");
+          return;
+        }
+        speaking ? stop() : speak(text);
+      }}
       aria-label={speaking ? "עצור הקראה" : label}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all border",
+        "inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-all border shadow-gold",
         speaking
           ? "bg-rose-500/20 border-rose-400/50 text-rose-300 animate-pulse"
           : "bg-gold/15 hover:bg-gold/25 border-gold/40 text-gold",
         className,
       )}
     >
-      {speaking ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+      {speaking ? <VolumeX className="w-5 h-5 shrink-0" /> : <Volume2 className="w-5 h-5 shrink-0" />}
       {speaking ? "עצרי" : label}
     </button>
   );
