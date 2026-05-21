@@ -261,7 +261,8 @@ export const useBrowserReminders = () => {
         if (!meta.dateCheck && !meta.dailyDefault) continue;
         // Read user-chosen time from remind_at
         const remindDate = new Date(r.remind_at);
-        const targetMin = remindDate.getHours() * 60 + remindDate.getMinutes();
+        const reminderTime = israelTimeParts(remindDate);
+        const targetMin = reminderTime.hour * 60 + reminderTime.minute;
         // Fire if current time is within the target minute (or up to 5 min after, in case tab was hidden)
         if (currentMin >= targetMin && currentMin <= targetMin + 5) {
           const key = `${r.title}|${today}`;
