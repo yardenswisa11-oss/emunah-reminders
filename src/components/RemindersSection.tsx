@@ -615,6 +615,9 @@ const RemindersSection = () => {
                                 <p className="text-xs text-muted-foreground leading-relaxed">
                                   {reminder.description}
                                 </p>
+                                <p className="mt-2 text-[11px] font-semibold text-primary bg-primary/10 rounded-full px-2 py-1 inline-flex">
+                                  {reminder.scheduleLabel === "יומי" ? "תדירות: יומי" : `תאריך התראה: ${reminder.scheduleLabel}`}
+                                </p>
                                 <div
                                   className="mt-3 flex items-center justify-between gap-2 flex-wrap"
                                   onClick={(e) => e.stopPropagation()}
