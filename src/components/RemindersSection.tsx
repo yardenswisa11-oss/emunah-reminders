@@ -380,6 +380,7 @@ const RemindersSection = () => {
       const newTimes = { ...times };
       missing.forEach((r) => { newTimes[r.title] = times[r.title] || DEFAULT_TIMES[r.title] || "08:00"; });
       setTimes(newTimes);
+      setSavedTimes(newTimes);
       toast({ title: `🎉 הופעלו ${missing.length} תזכורות — בדקי שקיבלת התראה!` });
     }
     setLoading(false);
