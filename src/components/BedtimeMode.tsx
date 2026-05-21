@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Moon, X, Stars } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import SpeakButton from "@/components/SpeakButton";
@@ -22,7 +22,12 @@ const BedtimeMode = () => {
         <button
           onClick={() => setOpen(true)}
           aria-label="קריאת שמע על המיטה"
-          className="fixed left-3 bottom-20 md:bottom-6 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-br from-indigo-900 to-slate-900 border border-indigo-400/40 text-indigo-100 shadow-elegant hover:scale-105 active:scale-95 transition-transform animate-fade-in-up"
+          className={cn(
+            "fixed left-3 bottom-20 md:bottom-6 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full border text-indigo-100 shadow-elegant hover:scale-105 active:scale-95 transition-transform animate-fade-in-up",
+            isNight
+              ? "bg-gradient-to-br from-indigo-900 to-slate-900 border-indigo-400/40"
+              : "bg-gradient-to-br from-indigo-700/90 to-purple-800/90 border-indigo-300/40",
+          )}
           dir="rtl"
         >
           <span className="relative">
