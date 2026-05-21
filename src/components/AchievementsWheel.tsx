@@ -85,18 +85,18 @@ const collectAchievements = (): Achievement[] => {
   return items;
 };
 
-// 9 gem positions on the crown: 5 spike tips + 4 between, all on the band
-// Coordinates are in the SVG viewBox 320x220
+// 9 gem positions: 5 on spike-tip balls, 4 inset on the band
+// SVG viewBox 360x260
 const GEM_POSITIONS: { x: number; y: number; size: number; spike?: boolean }[] = [
-  { x: 40, y: 60, size: 11, spike: true },   // left tall spike
-  { x: 80, y: 130, size: 8 },                 // band gem
-  { x: 110, y: 35, size: 12, spike: true },  // left mid spike (taller)
-  { x: 140, y: 130, size: 8 },                // band gem
-  { x: 160, y: 18, size: 16, spike: true },  // center top — largest
-  { x: 180, y: 130, size: 8 },                // band gem
-  { x: 210, y: 35, size: 12, spike: true },  // right mid spike
-  { x: 240, y: 130, size: 8 },                // band gem
-  { x: 280, y: 60, size: 11, spike: true },  // right tall spike
+  { x: 45, y: 60, size: 9, spike: true },     // far-left spike ball
+  { x: 95, y: 180, size: 9 },                  // band gem 1
+  { x: 110, y: 42, size: 10, spike: true },   // left spike ball
+  { x: 140, y: 180, size: 9 },                 // band gem 2
+  { x: 180, y: 22, size: 13, spike: true },   // center spike ball (largest)
+  { x: 220, y: 180, size: 9 },                 // band gem 3
+  { x: 250, y: 42, size: 10, spike: true },   // right spike ball
+  { x: 265, y: 180, size: 9 },                 // band gem 4
+  { x: 315, y: 60, size: 9, spike: true },    // far-right spike ball
 ];
 
 const AchievementsWheel = () => {
