@@ -102,15 +102,21 @@ const NotificationsBell = () => {
         .update({ is_read: true })
         .eq("id", n.id);
     }
-    if (n.url) {
-      setOpen(false);
-      if (n.url.startsWith("/#")) {
-        const id = n.url.slice(2);
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      } else {
-        window.location.href = n.url;
-      }
+    // Open the guide dialog instead of immediately navigating.
+    setOpen(false);
+    setActive({ ...n, is_read: true });
+  };
+
+  const goToSection = () => {
+    if (!active?.url) return;
+    const url = active.url;
+    setActive(null);
+    if (url.startsWith("/#")) {
+      const id = url.slice(2);
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.location.href = url;
     }
   };
 
