@@ -106,20 +106,20 @@ export default function GratitudeJournal() {
       <div className="max-w-2xl mx-auto">
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <button className="w-full rounded-2xl bg-gradient-to-br from-amber-100 via-rose-50 to-pink-100 dark:from-amber-950/40 dark:via-rose-950/30 dark:to-pink-950/40 border border-amber-200/50 dark:border-amber-800/40 p-5 text-right shadow-sm hover:shadow-md transition-all">
+            <button className="w-full rounded-2xl bg-gradient-to-br from-amber-200 via-rose-100 to-pink-200 dark:from-amber-900/60 dark:via-rose-900/50 dark:to-pink-900/60 border-2 border-amber-400 dark:border-amber-600 p-5 text-right shadow-md hover:shadow-lg transition-all">
               <div className="flex items-center gap-3">
-                <div className="h-12 w-12 rounded-full bg-gradient-to-br from-amber-400 to-rose-400 flex items-center justify-center text-white shadow-md">
+                <div className="h-12 w-12 rounded-full bg-gradient-to-br from-amber-500 to-rose-500 flex items-center justify-center text-white shadow-md shrink-0">
                   <Heart className="h-6 w-6 fill-white" />
                 </div>
-                <div className="flex-1">
-                  <h3 className="font-bold text-foreground text-lg">יומן הכרת הטוב</h3>
-                  <p className="text-sm text-muted-foreground">
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-bold text-amber-950 dark:text-amber-50 text-lg">יומן הכרת הטוב</h3>
+                  <p className="text-sm text-amber-900 dark:text-amber-100">
                     {todayEntries.length > 0
                       ? `רשמת היום ${todayEntries.length} ${todayEntries.length === 1 ? "דבר" : "דברים"} 💛`
                       : "על מה את/ה מודה היום?"}
                   </p>
                 </div>
-                <Sparkles className="h-5 w-5 text-amber-500" />
+                <Sparkles className="h-5 w-5 text-amber-600 dark:text-amber-300 shrink-0" />
               </div>
             </button>
           </DialogTrigger>
