@@ -4,7 +4,17 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
 // ---------- Date helpers ----------
-const hd = (d: Date) => new HDate(d);
+const israelDateOnly = (d: Date) => {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jerusalem",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(d);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value || "1";
+  return new Date(Number(get("year")), Number(get("month")) - 1, Number(get("day")), 12);
+};
+const hd = (d: Date) => new HDate(israelDateOnly(d));
 const addDays = (d: Date, n: number) => {
   const x = new Date(d);
   x.setDate(x.getDate() + n);
@@ -60,17 +70,21 @@ interface ScheduleEntry {
   body: string;
   dateCheck?: (d: Date) => boolean;
   dailyDefault?: boolean; // if true and no dateCheck → fire every day
+  scheduleLabel: string;
 }
+
+const bodyWithSchedule = (entry: ScheduleEntry) =>
+  `${entry.body}\n${entry.dailyDefault ? "תדירות: יומי" : `תאריך התראה: ${entry.scheduleLabel}`}`;
 
 const REMINDER_META: Record<string, ScheduleEntry> = {
   // Daily
-  "תפילת שחרית": { body: "זמן תפילת שחרית 🌅", dailyDefault: true },
-  "קריאת שמע בזמן": { body: "זמן קריאת שמע מתקרב 🌅", dailyDefault: true },
-  "תפילת מנחה": { body: "זמן תפילת מנחה 🌤️", dailyDefault: true },
-  "תפילת ערבית": { body: "זמן תפילת ערבית 🌙", dailyDefault: true },
-  "קריאת שמע על המיטה": { body: "זמן קריאת שמע על המיטה 🛏️", dailyDefault: true },
-  "תיקון חצות": { body: "זמן תיקון חצות 🕛", dailyDefault: true },
-  "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞", dailyDefault: true },
+  "תפילת שחרית": { body: "זמן תפילת שחרית 🌅", dailyDefault: true, scheduleLabel: "יומי" },
+  "קריאת שמע בזמן": { body: "זמן קריאת שמע מתקרב 🌅", dailyDefault: true, scheduleLabel: "יומי" },
+  "תפילת מנחה": { body: "זמן תפילת מנחה 🌤️", dailyDefault: true, scheduleLabel: "יומי" },
+  "תפילת ערבית": { body: "זמן תפילת ערבית 🌙", dailyDefault: true, scheduleLabel: "יומי" },
+  "קריאת שמע על המיטה": { body: "זמן קריאת שמע על המיטה 🛏️", dailyDefault: true, scheduleLabel: "יומי" },
+  "תיקון חצות": { body: "זמן תיקון חצות 🕛", dailyDefault: true, scheduleLabel: "יומי" },
+  "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞", dailyDefault: true, scheduleLabel: "יומי" },
 
   // Weekly
   "הדלקת נרות שבת": { body: "התקרבי להדלקת נרות 🕯️", dateCheck: isFriday },
