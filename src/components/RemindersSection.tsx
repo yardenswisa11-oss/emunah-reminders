@@ -164,7 +164,9 @@ const CATEGORY_ORDER: Array<"daily" | "weekly" | "monthly" | "yearly"> = ["daily
 const RemindersSection = () => {
   const { user, loading: authLoading } = useAuth();
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
-  const [times, setTimes] = useState<Record<string, string>>({}); // title -> HH:MM
+  const [times, setTimes] = useState<Record<string, string>>({}); // title -> HH:MM (local edit)
+  const [savedTimes, setSavedTimes] = useState<Record<string, string>>({}); // title -> persisted HH:MM
+  const [savingTime, setSavingTime] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [busyTitle, setBusyTitle] = useState<string | null>(null);
   const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
@@ -216,11 +218,13 @@ const RemindersSection = () => {
           const t: Record<string, string> = {};
           data.forEach((r) => { t[r.title] = DEFAULT_TIMES[r.title] || "08:00"; });
           setTimes(t);
+          setSavedTimes(t);
         } else {
           setEnabled(new Set(data.map((r) => r.title)));
           const t: Record<string, string> = {};
           data.forEach((r) => { t[r.title] = isoToTimeIsrael(r.remind_at); });
           setTimes(t);
+          setSavedTimes(t);
         }
       }
       setLoading(false);
@@ -270,23 +274,37 @@ const RemindersSection = () => {
         });
       } else {
         setTimes((prev) => ({ ...prev, [reminder.title]: timeStr }));
+        setSavedTimes((prev) => ({ ...prev, [reminder.title]: timeStr }));
       }
     }
     setBusyTitle(null);
   };
 
-  const updateTime = async (title: string, newTime: string) => {
-    if (!user) return;
+  const updateTime = (title: string, newTime: string) => {
+    // Local edit only — saved via the save button
     setTimes((prev) => ({ ...prev, [title]: newTime }));
-    if (!enabled.has(title)) return;
-    const { error } = await supabase
-      .from("reminders")
-      .update({ remind_at: timeToIsoIsrael(newTime) })
-      .eq("user_id", user.id)
-      .eq("title", title);
-    if (error) {
-      toast({ title: "לא ניתן לעדכן שעה", description: error.message, variant: "destructive" });
+  };
+
+  const saveTime = async (title: string) => {
+    if (!user) return;
+    const newTime = times[title];
+    if (!newTime) return;
+    setSavingTime(title);
+    if (enabled.has(title)) {
+      const { error } = await supabase
+        .from("reminders")
+        .update({ remind_at: timeToIsoIsrael(newTime) })
+        .eq("user_id", user.id)
+        .eq("title", title);
+      if (error) {
+        toast({ title: "לא ניתן לעדכן שעה", description: error.message, variant: "destructive" });
+        setSavingTime(null);
+        return;
+      }
     }
+    setSavedTimes((prev) => ({ ...prev, [title]: newTime }));
+    toast({ title: "השעה נשמרה ✨" });
+    setSavingTime(null);
   };
 
   const enableAll = async () => {
@@ -362,6 +380,7 @@ const RemindersSection = () => {
       const newTimes = { ...times };
       missing.forEach((r) => { newTimes[r.title] = times[r.title] || DEFAULT_TIMES[r.title] || "08:00"; });
       setTimes(newTimes);
+      setSavedTimes(newTimes);
       toast({ title: `🎉 הופעלו ${missing.length} תזכורות — בדקי שקיבלת התראה!` });
     }
     setLoading(false);
@@ -451,6 +470,7 @@ const RemindersSection = () => {
       const newTimes: Record<string, string> = { ...times };
       enabled.forEach((title) => { newTimes[title] = DEFAULT_TIMES[title] || "08:00"; });
       setTimes(newTimes);
+      setSavedTimes(newTimes);
       toast({ title: "✨ השעות הוחזרו לברירת מחדל" });
     }
     setLoading(false);
@@ -648,6 +668,26 @@ const RemindersSection = () => {
                                     onChange={(v) => updateTime(reminder.title, v)}
                                   />
                                 </div>
+                                {(() => {
+                                  const current = times[reminder.title] || DEFAULT_TIMES[reminder.title] || "08:00";
+                                  const saved = savedTimes[reminder.title] || DEFAULT_TIMES[reminder.title] || "08:00";
+                                  const dirty = current !== saved;
+                                  if (!dirty) return null;
+                                  const isSaving = savingTime === reminder.title;
+                                  return (
+                                    <div className="mt-2 flex justify-end" onClick={(e) => e.stopPropagation()}>
+                                      <button
+                                        type="button"
+                                        onClick={() => saveTime(reminder.title)}
+                                        disabled={isSaving}
+                                        className="text-[11px] font-bold px-3 py-1.5 rounded-full bg-gradient-gold text-navy-deep shadow-gold hover:shadow-gold-lg transition disabled:opacity-60 inline-flex items-center gap-1.5"
+                                      >
+                                        {isSaving ? <Loader2 className="w-3 h-3 animate-spin" /> : "💾"}
+                                        שמרי שעה
+                                      </button>
+                                    </div>
+                                  );
+                                })()}
                               </div>
                             </CardContent>
                           </Card>
