@@ -470,6 +470,7 @@ const RemindersSection = () => {
       const newTimes: Record<string, string> = { ...times };
       enabled.forEach((title) => { newTimes[title] = DEFAULT_TIMES[title] || "08:00"; });
       setTimes(newTimes);
+      setSavedTimes(newTimes);
       toast({ title: "✨ השעות הוחזרו לברירת מחדל" });
     }
     setLoading(false);
