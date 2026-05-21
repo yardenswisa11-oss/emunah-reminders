@@ -151,7 +151,7 @@ export const useBrowserReminders = () => {
       const raw = localStorage.getItem("emuna_fired_reminders");
       if (raw) {
         const parsed = JSON.parse(raw) as { date: string; keys: string[] };
-        const today = new Date().toISOString().slice(0, 10);
+        const today = israelTimeParts(new Date()).ymd;
         if (parsed.date === today) firedRef.current = new Set(parsed.keys);
       }
     } catch {}
@@ -159,7 +159,7 @@ export const useBrowserReminders = () => {
 
   const persistFired = () => {
     try {
-      const today = new Date().toISOString().slice(0, 10);
+      const today = israelTimeParts(new Date()).ymd;
       localStorage.setItem(
         "emuna_fired_reminders",
         JSON.stringify({ date: today, keys: Array.from(firedRef.current) }),
@@ -232,14 +232,13 @@ export const useBrowserReminders = () => {
       if (error || !reminders || stopped) return;
 
       const now = new Date();
-      const today = now.toISOString().slice(0, 10);
-      const currentMin = now.getHours() * 60 + now.getMinutes();
+      const { hour, minute, ymd: today, weekday } = israelTimeParts(now);
+      const currentMin = hour * 60 + minute;
 
       // Shomer Shabbat: no reminders at all from Friday 18:00 until Saturday 20:30
-      const dow = now.getDay(); // 0=Sun..6=Sat
       const isShabbatWindow =
-        (dow === 5 && currentMin >= 18 * 60) ||
-        (dow === 6 && currentMin < 20 * 60 + 30);
+        (weekday === 5 && currentMin >= 18 * 60) ||
+        (weekday === 6 && currentMin < 20 * 60 + 30);
       if (isShabbatWindow) return;
 
       // Reset fired set if day changed
@@ -259,6 +258,7 @@ export const useBrowserReminders = () => {
         const meta = REMINDER_META[r.title];
         if (!meta) continue; // unknown title — don't auto-fire
         if (meta.dateCheck && !meta.dateCheck(now)) continue;
+        if (!meta.dateCheck && !meta.dailyDefault) continue;
         // Read user-chosen time from remind_at
         const remindDate = new Date(r.remind_at);
         const targetMin = remindDate.getHours() * 60 + remindDate.getMinutes();
@@ -269,7 +269,7 @@ export const useBrowserReminders = () => {
           firedRef.current.add(key);
           persistFired();
           await showNotif(r.title, {
-            body: meta.body,
+            body: bodyWithSchedule(meta),
             icon: "/favicon.ico",
             tag: key,
           });
