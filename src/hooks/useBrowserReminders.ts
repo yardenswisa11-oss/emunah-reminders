@@ -16,9 +16,29 @@ const israelDateOnly = (d: Date) => {
 };
 const hd = (d: Date) => new HDate(israelDateOnly(d));
 const addDays = (d: Date, n: number) => {
-  const x = new Date(d);
+  const x = israelDateOnly(d);
   x.setDate(x.getDate() + n);
   return x;
+};
+
+const israelTimeParts = (d: Date) => {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jerusalem",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    weekday: "short",
+    hour12: false,
+  }).formatToParts(d);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value || "0";
+  return {
+    hour: Number(get("hour")),
+    minute: Number(get("minute")),
+    ymd: `${get("year")}-${get("month")}-${get("day")}`,
+    weekday: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday")),
+  };
 };
 
 const isRoshChodesh = (d: Date) => {
@@ -26,16 +46,16 @@ const isRoshChodesh = (d: Date) => {
   return day === 1 || day === 30;
 };
 const isErevRoshChodesh = (d: Date) => isRoshChodesh(addDays(d, 1));
-const isFriday = (d: Date) => d.getDay() === 5;
-const isSaturday = (d: Date) => d.getDay() === 6;
-const isThursday = (d: Date) => d.getDay() === 4;
+const isFriday = (d: Date) => israelTimeParts(d).weekday === 5;
+const isSaturday = (d: Date) => israelTimeParts(d).weekday === 6;
+const isThursday = (d: Date) => israelTimeParts(d).weekday === 4;
 
 const onHeb = (day: number, month: number) => (d: Date) => {
   const h = hd(d);
   if (h.getDate() !== day) return false;
   if (h.getMonth() === month) return true;
-  // For Adar targets, accept both Adar I and Adar II
-  if (month === months.ADAR_II && h.getMonth() === months.ADAR_I) return true;
+  // In non-leap years Hebcal represents Adar as ADAR_I; in leap years Purim dates are ADAR_II.
+  if (month === months.ADAR_II && h.getMonth() === months.ADAR_I && !h.isLeapYear()) return true;
   return false;
 };
 const dayBeforeHeb = (day: number, month: number) => (d: Date) =>
