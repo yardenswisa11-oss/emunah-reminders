@@ -183,6 +183,9 @@ const PrayerWall = () => {
         <p className="text-warm-white/80 text-sm mt-1">
           נשים מתפללות אחת על השנייה. תני שם, או לחצי "התפללתי" 🙏
         </p>
+        <div className="mt-3 flex justify-center">
+          <LivePrayerCount />
+        </div>
       </div>
 
       <button
