@@ -278,7 +278,7 @@ const NotificationsBell = () => {
                 </p>
               )}
 
-              {active.url && (
+              {hasSectionTarget(active.url) && (
                 <button
                   onClick={goToSection}
                   className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-md bg-gold/15 hover:bg-gold/25 text-gold border border-gold/30 px-3 py-2 text-sm font-bold transition-colors"
@@ -287,6 +287,7 @@ const NotificationsBell = () => {
                   <ArrowLeft className="w-4 h-4" />
                 </button>
               )}
+
             </>
           );
         })()}
