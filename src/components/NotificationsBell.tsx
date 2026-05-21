@@ -214,6 +214,74 @@ const NotificationsBell = () => {
         </ScrollArea>
       </PopoverContent>
     </Popover>
+
+    <Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>
+      <DialogContent
+        dir="rtl"
+        className="max-w-md bg-navy-deep border-gold/40 text-warm-white max-h-[85vh] overflow-y-auto"
+      >
+        {active && (() => {
+          const guide = REMINDER_GUIDES[active.title];
+          return (
+            <>
+              <DialogHeader>
+                <DialogTitle className="text-gold text-right text-lg">
+                  {active.title}
+                </DialogTitle>
+              </DialogHeader>
+
+              {active.body && (
+                <p className="text-sm text-warm-white/90 leading-snug whitespace-pre-line border-r-2 border-gold/40 pr-3">
+                  {active.body}
+                </p>
+              )}
+
+              {guide ? (
+                <div className="space-y-3 mt-2 text-sm leading-relaxed">
+                  <div>
+                    <h4 className="text-gold font-bold mb-1">מה זה?</h4>
+                    <p className="text-warm-white/90">{guide.what}</p>
+                  </div>
+                  {guide.blessing && (
+                    <div>
+                      <h4 className="text-gold font-bold mb-1">הברכה / הנוסח</h4>
+                      <p className="text-warm-white/90 bg-gold/5 rounded-md p-2 border border-gold/20">
+                        {guide.blessing}
+                      </p>
+                    </div>
+                  )}
+                  <div>
+                    <h4 className="text-gold font-bold mb-1">איך עושים?</h4>
+                    <p className="text-warm-white/90">{guide.how}</p>
+                  </div>
+                  {guide.tip && (
+                    <div>
+                      <h4 className="text-gold font-bold mb-1">טיפ קטן 💡</h4>
+                      <p className="text-warm-white/90">{guide.tip}</p>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <p className="text-warm-white/70 text-sm mt-2">
+                  אין הסבר מפורט להתראה זו עדיין.
+                </p>
+              )}
+
+              {active.url && (
+                <button
+                  onClick={goToSection}
+                  className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-md bg-gold/15 hover:bg-gold/25 text-gold border border-gold/30 px-3 py-2 text-sm font-bold transition-colors"
+                >
+                  לקטע באתר
+                  <ArrowLeft className="w-4 h-4" />
+                </button>
+              )}
+            </>
+          );
+        })()}
+      </DialogContent>
+    </Dialog>
+    </>
   );
 };
 
