@@ -32,6 +32,7 @@ import GratitudeJournal from "@/components/GratitudeJournal";
 import BedtimeMode from "@/components/BedtimeMode";
 import PersonalPrayer from "@/components/PersonalPrayer";
 import SevenDayJourney from "@/components/SevenDayJourney";
+import MiraclesBook from "@/components/MiraclesBook";
 import { useEffect } from "react";
 
 const Index = () => {
@@ -60,6 +61,7 @@ const Index = () => {
         <DailyMission />
         <PersonalPrayer />
         <GratitudeJournal />
+        <MiraclesBook />
         <SevenDayJourney />
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <QuickNav />
