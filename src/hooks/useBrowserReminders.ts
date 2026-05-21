@@ -107,21 +107,21 @@ const REMINDER_META: Record<string, ScheduleEntry> = {
   "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞", dailyDefault: true, scheduleLabel: "יומי" },
 
   // Weekly
-  "הדלקת נרות שבת": { body: "התקרבי להדלקת נרות 🕯️", dateCheck: isFriday },
-  "פרשת השבוע": { body: "שניים מקרא ואחד תרגום 📜", dateCheck: isThursday },
-  "הבדלה": { body: "זמן הבדלה 🍷", dateCheck: isSaturday },
+  "הדלקת נרות שבת": { body: "התקרבי להדלקת נרות 🕯️", dateCheck: isFriday, scheduleLabel: "כל ערב שבת" },
+  "פרשת השבוע": { body: "שניים מקרא ואחד תרגום 📜", dateCheck: isThursday, scheduleLabel: "כל יום חמישי" },
+  "הבדלה": { body: "זמן הבדלה 🍷", dateCheck: isSaturday, scheduleLabel: "כל מוצאי שבת" },
 
   // Monthly
-  "ברכת הלבנה": { body: "זכרי לברך ברכת הלבנה 🌕", dateCheck: birkatLevanaWindow },
-  "יום כיפור קטן": { body: "מחר ראש חודש — תפילת יום כיפור קטן 📖", dateCheck: isErevRoshChodesh },
-  "ראש חודש": { body: "היום ראש חודש — תפילת מוסף והלל 🌑", dateCheck: isRoshChodesh },
+  "ברכת הלבנה": { body: "זכרי לברך ברכת הלבנה 🌕", dateCheck: birkatLevanaWindow, scheduleLabel: "ג׳–ט״ו בכל חודש עברי" },
+  "יום כיפור קטן": { body: "מחר ראש חודש — תפילת יום כיפור קטן 📖", dateCheck: isErevRoshChodesh, scheduleLabel: "ערב ראש חודש" },
+  "ראש חודש": { body: "היום ראש חודש — תפילת מוסף והלל 🌑", dateCheck: isRoshChodesh, scheduleLabel: "א׳/ל׳ בחודש עברי" },
 
   // Yearly — צומות (יום לפני)
-  "צום גדליה": { body: "מחר צום גדליה ⚡", dateCheck: dayBeforeHeb(3, months.TISHREI) },
-  "צום עשרה בטבת": { body: "מחר צום עשרה בטבת ⚡", dateCheck: dayBeforeHeb(10, months.TEVET) },
-  "תענית אסתר": { body: "מחר תענית אסתר ⚡", dateCheck: dayBeforeHeb(13, months.ADAR_II) },
-  "צום י\"ז בתמוז": { body: "מחר צום י\"ז בתמוז ⚡", dateCheck: dayBeforeHeb(17, months.TAMUZ) },
-  "צום תשעה באב": { body: "מחר תשעה באב — סעודה מפסקת 🕯️", dateCheck: dayBeforeHeb(9, months.AV) },
+  "צום גדליה": { body: "מחר צום גדליה ⚡", dateCheck: dayBeforeHeb(3, months.TISHREI), scheduleLabel: "ב׳ בתשרי" },
+  "צום עשרה בטבת": { body: "מחר צום עשרה בטבת ⚡", dateCheck: dayBeforeHeb(10, months.TEVET), scheduleLabel: "ט׳ בטבת" },
+  "תענית אסתר": { body: "מחר תענית אסתר ⚡", dateCheck: dayBeforeHeb(13, months.ADAR_II), scheduleLabel: "י״ב באדר / אדר ב׳" },
+  "צום י\"ז בתמוז": { body: "מחר צום י\"ז בתמוז ⚡", dateCheck: dayBeforeHeb(17, months.TAMUZ), scheduleLabel: "ט״ז בתמוז" },
+  "צום תשעה באב": { body: "מחר תשעה באב — סעודה מפסקת 🕯️", dateCheck: dayBeforeHeb(9, months.AV), scheduleLabel: "ח׳ באב" },
 
   // Yearly — חגים ומועדים
   "סליחות": { body: "תקופת הסליחות 📯", dateCheck: selichotWindow },
