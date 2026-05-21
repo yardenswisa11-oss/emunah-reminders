@@ -248,8 +248,10 @@ Deno.serve(async (req) => {
 
     const dueReminders = allReminders.filter((r) => {
       const meta = REMINDER_META[r.title];
+      if (!meta) return false;
       // Apply per-title date filter if defined
-      if (meta?.dateCheck && !meta.dateCheck(now)) return false;
+      if (meta.dateCheck && !meta.dateCheck(now)) return false;
+      if (!meta.dateCheck && !meta.dailyDefault) return false;
       const { h, m } = ilHourMin(r.remind_at);
       const target = h * 60 + m;
       const diff = currentMin - target;
@@ -275,7 +277,7 @@ Deno.serve(async (req) => {
       .in("user_id", userIds);
 
     for (const r of dueReminders) {
-      const body = REMINDER_META[r.title]?.body || r.title;
+      const body = bodyWithSchedule(REMINDER_META[r.title]);
       const { error: logErr } = await supabase
         .from("push_send_log")
         .insert({ user_id: r.user_id, reminder_id: r.id, sent_for_date: ymd });
