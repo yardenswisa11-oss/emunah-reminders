@@ -84,8 +84,8 @@ const BedtimeMode = () => {
             <div className="flex justify-center mb-5">
               <SpeakButton
                 text={FULL_TEXT}
-                label="🔊 הקריאי לי את כל קריאת שמע"
-                className="px-5 py-3 text-sm font-bold bg-yellow-400/95 hover:bg-yellow-300 text-indigo-950 border-yellow-200 shadow-gold-lg"
+                label="השמיעי את קריאת שמע"
+                className="w-full justify-center px-5 py-3 text-base bg-yellow-400/95 hover:bg-yellow-300 text-indigo-950 border-yellow-200 shadow-gold-lg"
               />
             </div>
 
@@ -105,11 +105,11 @@ const BedtimeMode = () => {
 
 const Section = ({ title, body, large }: { title: string; body: string; large?: boolean }) => (
   <div className="mb-5 rounded-xl bg-white/5 border border-indigo-400/20 p-4">
-    <div className="flex items-center justify-between mb-2">
+    <div className="flex items-center justify-between gap-3 mb-2">
       <h3 className="text-sm font-bold text-yellow-300">{title}</h3>
       <SpeakButton
         text={body}
-        label="🔊 הקריאי"
+        label="השמיעי"
         className="bg-yellow-400/90 hover:bg-yellow-300 text-indigo-950 border-yellow-200 font-bold"
       />
     </div>
