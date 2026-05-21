@@ -115,6 +115,7 @@ const REMINDERS: Reminder[] = [
   { title: "הדלקת נרות שבת", description: "תזכורת להדלקת נרות 18-40 דקות לפני השקיעה בערב שבת", icon: "🕯️", category: "weekly", scheduleLabel: "כל ערב שבת" },
   { title: "פרשת השבוע", description: "תזכורת לקריאת שניים מקרא ואחד תרגום לפני שבת", icon: "📜", category: "weekly", scheduleLabel: "כל יום חמישי" },
   { title: "הבדלה", description: "תזכורת להבדלה במוצאי שבת אחרי צאת הכוכבים", icon: "🍷", category: "weekly", scheduleLabel: "כל מוצאי שבת" },
+  { title: "הפרשת חלה", description: "תזכורת להפריש חלה בברכה כשאופים חלות לכבוד שבת", icon: "🍞", category: "weekly", scheduleLabel: "כל יום חמישי" },
 
   // חודשי
   { title: "ברכת הלבנה", description: "תזכורת לברכת הלבנה בין ג' לט\"ו בכל חודש עברי, במוצאי שבת", icon: "🌕", category: "monthly", scheduleLabel: "ג׳–ט״ו בכל חודש עברי" },
@@ -127,17 +128,26 @@ const REMINDERS: Reminder[] = [
   { title: "תענית אסתר", description: "י\"ג באדר - תזכורת לצום לפני פורים", icon: "⚡", category: "yearly", scheduleLabel: "י״ב באדר / אדר ב׳" },
   { title: "צום י\"ז בתמוז", description: "תזכורת לתחילת ימי בין המצרים", icon: "⚡", category: "yearly", scheduleLabel: "ט״ז בתמוז" },
   { title: "צום תשעה באב", description: "תזכורת להכנות לצום ולסעודה מפסקת", icon: "⚡", category: "yearly", scheduleLabel: "ח׳ באב" },
+  { title: "תענית בכורות", description: "צום בכורות בערב פסח (או סיום מסכת)", icon: "⚡", category: "yearly", scheduleLabel: "י״ד בניסן בבוקר" },
 
-  // שנתי - חגים ומועדים
+  // שנתי - חגים, מועדים והכנות
   { title: "סליחות", description: "תזכורת לתקופת הסליחות לפני ראש השנה (ספרדים מר\"ח אלול, אשכנזים ממוצ\"ש לפני ר\"ה)", icon: "📯", category: "yearly", scheduleLabel: "אלול עד ערב יום כיפור" },
+  { title: "שמיעת שופר באלול", description: "תזכורת יומית לשמוע תקיעת שופר בבוקר בכל חודש אלול", icon: "📯", category: "yearly", scheduleLabel: "כל חודש אלול" },
+  { title: "התרת נדרים", description: "תזכורת להתרת נדרים בערב ראש השנה (כ\"ט באלול)", icon: "📜", category: "yearly", scheduleLabel: "כ״ט באלול" },
   { title: "כפרות", description: "תזכורת לכפרות בערב יום כיפור", icon: "🐓", category: "yearly", scheduleLabel: "ח׳ בתשרי" },
   { title: "ארבעת המינים", description: "תזכורת להכין לולב, אתרוג, הדס וערבה לפני סוכות", icon: "🌿", category: "yearly", scheduleLabel: "י״ג בתשרי" },
   { title: "הושענא רבה", description: "תזכורת לתיקון ליל הושענא רבה ואמירת תהילים", icon: "🌿", category: "yearly", scheduleLabel: "כ׳ בתשרי" },
+  { title: "עירוב תבשילין", description: "תזכורת לעשות עירוב תבשילין כשחג סמוך לשבת (חל רק בשנים מסוימות)", icon: "🍲", category: "yearly", scheduleLabel: "ערב יום טוב הסמוך לשבת" },
   { title: "חנוכה - הדלקת נרות", description: "תזכורת להדלקת נרות חנוכה בזמן - בשקיעה או בצאת הכוכבים", icon: "🕎", category: "yearly", scheduleLabel: "ימי חנוכה בלבד" },
+  { title: "ט\"ו בשבט", description: "ראש השנה לאילנות - תזכורת לאכול מפירות הארץ", icon: "🌳", category: "yearly", scheduleLabel: "י״ד בשבט" },
   { title: "משלוח מנות ומתנות לאביונים", description: "תזכורת למצוות פורים", icon: "🎭", category: "yearly", scheduleLabel: "י״ג באדר / אדר ב׳" },
+  { title: "מכירת חמץ", description: "תזכורת למכור את החמץ דרך הרב לפני פסח", icon: "🍞", category: "yearly", scheduleLabel: "א׳ בניסן" },
   { title: "בדיקת חמץ", description: "תזכורת לבדיקת חמץ בליל י\"ד בניסן", icon: "🔍", category: "yearly", scheduleLabel: "י״ג בניסן" },
+  { title: "ביעור חמץ", description: "תזכורת לשרוף את שאריות החמץ בבוקר י\"ד בניסן", icon: "🔥", category: "yearly", scheduleLabel: "י״ד בניסן בבוקר" },
   { title: "ספירת העומר", description: "תזכורת יומית לספירת העומר בין פסח לשבועות", icon: "✨", category: "yearly", scheduleLabel: "ט״ז ניסן–ה׳ סיוון" },
+  { title: "ל\"ג בעומר", description: "תזכורת ליום שמחה והילולת רשב\"י", icon: "🔥", category: "yearly", scheduleLabel: "י״ז באייר" },
   { title: "תיקון ליל שבועות", description: "תזכורת ללימוד כל הלילה בליל שבועות", icon: "📚", category: "yearly", scheduleLabel: "ה׳ בסיוון" },
+  { title: "ט\"ו באב", description: "תזכורת ליום אהבה ושמחה בעם ישראל", icon: "💞", category: "yearly", scheduleLabel: "י״ד באב" },
   { title: "משיב הרוח / טל", description: "תזכורת להתחלת אמירת 'משיב הרוח ומוריד הגשם' בשמיני עצרת ו'מוריד הטל' בפסח", icon: "🌧️", category: "yearly", scheduleLabel: "כ״א בתשרי" },
   { title: "ותן טל ומטר", description: "תזכורת להתחיל לומר 'ותן טל ומטר' בז' במרחשוון (בארץ ישראל)", icon: "💧", category: "yearly", scheduleLabel: "ו׳ במרחשוון" },
 ];
