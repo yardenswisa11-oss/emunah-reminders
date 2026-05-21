@@ -29,6 +29,7 @@ import DailyMission from "@/components/DailyMission";
 import DailyVerseModal from "@/components/DailyVerseModal";
 import PrayerWall from "@/components/PrayerWall";
 import GratitudeJournal from "@/components/GratitudeJournal";
+import BedtimeMode from "@/components/BedtimeMode";
 import { useEffect } from "react";
 
 const Index = () => {
@@ -81,6 +82,7 @@ const Index = () => {
         <section id="pidyon" className="scroll-mt-24"><PidyonTzedaka /></section>
       </main>
       <DailyVerseModal />
+      <BedtimeMode />
       <Footer />
     </div>
   );

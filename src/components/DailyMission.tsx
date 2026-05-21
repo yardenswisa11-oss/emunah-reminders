@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { getMissionOfDay, todayIsoIsrael } from "@/lib/dailyMissions";
 import { cn } from "@/lib/utils";
+import SpeakButton from "@/components/SpeakButton";
 
 const DailyMission = () => {
   const { user, profile } = useAuth();
@@ -73,11 +74,14 @@ const DailyMission = () => {
             : "border-gold/40 bg-gradient-to-br from-navy-deep to-black shadow-elegant",
         )}
       >
-        <div className="flex items-center gap-2 mb-2">
-          <Sparkles className="w-4 h-4 text-gold" />
-          <span className="text-xs font-bold text-gold uppercase tracking-wide">
-            המשימה שלך להיום
-          </span>
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-gold" />
+            <span className="text-xs font-bold text-gold uppercase tracking-wide">
+              המשימה שלך להיום
+            </span>
+          </div>
+          <SpeakButton text={`${mission.title}. ${mission.description}`} label="הקריאי" />
         </div>
 
         <div className="flex items-start gap-3 mb-3">
