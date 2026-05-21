@@ -138,6 +138,7 @@ const REMINDER_META: Record<string, ScheduleEntry> = {
 };
 
 type FireKey = string; // `${title}|${YYYY-MM-DD}`
+let browserReminderLoopActive = false;
 
 export const useBrowserReminders = () => {
   const [permission, setPermission] = useState<NotificationPermission | "unsupported">(
@@ -217,6 +218,8 @@ export const useBrowserReminders = () => {
   // Polling loop
   useEffect(() => {
     if (permission !== "granted") return;
+    if (browserReminderLoopActive) return;
+    browserReminderLoopActive = true;
 
     let stopped = false;
 
@@ -283,6 +286,7 @@ export const useBrowserReminders = () => {
     const id = window.setInterval(checkReminders, 60_000);
     return () => {
       stopped = true;
+      browserReminderLoopActive = false;
       window.clearInterval(id);
     };
   }, [permission]);
