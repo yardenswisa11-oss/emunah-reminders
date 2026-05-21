@@ -121,23 +121,23 @@ const chanukahNight = (d: Date): boolean => {
 // Body text + per-title date filter. The fire time is per-user (`reminders.remind_at`).
 const REMINDER_META: Record<string, ScheduleEntry> = {
   // ---- Daily (no dateCheck) ----
-  "תפילת שחרית": { body: "זמן תפילת שחרית 🌅" },
-  "קריאת שמע בזמן": { body: "זמן קריאת שמע מתקרב 🌅" },
-  "תפילת מנחה": { body: "זמן תפילת מנחה 🌤️" },
-  "תפילת ערבית": { body: "זמן תפילת ערבית 🌙" },
-  "קריאת שמע על המיטה": { body: "זמן קריאת שמע על המיטה 🛏️" },
-  "תיקון חצות": { body: "זמן תיקון חצות 🕛" },
-  "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞" },
+  "תפילת שחרית": { body: "זמן תפילת שחרית 🌅", dailyDefault: true, scheduleLabel: "יומי" },
+  "קריאת שמע בזמן": { body: "זמן קריאת שמע מתקרב 🌅", dailyDefault: true, scheduleLabel: "יומי" },
+  "תפילת מנחה": { body: "זמן תפילת מנחה 🌤️", dailyDefault: true, scheduleLabel: "יומי" },
+  "תפילת ערבית": { body: "זמן תפילת ערבית 🌙", dailyDefault: true, scheduleLabel: "יומי" },
+  "קריאת שמע על המיטה": { body: "זמן קריאת שמע על המיטה 🛏️", dailyDefault: true, scheduleLabel: "יומי" },
+  "תיקון חצות": { body: "זמן תיקון חצות 🕛", dailyDefault: true, scheduleLabel: "יומי" },
+  "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞", dailyDefault: true, scheduleLabel: "יומי" },
 
   // ---- Weekly ----
-  "הדלקת נרות שבת": { body: "התקרבי להדלקת נרות 🕯️", dateCheck: onWeekday(5) }, // Friday
-  "פרשת השבוע": { body: "שניים מקרא ואחד תרגום 📜", dateCheck: onWeekday(4) }, // Thursday — יום לפני שבת
-  "הבדלה": { body: "זמן הבדלה 🍷", dateCheck: onWeekday(6) }, // Saturday
+  "הדלקת נרות שבת": { body: "התקרבי להדלקת נרות 🕯️", dateCheck: onWeekday(5), scheduleLabel: "כל ערב שבת" },
+  "פרשת השבוע": { body: "שניים מקרא ואחד תרגום 📜", dateCheck: onWeekday(4), scheduleLabel: "כל יום חמישי" },
+  "הבדלה": { body: "זמן הבדלה 🍷", dateCheck: onWeekday(6), scheduleLabel: "כל מוצאי שבת" },
 
   // ---- Monthly (Hebrew calendar) ----
-  "ברכת הלבנה": { body: "זכרי לברך ברכת הלבנה 🌕", dateCheck: birkatLevanaWindow },
-  "יום כיפור קטן": { body: "מחר ראש חודש — תפילת יום כיפור קטן 📖", dateCheck: isErevRoshChodesh },
-  "ראש חודש": { body: "היום ראש חודש — תפילת מוסף והלל 🌑", dateCheck: isRoshChodesh },
+  "ברכת הלבנה": { body: "זכרי לברך ברכת הלבנה 🌕", dateCheck: birkatLevanaWindow, scheduleLabel: "ג׳–ט״ו בכל חודש עברי" },
+  "יום כיפור קטן": { body: "מחר ראש חודש — תפילת יום כיפור קטן 📖", dateCheck: isErevRoshChodesh, scheduleLabel: "ערב ראש חודש" },
+  "ראש חודש": { body: "היום ראש חודש — תפילת מוסף והלל 🌑", dateCheck: isRoshChodesh, scheduleLabel: "א׳/ל׳ בחודש עברי" },
 
   // ---- Yearly: צומות — תזכורת יום לפני ----
   "צום גדליה": { body: "מחר צום גדליה (ג' בתשרי) ⚡", dateCheck: dayBeforeHeb(3, "Tishri") },
