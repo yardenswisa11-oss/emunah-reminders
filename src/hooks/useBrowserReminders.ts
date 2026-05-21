@@ -85,6 +85,20 @@ const chanukahNight = (d: Date) => {
   if (h.getMonth() === months.TEVET && h.getDate() <= 3) return true;
   return false;
 };
+const elulWindow = (d: Date) => hd(d).getMonth() === months.ELUL;
+const eruvTavshilin = (d: Date) => {
+  const h = hd(d), m = h.getMonth(), day = h.getDate();
+  const wd = israelTimeParts(d).weekday;
+  const isErev =
+    (m === months.ELUL && day === 29) ||
+    (m === months.TISHREI && (day === 14 || day === 21)) ||
+    (m === months.NISAN && (day === 14 || day === 20)) ||
+    (m === months.SIVAN && day === 5);
+  if (!isErev) return false;
+  // Two-day YT (Rosh Hashana) — needed when erev is Wed or Thu; one-day YT — only Thu
+  if (m === months.ELUL) return wd === 3 || wd === 4;
+  return wd === 4;
+};
 
 interface ScheduleEntry {
   body: string;
@@ -98,43 +112,53 @@ const bodyWithSchedule = (entry: ScheduleEntry) =>
 
 const REMINDER_META: Record<string, ScheduleEntry> = {
   // Daily
-  "תפילת שחרית": { body: "זמן תפילת שחרית 🌅", dailyDefault: true, scheduleLabel: "יומי" },
-  "קריאת שמע בזמן": { body: "זמן קריאת שמע מתקרב 🌅", dailyDefault: true, scheduleLabel: "יומי" },
-  "תפילת מנחה": { body: "זמן תפילת מנחה 🌤️", dailyDefault: true, scheduleLabel: "יומי" },
-  "תפילת ערבית": { body: "זמן תפילת ערבית 🌙", dailyDefault: true, scheduleLabel: "יומי" },
-  "קריאת שמע על המיטה": { body: "זמן קריאת שמע על המיטה 🛏️", dailyDefault: true, scheduleLabel: "יומי" },
-  "תיקון חצות": { body: "זמן תיקון חצות 🕛", dailyDefault: true, scheduleLabel: "יומי" },
-  "ברכת המזון": { body: "זכרי לברך ברכת המזון 🍞", dailyDefault: true, scheduleLabel: "יומי" },
+  "תפילת שחרית": { body: "בוקר טוב 🌅 אל תשכחי להתפלל שחרית — תתחילי את היום בחיבור", dailyDefault: true, scheduleLabel: "יומי" },
+  "קריאת שמע בזמן": { body: "🌅 זמן קריאת שמע כבר מתקרב — שלא יחלוף!", dailyDefault: true, scheduleLabel: "יומי" },
+  "תפילת מנחה": { body: "🌤️ עצרי רגע באמצע היום — תפילת מנחה ממש עכשיו", dailyDefault: true, scheduleLabel: "יומי" },
+  "תפילת ערבית": { body: "🌙 לפני שהיום נגמר — אל תשכחי להתפלל ערבית", dailyDefault: true, scheduleLabel: "יומי" },
+  "קריאת שמע על המיטה": { body: "🛏️ רגע לפני שאת נרדמת — קריאת שמע על המיטה", dailyDefault: true, scheduleLabel: "יומי" },
+  "תיקון חצות": { body: "🕛 שעת חסד מיוחדת — זמן תיקון חצות", dailyDefault: true, scheduleLabel: "יומי" },
+  "ברכת המזון": { body: "🍞 אכלת לחם? אל תשכחי לברך ברכת המזון בכוונה", dailyDefault: true, scheduleLabel: "יומי" },
 
   // Weekly
-  "הדלקת נרות שבת": { body: "התקרבי להדלקת נרות 🕯️", dateCheck: isFriday, scheduleLabel: "כל ערב שבת" },
-  "פרשת השבוע": { body: "שניים מקרא ואחד תרגום 📜", dateCheck: isThursday, scheduleLabel: "כל יום חמישי" },
-  "הבדלה": { body: "זמן הבדלה 🍷", dateCheck: isSaturday, scheduleLabel: "כל מוצאי שבת" },
+  "הדלקת נרות שבת": { body: "🕯️ עוד מעט שבת — התכונני להדלקת נרות בנחת", dateCheck: isFriday, scheduleLabel: "כל ערב שבת" },
+  "פרשת השבוע": { body: "📜 יום חמישי — זמן לשניים מקרא ואחד תרגום לקראת שבת", dateCheck: isThursday, scheduleLabel: "כל יום חמישי" },
+  "הבדלה": { body: "🍷 מוצאי שבת — אל תשכחי להבדיל לפני שתאכלי או תעשי מלאכה", dateCheck: isSaturday, scheduleLabel: "כל מוצאי שבת" },
+  "הפרשת חלה": { body: "🍞 אופה חלות לשבת? אל תשכחי להפריש חלה בברכה", dateCheck: isThursday, scheduleLabel: "כל יום חמישי" },
 
   // Monthly
-  "ברכת הלבנה": { body: "זכרי לברך ברכת הלבנה 🌕", dateCheck: birkatLevanaWindow, scheduleLabel: "ג׳–ט״ו בכל חודש עברי" },
-  "יום כיפור קטן": { body: "מחר ראש חודש — תפילת יום כיפור קטן 📖", dateCheck: isErevRoshChodesh, scheduleLabel: "ערב ראש חודש" },
-  "ראש חודש": { body: "היום ראש חודש — תפילת מוסף והלל 🌑", dateCheck: isRoshChodesh, scheduleLabel: "א׳/ל׳ בחודש עברי" },
+  "ברכת הלבנה": { body: "🌕 לילה זוהר — זה הזמן לברך ברכת הלבנה", dateCheck: birkatLevanaWindow, scheduleLabel: "ג׳–ט״ו בכל חודש עברי" },
+  "יום כיפור קטן": { body: "📖 מחר ראש חודש — אל תשכחי תפילת יום כיפור קטן", dateCheck: isErevRoshChodesh, scheduleLabel: "ערב ראש חודש" },
+  "ראש חודש": { body: "🌑 ראש חודש שמח! אל תשכחי הלל ותפילת מוסף", dateCheck: isRoshChodesh, scheduleLabel: "א׳/ל׳ בחודש עברי" },
 
   // Yearly — צומות (יום לפני)
-  "צום גדליה": { body: "מחר צום גדליה ⚡", dateCheck: dayBeforeHeb(3, months.TISHREI), scheduleLabel: "ב׳ בתשרי" },
-  "צום עשרה בטבת": { body: "מחר צום עשרה בטבת ⚡", dateCheck: dayBeforeHeb(10, months.TEVET), scheduleLabel: "ט׳ בטבת" },
-  "תענית אסתר": { body: "מחר תענית אסתר ⚡", dateCheck: dayBeforeHeb(13, months.ADAR_II), scheduleLabel: "י״ב באדר / אדר ב׳" },
-  "צום י\"ז בתמוז": { body: "מחר צום י\"ז בתמוז ⚡", dateCheck: dayBeforeHeb(17, months.TAMUZ), scheduleLabel: "ט״ז בתמוז" },
-  "צום תשעה באב": { body: "מחר תשעה באב — סעודה מפסקת 🕯️", dateCheck: dayBeforeHeb(9, months.AV), scheduleLabel: "ח׳ באב" },
+  "צום גדליה": { body: "⚡ מחר צום גדליה — זכרי לאכול ולשתות לפני עלות השחר", dateCheck: dayBeforeHeb(3, months.TISHREI), scheduleLabel: "ב׳ בתשרי" },
+  "צום עשרה בטבת": { body: "⚡ מחר צום עשרה בטבת — הכיני את עצמך מבעוד מועד", dateCheck: dayBeforeHeb(10, months.TEVET), scheduleLabel: "ט׳ בטבת" },
+  "תענית אסתר": { body: "⚡ מחר תענית אסתר — לפני פורים נצום ונתפלל", dateCheck: dayBeforeHeb(13, months.ADAR_II), scheduleLabel: "י״ב באדר / אדר ב׳" },
+  "צום י\"ז בתמוז": { body: "⚡ מחר צום י\"ז בתמוז — מתחילים ימי בין המצרים", dateCheck: dayBeforeHeb(17, months.TAMUZ), scheduleLabel: "ט״ז בתמוז" },
+  "צום תשעה באב": { body: "🕯️ מחר תשעה באב — אל תשכחי סעודה מפסקת לפני שקיעה", dateCheck: dayBeforeHeb(9, months.AV), scheduleLabel: "ח׳ באב" },
 
-  // Yearly — חגים ומועדים
-  "סליחות": { body: "תקופת הסליחות 📯", dateCheck: selichotWindow, scheduleLabel: "אלול עד ערב יום כיפור" },
-  "כפרות": { body: "מחר ערב יום כיפור — זמן כפרות 🐓", dateCheck: dayBeforeHeb(9, months.TISHREI), scheduleLabel: "ח׳ בתשרי" },
-  "ארבעת המינים": { body: "מחר ערב סוכות 🌿", dateCheck: dayBeforeHeb(14, months.TISHREI), scheduleLabel: "י״ג בתשרי" },
-  "הושענא רבה": { body: "מחר הושענא רבה 🌿", dateCheck: dayBeforeHeb(21, months.TISHREI), scheduleLabel: "כ׳ בתשרי" },
-  "חנוכה - הדלקת נרות": { body: "זמן הדלקת נרות חנוכה 🕎", dateCheck: chanukahNight, scheduleLabel: "ימי חנוכה בלבד" },
-  "משלוח מנות ומתנות לאביונים": { body: "מחר פורים 🎭", dateCheck: dayBeforeHeb(14, months.ADAR_II), scheduleLabel: "י״ג באדר / אדר ב׳" },
-  "בדיקת חמץ": { body: "הערב בדיקת חמץ 🔍", dateCheck: dayBeforeHeb(14, months.NISAN), scheduleLabel: "י״ג בניסן" },
-  "ספירת העומר": { body: "זמן ספירת העומר ✨", dateCheck: sefiratHaOmerWindow, scheduleLabel: "ט״ז ניסן–ה׳ סיוון" },
-  "תיקון ליל שבועות": { body: "מחר שבועות 📚", dateCheck: dayBeforeHeb(6, months.SIVAN), scheduleLabel: "ה׳ בסיוון" },
-  "משיב הרוח / טל": { body: "מחר שמיני עצרת — 'משיב הרוח' 🌧️", dateCheck: dayBeforeHeb(22, months.TISHREI), scheduleLabel: "כ״א בתשרי" },
-  "ותן טל ומטר": { body: "מחר ז' במרחשוון — 'ותן טל ומטר' 💧", dateCheck: dayBeforeHeb(7, months.CHESHVAN), scheduleLabel: "ו׳ במרחשוון" },
+  // Yearly — חגים, מועדים והכנות
+  "סליחות": { body: "📯 ימי הסליחות — קומי השכם לסליחות, ימים של רחמים", dateCheck: selichotWindow, scheduleLabel: "אלול עד ערב יום כיפור" },
+  "שמיעת שופר באלול": { body: "📯 כל בוקר באלול — אל תשכחי לשמוע תקיעת שופר", dateCheck: elulWindow, scheduleLabel: "כל חודש אלול" },
+  "התרת נדרים": { body: "📜 ערב ראש השנה — אל תשכחי לעשות התרת נדרים בבית הכנסת", dateCheck: onHeb(29, months.ELUL), scheduleLabel: "כ״ט באלול" },
+  "כפרות": { body: "🐓 מחר ערב יום כיפור — אל תשכחי לעשות כפרות (כסף או תרנגול)", dateCheck: dayBeforeHeb(9, months.TISHREI), scheduleLabel: "ח׳ בתשרי" },
+  "ארבעת המינים": { body: "🌿 מחר ערב סוכות — אל תשכחי להכין לולב, אתרוג, הדס וערבה", dateCheck: dayBeforeHeb(14, months.TISHREI), scheduleLabel: "י״ג בתשרי" },
+  "הושענא רבה": { body: "🌿 הלילה הושענא רבה — תיקון ליל ואמירת תהילים", dateCheck: dayBeforeHeb(21, months.TISHREI), scheduleLabel: "כ׳ בתשרי" },
+  "עירוב תבשילין": { body: "🍲 השנה החג סמוך לשבת — אל תשכחי לעשות עירוב תבשילין כדי שתוכלי להכין לשבת מהחג", dateCheck: eruvTavshilin, scheduleLabel: "ערב יום טוב הסמוך לשבת" },
+  "חנוכה - הדלקת נרות": { body: "🕎 הגיע זמן הדלקת נרות חנוכה — אל תפספסי!", dateCheck: chanukahNight, scheduleLabel: "ימי חנוכה בלבד" },
+  "ט\"ו בשבט": { body: "🌳 מחר ט\"ו בשבט — ראש השנה לאילנות, נהוג לאכול מפירות הארץ", dateCheck: dayBeforeHeb(15, months.SHVAT), scheduleLabel: "י״ד בשבט" },
+  "משלוח מנות ומתנות לאביונים": { body: "🎭 מחר פורים שמח! אל תשכחי משלוח מנות ומתנות לאביונים", dateCheck: dayBeforeHeb(14, months.ADAR_II), scheduleLabel: "י״ג באדר / אדר ב׳" },
+  "מכירת חמץ": { body: "🍞 ניסן הגיע — אל תשכחי למכור את החמץ דרך הרב לפני פסח", dateCheck: onHeb(1, months.NISAN), scheduleLabel: "א׳ בניסן" },
+  "בדיקת חמץ": { body: "🔍 הערב בדיקת חמץ — אל תשכחי לקיים את המצווה לאור הנר", dateCheck: dayBeforeHeb(14, months.NISAN), scheduleLabel: "י״ג בניסן" },
+  "תענית בכורות": { body: "⚡ הבוקר תענית בכורות — אם יש בכור במשפחה, זכרי על סיום מסכת", dateCheck: onHeb(14, months.NISAN), scheduleLabel: "י״ד בניסן בבוקר" },
+  "ביעור חמץ": { body: "🔥 הבוקר ביעור חמץ — אל תשכחי לשרוף את שאריות החמץ עד סוף הזמן", dateCheck: onHeb(14, months.NISAN), scheduleLabel: "י״ד בניסן בבוקר" },
+  "ספירת העומר": { body: "✨ אל תשכחי לספור את העומר הלילה — בברכה ובכוונה", dateCheck: sefiratHaOmerWindow, scheduleLabel: "ט״ז ניסן–ה׳ סיוון" },
+  "ל\"ג בעומר": { body: "🔥 מחר ל\"ג בעומר — יום שמחה ושל הילולת רשב\"י", dateCheck: dayBeforeHeb(18, months.IYYAR), scheduleLabel: "י״ז באייר" },
+  "תיקון ליל שבועות": { body: "📚 מחר שבועות — תיקון ליל שבועות, נישאר ערים ללמוד", dateCheck: dayBeforeHeb(6, months.SIVAN), scheduleLabel: "ה׳ בסיוון" },
+  "ט\"ו באב": { body: "💞 מחר ט\"ו באב — יום שמחה ואהבה בעם ישראל", dateCheck: dayBeforeHeb(15, months.AV), scheduleLabel: "י״ד באב" },
+  "משיב הרוח / טל": { body: "🌧️ מחר שמיני עצרת — מתחילים לומר 'משיב הרוח ומוריד הגשם'", dateCheck: dayBeforeHeb(22, months.TISHREI), scheduleLabel: "כ״א בתשרי" },
+  "ותן טל ומטר": { body: "💧 מחר ז' במרחשוון — מתחילים לומר 'ותן טל ומטר לברכה'", dateCheck: dayBeforeHeb(7, months.CHESHVAN), scheduleLabel: "ו׳ במרחשוון" },
 };
 
 type FireKey = string; // `${title}|${YYYY-MM-DD}`
