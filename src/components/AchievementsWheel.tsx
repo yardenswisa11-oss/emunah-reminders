@@ -45,8 +45,6 @@ const weekKey = () => {
 
 const collectAchievements = (): Achievement[] => {
   const items: Achievement[] = [];
-
-  // Daily Learning
   try {
     const raw = localStorage.getItem("daily_learning_done_v1");
     if (raw) {
@@ -59,8 +57,6 @@ const collectAchievements = (): Achievement[] => {
       }
     }
   } catch {}
-
-  // Strength challenges
   try {
     const raw = localStorage.getItem("strength_challenges_progress_v1");
     if (raw) {
@@ -75,8 +71,6 @@ const collectAchievements = (): Achievement[] => {
       }
     }
   } catch {}
-
-  // Daily companion (today)
   try {
     const raw = localStorage.getItem(`daily_companion_${todayKey()}`);
     if (raw) {
@@ -88,18 +82,29 @@ const collectAchievements = (): Achievement[] => {
       }
     }
   } catch {}
-
   return items;
 };
 
-const SLICE_COLORS = ["hsl(var(--gold))", "hsl(var(--sapphire))"];
+// 9 gem positions on the crown: 5 spike tips + 4 between, all on the band
+// Coordinates are in the SVG viewBox 320x220
+const GEM_POSITIONS: { x: number; y: number; size: number; spike?: boolean }[] = [
+  { x: 40, y: 60, size: 11, spike: true },   // left tall spike
+  { x: 80, y: 130, size: 8 },                 // band gem
+  { x: 110, y: 35, size: 12, spike: true },  // left mid spike (taller)
+  { x: 140, y: 130, size: 8 },                // band gem
+  { x: 160, y: 18, size: 16, spike: true },  // center top — largest
+  { x: 180, y: 130, size: 8 },                // band gem
+  { x: 210, y: 35, size: 12, spike: true },  // right mid spike
+  { x: 240, y: 130, size: 8 },                // band gem
+  { x: 280, y: 60, size: 11, spike: true },  // right tall spike
+];
 
 const AchievementsWheel = () => {
   const [items, setItems] = useState<Achievement[]>([]);
-  const [rotation, setRotation] = useState(0);
+  const [highlightIdx, setHighlightIdx] = useState<number | null>(null);
   const [spinning, setSpinning] = useState(false);
   const [winner, setWinner] = useState<Achievement | null>(null);
-  const wheelRef = useRef<HTMLDivElement>(null);
+  const spinTimerRef = useRef<number | null>(null);
 
   const refresh = () => setItems(collectAchievements());
 
@@ -111,66 +116,40 @@ const AchievementsWheel = () => {
     return () => {
       window.removeEventListener("storage", onStorage);
       window.clearInterval(id);
+      if (spinTimerRef.current) clearTimeout(spinTimerRef.current);
     };
   }, []);
 
-  // Cap visible slices for readability
-  const display = useMemo(() => items.slice(-12), [items]);
+  // Map up to 9 achievements to gem positions
+  const display = useMemo(() => items.slice(-9), [items]);
   const n = display.length;
 
   const spin = () => {
     if (spinning || n === 0) return;
     setSpinning(true);
     setWinner(null);
-    const sliceAngle = 360 / n;
-    const winnerIdx = Math.floor(Math.random() * n);
-    // pointer is at top (12 o'clock). After rotation R, slice i center sits at: -90 + R + (i*sliceAngle + sliceAngle/2)
-    // We want that == -90 (mod 360) → R = -i*sliceAngle - sliceAngle/2 (mod 360)
-    const target = -winnerIdx * sliceAngle - sliceAngle / 2;
-    const fullSpins = 6;
-    const newRotation = rotation + fullSpins * 360 + (target - (rotation % 360));
-    setRotation(newRotation);
-    window.setTimeout(() => {
-      setWinner(display[winnerIdx]);
-      setSpinning(false);
-    }, 4200);
-  };
+    setHighlightIdx(null);
 
-  // SVG wheel slices
-  const radius = 140;
-  const cx = 150;
-  const cy = 150;
-  const slices = useMemo(() => {
-    if (n === 0) return [];
-    const sliceAngle = (2 * Math.PI) / n;
-    return display.map((item, i) => {
-      const start = -Math.PI / 2 + i * sliceAngle;
-      const end = start + sliceAngle;
-      const x1 = cx + radius * Math.cos(start);
-      const y1 = cy + radius * Math.sin(start);
-      const x2 = cx + radius * Math.cos(end);
-      const y2 = cy + radius * Math.sin(end);
-      const large = sliceAngle > Math.PI ? 1 : 0;
-      const d = `M ${cx} ${cy} L ${x1} ${y1} A ${radius} ${radius} 0 ${large} 1 ${x2} ${y2} Z`;
-      // Text position
-      const midAngle = start + sliceAngle / 2;
-      const tr = radius * 0.62;
-      const tx = cx + tr * Math.cos(midAngle);
-      const ty = cy + tr * Math.sin(midAngle);
-      const deg = (midAngle * 180) / Math.PI;
-      // Keep text readable (flip when on bottom half)
-      const flip = deg > 90 || deg < -90 ? 180 : 0;
-      return {
-        d,
-        color: SLICE_COLORS[i % 2],
-        textColor: i % 2 === 0 ? "hsl(var(--navy-deep))" : "hsl(var(--gold-light))",
-        tx,
-        ty,
-        rot: deg + flip,
-        label: item.label.length > 18 ? item.label.slice(0, 17) + "…" : item.label,
-      };
-    });
-  }, [display, n]);
+    const winnerIdx = Math.floor(Math.random() * n);
+    // Animate highlight cycling: start fast, slow down
+    let step = 0;
+    const totalSteps = 28 + winnerIdx; // ensures it lands on winner
+    const tick = () => {
+      const i = step % n;
+      setHighlightIdx(i);
+      step++;
+      if (step >= totalSteps && i === winnerIdx) {
+        setSpinning(false);
+        setWinner(display[winnerIdx]);
+        return;
+      }
+      // ease-out delay
+      const progress = step / totalSteps;
+      const delay = 80 + Math.pow(progress, 3) * 380;
+      spinTimerRef.current = window.setTimeout(tick, delay);
+    };
+    tick();
+  };
 
   return (
     <section id="wheel" className="px-4 py-12 max-w-3xl mx-auto scroll-mt-24">
@@ -185,12 +164,13 @@ const AchievementsWheel = () => {
             <div className="flex items-center justify-center gap-2 mb-2">
               <Trophy className="w-5 h-5 text-gold" />
               <h2 className="font-display text-2xl sm:text-3xl font-semibold text-gradient-gold">
-                גלגל הברכות שלך
+                כתר הברכות שלך
               </h2>
               <Trophy className="w-5 h-5 text-gold" />
             </div>
             <p className="text-sm text-warm-white/85 max-w-md mx-auto">
-              כל הישג שסימנת היום נכנס לגלגל. סובבי — וקבלי <strong className="text-gold">ברכה רוחנית אישית</strong> ליום שלך 🙏
+              כל הישג שסימנת היום משובץ כיהלום בכתר. הניחי על הראש — וקבלי{" "}
+              <strong className="text-gold">ברכה רוחנית אישית</strong> ליום שלך 🙏
             </p>
             <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gold/40 bg-black/40 text-[11px] text-warm-white/80">
               <Sparkles className="w-3 h-3 text-gold" />
@@ -201,68 +181,14 @@ const AchievementsWheel = () => {
           {n === 0 ? (
             <div className="text-center py-12">
               <Sparkles className="w-10 h-10 text-gold/60 mx-auto mb-3" />
-              <p className="text-foreground/80 font-semibold">
-                עדיין לא סימנת הישגים היום
-              </p>
+              <p className="text-foreground/80 font-semibold">עדיין לא סימנת הישגים היום</p>
               <p className="text-sm text-muted-foreground mt-1">
-                סמני אתגרים, לימוד יומי או תפילות — והם יופיעו כאן
+                סמני אתגרים, לימוד יומי או תפילות — וישובצו ככתר
               </p>
             </div>
           ) : (
             <div className="flex flex-col items-center gap-6">
-              <div className="relative">
-                {/* Pointer at top */}
-                <div className="absolute left-1/2 -translate-x-1/2 -top-2 z-20 drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
-                  <svg width="36" height="28" viewBox="0 0 36 28">
-                    <polygon
-                      points="18,28 4,2 32,2"
-                      fill="hsl(var(--gold))"
-                      stroke="hsl(var(--navy-deep))"
-                      strokeWidth="2"
-                    />
-                  </svg>
-                </div>
-
-                {/* Outer ring */}
-                <div className="rounded-full p-2 bg-gradient-gold shadow-gold-lg">
-                  <div
-                    ref={wheelRef}
-                    className="rounded-full bg-navy-deep"
-                    style={{
-                      transform: `rotate(${rotation}deg)`,
-                      transition: spinning
-                        ? "transform 4s cubic-bezier(0.17, 0.67, 0.16, 1)"
-                        : "none",
-                    }}
-                  >
-                    <svg width="300" height="300" viewBox="0 0 300 300">
-                      {slices.map((s, i) => (
-                        <g key={i}>
-                          <path d={s.d} fill={s.color} stroke="hsl(var(--navy-deep))" strokeWidth="2" />
-                          <text
-                            x={s.tx}
-                            y={s.ty}
-                            fontSize="11"
-                            fontWeight="700"
-                            textAnchor="middle"
-                            dominantBaseline="middle"
-                            transform={`rotate(${s.rot} ${s.tx} ${s.ty})`}
-                            fill={s.textColor}
-                            style={{ fontFamily: "inherit" }}
-                          >
-                            {s.label}
-                          </text>
-                        </g>
-                      ))}
-                      {/* Center hub */}
-                      <circle cx={cx} cy={cy} r="22" fill="hsl(var(--navy-deep))" stroke="hsl(var(--gold))" strokeWidth="3" />
-                      <text x={cx} y={cy + 5} fontSize="18" textAnchor="middle" fill="hsl(var(--gold))">
-                        ✦
-                      </text>
-                    </svg>
-                  </div>
-                </div>
-              </div>
+              <CrownSVG display={display} highlightIdx={highlightIdx} winnerIdx={winner ? display.indexOf(winner) : null} />
 
               <Button
                 onClick={spin}
@@ -270,21 +196,15 @@ const AchievementsWheel = () => {
                 className="bg-gradient-sapphire-gold text-navy-deep font-bold px-8 py-6 text-lg shadow-gold-lg hover:scale-105 transition-transform disabled:opacity-70"
               >
                 <RefreshCw className={`w-5 h-5 ml-2 ${spinning ? "animate-spin" : ""}`} />
-                {spinning ? "מסתובב..." : "סובבי את הגלגל"}
+                {spinning ? "הכתר נדלק..." : "הניחי את הכתר"}
               </Button>
 
               {winner && !spinning && (
                 <div className="w-full max-w-md rounded-xl border border-gold/40 bg-gradient-to-br from-navy-deep to-card p-5 text-center shadow-gold-lg animate-fade-in">
-                  <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">
-                    בזכות ההישג
-                  </p>
-                  <p className="font-display text-2xl font-bold text-gradient-gold mb-1">
-                    {winner.label}
-                  </p>
+                  <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">בזכות ההישג</p>
+                  <p className="font-display text-2xl font-bold text-gradient-gold mb-1">{winner.label}</p>
                   <p className="text-xs text-foreground/60 mb-3">{winner.source}</p>
-                  <p className="text-[11px] uppercase tracking-widest text-gold/80 mb-2">
-                    הברכה שלך להיום
-                  </p>
+                  <p className="text-[11px] uppercase tracking-widest text-gold/80 mb-2">הברכה שלך להיום</p>
                   <div className="inline-block rounded-full bg-gradient-sapphire-gold px-4 py-1.5 text-sm font-bold text-navy-deep shadow-sapphire">
                     {winner.reward}
                   </div>
@@ -294,14 +214,119 @@ const AchievementsWheel = () => {
                 </div>
               )}
 
-              <p className="text-xs text-muted-foreground">
-                {n} הישגים על הגלגל
-              </p>
+              <p className="text-xs text-muted-foreground">{n} יהלומים בכתר</p>
             </div>
           )}
         </div>
       </Card>
     </section>
+  );
+};
+
+interface CrownProps {
+  display: Achievement[];
+  highlightIdx: number | null;
+  winnerIdx: number | null;
+}
+
+const CrownSVG = ({ display, highlightIdx, winnerIdx }: CrownProps) => {
+  // Crown silhouette path: 5 spikes + band
+  const crownPath = `
+    M 30 150
+    L 30 110
+    L 60 75
+    L 80 110
+    L 110 50
+    L 140 110
+    L 160 30
+    L 180 110
+    L 210 50
+    L 240 110
+    L 260 75
+    L 290 110
+    L 290 150
+    Z
+  `;
+  const bandPath = `M 30 145 L 290 145 L 290 195 Q 290 205 280 205 L 40 205 Q 30 205 30 195 Z`;
+
+  return (
+    <div className="relative">
+      <svg width="320" height="230" viewBox="0 0 320 230" className="drop-shadow-[0_8px_20px_rgba(0,0,0,0.4)]">
+        <defs>
+          <linearGradient id="crownGold" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="hsl(var(--gold-light))" />
+            <stop offset="50%" stopColor="hsl(var(--gold))" />
+            <stop offset="100%" stopColor="#8a6520" />
+          </linearGradient>
+          <linearGradient id="bandGold" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="hsl(var(--gold))" />
+            <stop offset="100%" stopColor="#6d4f18" />
+          </linearGradient>
+          <radialGradient id="gemRuby" cx="35%" cy="35%">
+            <stop offset="0%" stopColor="#ffd0d0" />
+            <stop offset="50%" stopColor="#e94560" />
+            <stop offset="100%" stopColor="#7a1a2a" />
+          </radialGradient>
+          <radialGradient id="gemSapphire" cx="35%" cy="35%">
+            <stop offset="0%" stopColor="#cce0ff" />
+            <stop offset="50%" stopColor="hsl(var(--sapphire))" />
+            <stop offset="100%" stopColor="#1a2d5a" />
+          </radialGradient>
+          <radialGradient id="gemEmerald" cx="35%" cy="35%">
+            <stop offset="0%" stopColor="#d0ffd9" />
+            <stop offset="50%" stopColor="#2dd47b" />
+            <stop offset="100%" stopColor="#0d4d2a" />
+          </radialGradient>
+          <filter id="gemGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        {/* Crown body */}
+        <path d={crownPath} fill="url(#crownGold)" stroke="#5a3f10" strokeWidth="2" strokeLinejoin="round" />
+        {/* Band */}
+        <path d={bandPath} fill="url(#bandGold)" stroke="#5a3f10" strokeWidth="2" />
+        {/* Band decorative line */}
+        <path d="M 40 170 L 280 170" stroke="#8a6520" strokeWidth="1.5" strokeDasharray="3 3" opacity="0.6" />
+
+        {/* Gems */}
+        {GEM_POSITIONS.map((pos, i) => {
+          const hasItem = i < display.length;
+          const isHighlight = highlightIdx === i;
+          const isWinner = winnerIdx === i;
+          const gradients = ["url(#gemRuby)", "url(#gemSapphire)", "url(#gemEmerald)"];
+          const fill = hasItem ? gradients[i % 3] : "#3a2810";
+          const r = pos.size;
+          return (
+            <g key={i} filter={isHighlight || isWinner ? "url(#gemGlow)" : undefined}>
+              {(isHighlight || isWinner) && (
+                <circle cx={pos.x} cy={pos.y} r={r + 6} fill="none" stroke="hsl(var(--gold-light))" strokeWidth="2" opacity="0.9">
+                  <animate attributeName="r" values={`${r + 4};${r + 9};${r + 4}`} dur="0.8s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="1;0.4;1" dur="0.8s" repeatCount="indefinite" />
+                </circle>
+              )}
+              <circle cx={pos.x} cy={pos.y} r={r} fill={fill} stroke="#3a2810" strokeWidth="1.5" />
+              {hasItem && (
+                <circle cx={pos.x - r * 0.3} cy={pos.y - r * 0.3} r={r * 0.3} fill="white" opacity="0.6" />
+              )}
+            </g>
+          );
+        })}
+      </svg>
+
+      {/* Active label below */}
+      <div className="h-8 mt-1 text-center">
+        {highlightIdx !== null && display[highlightIdx] && (
+          <span className="inline-block px-3 py-1 rounded-full bg-navy-deep/80 border border-gold/40 text-xs text-gold font-bold animate-fade-in">
+            {display[highlightIdx].label}
+          </span>
+        )}
+      </div>
+    </div>
   );
 };
 
