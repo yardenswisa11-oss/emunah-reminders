@@ -58,9 +58,7 @@ const Index = () => {
       <main className="scroll-smooth">
         <section id="hero"><HeroSection /></section>
         <DailyMission />
-        <PersonalPrayer />
-        <GratitudeJournal />
-        <MiraclesBook />
+        <JournalsHub />
         <SevenDayJourney />
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <QuickNav />
