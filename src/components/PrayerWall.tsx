@@ -122,7 +122,7 @@ const PrayerWall = () => {
     setNote("");
     setCategory("refuah");
     setAddOpen(false);
-    toast({ title: "נוסף לקיר 🙏", description: "נשים אחרות יוכלו להתפלל עליו" });
+    toast({ title: "נוסף לקיר 🙏", description: "כולם יוכלו להתפלל עליו" });
   };
 
   const ack = async (prayer: PrayerRequest) => {
@@ -183,7 +183,7 @@ const PrayerWall = () => {
           קיר התפילה שלנו
         </h2>
         <p className="text-warm-white text-sm mt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
-          נשים מתפללות אחת על השנייה
+          מתפללים אחד על השני
         </p>
       </div>
     </div>
@@ -196,7 +196,7 @@ const PrayerWall = () => {
         <div className="rounded-2xl border border-gold/30 bg-gradient-to-br from-navy-deep to-black p-6 text-center">
           <Heart className="w-7 h-7 text-gold mx-auto mb-2" />
           <p className="text-warm-white/90 text-sm">
-            התחברי כדי להוסיף שם לתפילה ולהתפלל על אחרות 🙏
+            התחבר/י כדי להוסיף שם לתפילה ולהתפלל על אחרים 🙏
           </p>
         </div>
       </section>
@@ -209,7 +209,7 @@ const PrayerWall = () => {
 
       <div className="text-center mb-5">
         <p className="text-warm-white/80 text-sm">
-          תני שם, או לחצי "התפללתי" כדי להצטרף לתפילה
+          הוסף/י שם, או לחצ/י "התפללתי" כדי להצטרף לתפילה
         </p>
         <div className="mt-3 flex justify-center">
           <LivePrayerCount />
@@ -221,7 +221,7 @@ const PrayerWall = () => {
         className="w-full mb-5 inline-flex items-center justify-center gap-2 rounded-xl bg-gold/20 hover:bg-gold/30 text-gold border border-gold/40 px-4 py-3 text-sm font-bold transition-colors"
       >
         <Plus className="w-4 h-4" />
-        הוסיפי שם לתפילה
+        הוסף/י שם לתפילה
       </button>
 
 
@@ -231,7 +231,7 @@ const PrayerWall = () => {
         </div>
       ) : items.length === 0 ? (
         <p className="text-center text-warm-white/60 py-8 text-sm">
-          הקיר ריק. תהיי הראשונה להוסיף שם 💛
+          הקיר ריק. היה/י הראשון/ה להוסיף שם 💛
         </p>
       ) : (
         <ul className="space-y-3">
@@ -272,8 +272,8 @@ const PrayerWall = () => {
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs text-warm-white/60">
                     {p.prayer_count > 0
-                      ? `${p.prayer_count} ${p.prayer_count === 1 ? "התפללה" : "התפללו"}`
-                      : "תהיי הראשונה להתפלל"}
+                      ? `${p.prayer_count} ${p.prayer_count === 1 ? "התפלל/ה" : "התפללו"}`
+                      : "היה/י הראשון/ה להתפלל"}
                   </span>
                   <div className="flex items-center gap-1.5">
                     <button
@@ -317,7 +317,7 @@ const PrayerWall = () => {
         >
           <DialogHeader>
             <DialogTitle className="text-gold text-right">
-              הוסיפי שם לתפילה
+              הוסף/י שם לתפילה
             </DialogTitle>
           </DialogHeader>
 
@@ -356,7 +356,7 @@ const PrayerWall = () => {
 
             <div>
               <label className="text-xs text-warm-white/80 block mb-1">
-                הוסיפי מילה אישית (אופציונלי)
+                הוסף/י מילה אישית (אופציונלי)
               </label>
               <Textarea
                 value={note}
@@ -377,11 +377,11 @@ const PrayerWall = () => {
               {submitting ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                "הוסיפי לקיר 💛"
+                "הוסף/י לקיר 💛"
               )}
             </button>
             <p className="text-[10px] text-warm-white/50 text-center">
-              השם יוצג לכל הנשים שמחוברות. ימחק אוטומטית אחרי 60 יום.
+              השם יוצג לכל המחוברים. ימחק אוטומטית אחרי 60 יום.
             </p>
           </div>
         </DialogContent>
