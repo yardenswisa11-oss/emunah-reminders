@@ -57,7 +57,7 @@ const Index = () => {
       <InstallAppBanner />
       <main className="scroll-smooth">
         <section id="hero"><HeroSection /></section>
-        <DailyMission />
+        
         <JournalsHub />
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <QuickNav />
