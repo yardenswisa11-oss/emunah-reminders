@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Heart, Plus, Loader2, Trash2, Share2 } from "lucide-react";
+import { Heart, Plus, Loader2, Trash2, Share2, BookOpen, ChevronDown, ChevronUp } from "lucide-react";
 import kotelHero from "@/assets/kotel-hero.jpg";
 import LivePrayerCount from "@/components/LivePrayerCount";
 import { shareNative } from "@/lib/share";
@@ -79,6 +79,80 @@ const pickDailyFive = (
   }));
   scored.sort((a, b) => a.s - b.s);
   return scored.slice(0, count).map((x) => x.p);
+};
+
+const TehillimReader = ({ chapter }: { chapter: number }) => {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState<string[] | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState(false);
+
+  const toggle = async () => {
+    const next = !open;
+    setOpen(next);
+    if (next && !text && !loading) {
+      setLoading(true);
+      setErr(false);
+      try {
+        const r = await fetch(
+          `https://www.sefaria.org/api/texts/Psalms.${chapter}?lang=he&context=0&commentary=0`,
+        );
+        const j = await r.json();
+        const he = Array.isArray(j.he) ? j.he : [];
+        const clean = he.map((v: string) => v.replace(/<[^>]+>/g, "").trim()).filter(Boolean);
+        setText(clean);
+      } catch {
+        setErr(true);
+      } finally {
+        setLoading(false);
+      }
+    }
+  };
+
+  return (
+    <div className="mb-3">
+      <button
+        onClick={toggle}
+        className="w-full inline-flex items-center justify-between gap-2 rounded-lg bg-gold/10 hover:bg-gold/20 border border-gold/30 px-3 py-2 text-[12px] text-gold font-bold"
+      >
+        <span className="inline-flex items-center gap-1.5">
+          <BookOpen className="w-3.5 h-3.5" />
+          פרק תהילים {chapter} לאמירה
+        </span>
+        {open ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+      </button>
+      {open && (
+        <div className="mt-2 rounded-lg bg-black/30 border border-gold/20 p-3 max-h-72 overflow-y-auto text-right" dir="rtl">
+          {loading ? (
+            <div className="flex justify-center py-3">
+              <Loader2 className="w-4 h-4 animate-spin text-gold" />
+            </div>
+          ) : err ? (
+            <p className="text-xs text-warm-white/70">
+              לא הצלחנו לטעון.{" "}
+              <a
+                href={`https://www.sefaria.org.il/Psalms.${chapter}?lang=he`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gold underline"
+              >
+                לפתיחה באתר
+              </a>
+            </p>
+          ) : (
+            <div className="space-y-1.5 text-warm-white/90 text-[13px] leading-relaxed font-heading">
+              {text?.map((v, i) => (
+                <p key={i}>
+                  <span className="text-gold/70 text-[10px] align-top ml-1">{i + 1}</span>
+                  {v}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
 };
 
 const PrayerWall = () => {
@@ -322,14 +396,7 @@ const PrayerWall = () => {
                   </p>
                 )}
 
-                <a
-                  href={tehillimUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-navy-deep border border-gold/30 px-2.5 py-1.5 text-[11px] text-gold hover:bg-gold/10 mb-3"
-                >
-                  📖 פרק תהילים {chapter} לאמירה
-                </a>
+                <TehillimReader chapter={chapter} />
 
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs text-warm-white/60">
