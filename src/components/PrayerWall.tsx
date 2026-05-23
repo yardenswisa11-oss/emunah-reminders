@@ -52,6 +52,35 @@ interface PrayerRequest {
   created_at: string;
 }
 
+// Deterministic hash from string → integer
+const hashStr = (s: string): number => {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h;
+};
+
+// Tehillim chapter (1..150) deterministic per prayer
+const tehillimFor = (prayerId: string): number =>
+  (hashStr(prayerId) % 150) + 1;
+
+// Deterministic shuffle: stable per (userId, date)
+const pickDailyFive = (
+  list: PrayerRequest[],
+  seed: string,
+  count = 5,
+): PrayerRequest[] => {
+  if (list.length <= count) return list;
+  const scored = list.map((p) => ({
+    p,
+    s: hashStr(seed + ":" + p.id),
+  }));
+  scored.sort((a, b) => a.s - b.s);
+  return scored.slice(0, count).map((x) => x.p);
+};
+
 const PrayerWall = () => {
   const { user } = useAuth();
   const { toast } = useToast();
