@@ -280,8 +280,17 @@ const PrayerWall = () => {
         <div className="text-center text-warm-white/60 py-8">
           <Loader2 className="w-5 h-5 animate-spin mx-auto" />
         </div>
-      ) : items.length === 0 ? (
+      ) : dailyItems.length === 0 ? (
         <p className="text-center text-warm-white/60 py-8 text-sm">
+          הקיר ריק. היה/י הראשון/ה להוסיף שם 💛
+        </p>
+      ) : (
+        <ul className="space-y-3">
+          {dailyItems.map((p) => {
+            const acked = myAcks.has(p.id);
+            const isMine = p.user_id === user.id;
+            const chapter = tehillimFor(p.id);
+            const tehillimUrl = `https://www.sefaria.org.il/Psalms.${chapter}?lang=he`;
           הקיר ריק. היה/י הראשון/ה להוסיף שם 💛
         </p>
       ) : (
