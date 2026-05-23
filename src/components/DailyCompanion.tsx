@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { useDailyCompanionReminders, COMPANION_TIMES } from "@/hooks/useDailyCompanionReminders";
 import StrengthChallenges from "@/components/StrengthChallenges";
+import DailyMission from "@/components/DailyMission";
 
 type StageId = "morning" | "midday" | "evening" | "night";
 
@@ -342,7 +343,8 @@ const DailyCompanion = () => {
         </div>
       </div>
 
-      {/* Strength challenges — integrated */}
+      {/* Daily mission + Strength challenges — integrated */}
+      <DailyMission />
       <StrengthChallenges embedded />
     </section>
   );

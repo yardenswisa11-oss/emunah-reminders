@@ -25,7 +25,7 @@ import PersonalizedBanner from "@/components/PersonalizedBanner";
 
 import DailyLearning from "@/components/DailyLearning";
 import AchievementsWheel from "@/components/AchievementsWheel";
-import DailyMission from "@/components/DailyMission";
+
 import DailyVerseModal from "@/components/DailyVerseModal";
 import PrayerWall from "@/components/PrayerWall";
 import JournalsHub from "@/components/JournalsHub";
