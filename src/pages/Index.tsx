@@ -64,16 +64,15 @@ const Index = () => {
         <QuickNav />
         <section id="daily-companion" className="scroll-mt-24"><DailyCompanion /></section>
         <BedtimeMode />
-        {/* Mobile/tablet: wheel directly after challenges */}
-        <div className="lg:hidden"><AchievementsWheel /></div>
         <section id="daily-learning" className="scroll-mt-24"><DailyLearning /></section>
-        {/* Desktop: wheel after daily learning */}
-        <div className="hidden lg:block"><AchievementsWheel /></div>
         <PersonalizedBanner />
         <TodayReminderBanner />
         <HalachaChat />
         <section id="torah-lessons" className="scroll-mt-24"><TorahLessons /></section>
         <section id="candles" className="scroll-mt-24"><CandleLighting /></section>
+        {/* הרצף היומי ליד הדלקת הנרות */}
+        <section id="streak-wheel" className="scroll-mt-24"><AchievementsWheel /></section>
+        <section id="omer" className="scroll-mt-24"><SefiratHaOmer /></section>
         
         <section id="omer" className="scroll-mt-24"><SefiratHaOmer /></section>
         <section id="parasha" className="scroll-mt-24"><ParashatHashavua /></section>
