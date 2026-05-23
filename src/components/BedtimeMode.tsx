@@ -102,7 +102,7 @@ const BedtimeMode = () => {
           </div>
         </DialogContent>
       </Dialog>
-    </>
+    </section>
   );
 };
 
