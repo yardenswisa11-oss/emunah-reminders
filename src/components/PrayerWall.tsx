@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Heart, Plus, Loader2, Trash2, Share2 } from "lucide-react";
+import kotelHero from "@/assets/kotel-hero.jpg";
 import LivePrayerCount from "@/components/LivePrayerCount";
 import { shareNative } from "@/lib/share";
 import { supabase } from "@/integrations/supabase/client";
@@ -161,14 +162,41 @@ const PrayerWall = () => {
     await supabase.from("prayer_requests").delete().eq("id", id);
   };
 
+  const Hero = (
+    <div className="relative rounded-2xl overflow-hidden border border-gold/40 shadow-gold-lg mb-5">
+      <img
+        src={kotelHero}
+        alt="הכותל המערבי בירושלים"
+        width={1536}
+        height={896}
+        loading="lazy"
+        className="w-full h-48 sm:h-64 object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/70 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 p-4 text-center">
+        <div className="inline-flex items-center justify-center gap-2 mb-1">
+          <span className="h-px w-8 bg-gradient-to-l from-gold to-transparent" />
+          <Heart className="w-5 h-5 text-gold fill-gold/40" />
+          <span className="h-px w-8 bg-gradient-to-r from-gold to-transparent" />
+        </div>
+        <h2 className="text-2xl font-heading font-bold text-gradient-gold drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+          קיר התפילה שלנו
+        </h2>
+        <p className="text-warm-white text-sm mt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+          נשים מתפללות אחת על השנייה
+        </p>
+      </div>
+    </div>
+  );
+
   if (!user) {
     return (
-      <section id="prayer-wall" className="mx-auto max-w-2xl px-4 py-10">
+      <section id="prayer-wall" className="mx-auto max-w-2xl px-4 py-10 scroll-mt-24">
+        {Hero}
         <div className="rounded-2xl border border-gold/30 bg-gradient-to-br from-navy-deep to-black p-6 text-center">
           <Heart className="w-7 h-7 text-gold mx-auto mb-2" />
-          <h3 className="text-lg font-bold text-gold mb-1">קיר התפילה</h3>
-          <p className="text-warm-white/80 text-sm">
-            התחברי כדי להוסיף שם לתפילה ולהתפלל על אחרות
+          <p className="text-warm-white/90 text-sm">
+            התחברי כדי להוסיף שם לתפילה ולהתפלל על אחרות 🙏
           </p>
         </div>
       </section>
@@ -176,12 +204,12 @@ const PrayerWall = () => {
   }
 
   return (
-    <section id="prayer-wall" className="mx-auto max-w-2xl px-4 py-10">
-      <div className="text-center mb-6">
-        <Heart className="w-7 h-7 text-gold mx-auto mb-2" />
-        <h2 className="text-2xl font-bold text-gold">קיר התפילה שלנו</h2>
-        <p className="text-warm-white/80 text-sm mt-1">
-          נשים מתפללות אחת על השנייה. תני שם, או לחצי "התפללתי" 🙏
+    <section id="prayer-wall" className="mx-auto max-w-2xl px-4 py-10 scroll-mt-24">
+      {Hero}
+
+      <div className="text-center mb-5">
+        <p className="text-warm-white/80 text-sm">
+          תני שם, או לחצי "התפללתי" כדי להצטרף לתפילה
         </p>
         <div className="mt-3 flex justify-center">
           <LivePrayerCount />
@@ -195,6 +223,7 @@ const PrayerWall = () => {
         <Plus className="w-4 h-4" />
         הוסיפי שם לתפילה
       </button>
+
 
       {loading ? (
         <div className="text-center text-warm-white/60 py-8">

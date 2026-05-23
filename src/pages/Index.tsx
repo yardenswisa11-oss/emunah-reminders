@@ -59,6 +59,7 @@ const Index = () => {
         <section id="hero"><HeroSection /></section>
         
         <JournalsHub />
+        <PrayerWall />
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <QuickNav />
         <section id="daily-companion" className="scroll-mt-24"><DailyCompanion /></section>
@@ -81,7 +82,6 @@ const Index = () => {
         <section id="halachot" className="scroll-mt-24"><HalachotSection /></section>
         <section id="calendar" className="scroll-mt-24"><HebrewCalendar /></section>
         <section id="segulot" className="scroll-mt-24"><Segulot /></section>
-        <PrayerWall />
         <section id="pidyon" className="scroll-mt-24"><PidyonTzedaka /></section>
       </main>
       <DailyVerseModal />
