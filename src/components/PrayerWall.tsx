@@ -396,14 +396,7 @@ const PrayerWall = () => {
                   </p>
                 )}
 
-                <a
-                  href={tehillimUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-navy-deep border border-gold/30 px-2.5 py-1.5 text-[11px] text-gold hover:bg-gold/10 mb-3"
-                >
-                  📖 פרק תהילים {chapter} לאמירה
-                </a>
+                <TehillimReader chapter={chapter} />
 
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs text-warm-white/60">
