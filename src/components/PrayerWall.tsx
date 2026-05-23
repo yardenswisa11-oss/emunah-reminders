@@ -191,6 +191,21 @@ const PrayerWall = () => {
     await supabase.from("prayer_requests").delete().eq("id", id);
   };
 
+  const todaySeed = todayIso();
+  const dailyItems = useMemo(() => {
+    if (!user) return [] as PrayerRequest[];
+    const mine = items.filter((p) => p.user_id === user.id);
+    const others = items.filter((p) => p.user_id !== user.id);
+    const picked = pickDailyFive(others, user.id + ":" + todaySeed, 5);
+    // Always show user's own + 5 random others (dedup)
+    const seen = new Set<string>();
+    return [...mine, ...picked].filter((p) => {
+      if (seen.has(p.id)) return false;
+      seen.add(p.id);
+      return true;
+    });
+  }, [items, user, todaySeed]);
+
   const Hero = (
     <div className="relative rounded-2xl overflow-hidden border border-gold/40 shadow-gold-lg mb-5">
       <img
