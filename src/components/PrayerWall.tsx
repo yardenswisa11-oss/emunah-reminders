@@ -291,13 +291,6 @@ const PrayerWall = () => {
             const isMine = p.user_id === user.id;
             const chapter = tehillimFor(p.id);
             const tehillimUrl = `https://www.sefaria.org.il/Psalms.${chapter}?lang=he`;
-          הקיר ריק. היה/י הראשון/ה להוסיף שם 💛
-        </p>
-      ) : (
-        <ul className="space-y-3">
-          {items.map((p) => {
-            const acked = myAcks.has(p.id);
-            const isMine = p.user_id === user.id;
             return (
               <li
                 key={p.id}
