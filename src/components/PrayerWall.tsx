@@ -322,6 +322,15 @@ const PrayerWall = () => {
                   </p>
                 )}
 
+                <a
+                  href={tehillimUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-navy-deep border border-gold/30 px-2.5 py-1.5 text-[11px] text-gold hover:bg-gold/10 mb-3"
+                >
+                  📖 פרק תהילים {chapter} לאמירה
+                </a>
+
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs text-warm-white/60">
                     {p.prayer_count > 0
@@ -332,13 +341,13 @@ const PrayerWall = () => {
                     <button
                       onClick={() =>
                         shareNative(
-                          `אנא הצטרפו לתפילה עבור ${p.name_for_prayer} — ${CATEGORY_LABEL[p.category]}${p.note ? `\n${p.note}` : ""}`,
-                          "תפילה",
+                          `🙏 בקשת תפילה: ${p.name_for_prayer}\n${CATEGORY_LABEL[p.category]}${p.note ? `\n"${p.note}"` : ""}\n\n📖 אמרו פרק תהילים ${chapter} ולחצו "התפללתי" באפליקציה:\n${window.location.origin}/#prayer-wall\n\n"כל המתפלל על חברו נענה תחילה" 💛`,
+                          "בקשת תפילה",
                           window.location.origin + "/#prayer-wall",
                         )
                       }
                       className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-bold border border-emerald-400/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25"
-                      aria-label="שתפי בוואטסאפ"
+                      aria-label="שתף בוואטסאפ"
                     >
                       <Share2 className="w-3.5 h-3.5" />
                     </button>
