@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Heart, Plus, Loader2, Trash2, Share2 } from "lucide-react";
 import kotelHero from "@/assets/kotel-hero.jpg";
 import LivePrayerCount from "@/components/LivePrayerCount";
@@ -51,6 +51,35 @@ interface PrayerRequest {
   prayer_count: number;
   created_at: string;
 }
+
+// Deterministic hash from string → integer
+const hashStr = (s: string): number => {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h;
+};
+
+// Tehillim chapter (1..150) deterministic per prayer
+const tehillimFor = (prayerId: string): number =>
+  (hashStr(prayerId) % 150) + 1;
+
+// Deterministic shuffle: stable per (userId, date)
+const pickDailyFive = (
+  list: PrayerRequest[],
+  seed: string,
+  count = 5,
+): PrayerRequest[] => {
+  if (list.length <= count) return list;
+  const scored = list.map((p) => ({
+    p,
+    s: hashStr(seed + ":" + p.id),
+  }));
+  scored.sort((a, b) => a.s - b.s);
+  return scored.slice(0, count).map((x) => x.p);
+};
 
 const PrayerWall = () => {
   const { user } = useAuth();
@@ -162,6 +191,21 @@ const PrayerWall = () => {
     await supabase.from("prayer_requests").delete().eq("id", id);
   };
 
+  const todaySeed = todayIso();
+  const dailyItems = useMemo(() => {
+    if (!user) return [] as PrayerRequest[];
+    const mine = items.filter((p) => p.user_id === user.id);
+    const others = items.filter((p) => p.user_id !== user.id);
+    const picked = pickDailyFive(others, user.id + ":" + todaySeed, 5);
+    // Always show user's own + 5 random others (dedup)
+    const seen = new Set<string>();
+    return [...mine, ...picked].filter((p) => {
+      if (seen.has(p.id)) return false;
+      seen.add(p.id);
+      return true;
+    });
+  }, [items, user, todaySeed]);
+
   const Hero = (
     <div className="relative rounded-2xl overflow-hidden border border-gold/40 shadow-gold-lg mb-5">
       <img
@@ -207,9 +251,16 @@ const PrayerWall = () => {
     <section id="prayer-wall" className="mx-auto max-w-2xl px-4 py-10 scroll-mt-24">
       {Hero}
 
+      <div className="rounded-xl border border-gold/30 bg-gold/5 px-4 py-3 mb-4 text-center">
+        <p className="text-gold text-sm font-bold leading-snug">
+          "כל המתפלל על חברו והוא צריך לאותו דבר — הוא נענה תחילה" 💛
+        </p>
+        <p className="text-warm-white/60 text-[11px] mt-1">(בבא קמא צ"ב)</p>
+      </div>
+
       <div className="text-center mb-5">
         <p className="text-warm-white/80 text-sm">
-          הוסף/י שם, או לחצ/י "התפללתי" כדי להצטרף לתפילה
+          5 שמות לתפילה היום — מתחלף מחר 🔁
         </p>
         <div className="mt-3 flex justify-center">
           <LivePrayerCount />
@@ -229,15 +280,17 @@ const PrayerWall = () => {
         <div className="text-center text-warm-white/60 py-8">
           <Loader2 className="w-5 h-5 animate-spin mx-auto" />
         </div>
-      ) : items.length === 0 ? (
+      ) : dailyItems.length === 0 ? (
         <p className="text-center text-warm-white/60 py-8 text-sm">
           הקיר ריק. היה/י הראשון/ה להוסיף שם 💛
         </p>
       ) : (
         <ul className="space-y-3">
-          {items.map((p) => {
+          {dailyItems.map((p) => {
             const acked = myAcks.has(p.id);
             const isMine = p.user_id === user.id;
+            const chapter = tehillimFor(p.id);
+            const tehillimUrl = `https://www.sefaria.org.il/Psalms.${chapter}?lang=he`;
             return (
               <li
                 key={p.id}
@@ -269,6 +322,15 @@ const PrayerWall = () => {
                   </p>
                 )}
 
+                <a
+                  href={tehillimUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-navy-deep border border-gold/30 px-2.5 py-1.5 text-[11px] text-gold hover:bg-gold/10 mb-3"
+                >
+                  📖 פרק תהילים {chapter} לאמירה
+                </a>
+
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs text-warm-white/60">
                     {p.prayer_count > 0
@@ -279,13 +341,13 @@ const PrayerWall = () => {
                     <button
                       onClick={() =>
                         shareNative(
-                          `אנא הצטרפו לתפילה עבור ${p.name_for_prayer} — ${CATEGORY_LABEL[p.category]}${p.note ? `\n${p.note}` : ""}`,
-                          "תפילה",
+                          `🙏 בקשת תפילה: ${p.name_for_prayer}\n${CATEGORY_LABEL[p.category]}${p.note ? `\n"${p.note}"` : ""}\n\n📖 אמרו פרק תהילים ${chapter} ולחצו "התפללתי" באפליקציה:\n${window.location.origin}/#prayer-wall\n\n"כל המתפלל על חברו נענה תחילה" 💛`,
+                          "בקשת תפילה",
                           window.location.origin + "/#prayer-wall",
                         )
                       }
                       className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-bold border border-emerald-400/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25"
-                      aria-label="שתפי בוואטסאפ"
+                      aria-label="שתף בוואטסאפ"
                     >
                       <Share2 className="w-3.5 h-3.5" />
                     </button>
