@@ -46,8 +46,8 @@ const TopNav = () => {
         </button>
 
         <div className="flex min-w-0 shrink items-center justify-end gap-0.5 sm:gap-1.5 [&_[aria-label^='רצף']]:h-9 [&_[aria-label^='רצף']]:px-1.5 sm:[&_[aria-label^='רצף']]:px-2">
-          <StreakBadge />
           <NotificationsBell />
+          <StreakBadge />
           <UserMenu />
           <MainMenu />
         </div>
