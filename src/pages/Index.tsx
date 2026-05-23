@@ -59,7 +59,6 @@ const Index = () => {
         <section id="hero"><HeroSection /></section>
         <DailyMission />
         <JournalsHub />
-        <SevenDayJourney />
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <QuickNav />
         <section id="daily-companion" className="scroll-mt-24"><DailyCompanion /></section>
