@@ -25,7 +25,7 @@ import PersonalizedBanner from "@/components/PersonalizedBanner";
 
 import DailyLearning from "@/components/DailyLearning";
 import AchievementsWheel from "@/components/AchievementsWheel";
-import DailyMission from "@/components/DailyMission";
+
 import DailyVerseModal from "@/components/DailyVerseModal";
 import PrayerWall from "@/components/PrayerWall";
 import JournalsHub from "@/components/JournalsHub";
@@ -57,7 +57,7 @@ const Index = () => {
       <InstallAppBanner />
       <main className="scroll-smooth">
         <section id="hero"><HeroSection /></section>
-        <DailyMission />
+        
         <JournalsHub />
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <QuickNav />
