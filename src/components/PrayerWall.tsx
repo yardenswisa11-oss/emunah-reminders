@@ -236,9 +236,16 @@ const PrayerWall = () => {
     <section id="prayer-wall" className="mx-auto max-w-2xl px-4 py-10 scroll-mt-24">
       {Hero}
 
+      <div className="rounded-xl border border-gold/30 bg-gold/5 px-4 py-3 mb-4 text-center">
+        <p className="text-gold text-sm font-bold leading-snug">
+          "כל המתפלל על חברו והוא צריך לאותו דבר — הוא נענה תחילה" 💛
+        </p>
+        <p className="text-warm-white/60 text-[11px] mt-1">(בבא קמא צ"ב)</p>
+      </div>
+
       <div className="text-center mb-5">
         <p className="text-warm-white/80 text-sm">
-          הוסף/י שם, או לחצ/י "התפללתי" כדי להצטרף לתפילה
+          5 שמות לתפילה היום — מתחלף מחר 🔁
         </p>
         <div className="mt-3 flex justify-center">
           <LivePrayerCount />
