@@ -16,27 +16,30 @@ const BedtimeMode = () => {
 
 
   return (
-    <>
-      {/* Floating bedtime trigger - shown at night */}
-      {!open && (
+    <section id="bedtime" className="scroll-mt-24 px-4 py-6">
+      <div className="max-w-2xl mx-auto">
         <button
           onClick={() => setOpen(true)}
           aria-label="קריאת שמע על המיטה"
           className={cn(
-            "fixed left-3 bottom-44 md:bottom-6 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full border text-indigo-100 shadow-elegant hover:scale-105 active:scale-95 transition-transform animate-fade-in-up",
+            "w-full rounded-2xl border-2 p-4 text-right shadow-md hover:shadow-lg transition-all flex items-center gap-3",
             isNight
-              ? "bg-gradient-to-br from-indigo-900 to-slate-900 border-indigo-400/40"
-              : "bg-gradient-to-br from-indigo-700/90 to-purple-800/90 border-indigo-300/40",
+              ? "bg-gradient-to-br from-indigo-900 to-slate-900 border-indigo-400/50 text-indigo-50"
+              : "bg-gradient-to-br from-indigo-700/90 to-purple-800/90 border-indigo-300/50 text-indigo-50",
           )}
           dir="rtl"
         >
-          <span className="relative">
-            <Moon className="w-5 h-5 text-indigo-300" />
-            <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-yellow-300 animate-pulse" />
-          </span>
-          <span className="text-xs font-bold">קריאת שמע</span>
+          <div className="relative h-12 w-12 rounded-full bg-indigo-500/30 border border-indigo-300/40 flex items-center justify-center shrink-0">
+            <Moon className="w-6 h-6 text-indigo-200" />
+            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-yellow-300 animate-pulse" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <h3 className="font-bold text-base">קריאת שמע על המיטה</h3>
+            <p className="text-xs text-indigo-100/80">לילה טוב, רגע של נחת לפני השינה</p>
+          </div>
+          <Stars className="w-5 h-5 text-yellow-300 shrink-0" />
         </button>
-      )}
+      </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
@@ -99,7 +102,7 @@ const BedtimeMode = () => {
           </div>
         </DialogContent>
       </Dialog>
-    </>
+    </section>
   );
 };
 

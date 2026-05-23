@@ -28,11 +28,10 @@ import AchievementsWheel from "@/components/AchievementsWheel";
 import DailyMission from "@/components/DailyMission";
 import DailyVerseModal from "@/components/DailyVerseModal";
 import PrayerWall from "@/components/PrayerWall";
-import GratitudeJournal from "@/components/GratitudeJournal";
+import JournalsHub from "@/components/JournalsHub";
 import BedtimeMode from "@/components/BedtimeMode";
-import PersonalPrayer from "@/components/PersonalPrayer";
 import SevenDayJourney from "@/components/SevenDayJourney";
-import MiraclesBook from "@/components/MiraclesBook";
+
 import { useEffect } from "react";
 
 const Index = () => {
@@ -59,13 +58,12 @@ const Index = () => {
       <main className="scroll-smooth">
         <section id="hero"><HeroSection /></section>
         <DailyMission />
-        <PersonalPrayer />
-        <GratitudeJournal />
-        <MiraclesBook />
+        <JournalsHub />
         <SevenDayJourney />
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <QuickNav />
         <section id="daily-companion" className="scroll-mt-24"><DailyCompanion /></section>
+        <BedtimeMode />
         {/* Mobile/tablet: wheel directly after challenges */}
         <div className="lg:hidden"><AchievementsWheel /></div>
         <section id="daily-learning" className="scroll-mt-24"><DailyLearning /></section>
@@ -88,7 +86,6 @@ const Index = () => {
         <section id="pidyon" className="scroll-mt-24"><PidyonTzedaka /></section>
       </main>
       <DailyVerseModal />
-      <BedtimeMode />
       <Footer />
     </div>
   );
