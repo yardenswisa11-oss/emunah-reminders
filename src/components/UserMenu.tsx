@@ -30,6 +30,9 @@ const UserMenu = () => {
         <span className="hidden sm:inline text-sm font-bold text-navy-deep">
           שלום {profile?.first_name || "משתמשת"}
         </span>
+        <span className="sm:hidden text-xs font-bold text-navy-deep truncate max-w-[52px]">
+          {profile?.first_name || "משתמשת"}
+        </span>
       </div>
       <Button
         size="sm"
