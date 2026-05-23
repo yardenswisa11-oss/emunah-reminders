@@ -1,4 +1,4 @@
-import { Flame } from "lucide-react";
+import { Trophy } from "lucide-react";
 import { useStreak } from "@/hooks/useStreak";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -23,7 +23,7 @@ const StreakBadge = () => {
           aria-label={`רצף ${n} ימים`}
           className="relative flex items-center gap-1 px-2 h-8 rounded-full bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-400/40 text-amber-300 hover:from-amber-500/30 hover:to-orange-600/30 transition-colors"
         >
-          <Flame className={`w-4 h-4 ${isHot ? "text-orange-400 drop-shadow-[0_0_4px_rgba(251,146,60,0.7)]" : ""}`} />
+          <Trophy className={`w-4 h-4 ${isHot ? "text-amber-200 drop-shadow-[0_0_4px_rgba(251,191,36,0.7)]" : ""}`} />
           <span className="text-xs font-bold">{n}</span>
         </button>
       </PopoverTrigger>
@@ -33,7 +33,7 @@ const StreakBadge = () => {
         className="w-64 p-4 bg-navy-deep border-gold/40 text-warm-white"
       >
         <div className="flex items-center gap-2 mb-2">
-          <Flame className="w-5 h-5 text-orange-400" />
+          <Trophy className="w-5 h-5 text-amber-300" />
           <h4 className="font-bold text-gold">רצף יומי</h4>
         </div>
         <p className="text-sm leading-relaxed">
