@@ -24,10 +24,10 @@ const UserMenu = () => {
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <div className="flex items-center gap-2 bg-gradient-gold border border-gold px-3 py-1.5 rounded-full shadow-gold">
+    <div className="flex items-center gap-1 sm:gap-2">
+      <div className="flex h-9 items-center gap-1.5 bg-gradient-gold border border-gold px-2 sm:px-3 py-1.5 rounded-full shadow-gold">
         <User className="w-4 h-4 text-navy-deep" />
-        <span className="text-sm font-bold text-navy-deep">
+        <span className="hidden sm:inline text-sm font-bold text-navy-deep">
           שלום {profile?.first_name || "משתמשת"}
         </span>
       </div>
@@ -35,7 +35,7 @@ const UserMenu = () => {
         size="sm"
         variant="ghost"
         onClick={signOut}
-        className="gap-1 text-gold-light hover:text-warm-white hover:bg-gold/10"
+        className="h-9 w-9 px-0 sm:w-auto sm:px-3 gap-1 text-gold-light hover:text-warm-white hover:bg-gold/10"
       >
         <LogOut className="w-4 h-4" />
       </Button>

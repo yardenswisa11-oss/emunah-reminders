@@ -27,10 +27,10 @@ const TopNav = () => {
     >
       <div className="h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent" />
 
-      <div className="relative max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div className="relative max-w-7xl mx-auto px-2 sm:px-4 py-2 sm:py-3 flex items-center justify-between gap-1.5 overflow-hidden">
         <button
           onClick={scrollTop}
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-3 group shrink-0"
           aria-label="באמונה שלמה - בית"
         >
           <div className="relative shrink-0">
@@ -40,14 +40,14 @@ const TopNav = () => {
               width={200}
               height={112}
               style={{ mixBlendMode: "lighten" }}
-              className="relative h-20 sm:h-24 w-auto object-contain transition-all duration-500"
+              className="relative h-12 w-auto max-w-[74px] object-contain transition-all duration-500 sm:h-24 sm:max-w-none"
             />
           </div>
         </button>
 
-        <div className="flex items-center gap-1.5">
-          <StreakBadge />
+        <div className="flex min-w-0 shrink items-center justify-end gap-0 sm:gap-1.5 [&_[aria-label^='רצף']]:h-9 [&_[aria-label^='רצף']]:px-1.5 sm:[&_[aria-label^='רצף']]:px-2">
           <NotificationsBell />
+          <StreakBadge />
           <UserMenu />
           <MainMenu />
         </div>

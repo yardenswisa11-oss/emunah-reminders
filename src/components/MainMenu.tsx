@@ -94,10 +94,10 @@ const MainMenu = () => {
         <button
           type="button"
           aria-label="תפריט ניווט"
-          className="inline-flex items-center gap-2 px-4 h-11 rounded-full border-2 border-gold bg-gradient-gold text-navy-deep font-bold shadow-gold-lg hover:scale-105 hover:shadow-divine transition-all"
+          className="inline-flex items-center gap-1.5 px-3 sm:px-4 h-10 sm:h-11 rounded-full border-2 border-gold bg-gradient-gold text-navy-deep font-bold shadow-gold-lg hover:scale-105 hover:shadow-divine transition-all"
         >
           <Menu className="w-5 h-5" strokeWidth={2.6} />
-          <span className="text-sm">תפריט</span>
+          <span className="text-xs sm:text-sm">תפריט</span>
         </button>
       </SheetTrigger>
       <SheetContent side="right" className="bg-gradient-to-b from-navy-deep to-navy border-l border-gold/40 w-[300px] sm:w-[360px] overflow-y-auto">
