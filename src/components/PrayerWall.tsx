@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Heart, Plus, Loader2, Trash2, Share2 } from "lucide-react";
+import { Heart, Plus, Loader2, Trash2, Share2, BookOpen, ChevronDown, ChevronUp } from "lucide-react";
 import kotelHero from "@/assets/kotel-hero.jpg";
 import LivePrayerCount from "@/components/LivePrayerCount";
 import { shareNative } from "@/lib/share";
