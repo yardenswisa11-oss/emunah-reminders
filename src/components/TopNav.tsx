@@ -46,7 +46,7 @@ const TopNav = () => {
           </div>
         </button>
 
-        <div className="flex items-center justify-center sm:justify-end gap-1.5 flex-wrap border-t border-gold/15 pt-2 sm:border-0 sm:pt-0 bg-[#0a0f1a] -mx-3 sm:-mx-4 px-3 sm:px-4 py-1.5 sm:bg-transparent sm:py-0">
+        <div className="flex items-center justify-center sm:justify-end gap-1.5 flex-wrap border-t border-gold/15 pt-2 sm:border-0 sm:pt-0 bg-white -mx-3 sm:-mx-4 px-3 sm:px-4 py-1.5 sm:bg-transparent sm:py-0">
           <CandleLightingFloat />
           <NotificationsBell />
           <StreakBadge />
