@@ -153,6 +153,7 @@ const todayKey = () => new Date().toISOString().slice(0, 10);
 const DailyCompanion = () => {
   const [currentIdx, setCurrentIdx] = useState(getCurrentStageIdx());
   const { permission, enable } = useDailyCompanionReminders();
+  const { g, gender } = useGender();
 
   useEffect(() => {
     const interval = setInterval(() => setCurrentIdx(getCurrentStageIdx()), 60_000);
@@ -163,9 +164,10 @@ const DailyCompanion = () => {
   const Icon = stage.icon;
 
   const quote = useMemo(() => {
+    const list = stage.quotes[gender];
     const seed = new Date().toDateString().length + stage.id.length;
-    return stage.quotes[seed % stage.quotes.length];
-  }, [stage]);
+    return list[seed % list.length];
+  }, [stage, gender]);
 
 
 
