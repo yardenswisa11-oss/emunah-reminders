@@ -247,12 +247,6 @@ const Auth = () => {
                     <br />
                     דוגמה: <span dir="ltr" className="font-mono">Emunah2026!</span>
                   </p>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    בחרי סיסמה חזקה: לפחות 8 תווים, עם אותיות ומספרים.
-                    הימנעי מסיסמאות נפוצות כמו "123456" או "password".
-                    <br />
-                    דוגמה: <span dir="ltr" className="font-mono">Emunah2026!</span>
-                  </p>
                 </div>
                 <Button
                   type="submit"
