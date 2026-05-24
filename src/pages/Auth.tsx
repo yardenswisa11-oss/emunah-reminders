@@ -22,7 +22,7 @@ const translateAuthError = (raw: string): string => {
   if (m.includes("already registered") || m.includes("user already")) return "האימייל הזה כבר רשום. נסו להתחבר במקום להירשם.";
   if (m.includes("email not confirmed")) return "האימייל עדיין לא אומת. בדקו את תיבת המייל ולחצו על הקישור.";
   if (m.includes("password should be at least")) return "הסיסמה קצרה מדי, נדרשים לפחות 6 תווים.";
-  if (m.includes("weak password") || m.includes("pwned")) return "הסיסמה נמצאה ברשימת סיסמאות דלופות. בחרו סיסמה אחרת.";
+  if (m.includes("weak") || m.includes("pwned") || m.includes("easy to guess") || m.includes("known to be")) return "הסיסמה הזו חלשה מדי או נמצאת ברשימת סיסמאות דלופות. בחרו סיסמה אחרת — למשל שילוב של אותיות גדולות, קטנות ומספרים (דוגמה: Emunah2026!).";
   if (m.includes("rate limit") || m.includes("too many")) return "ניסיונות רבים מדי. נסו שוב בעוד דקה.";
   if (m.includes("invalid email")) return "כתובת האימייל לא תקינה.";
   if (m.includes("network") || m.includes("fetch")) return "בעיית חיבור לאינטרנט. בדקו את החיבור ונסו שוב.";
