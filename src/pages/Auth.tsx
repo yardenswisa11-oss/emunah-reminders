@@ -217,12 +217,11 @@ const Auth = () => {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="last-name">שם משפחה</Label>
+                    <Label htmlFor="last-name">שם משפחה <span className="text-muted-foreground font-normal">(לא חובה)</span></Label>
                     <Input
                       id="last-name"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
-                      required
                     />
                   </div>
                 </div>
