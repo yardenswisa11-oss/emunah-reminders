@@ -158,6 +158,7 @@ interface StrengthChallengesProps {
 }
 
 const StrengthChallenges = ({ embedded = false }: StrengthChallengesProps) => {
+  const { g } = useGender();
   const [progress, setProgress] = useState<Progress>({});
   const [streak, setStreak] = useState<Streak>({ count: 0, lastDay: "" });
   const [filter, setFilter] = useState<"all" | Period>("all");
