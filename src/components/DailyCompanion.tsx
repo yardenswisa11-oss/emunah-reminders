@@ -324,7 +324,7 @@ const DailyCompanion = () => {
               <span className="text-xs font-bold text-gold uppercase tracking-wider">{stage.prayer.name}</span>
             </div>
             <p className="font-display text-base sm:text-lg text-white leading-loose" style={{ textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>
-              {stage.prayer.text}
+              {stage.prayer.text[gender]}
             </p>
           </div>
 
