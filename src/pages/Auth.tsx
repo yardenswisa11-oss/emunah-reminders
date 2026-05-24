@@ -172,14 +172,26 @@ const Auth = () => {
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="login-password">סיסמה</Label>
-                  <Input
-                    id="login-password"
-                    type="password"
-                    dir="ltr"
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                    required
-                  />
+                  <div className="relative">
+                    <Input
+                      id="login-password"
+                      type={showLoginPass ? "text" : "password"}
+                      dir="ltr"
+                      value={loginPassword}
+                      onChange={(e) => setLoginPassword(e.target.value)}
+                      className="pl-10"
+                      required
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowLoginPass((v) => !v)}
+                      className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                      aria-label={showLoginPass ? "הסתר סיסמה" : "הצג סיסמה"}
+                      tabIndex={-1}
+                    >
+                      {showLoginPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
                 </div>
                 <Button
                   type="submit"
