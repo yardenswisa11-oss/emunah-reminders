@@ -74,12 +74,13 @@ const Auth = () => {
     const ln = nameSchema.safeParse(lastName);
     const emailParse = emailSchema.safeParse(signupEmail);
     const passParse = passwordSchema.safeParse(signupPassword);
-    if (!fn.success || !ln.success || !emailParse.success || !passParse.success) {
+    if (!fn.success || !ln.success || !emailParse.success || !passParse.success || !signupGender) {
       toast({
         title: "פרטים שגויים",
         description:
           (!fn.success && "שם פרטי חסר") ||
           (!ln.success && "שם משפחה חסר") ||
+          (!signupGender && "יש לבחור מגדר") ||
           (!emailParse.success && emailParse.error.issues[0]?.message) ||
           (!passParse.success && passParse.error.issues[0]?.message) ||
           "",
@@ -93,7 +94,7 @@ const Auth = () => {
       password: passParse.data,
       options: {
         emailRedirectTo: `${window.location.origin}/`,
-        data: { first_name: fn.data, last_name: ln.data },
+        data: { first_name: fn.data, last_name: ln.data, gender: signupGender },
       },
     });
     if (error) {
