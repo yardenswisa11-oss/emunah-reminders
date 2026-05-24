@@ -12,7 +12,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { z } from "zod";
 
 const emailSchema = z.string().trim().email({ message: "כתובת אימייל לא תקינה (לדוגמה: name@gmail.com)" }).max(255);
-const passwordSchema = z.string().min(6, { message: "הסיסמה חייבת להיות לפחות 6 תווים" }).max(72);
+const passwordSchema = z.string().min(1, { message: "יש להזין סיסמה" }).max(72);
 const nameSchema = z.string().trim().min(1, { message: "יש להזין שם פרטי" }).max(50);
 
 // תרגום שגיאות נפוצות לעברית ברורה
@@ -134,8 +134,8 @@ const Auth = () => {
     toast({
       title: signupGender === "male" ? "נרשמת בהצלחה! 🌟" : "נרשמת בהצלחה! 🌸",
       description: signupGender === "male"
-        ? "שלחנו לך מייל לאימות הכתובת. אנא בדוק את תיבת הדואר שלך."
-        : "שלחנו לך מייל לאימות הכתובת. אנא בדקי את תיבת הדואר שלך.",
+        ? "ברוך הבא! אתה כבר מחובר."
+        : "ברוכה הבאה! את כבר מחוברת.",
     });
   };
 
@@ -275,7 +275,7 @@ const Auth = () => {
                       dir="ltr"
                       value={signupPassword}
                       onChange={(e) => setSignupPassword(e.target.value)}
-                      placeholder="לפחות 6 תווים"
+                      placeholder="בחרי סיסמה"
                       className="pl-10"
                       required
                     />
@@ -289,9 +289,6 @@ const Auth = () => {
                       {showSignupPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    לפחות 6 תווים. מומלץ לשלב אותיות ומספרים.
-                  </p>
                 </div>
                 <Button
                   type="submit"
