@@ -36,21 +36,8 @@ const Auth = () => {
     }
   }, [authLoading, navigate, user]);
 
-  const handleGoogle = async () => {
-    setLoading(true);
-    const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
-    });
-    if (result.error) {
-      setLoading(false);
-      toast({ title: "שגיאה בכניסה", description: result.error.message, variant: "destructive" });
-      return;
-    }
-    if (!result.redirected) {
-      setLoading(false);
-      navigate("/", { replace: true });
-    }
-  };
+
+
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
