@@ -5,6 +5,7 @@ import LivePrayerCount from "@/components/LivePrayerCount";
 import { shareNative } from "@/lib/share";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useGender } from "@/hooks/useGender";
 import { useToast } from "@/hooks/use-toast";
 import {
   Dialog,
