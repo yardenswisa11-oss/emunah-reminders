@@ -268,20 +268,29 @@ const Auth = () => {
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="signup-password">סיסמה</Label>
-                  <Input
-                    id="signup-password"
-                    type="password"
-                    dir="ltr"
-                    value={signupPassword}
-                    onChange={(e) => setSignupPassword(e.target.value)}
-                    placeholder="לפחות 8 תווים, אותיות ומספרים"
-                    required
-                  />
+                  <div className="relative">
+                    <Input
+                      id="signup-password"
+                      type={showSignupPass ? "text" : "password"}
+                      dir="ltr"
+                      value={signupPassword}
+                      onChange={(e) => setSignupPassword(e.target.value)}
+                      placeholder="לפחות 6 תווים"
+                      className="pl-10"
+                      required
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowSignupPass((v) => !v)}
+                      className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                      aria-label={showSignupPass ? "הסתר סיסמה" : "הצג סיסמה"}
+                      tabIndex={-1}
+                    >
+                      {showSignupPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    יש לבחור סיסמה חזקה: לפחות 8 תווים, עם אותיות ומספרים.
-                    להימנע מסיסמאות נפוצות כמו "123456" או "password".
-                    <br />
-                    דוגמה: <span dir="ltr" className="font-mono">Emunah2026!</span>
+                    לפחות 6 תווים. מומלץ לשלב אותיות ומספרים.
                   </p>
                 </div>
                 <Button
