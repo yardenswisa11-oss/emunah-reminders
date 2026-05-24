@@ -8,11 +8,27 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
+import { Eye, EyeOff } from "lucide-react";
 import { z } from "zod";
 
-const emailSchema = z.string().trim().email({ message: "כתובת אימייל לא תקינה" }).max(255);
-const passwordSchema = z.string().min(6, { message: "סיסמה חייבת להיות לפחות 6 תווים" }).max(72);
-const nameSchema = z.string().trim().min(1, { message: "שדה חובה" }).max(50);
+const emailSchema = z.string().trim().email({ message: "כתובת אימייל לא תקינה (לדוגמה: name@gmail.com)" }).max(255);
+const passwordSchema = z.string().min(6, { message: "הסיסמה חייבת להיות לפחות 6 תווים" }).max(72);
+const nameSchema = z.string().trim().min(1, { message: "יש להזין שם פרטי" }).max(50);
+
+// תרגום שגיאות נפוצות לעברית ברורה
+const translateAuthError = (raw: string): string => {
+  const m = raw.toLowerCase();
+  if (m.includes("invalid login credentials")) return "אימייל או סיסמה שגויים. נסו שוב.";
+  if (m.includes("already registered") || m.includes("user already")) return "האימייל הזה כבר רשום. נסו להתחבר במקום להירשם.";
+  if (m.includes("email not confirmed")) return "האימייל עדיין לא אומת. בדקו את תיבת המייל ולחצו על הקישור.";
+  if (m.includes("password should be at least")) return "הסיסמה קצרה מדי, נדרשים לפחות 6 תווים.";
+  if (m.includes("weak password") || m.includes("pwned")) return "הסיסמה נמצאה ברשימת סיסמאות דלופות. בחרו סיסמה אחרת.";
+  if (m.includes("rate limit") || m.includes("too many")) return "ניסיונות רבים מדי. נסו שוב בעוד דקה.";
+  if (m.includes("invalid email")) return "כתובת האימייל לא תקינה.";
+  if (m.includes("network") || m.includes("fetch")) return "בעיית חיבור לאינטרנט. בדקו את החיבור ונסו שוב.";
+  if (m.includes("signup") && m.includes("disabled")) return "ההרשמה סגורה כרגע. נסו שוב מאוחר יותר.";
+  return raw || "אירעה שגיאה. נסו שוב.";
+};
 
 const Auth = () => {
   const navigate = useNavigate();
