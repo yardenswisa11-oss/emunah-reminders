@@ -162,7 +162,7 @@ const Auth = () => {
                   size="lg"
                   className="w-full font-bold"
                 >
-                  {loading ? "מתחברת..." : "כניסה"}
+                  {loading ? "מתחבר..." : "כניסה"}
                 </Button>
               </form>
             </TabsContent>
