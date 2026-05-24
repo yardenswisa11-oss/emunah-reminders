@@ -40,6 +40,7 @@ const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(
 
 const MiraclesBook = () => {
   const { user } = useAuth();
+  const { g } = useGender();
   const { toast } = useToast();
   const recorder = useAudioRecorder();
 
