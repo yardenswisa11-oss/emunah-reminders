@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Check, Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useGender } from "@/hooks/useGender";
 import { getMissionOfDay, todayIsoIsrael } from "@/lib/dailyMissions";
 import { cn } from "@/lib/utils";
 import SpeakButton from "@/components/SpeakButton";
