@@ -8,11 +8,27 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
+import { Eye, EyeOff } from "lucide-react";
 import { z } from "zod";
 
-const emailSchema = z.string().trim().email({ message: "כתובת אימייל לא תקינה" }).max(255);
-const passwordSchema = z.string().min(6, { message: "סיסמה חייבת להיות לפחות 6 תווים" }).max(72);
-const nameSchema = z.string().trim().min(1, { message: "שדה חובה" }).max(50);
+const emailSchema = z.string().trim().email({ message: "כתובת אימייל לא תקינה (לדוגמה: name@gmail.com)" }).max(255);
+const passwordSchema = z.string().min(6, { message: "הסיסמה חייבת להיות לפחות 6 תווים" }).max(72);
+const nameSchema = z.string().trim().min(1, { message: "יש להזין שם פרטי" }).max(50);
+
+// תרגום שגיאות נפוצות לעברית ברורה
+const translateAuthError = (raw: string): string => {
+  const m = raw.toLowerCase();
+  if (m.includes("invalid login credentials")) return "אימייל או סיסמה שגויים. נסו שוב.";
+  if (m.includes("already registered") || m.includes("user already")) return "האימייל הזה כבר רשום. נסו להתחבר במקום להירשם.";
+  if (m.includes("email not confirmed")) return "האימייל עדיין לא אומת. בדקו את תיבת המייל ולחצו על הקישור.";
+  if (m.includes("password should be at least")) return "הסיסמה קצרה מדי, נדרשים לפחות 6 תווים.";
+  if (m.includes("weak password") || m.includes("pwned")) return "הסיסמה נמצאה ברשימת סיסמאות דלופות. בחרו סיסמה אחרת.";
+  if (m.includes("rate limit") || m.includes("too many")) return "ניסיונות רבים מדי. נסו שוב בעוד דקה.";
+  if (m.includes("invalid email")) return "כתובת האימייל לא תקינה.";
+  if (m.includes("network") || m.includes("fetch")) return "בעיית חיבור לאינטרנט. בדקו את החיבור ונסו שוב.";
+  if (m.includes("signup") && m.includes("disabled")) return "ההרשמה סגורה כרגע. נסו שוב מאוחר יותר.";
+  return raw || "אירעה שגיאה. נסו שוב.";
+};
 
 const Auth = () => {
   const navigate = useNavigate();
@@ -29,6 +45,8 @@ const Auth = () => {
   const [signupEmail, setSignupEmail] = useState("");
   const [signupPassword, setSignupPassword] = useState("");
   const [signupGender, setSignupGender] = useState<"female" | "male" | "">("");
+  const [showLoginPass, setShowLoginPass] = useState(false);
+  const [showSignupPass, setShowSignupPass] = useState(false);
 
   useEffect(() => {
     if (!authLoading && user) {
@@ -42,27 +60,27 @@ const Auth = () => {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!loginEmail.trim()) {
+      toast({ title: "חסר אימייל", description: "יש להזין כתובת אימייל.", variant: "destructive" });
+      return;
+    }
     const emailParse = emailSchema.safeParse(loginEmail);
-    const passParse = passwordSchema.safeParse(loginPassword);
-    if (!emailParse.success || !passParse.success) {
-      toast({
-        title: "פרטים שגויים",
-        description: emailParse.success ? passParse.error?.issues[0]?.message : emailParse.error.issues[0]?.message,
-        variant: "destructive",
-      });
+    if (!emailParse.success) {
+      toast({ title: "אימייל לא תקין", description: emailParse.error.issues[0].message, variant: "destructive" });
+      return;
+    }
+    if (!loginPassword) {
+      toast({ title: "חסרה סיסמה", description: "יש להזין סיסמה.", variant: "destructive" });
       return;
     }
     setLoading(true);
     const { error } = await supabase.auth.signInWithPassword({
       email: emailParse.data,
-      password: passParse.data,
+      password: loginPassword,
     });
     if (error) {
       setLoading(false);
-      const msg = error.message.includes("Invalid login credentials")
-        ? "אימייל או סיסמה שגויים"
-        : error.message;
-      toast({ title: "שגיאה בכניסה", description: msg, variant: "destructive" });
+      toast({ title: "שגיאה בכניסה", description: translateAuthError(error.message), variant: "destructive" });
       return;
     }
     toast({ title: "ברוכים הבאים! 💛" });
@@ -70,22 +88,32 @@ const Auth = () => {
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
+    // בדיקות מפורטות אחת אחת — להגיד למשתמש בדיוק מה חסר
     const fn = nameSchema.safeParse(firstName);
-    const ln = nameSchema.safeParse(lastName);
+    if (!fn.success) {
+      toast({ title: "חסר שם פרטי", description: "יש להזין שם פרטי כדי שנוכל לפנות אליך.", variant: "destructive" });
+      return;
+    }
+    if (!signupGender) {
+      toast({ title: "יש לבחור מגדר", description: "בחירת מגדר עוזרת לנו להתאים את התכנים עבורך.", variant: "destructive" });
+      return;
+    }
+    if (!signupEmail.trim()) {
+      toast({ title: "חסר אימייל", description: "יש להזין כתובת אימייל תקינה.", variant: "destructive" });
+      return;
+    }
     const emailParse = emailSchema.safeParse(signupEmail);
+    if (!emailParse.success) {
+      toast({ title: "אימייל לא תקין", description: emailParse.error.issues[0].message, variant: "destructive" });
+      return;
+    }
+    if (!signupPassword) {
+      toast({ title: "חסרה סיסמה", description: "יש לבחור סיסמה לחשבון.", variant: "destructive" });
+      return;
+    }
     const passParse = passwordSchema.safeParse(signupPassword);
-    if (!fn.success || !ln.success || !emailParse.success || !passParse.success || !signupGender) {
-      toast({
-        title: "פרטים שגויים",
-        description:
-          (!fn.success && "שם פרטי חסר") ||
-          (!ln.success && "שם משפחה חסר") ||
-          (!signupGender && "יש לבחור מגדר") ||
-          (!emailParse.success && emailParse.error.issues[0]?.message) ||
-          (!passParse.success && passParse.error.issues[0]?.message) ||
-          "",
-        variant: "destructive",
-      });
+    if (!passParse.success) {
+      toast({ title: "סיסמה לא תקינה", description: passParse.error.issues[0].message, variant: "destructive" });
       return;
     }
     setLoading(true);
@@ -94,15 +122,12 @@ const Auth = () => {
       password: passParse.data,
       options: {
         emailRedirectTo: `${window.location.origin}/`,
-        data: { first_name: fn.data, last_name: ln.data, gender: signupGender },
+        data: { first_name: fn.data, last_name: lastName.trim() || null, gender: signupGender },
       },
     });
     if (error) {
       setLoading(false);
-      const msg = error.message.includes("already registered")
-        ? "האימייל כבר רשום במערכת"
-        : error.message;
-      toast({ title: "שגיאה בהרשמה", description: msg, variant: "destructive" });
+      toast({ title: "שגיאה בהרשמה", description: translateAuthError(error.message), variant: "destructive" });
       return;
     }
     setLoading(false);
@@ -147,14 +172,26 @@ const Auth = () => {
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="login-password">סיסמה</Label>
-                  <Input
-                    id="login-password"
-                    type="password"
-                    dir="ltr"
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                    required
-                  />
+                  <div className="relative">
+                    <Input
+                      id="login-password"
+                      type={showLoginPass ? "text" : "password"}
+                      dir="ltr"
+                      value={loginPassword}
+                      onChange={(e) => setLoginPassword(e.target.value)}
+                      className="pl-10"
+                      required
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowLoginPass((v) => !v)}
+                      className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                      aria-label={showLoginPass ? "הסתר סיסמה" : "הצג סיסמה"}
+                      tabIndex={-1}
+                    >
+                      {showLoginPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
                 </div>
                 <Button
                   type="submit"
@@ -180,12 +217,11 @@ const Auth = () => {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="last-name">שם משפחה</Label>
+                    <Label htmlFor="last-name">שם משפחה <span className="text-muted-foreground font-normal">(לא חובה)</span></Label>
                     <Input
                       id="last-name"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
-                      required
                     />
                   </div>
                 </div>
@@ -232,20 +268,29 @@ const Auth = () => {
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="signup-password">סיסמה</Label>
-                  <Input
-                    id="signup-password"
-                    type="password"
-                    dir="ltr"
-                    value={signupPassword}
-                    onChange={(e) => setSignupPassword(e.target.value)}
-                    placeholder="לפחות 8 תווים, אותיות ומספרים"
-                    required
-                  />
+                  <div className="relative">
+                    <Input
+                      id="signup-password"
+                      type={showSignupPass ? "text" : "password"}
+                      dir="ltr"
+                      value={signupPassword}
+                      onChange={(e) => setSignupPassword(e.target.value)}
+                      placeholder="לפחות 6 תווים"
+                      className="pl-10"
+                      required
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowSignupPass((v) => !v)}
+                      className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                      aria-label={showSignupPass ? "הסתר סיסמה" : "הצג סיסמה"}
+                      tabIndex={-1}
+                    >
+                      {showSignupPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    יש לבחור סיסמה חזקה: לפחות 8 תווים, עם אותיות ומספרים.
-                    להימנע מסיסמאות נפוצות כמו "123456" או "password".
-                    <br />
-                    דוגמה: <span dir="ltr" className="font-mono">Emunah2026!</span>
+                    לפחות 6 תווים. מומלץ לשלב אותיות ומספרים.
                   </p>
                 </div>
                 <Button
