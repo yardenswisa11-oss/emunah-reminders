@@ -188,6 +188,36 @@ const Auth = () => {
                   </div>
                 </div>
                 <div className="space-y-1.5">
+                  <Label>אני...</Label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setSignupGender("female")}
+                      className={`py-3 rounded-md border-2 text-sm font-bold transition-colors ${
+                        signupGender === "female"
+                          ? "border-primary bg-primary/10 text-foreground"
+                          : "border-border bg-background text-muted-foreground hover:border-primary/50"
+                      }`}
+                    >
+                      אישה 👩
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSignupGender("male")}
+                      className={`py-3 rounded-md border-2 text-sm font-bold transition-colors ${
+                        signupGender === "male"
+                          ? "border-primary bg-primary/10 text-foreground"
+                          : "border-border bg-background text-muted-foreground hover:border-primary/50"
+                      }`}
+                    >
+                      גבר 👨
+                    </button>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    זה יעזור לנו להתאים את כל התכנים בלשון הנכונה עבורך.
+                  </p>
+                </div>
+                <div className="space-y-1.5">
                   <Label htmlFor="signup-email">אימייל</Label>
                   <Input
                     id="signup-email"
