@@ -122,7 +122,7 @@ const Auth = () => {
             ✨ כניסה / הרשמה
           </CardTitle>
           <p className="text-sm text-muted-foreground mt-2">
-            בואי להצטרף לקהילה שלנו 🌸
+            הצטרפו לקהילה שלנו 🌸
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
