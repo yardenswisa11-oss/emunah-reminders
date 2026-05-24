@@ -28,6 +28,7 @@ const Auth = () => {
   const [lastName, setLastName] = useState("");
   const [signupEmail, setSignupEmail] = useState("");
   const [signupPassword, setSignupPassword] = useState("");
+  const [signupGender, setSignupGender] = useState<"female" | "male" | "">("");
 
   useEffect(() => {
     if (!authLoading && user) {
