@@ -30,7 +30,7 @@ type Item = { id: string; label: string; icon: LucideIcon; route?: string; comin
 
 const ITEMS: Item[] = [
   { id: "home", label: "דף הבית", icon: Home, route: "/" },
-  { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop", comingSoon: true, femaleOnly: true },
+  
   { id: "halacha-chat", label: "שאל את הרב", icon: MessageCircle },
   { id: "daily-companion", label: "ליווי יומי", icon: Sun },
   { id: "bedtime", label: "קריאת שמע", icon: Moon },

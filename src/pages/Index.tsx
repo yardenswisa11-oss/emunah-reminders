@@ -58,7 +58,7 @@ const Index = () => {
       <main className="scroll-smooth">
         {/* 1. Hero — עמוד ראשי המסביר על האפליקציה */}
         <section id="hero"><HeroSection /></section>
-        <PersonalizedBanner />
+        {/* PersonalizedBanner (כיסויי ראש) הוסר זמנית — עדיין נגיש דרך /shop ו-/admin/products */}
 
         {/* 2. שערי הקודש — ניווט מהיר */}
         <QuickNav />
