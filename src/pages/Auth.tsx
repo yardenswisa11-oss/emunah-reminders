@@ -12,7 +12,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { z } from "zod";
 
 const emailSchema = z.string().trim().email({ message: "כתובת אימייל לא תקינה (לדוגמה: name@gmail.com)" }).max(255);
-const passwordSchema = z.string().min(6, { message: "הסיסמה חייבת להיות לפחות 6 תווים" }).max(72);
+const passwordSchema = z.string().min(1, { message: "יש להזין סיסמה" }).max(72);
 const nameSchema = z.string().trim().min(1, { message: "יש להזין שם פרטי" }).max(50);
 
 // תרגום שגיאות נפוצות לעברית ברורה
