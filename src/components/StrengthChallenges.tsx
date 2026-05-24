@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { useGender } from "@/hooks/useGender";
 import {
   Trophy,
   Flame,
