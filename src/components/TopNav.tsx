@@ -29,29 +29,36 @@ const TopNav = () => {
       <div className="h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent" />
 
       <div className="relative max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-3 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-1.5">
-        <button
-          onClick={scrollTop}
-          className="flex items-center justify-center sm:justify-start gap-3 group shrink-0"
-          aria-label="באמונה שלמה - בית"
-        >
-          <div className="relative shrink-0">
-            <img
-              src={currentLogo}
-              alt="באמונה שלמה"
-              width={200}
-              height={112}
-              style={{ mixBlendMode: "lighten" }}
-              className="relative h-20 w-auto max-w-[160px] object-contain transition-all duration-500 sm:h-24 sm:max-w-none"
-            />
+        <div className="flex items-center justify-between gap-2 sm:justify-start">
+          <button
+            onClick={scrollTop}
+            className="flex items-center gap-3 group shrink-0"
+            aria-label="באמונה שלמה - בית"
+          >
+            <div className="relative shrink-0">
+              <img
+                src={currentLogo}
+                alt="באמונה שלמה"
+                width={200}
+                height={112}
+                style={{ mixBlendMode: "lighten" }}
+                className="relative h-20 w-auto max-w-[160px] object-contain transition-all duration-500 sm:h-24 sm:max-w-none"
+              />
+            </div>
+          </button>
+          <div className="sm:hidden">
+            <MainMenu />
           </div>
-        </button>
+        </div>
 
         <div className="flex items-center justify-center sm:justify-end gap-1.5 flex-wrap border-t border-gold/15 pt-2 sm:border-0 sm:pt-0">
           <CandleLightingFloat />
           <NotificationsBell />
           <StreakBadge />
           <UserMenu />
-          <MainMenu />
+          <div className="hidden sm:block">
+            <MainMenu />
+          </div>
         </div>
       </div>
     </header>
