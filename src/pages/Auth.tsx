@@ -65,7 +65,7 @@ const Auth = () => {
       toast({ title: "שגיאה בכניסה", description: msg, variant: "destructive" });
       return;
     }
-    toast({ title: "ברוכה הבאה! 💛" });
+    toast({ title: "ברוכים הבאים! 💛" });
   };
 
   const handleSignup = async (e: React.FormEvent) => {
