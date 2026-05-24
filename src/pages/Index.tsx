@@ -56,20 +56,20 @@ const Index = () => {
       
       <InstallAppBanner />
       <main className="scroll-smooth">
-        {/* 1. שערי הקודש — ניווט מהיר */}
+        {/* 1. Hero — עמוד ראשי המסביר על האפליקציה */}
+        <section id="hero"><HeroSection /></section>
+        <PersonalizedBanner />
+
+        {/* 2. שערי הקודש — ניווט מהיר */}
         <QuickNav />
 
-        {/* 2. תזכורות */}
+        {/* 3. תזכורות */}
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <TodayReminderBanner />
 
-        {/* 3. ליווי יומי */}
+        {/* 4. ליווי יומי */}
         <section id="daily-companion" className="scroll-mt-24"><DailyCompanion /></section>
         <section id="daily-learning" className="scroll-mt-24"><DailyLearning /></section>
-
-        {/* Hero + באנרים אישיים */}
-        <section id="hero"><HeroSection /></section>
-        <PersonalizedBanner />
 
         {/* יומנים, קיר תפילה ומסע */}
         <JournalsHub />
