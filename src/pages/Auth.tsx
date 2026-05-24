@@ -254,7 +254,7 @@ const Auth = () => {
                   size="lg"
                   className="w-full font-bold"
                 >
-                  {loading ? "נרשמת..." : "הרשמה"}
+                  {loading ? "נרשם..." : "הרשמה"}
                 </Button>
               </form>
             </TabsContent>
