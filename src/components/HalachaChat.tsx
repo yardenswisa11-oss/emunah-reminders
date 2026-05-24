@@ -21,6 +21,7 @@ const STORAGE_KEY = "halacha_chat_messages";
 const RABBI_NAME = "רבי";
 
 const HalachaChat = () => {
+  const { g } = useGender();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
