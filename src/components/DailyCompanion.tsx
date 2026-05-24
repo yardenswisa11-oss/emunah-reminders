@@ -290,7 +290,7 @@ const DailyCompanion = () => {
                       ? "ההתראות חסומות"
                       : permission === "unsupported"
                       ? "הדפדפן לא תומך"
-                      : "הפעילי תזכורות לתפילות"}
+                      : g("הפעילי תזכורות לתפילות", "הפעל תזכורות לתפילות")}
                   </p>
                   <p className="text-[11px] text-white/80 leading-tight">
                     מודה אני · מנחה · ערבית · ק"ש על המיטה
