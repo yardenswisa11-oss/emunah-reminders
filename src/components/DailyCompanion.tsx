@@ -384,7 +384,7 @@ const DailyCompanion = () => {
               ✦ אתגרי החיזוק שלך ✦
             </h2>
             <p className="text-sm sm:text-base text-warm-white/85 max-w-md mx-auto">
-              סמני, צברי רצף, ובני קומה בבית הקדושה
+              {g("סמני, צברי רצף, ובני קומה בבית הקדושה", "סמן, צבור רצף, ובנה קומה בבית הקדושה")}
             </p>
           </div>
         </div>
