@@ -46,6 +46,7 @@ const buildPrayer = (p: PersonalProfile) => {
 
 const PersonalPrayer = () => {
   const { user } = useAuth();
+  const { g } = useGender();
   const { toast } = useToast();
   const [profile, setProfile] = useState<PersonalProfile | null>(null);
   const [loading, setLoading] = useState(true);
