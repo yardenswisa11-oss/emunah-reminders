@@ -5,6 +5,7 @@ import LivePrayerCount from "@/components/LivePrayerCount";
 import { shareNative } from "@/lib/share";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useGender } from "@/hooks/useGender";
 import { useToast } from "@/hooks/use-toast";
 import {
   Dialog,
@@ -157,6 +158,7 @@ const TehillimReader = ({ chapter }: { chapter: number }) => {
 
 const PrayerWall = () => {
   const { user } = useAuth();
+  const { g } = useGender();
   const { toast } = useToast();
   const [items, setItems] = useState<PrayerRequest[]>([]);
   const [loading, setLoading] = useState(true);
@@ -217,7 +219,7 @@ const PrayerWall = () => {
       .single();
     setSubmitting(false);
     if (error || !data) {
-      toast({ title: "שגיאה", description: "לא הצלחנו לשמור. נסי שוב.", variant: "destructive" });
+      toast({ title: "שגיאה", description: g("לא הצלחנו לשמור. נסי שוב.", "לא הצלחנו לשמור. נסה שוב."), variant: "destructive" });
       return;
     }
     setItems((prev) => [data as PrayerRequest, ...prev]);

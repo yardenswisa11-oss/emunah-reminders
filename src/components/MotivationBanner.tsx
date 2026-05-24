@@ -1,40 +1,77 @@
 import { useEffect, useState } from "react";
 import { Sparkles, Sun, Moon, Star } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { useGender } from "@/hooks/useGender";
 
-const MORNING_QUOTES = [
-  "בוקר טוב! 'מודה אני לפניך... שהחזרת בי נשמתי' — כל יום מתנה חדשה ✨",
-  "כל יום הוא עולם בפני עצמו, צאי לדרך עם חיוך ואמונה 🌅",
-  "'פתח לי שערי צדק' — היום מלא הזדמנויות לטוב",
-  "תפילתך הבוקר פותחת שערים בשמים 🙏",
-];
-const AFTERNOON_QUOTES = [
-  "צהריים טובים! קחי רגע לנשום ולהודות על כל הברכות 💫",
-  "'אשרי יושבי ביתך' — כל מעשה קטן הוא קומה בבית הקדושה",
-  "באמצע היום — זכרי שאת אהובה ומלווה תמיד 💛",
-  "'עבדו את ה' בשמחה' — חיוך אחד מאיר עולם",
-];
-const EVENING_QUOTES = [
-  "ערב טוב! 'הפורש סוכת שלום' — שבי, נשמי, סלחי לעצמך 🌙",
-  "סיכום יום: על מה את אסירת תודה הערב? ⭐",
-  "'בידך אפקיד רוחי' — מסרי את היום לבורא ותנוחי בשלווה",
-  "כל שעה של תפילה היא נצח של אור 🕯️",
-];
-const NIGHT_QUOTES = [
-  "לילה טוב! 'המפיל חבלי שינה' — שינה מתוקה ומבורכת 🌌",
-  "ספרי יום ובחרי דבר טוב אחד שעשית — זה מספיק 💫",
-  "'בידך אפקיד רוחי' — לילה של מנוחה אמיתית",
-];
+const QUOTES = {
+  morning: {
+    female: [
+      "בוקר טוב! 'מודה אני לפניך... שהחזרת בי נשמתי' — כל יום מתנה חדשה ✨",
+      "כל יום הוא עולם בפני עצמו, צאי לדרך עם חיוך ואמונה 🌅",
+      "'פתח לי שערי צדק' — היום מלא הזדמנויות לטוב",
+      "תפילתך הבוקר פותחת שערים בשמים 🙏",
+    ],
+    male: [
+      "בוקר טוב! 'מודה אני לפניך... שהחזרת בי נשמתי' — כל יום מתנה חדשה ✨",
+      "כל יום הוא עולם בפני עצמו, צא לדרך עם חיוך ואמונה 🌅",
+      "'פתח לי שערי צדק' — היום מלא הזדמנויות לטוב",
+      "תפילתך הבוקר פותחת שערים בשמים 🙏",
+    ],
+  },
+  afternoon: {
+    female: [
+      "צהריים טובים! קחי רגע לנשום ולהודות על כל הברכות 💫",
+      "'אשרי יושבי ביתך' — כל מעשה קטן הוא קומה בבית הקדושה",
+      "באמצע היום — זכרי שאת אהובה ומלווה תמיד 💛",
+      "'עבדו את ה' בשמחה' — חיוך אחד מאיר עולם",
+    ],
+    male: [
+      "צהריים טובים! קח רגע לנשום ולהודות על כל הברכות 💫",
+      "'אשרי יושבי ביתך' — כל מעשה קטן הוא קומה בבית הקדושה",
+      "באמצע היום — זכור שאתה אהוב ומלווה תמיד 💛",
+      "'עבדו את ה' בשמחה' — חיוך אחד מאיר עולם",
+    ],
+  },
+  evening: {
+    female: [
+      "ערב טוב! 'הפורש סוכת שלום' — שבי, נשמי, סלחי לעצמך 🌙",
+      "סיכום יום: על מה את אסירת תודה הערב? ⭐",
+      "'בידך אפקיד רוחי' — מסרי את היום לבורא ותנוחי בשלווה",
+      "כל שעה של תפילה היא נצח של אור 🕯️",
+    ],
+    male: [
+      "ערב טוב! 'הפורש סוכת שלום' — שב, נשום, סלח לעצמך 🌙",
+      "סיכום יום: על מה אתה אסיר תודה הערב? ⭐",
+      "'בידך אפקיד רוחי' — מסור את היום לבורא ותנוח בשלווה",
+      "כל שעה של תפילה היא נצח של אור 🕯️",
+    ],
+  },
+  night: {
+    female: [
+      "לילה טוב! 'המפיל חבלי שינה' — שינה מתוקה ומבורכת 🌌",
+      "ספרי יום ובחרי דבר טוב אחד שעשית — זה מספיק 💫",
+      "'בידך אפקיד רוחי' — לילה של מנוחה אמיתית",
+    ],
+    male: [
+      "לילה טוב! 'המפיל חבלי שינה' — שינה מתוקה ומבורכת 🌌",
+      "סכם יום ובחר דבר טוב אחד שעשית — זה מספיק 💫",
+      "'בידך אפקיד רוחי' — לילה של מנוחה אמיתית",
+    ],
+  },
+} as const;
 
-const getTimeContext = () => {
+type Period = keyof typeof QUOTES;
+
+const getTimeContext = (): { period: Period; icon: typeof Sun; greeting: string } => {
   const h = new Date().getHours();
-  if (h >= 5 && h < 12) return { period: "morning" as const, icon: Sun, greeting: "בוקר אור", quotes: MORNING_QUOTES };
-  if (h >= 12 && h < 17) return { period: "afternoon" as const, icon: Sparkles, greeting: "צהריים מבורכים", quotes: AFTERNOON_QUOTES };
-  if (h >= 17 && h < 21) return { period: "evening" as const, icon: Star, greeting: "ערב טוב", quotes: EVENING_QUOTES };
-  return { period: "night" as const, icon: Moon, greeting: "לילה טוב", quotes: NIGHT_QUOTES };
+  if (h >= 5 && h < 12) return { period: "morning", icon: Sun, greeting: "בוקר אור" };
+  if (h >= 12 && h < 17) return { period: "afternoon", icon: Sparkles, greeting: "צהריים מבורכים" };
+  if (h >= 17 && h < 21) return { period: "evening", icon: Star, greeting: "ערב טוב" };
+  return { period: "night", icon: Moon, greeting: "לילה טוב" };
 };
 
 const MotivationBanner = () => {
+  const { gender } = useGender();
   const [ctx, setCtx] = useState(getTimeContext());
   const [quote, setQuote] = useState("");
 
@@ -43,33 +80,30 @@ const MotivationBanner = () => {
     setCtx(c);
     const day = new Date().toDateString();
     const seed = day.length + c.period.length;
-    setQuote(c.quotes[seed % c.quotes.length]);
+    const list = QUOTES[c.period][gender];
+    setQuote(list[seed % list.length]);
 
     const interval = setInterval(() => {
       const newCtx = getTimeContext();
       if (newCtx.period !== ctx.period) {
         setCtx(newCtx);
-        setQuote(newCtx.quotes[(day.length + newCtx.period.length) % newCtx.quotes.length]);
+        const newList = QUOTES[newCtx.period][gender];
+        setQuote(newList[(day.length + newCtx.period.length) % newList.length]);
       }
     }, 60_000);
     return () => clearInterval(interval);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [gender]);
 
   const Icon = ctx.icon;
 
   return (
     <section id="motivation" className="px-4 py-8 max-w-4xl mx-auto">
       <Card className="relative overflow-hidden border-0 bg-gradient-night shadow-gold-lg animate-fade-in-up">
-        {/* Ornate gold border frame */}
         <div className="absolute inset-0 rounded-lg border border-gold/40 pointer-events-none" />
         <div className="absolute inset-[3px] rounded-lg border border-gold/20 pointer-events-none" />
-
-        {/* Divine glow accents */}
         <div className="absolute -top-16 -left-16 w-48 h-48 bg-gold/20 rounded-full blur-3xl" />
         <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-royal-purple/30 rounded-full blur-3xl" />
-
-        {/* Top decorative line */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 h-[2px] w-32 bg-gradient-to-r from-transparent via-gold to-transparent" />
 
         <div className="relative p-6 sm:p-8 flex items-start gap-5">
@@ -92,7 +126,6 @@ const MotivationBanner = () => {
           </div>
         </div>
 
-        {/* Bottom decorative line */}
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-32 bg-gradient-to-r from-transparent via-gold to-transparent" />
       </Card>
     </section>

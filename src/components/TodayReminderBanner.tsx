@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Bell, Sparkles, Clock, ArrowLeft } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import { useGender } from "@/hooks/useGender";
 import { supabase } from "@/integrations/supabase/client";
 import { useBrowserReminders } from "@/hooks/useBrowserReminders";
 
@@ -22,6 +23,7 @@ const pad = (n: number) => n.toString().padStart(2, "0");
 
 const TodayReminderBanner = () => {
   const { user } = useAuth();
+  const { g } = useGender();
   const { permission } = useBrowserReminders();
   const [activeTitles, setActiveTitles] = useState<string[]>([]);
   const [now, setNow] = useState(new Date());
@@ -90,7 +92,7 @@ const TodayReminderBanner = () => {
                   מהות האפליקציה
                 </div>
                 <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-2">
-                  קבלי תזכורות קדושות בזמן 🔔
+                  {g("קבלי תזכורות קדושות בזמן", "קבל תזכורות קדושות בזמן")} 🔔
                 </h2>
                 <p className="text-sm md:text-base text-muted-foreground">
                   תפילות, צומות, חגים והדלקת נרות — בלחיצה אחת.
@@ -101,7 +103,7 @@ const TodayReminderBanner = () => {
                 className="inline-flex items-center gap-2 bg-gradient-gold text-foreground font-bold px-6 py-3 rounded-lg shadow-gold hover:shadow-gold-lg transition hover:scale-105 whitespace-nowrap"
               >
                 <Bell className="w-5 h-5" />
-                התחילי עכשיו
+                {g("התחילי עכשיו", "התחל עכשיו")}
               </Link>
             </div>
           </div>
@@ -119,10 +121,10 @@ const TodayReminderBanner = () => {
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="text-right flex-1">
                 <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-2">
-                  עדיין לא הפעלת תזכורות 💫
+                  {g("עדיין לא הפעלת תזכורות", "עדיין לא הפעלת תזכורות")} 💫
                 </h2>
                 <p className="text-sm md:text-base text-muted-foreground">
-                  לחיצה אחת ותקבלי תזכורת לכל תפילה, חג וצום.
+                  {g("לחיצה אחת ותקבלי תזכורת לכל תפילה, חג וצום.", "לחיצה אחת ותקבל תזכורת לכל תפילה, חג וצום.")}
                 </p>
               </div>
               <button
@@ -130,7 +132,7 @@ const TodayReminderBanner = () => {
                 className="inline-flex items-center gap-2 bg-gradient-gold text-foreground font-bold px-6 py-3 rounded-lg shadow-gold hover:shadow-gold-lg transition hover:scale-105 whitespace-nowrap"
               >
                 <Bell className="w-5 h-5" />
-                הפעלי בלחיצה
+                {g("הפעלי בלחיצה", "הפעל בלחיצה")}
               </button>
             </div>
           </div>
@@ -183,8 +185,8 @@ const TodayReminderBanner = () => {
                   <span>•</span>
                   <span>
                     {permission === "granted"
-                      ? "תקבלי התראה אוטומטית"
-                      : "הפעלי התראות לקבלת התראה"}
+                      ? g("תקבלי התראה אוטומטית", "תקבל התראה אוטומטית")
+                      : g("הפעלי התראות לקבלת התראה", "הפעל התראות לקבלת התראה")}
                   </span>
                 </div>
               )}

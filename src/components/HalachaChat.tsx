@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Send, Loader2, X, User } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { useGender } from "@/hooks/useGender";
 import rabbiAvatar from "@/assets/rabbi-avatar.png";
 
 interface ChatMessage {
@@ -20,6 +21,7 @@ const STORAGE_KEY = "halacha_chat_messages";
 const RABBI_NAME = "רבי";
 
 const HalachaChat = () => {
+  const { g } = useGender();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -243,7 +245,7 @@ const HalachaChat = () => {
                     className="w-24 h-24 rounded-full mb-3 shadow-gold border-2 border-primary/40 bg-card"
                   />
                   <h4 className="font-heading font-bold text-foreground mb-1">שלום, אני {RABBI_NAME} 🌟</h4>
-                  <p className="text-sm text-muted-foreground mb-4">בחרי שאלה לדוגמה או כתבי שאלה משלך</p>
+                  <p className="text-sm text-muted-foreground mb-4">{g("בחרי שאלה לדוגמה או כתבי שאלה משלך", "בחר שאלה לדוגמה או כתוב שאלה משלך")}</p>
                   <div className="grid gap-2 w-full">
                     {SUGGESTED_QUESTIONS.map((q) => (
                       <button

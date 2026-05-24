@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Heart, Loader2, Edit3, Save } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useGender } from "@/hooks/useGender";
 import { useToast } from "@/hooks/use-toast";
 import {
   Dialog,
@@ -45,6 +46,7 @@ const buildPrayer = (p: PersonalProfile) => {
 
 const PersonalPrayer = () => {
   const { user } = useAuth();
+  const { g } = useGender();
   const { toast } = useToast();
   const [profile, setProfile] = useState<PersonalProfile | null>(null);
   const [loading, setLoading] = useState(true);
@@ -133,7 +135,7 @@ const PersonalPrayer = () => {
               className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 px-2.5 py-1 text-xs text-rose-100"
             >
               <Edit3 className="w-3 h-3" />
-              {hasNames ? "עריכה" : "הוסיפי שמות"}
+              {hasNames ? "עריכה" : g("הוסיפי שמות", "הוסף שמות")}
             </button>
           </div>
         </div>

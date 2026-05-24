@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { useGender } from "@/hooks/useGender";
 import { Button } from "@/components/ui/button";
 import { LogIn, LogOut, User } from "lucide-react";
 
 const UserMenu = () => {
   const { user, profile, signOut, loading } = useAuth();
+  const { g } = useGender();
 
   if (loading) return null;
 
@@ -28,10 +30,10 @@ const UserMenu = () => {
       <div className="flex h-9 items-center gap-1.5 bg-gradient-gold border border-gold px-2 sm:px-3 py-1.5 rounded-full shadow-gold">
         <User className="w-4 h-4 text-navy-deep" />
         <span className="hidden sm:inline text-sm font-bold text-navy-deep">
-          שלום {profile?.first_name || "משתמשת"}
+          שלום {profile?.first_name || g("משתמשת", "משתמש")}
         </span>
         <span className="sm:hidden text-xs font-bold text-navy-deep truncate max-w-[52px]">
-          {profile?.first_name || "משתמשת"}
+          {profile?.first_name || g("משתמשת", "משתמש")}
         </span>
       </div>
       <Button

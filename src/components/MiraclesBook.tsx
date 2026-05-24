@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
+import { useGender } from "@/hooks/useGender";
 import { supabase } from "@/integrations/supabase/client";
 import { useAudioRecorder, blobToBase64 } from "@/hooks/useAudioRecorder";
 import { shareToWhatsApp } from "@/lib/share";
@@ -39,6 +40,7 @@ const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(
 
 const MiraclesBook = () => {
   const { user } = useAuth();
+  const { g } = useGender();
   const { toast } = useToast();
   const recorder = useAudioRecorder();
 
@@ -94,7 +96,7 @@ const MiraclesBook = () => {
       });
       if (error) throw error;
       if (data?.error === "rate_limit") {
-        toast({ title: "יותר מדי בקשות", description: "נסי שוב בעוד דקה", variant: "destructive" });
+        toast({ title: "יותר מדי בקשות", description: g("נסי שוב בעוד דקה", "נסה שוב בעוד דקה"), variant: "destructive" });
       } else if (data?.error === "payment_required") {
         toast({ title: "נדרשת הוספת קרדיטים", description: "ב-Lovable AI", variant: "destructive" });
       } else if (data?.transcript) {
@@ -289,7 +291,7 @@ const MiraclesBook = () => {
                     </div>
                   ) : (
                     <Button onClick={() => recorder.start()} className="bg-rose-500 hover:bg-rose-600 text-white">
-                      <Mic className="w-4 h-4 ml-1" /> התחילי הקלטה
+                      <Mic className="w-4 h-4 ml-1" /> {g("התחילי הקלטה", "התחל הקלטה")}
                     </Button>
                   )}
                 </div>
@@ -309,7 +311,7 @@ const MiraclesBook = () => {
                   <Textarea
                     value={transcript}
                     onChange={(e) => setTranscript(e.target.value)}
-                    placeholder="ספרי את הנס... (יתמלא אוטומטית מההקלטה)"
+                    placeholder={g("ספרי את הנס... (יתמלא אוטומטית מההקלטה)", "ספר את הנס... (יתמלא אוטומטית מההקלטה)")}
                     rows={5}
                     maxLength={4000}
                   />
@@ -339,7 +341,7 @@ const MiraclesBook = () => {
                 </div>
 
                 <Button onClick={handleSave} disabled={saving || !title.trim()} className="w-full">
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : "שמרי בספר הניסים"}
+                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : g("שמרי בספר הניסים", "שמור בספר הניסים")}
                 </Button>
               </div>
             </DialogContent>

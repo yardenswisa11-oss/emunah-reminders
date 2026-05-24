@@ -3,20 +3,22 @@ import { Sun, Coffee, Sunset, Moon, Heart, Check, Sparkles, Bell, BellOff, BellR
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { useDailyCompanionReminders, COMPANION_TIMES } from "@/hooks/useDailyCompanionReminders";
+import { useGender } from "@/hooks/useGender";
 import StrengthChallenges from "@/components/StrengthChallenges";
 import DailyMission from "@/components/DailyMission";
 
 type StageId = "morning" | "midday" | "evening" | "night";
+type Gender = "female" | "male";
 
 interface Stage {
   id: StageId;
-  hours: [number, number]; // start inclusive, end exclusive
+  hours: [number, number];
   icon: typeof Sun;
   title: string;
   subtitle: string;
-  prayer: { name: string; text: string };
+  prayer: { name: string; text: { female: string; male: string } };
   action: string;
-  quotes: string[];
+  quotes: { female: string[]; male: string[] };
 }
 
 const STAGES: Stage[] = [
@@ -28,15 +30,26 @@ const STAGES: Stage[] = [
     subtitle: "מודה אני · ברכות השחר",
     prayer: {
       name: "מודה אני",
-      text: "מוֹדָה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם, שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה — רַבָּה אֱמוּנָתֶךָ.",
+      text: {
+        female: "מוֹדָה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם, שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה — רַבָּה אֱמוּנָתֶךָ.",
+        male: "מוֹדֶה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם, שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה — רַבָּה אֱמוּנָתֶךָ.",
+      },
     },
     action: "אמרתי מודה אני",
-    quotes: [
-      "כל יום הוא בריאה חדשה — קומי באור ובשמחה ✨",
-      "'פִּתְחוּ לִי שַׁעֲרֵי צֶדֶק' — היום נפתח בשבילך",
-      "הנשמה שלך חזרה אלייך נקייה. תני לה יום של אור 🌅",
-      "תפילת הבוקר היא המפתח לשערי שמיים 🙏",
-    ],
+    quotes: {
+      female: [
+        "כל יום הוא בריאה חדשה — קומי באור ובשמחה ✨",
+        "'פִּתְחוּ לִי שַׁעֲרֵי צֶדֶק' — היום נפתח בשבילך",
+        "הנשמה שלך חזרה אלייך נקייה. תני לה יום של אור 🌅",
+        "תפילת הבוקר היא המפתח לשערי שמיים 🙏",
+      ],
+      male: [
+        "כל יום הוא בריאה חדשה — קום באור ובשמחה ✨",
+        "'פִּתְחוּ לִי שַׁעֲרֵי צֶדֶק' — היום נפתח בשבילך",
+        "הנשמה שלך חזרה אליך נקייה. תן לה יום של אור 🌅",
+        "תפילת הבוקר היא המפתח לשערי שמיים 🙏",
+      ],
+    },
   },
   {
     id: "midday",
@@ -46,15 +59,26 @@ const STAGES: Stage[] = [
     subtitle: "תפילת מנחה · רגע של עצירה",
     prayer: {
       name: "פסוק לעצירה",
-      text: "שִׁוִּיתִי ה' לְנֶגְדִּי תָמִיד — קחי נשימה עמוקה, את לא לבד.",
+      text: {
+        female: "שִׁוִּיתִי ה' לְנֶגְדִּי תָמִיד — קחי נשימה עמוקה, את לא לבד.",
+        male: "שִׁוִּיתִי ה' לְנֶגְדִּי תָמִיד — קח נשימה עמוקה, אתה לא לבד.",
+      },
     },
     action: "התפללתי מנחה",
-    quotes: [
-      "באמצע הריצה — עצרי, נשמי, הודי 💫",
-      "כל מעשה קטן הוא קומה בבית הקדושה",
-      "'עִבְדוּ אֶת ה' בְּשִׂמְחָה' — חיוך אחד מאיר עולם 💛",
-      "את אהובה ומלווה גם עכשיו, באמצע הכל",
-    ],
+    quotes: {
+      female: [
+        "באמצע הריצה — עצרי, נשמי, הודי 💫",
+        "כל מעשה קטן הוא קומה בבית הקדושה",
+        "'עִבְדוּ אֶת ה' בְּשִׂמְחָה' — חיוך אחד מאיר עולם 💛",
+        "את אהובה ומלווה גם עכשיו, באמצע הכל",
+      ],
+      male: [
+        "באמצע הריצה — עצור, נשום, הודה 💫",
+        "כל מעשה קטן הוא קומה בבית הקדושה",
+        "'עִבְדוּ אֶת ה' בְּשִׂמְחָה' — חיוך אחד מאיר עולם 💛",
+        "אתה אהוב ומלווה גם עכשיו, באמצע הכל",
+      ],
+    },
   },
   {
     id: "evening",
@@ -64,32 +88,53 @@ const STAGES: Stage[] = [
     subtitle: "תפילת ערבית · סיכום היום",
     prayer: {
       name: "הודיה",
-      text: "תּוֹדָה לְךָ ה' עַל יוֹם שֶׁעָבַר, עַל הַחַיִּים, עַל הַנְּשִׁימָה, עַל כָּל טוֹב.",
+      text: {
+        female: "תּוֹדָה לְךָ ה' עַל יוֹם שֶׁעָבַר, עַל הַחַיִּים, עַל הַנְּשִׁימָה, עַל כָּל טוֹב.",
+        male: "תּוֹדָה לְךָ ה' עַל יוֹם שֶׁעָבַר, עַל הַחַיִּים, עַל הַנְּשִׁימָה, עַל כָּל טוֹב.",
+      },
     },
     action: "סיכמתי את היום",
-    quotes: [
-      "מה הדבר היפה שקרה לך היום? תני לו מקום ⭐",
-      "'הַפּוֹרֵשׂ סֻכַּת שָׁלוֹם' — שבי ונוחי 🌙",
-      "סלחי לעצמך על מה שלא הספקת — מחר יום חדש",
-      "כל שעה של תפילה היא נצח של אור 🕯️",
-    ],
+    quotes: {
+      female: [
+        "מה הדבר היפה שקרה לך היום? תני לו מקום ⭐",
+        "'הַפּוֹרֵשׂ סֻכַּת שָׁלוֹם' — שבי ונוחי 🌙",
+        "סלחי לעצמך על מה שלא הספקת — מחר יום חדש",
+        "כל שעה של תפילה היא נצח של אור 🕯️",
+      ],
+      male: [
+        "מה הדבר היפה שקרה לך היום? תן לו מקום ⭐",
+        "'הַפּוֹרֵשׂ סֻכַּת שָׁלוֹם' — שב ונוח 🌙",
+        "סלח לעצמך על מה שלא הספקת — מחר יום חדש",
+        "כל שעה של תפילה היא נצח של אור 🕯️",
+      ],
+    },
   },
   {
     id: "night",
-    hours: [21, 28], // 28 mod 24 → handles past midnight
+    hours: [21, 28],
     icon: Moon,
     title: "סיום יום",
     subtitle: "קריאת שמע על המיטה",
     prayer: {
       name: "המפיל",
-      text: "בְּיָדְךָ אַפְקִיד רוּחִי — מסרי את היום לבורא ותנוחי בשלווה. שמע ישראל ה' אלוקינו ה' אחד.",
+      text: {
+        female: "בְּיָדְךָ אַפְקִיד רוּחִי — מסרי את היום לבורא ותנוחי בשלווה. שמע ישראל ה' אלוקינו ה' אחד.",
+        male: "בְּיָדְךָ אַפְקִיד רוּחִי — מסור את היום לבורא ותנוח בשלווה. שמע ישראל ה' אלוקינו ה' אחד.",
+      },
     },
     action: "אמרתי שמע על המיטה",
-    quotes: [
-      "לילה טוב, נשמה יקרה — שינה מתוקה ומבורכת 🌌",
-      "סלחי, השלימי, נשמי — מחר יום של חסד",
-      "'בְּיָדְךָ אַפְקִיד רוּחִי' — לילה של מנוחה אמיתית 💫",
-    ],
+    quotes: {
+      female: [
+        "לילה טוב, נשמה יקרה — שינה מתוקה ומבורכת 🌌",
+        "סלחי, השלימי, נשמי — מחר יום של חסד",
+        "'בְּיָדְךָ אַפְקִיד רוּחִי' — לילה של מנוחה אמיתית 💫",
+      ],
+      male: [
+        "לילה טוב, נשמה יקרה — שינה מתוקה ומבורכת 🌌",
+        "סלח, השלם, נשום — מחר יום של חסד",
+        "'בְּיָדְךָ אַפְקִיד רוּחִי' — לילה של מנוחה אמיתית 💫",
+      ],
+    },
   },
 ];
 
@@ -108,6 +153,7 @@ const todayKey = () => new Date().toISOString().slice(0, 10);
 const DailyCompanion = () => {
   const [currentIdx, setCurrentIdx] = useState(getCurrentStageIdx());
   const { permission, enable } = useDailyCompanionReminders();
+  const { g, gender } = useGender();
 
   useEffect(() => {
     const interval = setInterval(() => setCurrentIdx(getCurrentStageIdx()), 60_000);
@@ -118,9 +164,10 @@ const DailyCompanion = () => {
   const Icon = stage.icon;
 
   const quote = useMemo(() => {
+    const list = stage.quotes[gender];
     const seed = new Date().toDateString().length + stage.id.length;
-    return stage.quotes[seed % stage.quotes.length];
-  }, [stage]);
+    return list[seed % list.length];
+  }, [stage, gender]);
 
 
 
@@ -194,7 +241,7 @@ const DailyCompanion = () => {
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-bold text-gradient-gold leading-tight">
-                    ✦ את כבר רשומה לתזכורות ✦
+                    ✦ {g("את כבר רשומה לתזכורות", "אתה כבר רשום לתזכורות")} ✦
                   </p>
                   <p className="text-[11px] text-warm-white/80 leading-tight">
                     תזכורות לתפילות היום:
@@ -243,7 +290,7 @@ const DailyCompanion = () => {
                       ? "ההתראות חסומות"
                       : permission === "unsupported"
                       ? "הדפדפן לא תומך"
-                      : "הפעילי תזכורות לתפילות"}
+                      : g("הפעילי תזכורות לתפילות", "הפעל תזכורות לתפילות")}
                   </p>
                   <p className="text-[11px] text-white/80 leading-tight">
                     מודה אני · מנחה · ערבית · ק"ש על המיטה
@@ -277,7 +324,7 @@ const DailyCompanion = () => {
               <span className="text-xs font-bold text-gold uppercase tracking-wider">{stage.prayer.name}</span>
             </div>
             <p className="font-display text-base sm:text-lg text-white leading-loose" style={{ textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>
-              {stage.prayer.text}
+              {stage.prayer.text[gender]}
             </p>
           </div>
 
@@ -337,7 +384,7 @@ const DailyCompanion = () => {
               ✦ אתגרי החיזוק שלך ✦
             </h2>
             <p className="text-sm sm:text-base text-warm-white/85 max-w-md mx-auto">
-              סמני, צברי רצף, ובני קומה בבית הקדושה
+              {g("סמני, צברי רצף, ובני קומה בבית הקדושה", "סמן, צבור רצף, ובנה קומה בבית הקדושה")}
             </p>
           </div>
         </div>

@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { useGender } from "@/hooks/useGender";
 import { Sparkles } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const HeroSection = () => {
   const { user } = useAuth();
+  const { g } = useGender();
 
   const scrollToReminders = () => {
     document.getElementById("reminders")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -62,7 +64,7 @@ const HeroSection = () => {
           >
             <span className="pointer-events-none absolute inset-0 rounded-lg bg-gradient-to-r from-transparent via-warm-white/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             <span className="relative z-10 inline-flex items-center gap-2">
-              ✨ בחרי תזכורות קדושות
+              ✨ {g("בחרי תזכורות קדושות", "בחר תזכורות קדושות")}
             </span>
           </button>
         ) : (
