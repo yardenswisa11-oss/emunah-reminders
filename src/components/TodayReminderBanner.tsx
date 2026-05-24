@@ -92,7 +92,7 @@ const TodayReminderBanner = () => {
                   מהות האפליקציה
                 </div>
                 <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-2">
-                  קבלי תזכורות קדושות בזמן 🔔
+                  {g("קבלי תזכורות קדושות בזמן", "קבל תזכורות קדושות בזמן")} 🔔
                 </h2>
                 <p className="text-sm md:text-base text-muted-foreground">
                   תפילות, צומות, חגים והדלקת נרות — בלחיצה אחת.
@@ -103,7 +103,7 @@ const TodayReminderBanner = () => {
                 className="inline-flex items-center gap-2 bg-gradient-gold text-foreground font-bold px-6 py-3 rounded-lg shadow-gold hover:shadow-gold-lg transition hover:scale-105 whitespace-nowrap"
               >
                 <Bell className="w-5 h-5" />
-                התחילי עכשיו
+                {g("התחילי עכשיו", "התחל עכשיו")}
               </Link>
             </div>
           </div>
