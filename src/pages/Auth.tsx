@@ -262,7 +262,7 @@ const Auth = () => {
 
 
           <p className="text-xs text-center text-muted-foreground pt-2">
-            בלחיצה על הכפתורים את מאשרת את תנאי השימוש
+            בלחיצה על הכפתורים הנך מאשר/ת את תנאי השימוש
           </p>
         </CardContent>
       </Card>
