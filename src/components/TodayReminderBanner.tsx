@@ -121,10 +121,10 @@ const TodayReminderBanner = () => {
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="text-right flex-1">
                 <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-2">
-                  עדיין לא הפעלת תזכורות 💫
+                  {g("עדיין לא הפעלת תזכורות", "עדיין לא הפעלת תזכורות")} 💫
                 </h2>
                 <p className="text-sm md:text-base text-muted-foreground">
-                  לחיצה אחת ותקבלי תזכורת לכל תפילה, חג וצום.
+                  {g("לחיצה אחת ותקבלי תזכורת לכל תפילה, חג וצום.", "לחיצה אחת ותקבל תזכורת לכל תפילה, חג וצום.")}
                 </p>
               </div>
               <button
@@ -132,7 +132,7 @@ const TodayReminderBanner = () => {
                 className="inline-flex items-center gap-2 bg-gradient-gold text-foreground font-bold px-6 py-3 rounded-lg shadow-gold hover:shadow-gold-lg transition hover:scale-105 whitespace-nowrap"
               >
                 <Bell className="w-5 h-5" />
-                הפעלי בלחיצה
+                {g("הפעלי בלחיצה", "הפעל בלחיצה")}
               </button>
             </div>
           </div>
