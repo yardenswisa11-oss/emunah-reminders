@@ -4,6 +4,7 @@ import UserMenu from "@/components/UserMenu";
 import NotificationsBell from "@/components/NotificationsBell";
 import MainMenu from "@/components/MainMenu";
 import StreakBadge from "@/components/StreakBadge";
+import CandleLightingFloat from "@/components/CandleLightingFloat";
 import logo from "@/assets/logo.png";
 
 const TopNav = () => {
