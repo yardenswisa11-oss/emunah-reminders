@@ -60,27 +60,27 @@ const Auth = () => {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!loginEmail.trim()) {
+      toast({ title: "חסר אימייל", description: "יש להזין כתובת אימייל.", variant: "destructive" });
+      return;
+    }
     const emailParse = emailSchema.safeParse(loginEmail);
-    const passParse = passwordSchema.safeParse(loginPassword);
-    if (!emailParse.success || !passParse.success) {
-      toast({
-        title: "פרטים שגויים",
-        description: emailParse.success ? passParse.error?.issues[0]?.message : emailParse.error.issues[0]?.message,
-        variant: "destructive",
-      });
+    if (!emailParse.success) {
+      toast({ title: "אימייל לא תקין", description: emailParse.error.issues[0].message, variant: "destructive" });
+      return;
+    }
+    if (!loginPassword) {
+      toast({ title: "חסרה סיסמה", description: "יש להזין סיסמה.", variant: "destructive" });
       return;
     }
     setLoading(true);
     const { error } = await supabase.auth.signInWithPassword({
       email: emailParse.data,
-      password: passParse.data,
+      password: loginPassword,
     });
     if (error) {
       setLoading(false);
-      const msg = error.message.includes("Invalid login credentials")
-        ? "אימייל או סיסמה שגויים"
-        : error.message;
-      toast({ title: "שגיאה בכניסה", description: msg, variant: "destructive" });
+      toast({ title: "שגיאה בכניסה", description: translateAuthError(error.message), variant: "destructive" });
       return;
     }
     toast({ title: "ברוכים הבאים! 💛" });
@@ -88,22 +88,32 @@ const Auth = () => {
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
+    // בדיקות מפורטות אחת אחת — להגיד למשתמש בדיוק מה חסר
     const fn = nameSchema.safeParse(firstName);
-    const ln = nameSchema.safeParse(lastName);
+    if (!fn.success) {
+      toast({ title: "חסר שם פרטי", description: "יש להזין שם פרטי כדי שנוכל לפנות אליך.", variant: "destructive" });
+      return;
+    }
+    if (!signupGender) {
+      toast({ title: "יש לבחור מגדר", description: "בחירת מגדר עוזרת לנו להתאים את התכנים עבורך.", variant: "destructive" });
+      return;
+    }
+    if (!signupEmail.trim()) {
+      toast({ title: "חסר אימייל", description: "יש להזין כתובת אימייל תקינה.", variant: "destructive" });
+      return;
+    }
     const emailParse = emailSchema.safeParse(signupEmail);
+    if (!emailParse.success) {
+      toast({ title: "אימייל לא תקין", description: emailParse.error.issues[0].message, variant: "destructive" });
+      return;
+    }
+    if (!signupPassword) {
+      toast({ title: "חסרה סיסמה", description: "יש לבחור סיסמה לחשבון.", variant: "destructive" });
+      return;
+    }
     const passParse = passwordSchema.safeParse(signupPassword);
-    if (!fn.success || !ln.success || !emailParse.success || !passParse.success || !signupGender) {
-      toast({
-        title: "פרטים שגויים",
-        description:
-          (!fn.success && "שם פרטי חסר") ||
-          (!ln.success && "שם משפחה חסר") ||
-          (!signupGender && "יש לבחור מגדר") ||
-          (!emailParse.success && emailParse.error.issues[0]?.message) ||
-          (!passParse.success && passParse.error.issues[0]?.message) ||
-          "",
-        variant: "destructive",
-      });
+    if (!passParse.success) {
+      toast({ title: "סיסמה לא תקינה", description: passParse.error.issues[0].message, variant: "destructive" });
       return;
     }
     setLoading(true);
@@ -112,15 +122,12 @@ const Auth = () => {
       password: passParse.data,
       options: {
         emailRedirectTo: `${window.location.origin}/`,
-        data: { first_name: fn.data, last_name: ln.data, gender: signupGender },
+        data: { first_name: fn.data, last_name: lastName.trim() || null, gender: signupGender },
       },
     });
     if (error) {
       setLoading(false);
-      const msg = error.message.includes("already registered")
-        ? "האימייל כבר רשום במערכת"
-        : error.message;
-      toast({ title: "שגיאה בהרשמה", description: msg, variant: "destructive" });
+      toast({ title: "שגיאה בהרשמה", description: translateAuthError(error.message), variant: "destructive" });
       return;
     }
     setLoading(false);
