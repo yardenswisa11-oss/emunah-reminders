@@ -291,7 +291,7 @@ const MiraclesBook = () => {
                     </div>
                   ) : (
                     <Button onClick={() => recorder.start()} className="bg-rose-500 hover:bg-rose-600 text-white">
-                      <Mic className="w-4 h-4 ml-1" /> התחילי הקלטה
+                      <Mic className="w-4 h-4 ml-1" /> {g("התחילי הקלטה", "התחל הקלטה")}
                     </Button>
                   )}
                 </div>
