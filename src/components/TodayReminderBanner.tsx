@@ -23,6 +23,7 @@ const pad = (n: number) => n.toString().padStart(2, "0");
 
 const TodayReminderBanner = () => {
   const { user } = useAuth();
+  const { g } = useGender();
   const { permission } = useBrowserReminders();
   const [activeTitles, setActiveTitles] = useState<string[]>([]);
   const [now, setNow] = useState(new Date());
