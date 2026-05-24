@@ -30,8 +30,8 @@ const TopNav = () => {
 
       <div className="relative max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-3 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-1.5">
         <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 sm:flex sm:items-center sm:gap-3">
-          <div className="justify-self-start">
-            <UserMenu />
+          <div className="sm:hidden justify-self-start">
+            <MainMenu />
           </div>
           <button
             onClick={scrollTop}
@@ -49,8 +49,8 @@ const TopNav = () => {
               />
             </div>
           </button>
-          <div className="sm:hidden justify-self-end">
-            <MainMenu />
+          <div className="justify-self-end">
+            <UserMenu />
           </div>
         </div>
 
