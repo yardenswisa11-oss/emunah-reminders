@@ -219,7 +219,7 @@ const PrayerWall = () => {
       .single();
     setSubmitting(false);
     if (error || !data) {
-      toast({ title: "שגיאה", description: "לא הצלחנו לשמור. נסי שוב.", variant: "destructive" });
+      toast({ title: "שגיאה", description: g("לא הצלחנו לשמור. נסי שוב.", "לא הצלחנו לשמור. נסה שוב."), variant: "destructive" });
       return;
     }
     setItems((prev) => [data as PrayerRequest, ...prev]);
