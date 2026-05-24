@@ -28,17 +28,25 @@ const TopNav = () => {
     >
       <div className="h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent" />
 
-      <div className="relative max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-3 flex flex-col items-stretch gap-2 sm:flex-row-reverse sm:items-center sm:justify-between sm:gap-1.5">
-        <div className="flex items-center justify-center sm:justify-end gap-1.5 flex-wrap border-b border-gold/15 pb-2 sm:border-0 sm:pb-0">
-          <CandleLightingFloat />
-          <NotificationsBell />
-          <StreakBadge />
-          <div className="hidden sm:block">
-            <MainMenu />
+      <div className="relative max-w-7xl mx-auto px-3 sm:px-4 pt-3 pb-2 sm:py-3 flex flex-col items-stretch gap-0 sm:flex-row-reverse sm:items-center sm:justify-between sm:gap-1.5">
+        {/* Secondary bar — floats centered on the gold dividing line */}
+        <div className="relative flex items-center justify-center sm:justify-end pb-5 sm:pb-0">
+          {/* gold divider line (mobile only) */}
+          <div className="absolute inset-x-[-12px] bottom-2 sm:hidden h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent" />
+          {/* tiny ornamental diamonds at the line edges */}
+          <span className="absolute right-0 bottom-[5px] sm:hidden w-1.5 h-1.5 rotate-45 bg-gold/80 shadow-[0_0_8px_hsl(var(--gold)/0.7)]" />
+          <span className="absolute left-0 bottom-[5px] sm:hidden w-1.5 h-1.5 rotate-45 bg-gold/80 shadow-[0_0_8px_hsl(var(--gold)/0.7)]" />
+          <div className="relative z-10 flex items-center gap-1 flex-nowrap justify-center px-2 py-0.5 rounded-full border border-gold/50 bg-navy-deep/95 backdrop-blur-md shadow-gold animate-pulse-glow">
+            <CandleLightingFloat />
+            <NotificationsBell />
+            <StreakBadge />
+            <div className="hidden sm:block">
+              <MainMenu />
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 sm:flex sm:items-center sm:gap-3">
+        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 sm:flex sm:items-center sm:gap-3 pt-2 sm:pt-0">
           <div className="sm:hidden justify-self-start">
             <MainMenu />
           </div>
