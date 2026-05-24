@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Heart, Loader2, Edit3, Save } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useGender } from "@/hooks/useGender";
 import { useToast } from "@/hooks/use-toast";
 import {
   Dialog,
