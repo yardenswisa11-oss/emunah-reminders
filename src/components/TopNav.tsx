@@ -29,10 +29,13 @@ const TopNav = () => {
       <div className="h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent" />
 
       <div className="relative max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-3 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-1.5">
-        <div className="flex items-center justify-between gap-2 sm:justify-start">
+        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 sm:flex sm:items-center sm:gap-3">
+          <div className="justify-self-start">
+            <UserMenu />
+          </div>
           <button
             onClick={scrollTop}
-            className="flex items-center gap-3 group shrink-0"
+            className="flex items-center justify-center group shrink-0 justify-self-center"
             aria-label="באמונה שלמה - בית"
           >
             <div className="relative shrink-0">
@@ -46,7 +49,7 @@ const TopNav = () => {
               />
             </div>
           </button>
-          <div className="sm:hidden">
+          <div className="sm:hidden justify-self-end">
             <MainMenu />
           </div>
         </div>
@@ -55,7 +58,6 @@ const TopNav = () => {
           <CandleLightingFloat />
           <NotificationsBell />
           <StreakBadge />
-          <UserMenu />
           <div className="hidden sm:block">
             <MainMenu />
           </div>
