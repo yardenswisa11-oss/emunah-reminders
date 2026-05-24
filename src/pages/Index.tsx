@@ -18,7 +18,7 @@ import Footer from "@/components/Footer";
 import TopNav from "@/components/TopNav";
 import QuickNav from "@/components/QuickNav";
 import CandleLighting from "@/components/CandleLighting";
-import CandleLightingFloat from "@/components/CandleLightingFloat";
+
 import KisuiRoshBanner from "@/components/KisuiRoshBanner";
 import PersonalizedBanner from "@/components/PersonalizedBanner";
 
