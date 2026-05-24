@@ -289,9 +289,6 @@ const Auth = () => {
                       {showSignupPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    לפחות 6 תווים. מומלץ לשלב אותיות ומספרים.
-                  </p>
                 </div>
                 <Button
                   type="submit"
