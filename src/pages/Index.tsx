@@ -56,32 +56,46 @@ const Index = () => {
       
       <InstallAppBanner />
       <main className="scroll-smooth">
+        {/* 1. שערי הקודש — ניווט מהיר */}
+        <QuickNav />
+
+        {/* 2. תזכורות */}
+        <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
+        <TodayReminderBanner />
+
+        {/* 3. ליווי יומי */}
+        <section id="daily-companion" className="scroll-mt-24"><DailyCompanion /></section>
+        <section id="daily-learning" className="scroll-mt-24"><DailyLearning /></section>
+
+        {/* Hero + באנרים אישיים */}
         <section id="hero"><HeroSection /></section>
-        
+        <PersonalizedBanner />
+
+        {/* יומנים, קיר תפילה ומסע */}
         <JournalsHub />
         <PrayerWall />
-        <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
-        <QuickNav />
-        <section id="daily-companion" className="scroll-mt-24"><DailyCompanion /></section>
-        <BedtimeMode />
-        <section id="daily-learning" className="scroll-mt-24"><DailyLearning /></section>
-        <PersonalizedBanner />
-        <TodayReminderBanner />
+        <SevenDayJourney />
+
+        {/* תוכן תורני */}
         <HalachaChat />
         <section id="torah-lessons" className="scroll-mt-24"><TorahLessons /></section>
+        <section id="halachot" className="scroll-mt-24"><HalachotSection /></section>
+
+        {/* שבת ומועדים */}
         <section id="candles" className="scroll-mt-24"><CandleLighting /></section>
-        {/* הרצף היומי ליד הדלקת הנרות */}
-        <section id="streak-wheel" className="scroll-mt-24"><AchievementsWheel /></section>
-        <section id="omer" className="scroll-mt-24"><SefiratHaOmer /></section>
-        
-        <section id="omer" className="scroll-mt-24"><SefiratHaOmer /></section>
         <section id="parasha" className="scroll-mt-24"><ParashatHashavua /></section>
         <section id="rosh-chodesh" className="scroll-mt-24"><RoshChodesh /></section>
+        <section id="omer" className="scroll-mt-24"><SefiratHaOmer /></section>
         <section id="tahara" className="scroll-mt-24"><SefiratTahara /></section>
-        <section id="halachot" className="scroll-mt-24"><HalachotSection /></section>
         <section id="calendar" className="scroll-mt-24"><HebrewCalendar /></section>
+
+        {/* רצף, סגולות ופדיון */}
+        <section id="streak-wheel" className="scroll-mt-24"><AchievementsWheel /></section>
         <section id="segulot" className="scroll-mt-24"><Segulot /></section>
         <section id="pidyon" className="scroll-mt-24"><PidyonTzedaka /></section>
+
+        {/* מצב לילה בסוף */}
+        <BedtimeMode />
       </main>
       <DailyVerseModal />
       <Footer />
