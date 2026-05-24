@@ -275,7 +275,7 @@ const Auth = () => {
                       dir="ltr"
                       value={signupPassword}
                       onChange={(e) => setSignupPassword(e.target.value)}
-                      placeholder="לפחות 6 תווים"
+                      placeholder="בחרי סיסמה"
                       className="pl-10"
                       required
                     />
