@@ -158,6 +158,7 @@ const TehillimReader = ({ chapter }: { chapter: number }) => {
 
 const PrayerWall = () => {
   const { user } = useAuth();
+  const { g } = useGender();
   const { toast } = useToast();
   const [items, setItems] = useState<PrayerRequest[]>([]);
   const [loading, setLoading] = useState(true);
