@@ -62,53 +62,46 @@ const InstallAppBanner = () => {
   if (isStandalone || dismissed) return null;
 
   return (
-    <div className="md:hidden sticky top-[88px] sm:top-[104px] z-40 px-3 pt-3">
+    <div className="md:hidden sticky top-[88px] sm:top-[104px] z-40 px-3 pt-3" dir="rtl">
       <div className="container max-w-4xl mx-auto">
-        <div
-          className="relative rounded-2xl p-4 shadow-2xl ring-2 ring-white/20"
-          style={{
-            background:
-              "linear-gradient(135deg, hsl(160 84% 39%) 0%, hsl(180 84% 35%) 50%, hsl(200 90% 45%) 100%)",
-          }}
-        >
+        <div className="relative overflow-hidden rounded-2xl border border-gold/40 bg-gradient-to-br from-navy-deep via-navy to-navy-deep shadow-2xl">
+          {/* subtle gold shimmer */}
+          <div className="pointer-events-none absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle_at_top_left,hsl(var(--gold))_0%,transparent_60%)]" />
+          <div className="pointer-events-none absolute -top-px inset-x-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent" />
+          <div className="pointer-events-none absolute -bottom-px inset-x-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
+
           <button
             onClick={handleDismiss}
-            className="absolute top-2 left-2 p-1.5 rounded-full bg-black/20 text-white/90 hover:bg-black/40 hover:text-white transition"
+            className="absolute top-2 left-2 z-10 p-1.5 rounded-full text-gold/70 hover:text-gold hover:bg-gold/10 transition"
             aria-label="סגור"
           >
             <X className="w-4 h-4" />
           </button>
 
-          <div className="flex items-center gap-3 sm:gap-4">
-            <div className="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/25 backdrop-blur flex items-center justify-center shadow-inner">
-              <Smartphone className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
+          <div className="relative flex items-center gap-3 p-3.5 pl-10">
+            <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br from-gold/25 to-gold/5 border border-gold/40 flex items-center justify-center shadow-inner">
+              <Smartphone className="w-5 h-5 text-gold" strokeWidth={2.25} />
             </div>
 
             <div className="flex-1 min-w-0 text-right">
-              <h3 className="font-heading font-extrabold text-white text-base sm:text-lg leading-tight drop-shadow">
-                התקינו את האפליקציה למסך הבית
+              <h3 className="font-heading font-bold text-cream text-[15px] leading-tight">
+                התקינו את האפליקציה
               </h3>
-              {isIOS ? (
-                <p className="text-xs sm:text-sm text-white/95 mt-1 leading-snug">
-                  כפתור שיתוף ⬆️ ← "הוסף למסך הבית" ← "הוסף"
-                </p>
-              ) : !deferredPrompt ? (
-                <p className="text-xs sm:text-sm text-white/95 mt-1 leading-snug">
-                  <span className="font-bold">הקליקו כאן להתקין</span>
-                </p>
-              ) : (
-                <p className="text-xs sm:text-sm text-white/95 mt-1 leading-snug">
-                  לחיצה אחת — והאפליקציה אצלכם בנייד
-                </p>
-              )}
+              <p className="text-[12px] text-cream/70 mt-0.5 leading-snug">
+                {isIOS
+                  ? 'שיתוף ⬆️ ← "הוסף למסך הבית"'
+                  : deferredPrompt
+                  ? "לחיצה אחת — והאפליקציה במסך הבית"
+                  : "הוסיפו למסך הבית לגישה מהירה"}
+              </p>
             </div>
 
             {deferredPrompt && !isIOS && (
               <button
                 onClick={handleInstall}
-                className="flex-shrink-0 inline-flex items-center gap-2 bg-white text-emerald-700 font-extrabold text-sm sm:text-base px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-xl hover:scale-105 hover:shadow-2xl transition ring-2 ring-white/60"
+                className="flex-shrink-0 inline-flex items-center gap-1.5 bg-gradient-to-b from-gold to-gold-deep text-navy-deep font-bold text-[13px] px-3.5 py-2 rounded-lg shadow-gold hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition"
               >
-                <Download className="w-5 h-5" />
+                <Download className="w-4 h-4" strokeWidth={2.5} />
                 התקנה
               </button>
             )}
