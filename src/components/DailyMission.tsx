@@ -9,6 +9,7 @@ import SpeakButton from "@/components/SpeakButton";
 
 const DailyMission = () => {
   const { user, profile } = useAuth();
+  const { g } = useGender();
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
   const today = todayIsoIsrael();
