@@ -6,7 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 type NavItem = { id: string; label: string; icon: any; route?: string; comingSoon?: boolean; femaleOnly?: boolean };
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "shop", label: "חנות כיסויי ראש", icon: ShoppingBag, route: "/shop", comingSoon: true, femaleOnly: true },
+  
   { id: "daily-companion", label: "ליווי יומי", icon: Sun },
   { id: "bedtime", label: "קריאת שמע", icon: Moon },
   { id: "journals", label: "יומנים וניסים", icon: BookHeart },
