@@ -341,7 +341,7 @@ const MiraclesBook = () => {
                 </div>
 
                 <Button onClick={handleSave} disabled={saving || !title.trim()} className="w-full">
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : "שמרי בספר הניסים"}
+                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : g("שמרי בספר הניסים", "שמור בספר הניסים")}
                 </Button>
               </div>
             </DialogContent>
