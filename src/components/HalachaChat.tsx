@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Send, Loader2, X, User } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { useGender } from "@/hooks/useGender";
 import rabbiAvatar from "@/assets/rabbi-avatar.png";
 
 interface ChatMessage {
