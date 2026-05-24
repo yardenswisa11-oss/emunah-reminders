@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { useGender } from "@/hooks/useGender";
 import { Button } from "@/components/ui/button";
 import { LogIn, LogOut, User } from "lucide-react";
 
 const UserMenu = () => {
   const { user, profile, signOut, loading } = useAuth();
+  const { g } = useGender();
 
   if (loading) return null;
 
