@@ -83,7 +83,7 @@ const DailyMission = () => {
               המשימה שלך להיום
             </span>
           </div>
-          <SpeakButton text={`${mission.title}. ${mission.description}`} label="הקריאי" />
+          <SpeakButton text={`${mission.title}. ${mission.description}`} label={g("הקריאי", "הקרא")} />
         </div>
 
         <div className="flex items-start gap-3 mb-3">
