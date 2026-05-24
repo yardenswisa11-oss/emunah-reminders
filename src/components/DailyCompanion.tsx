@@ -241,7 +241,7 @@ const DailyCompanion = () => {
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-bold text-gradient-gold leading-tight">
-                    ✦ את כבר רשומה לתזכורות ✦
+                    ✦ {g("את כבר רשומה לתזכורות", "אתה כבר רשום לתזכורות")} ✦
                   </p>
                   <p className="text-[11px] text-warm-white/80 leading-tight">
                     תזכורות לתפילות היום:
