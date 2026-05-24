@@ -311,7 +311,7 @@ const MiraclesBook = () => {
                   <Textarea
                     value={transcript}
                     onChange={(e) => setTranscript(e.target.value)}
-                    placeholder="ספרי את הנס... (יתמלא אוטומטית מההקלטה)"
+                    placeholder={g("ספרי את הנס... (יתמלא אוטומטית מההקלטה)", "ספר את הנס... (יתמלא אוטומטית מההקלטה)")}
                     rows={5}
                     maxLength={4000}
                   />
