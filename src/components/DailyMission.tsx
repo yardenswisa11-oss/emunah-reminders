@@ -59,7 +59,7 @@ const DailyMission = () => {
         <div className="rounded-2xl border border-gold/30 bg-gradient-to-br from-navy-deep to-black p-5 text-center">
           <Sparkles className="w-6 h-6 text-gold mx-auto mb-2" />
           <p className="text-warm-white/80 text-sm">
-            התחברי כדי לקבל משימה רוחנית קטנה בכל יום
+            {g("התחברי כדי לקבל משימה רוחנית קטנה בכל יום", "התחבר כדי לקבל משימה רוחנית קטנה בכל יום")}
           </p>
         </div>
       </div>
