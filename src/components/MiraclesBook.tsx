@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
+import { useGender } from "@/hooks/useGender";
 import { supabase } from "@/integrations/supabase/client";
 import { useAudioRecorder, blobToBase64 } from "@/hooks/useAudioRecorder";
 import { shareToWhatsApp } from "@/lib/share";
