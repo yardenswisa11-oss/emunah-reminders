@@ -4,6 +4,7 @@ import UserMenu from "@/components/UserMenu";
 import NotificationsBell from "@/components/NotificationsBell";
 import MainMenu from "@/components/MainMenu";
 import StreakBadge from "@/components/StreakBadge";
+import CandleLightingFloat from "@/components/CandleLightingFloat";
 import logo from "@/assets/logo.png";
 
 const TopNav = () => {
@@ -46,6 +47,7 @@ const TopNav = () => {
         </button>
 
         <div className="flex items-center justify-center sm:justify-end gap-1.5 flex-wrap border-t border-gold/15 pt-2 sm:border-0 sm:pt-0">
+          <CandleLightingFloat />
           <NotificationsBell />
           <StreakBadge />
           <UserMenu />

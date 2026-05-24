@@ -18,7 +18,7 @@ import Footer from "@/components/Footer";
 import TopNav from "@/components/TopNav";
 import QuickNav from "@/components/QuickNav";
 import CandleLighting from "@/components/CandleLighting";
-import CandleLightingFloat from "@/components/CandleLightingFloat";
+
 import KisuiRoshBanner from "@/components/KisuiRoshBanner";
 import PersonalizedBanner from "@/components/PersonalizedBanner";
 
@@ -53,7 +53,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <TopNav />
-      <CandleLightingFloat />
+      
       <InstallAppBanner />
       <main className="scroll-smooth">
         <section id="hero"><HeroSection /></section>
