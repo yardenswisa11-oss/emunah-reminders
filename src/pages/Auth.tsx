@@ -28,6 +28,7 @@ const Auth = () => {
   const [lastName, setLastName] = useState("");
   const [signupEmail, setSignupEmail] = useState("");
   const [signupPassword, setSignupPassword] = useState("");
+  const [signupGender, setSignupGender] = useState<"female" | "male" | "">("");
 
   useEffect(() => {
     if (!authLoading && user) {
@@ -64,7 +65,7 @@ const Auth = () => {
       toast({ title: "שגיאה בכניסה", description: msg, variant: "destructive" });
       return;
     }
-    toast({ title: "ברוכה הבאה! 💛" });
+    toast({ title: "ברוכים הבאים! 💛" });
   };
 
   const handleSignup = async (e: React.FormEvent) => {
@@ -73,12 +74,13 @@ const Auth = () => {
     const ln = nameSchema.safeParse(lastName);
     const emailParse = emailSchema.safeParse(signupEmail);
     const passParse = passwordSchema.safeParse(signupPassword);
-    if (!fn.success || !ln.success || !emailParse.success || !passParse.success) {
+    if (!fn.success || !ln.success || !emailParse.success || !passParse.success || !signupGender) {
       toast({
         title: "פרטים שגויים",
         description:
           (!fn.success && "שם פרטי חסר") ||
           (!ln.success && "שם משפחה חסר") ||
+          (!signupGender && "יש לבחור מגדר") ||
           (!emailParse.success && emailParse.error.issues[0]?.message) ||
           (!passParse.success && passParse.error.issues[0]?.message) ||
           "",
@@ -92,7 +94,7 @@ const Auth = () => {
       password: passParse.data,
       options: {
         emailRedirectTo: `${window.location.origin}/`,
-        data: { first_name: fn.data, last_name: ln.data },
+        data: { first_name: fn.data, last_name: ln.data, gender: signupGender },
       },
     });
     if (error) {
@@ -105,8 +107,10 @@ const Auth = () => {
     }
     setLoading(false);
     toast({
-      title: "נרשמת בהצלחה! 🌸",
-      description: "שלחנו לך מייל לאימות הכתובת. אנא בדקי את תיבת הדואר שלך.",
+      title: signupGender === "male" ? "נרשמת בהצלחה! 🌟" : "נרשמת בהצלחה! 🌸",
+      description: signupGender === "male"
+        ? "שלחנו לך מייל לאימות הכתובת. אנא בדוק את תיבת הדואר שלך."
+        : "שלחנו לך מייל לאימות הכתובת. אנא בדקי את תיבת הדואר שלך.",
     });
   };
 
@@ -118,7 +122,7 @@ const Auth = () => {
             ✨ כניסה / הרשמה
           </CardTitle>
           <p className="text-sm text-muted-foreground mt-2">
-            בואי להצטרף לקהילה שלנו 🌸
+            הצטרפו לקהילה שלנו 🌸
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -158,7 +162,7 @@ const Auth = () => {
                   size="lg"
                   className="w-full font-bold"
                 >
-                  {loading ? "מתחברת..." : "כניסה"}
+                  {loading ? "מתחבר..." : "כניסה"}
                 </Button>
               </form>
             </TabsContent>
@@ -186,6 +190,36 @@ const Auth = () => {
                   </div>
                 </div>
                 <div className="space-y-1.5">
+                  <Label>אני...</Label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setSignupGender("female")}
+                      className={`py-3 rounded-md border-2 text-sm font-bold transition-colors ${
+                        signupGender === "female"
+                          ? "border-primary bg-primary/10 text-foreground"
+                          : "border-border bg-background text-muted-foreground hover:border-primary/50"
+                      }`}
+                    >
+                      אישה 👩
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSignupGender("male")}
+                      className={`py-3 rounded-md border-2 text-sm font-bold transition-colors ${
+                        signupGender === "male"
+                          ? "border-primary bg-primary/10 text-foreground"
+                          : "border-border bg-background text-muted-foreground hover:border-primary/50"
+                      }`}
+                    >
+                      גבר 👨
+                    </button>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    זה יעזור לנו להתאים את כל התכנים בלשון הנכונה עבורך.
+                  </p>
+                </div>
+                <div className="space-y-1.5">
                   <Label htmlFor="signup-email">אימייל</Label>
                   <Input
                     id="signup-email"
@@ -208,8 +242,8 @@ const Auth = () => {
                     required
                   />
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    בחרי סיסמה חזקה: לפחות 8 תווים, עם אותיות ומספרים.
-                    הימנעי מסיסמאות נפוצות כמו "123456" או "password".
+                    יש לבחור סיסמה חזקה: לפחות 8 תווים, עם אותיות ומספרים.
+                    להימנע מסיסמאות נפוצות כמו "123456" או "password".
                     <br />
                     דוגמה: <span dir="ltr" className="font-mono">Emunah2026!</span>
                   </p>
@@ -220,7 +254,7 @@ const Auth = () => {
                   size="lg"
                   className="w-full font-bold"
                 >
-                  {loading ? "נרשמת..." : "הרשמה"}
+                  {loading ? "נרשם..." : "הרשמה"}
                 </Button>
               </form>
             </TabsContent>
@@ -228,7 +262,7 @@ const Auth = () => {
 
 
           <p className="text-xs text-center text-muted-foreground pt-2">
-            בלחיצה על הכפתורים את מאשרת את תנאי השימוש
+            בלחיצה על הכפתורים הנך מאשר/ת את תנאי השימוש
           </p>
         </CardContent>
       </Card>
