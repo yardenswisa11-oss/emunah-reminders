@@ -28,7 +28,16 @@ const TopNav = () => {
     >
       <div className="h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent" />
 
-      <div className="relative max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-3 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-1.5">
+      <div className="relative max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-3 flex flex-col items-stretch gap-2 sm:flex-row-reverse sm:items-center sm:justify-between sm:gap-1.5">
+        <div className="flex items-center justify-center sm:justify-end gap-1.5 flex-wrap border-b border-gold/15 pb-2 sm:border-0 sm:pb-0">
+          <CandleLightingFloat />
+          <NotificationsBell />
+          <StreakBadge />
+          <div className="hidden sm:block">
+            <MainMenu />
+          </div>
+        </div>
+
         <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 sm:flex sm:items-center sm:gap-3">
           <div className="sm:hidden justify-self-start">
             <MainMenu />
@@ -51,15 +60,6 @@ const TopNav = () => {
           </button>
           <div className="justify-self-end">
             <UserMenu />
-          </div>
-        </div>
-
-        <div className="flex items-center justify-center sm:justify-end gap-1.5 flex-wrap border-t border-gold/15 pt-2 sm:border-0 sm:pt-0">
-          <CandleLightingFloat />
-          <NotificationsBell />
-          <StreakBadge />
-          <div className="hidden sm:block">
-            <MainMenu />
           </div>
         </div>
       </div>
