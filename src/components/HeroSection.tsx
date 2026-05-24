@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { useGender } from "@/hooks/useGender";
 import { Sparkles } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const HeroSection = () => {
   const { user } = useAuth();
+  const { g } = useGender();
 
   const scrollToReminders = () => {
     document.getElementById("reminders")?.scrollIntoView({ behavior: "smooth", block: "start" });
