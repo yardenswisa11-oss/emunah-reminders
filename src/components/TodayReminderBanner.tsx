@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Bell, Sparkles, Clock, ArrowLeft } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import { useGender } from "@/hooks/useGender";
 import { supabase } from "@/integrations/supabase/client";
 import { useBrowserReminders } from "@/hooks/useBrowserReminders";
 
