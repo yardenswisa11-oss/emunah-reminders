@@ -446,11 +446,11 @@ const StrengthChallenges = ({ embedded = false }: StrengthChallengesProps) => {
                     )}
                   >
                     <Plus className="w-4 h-4" />
-                    {isDone ? "הושלם!" : "הוסיפי"}
+                    {isDone ? "הושלם!" : g("הוסיפי", "הוסף")}
                   </button>
                   <button
                     onClick={() => inc(c, 5)}
-                    aria-label="הוסיפי 5"
+                    aria-label={g("הוסיפי 5", "הוסף 5")}
                     className="px-3 h-10 rounded-lg bg-black/40 border border-gold/30 text-gold text-xs font-bold hover:bg-black/60 active:scale-90 transition"
                   >
                     +5
