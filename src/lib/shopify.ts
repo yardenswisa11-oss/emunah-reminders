@@ -11,6 +11,8 @@ export interface ShopifyProduct {
     title: string;
     description: string;
     handle: string;
+    productType?: string;
+    tags?: string[];
     priceRange: {
       minVariantPrice: { amount: string; currencyCode: string };
     };
@@ -63,7 +65,7 @@ export const STOREFRONT_PRODUCTS_QUERY = `
     products(first: $first, query: $query) {
       edges {
         node {
-          id title description handle
+          id title description handle productType tags
           priceRange { minVariantPrice { amount currencyCode } }
           images(first: 5) { edges { node { url altText } } }
           variants(first: 10) {
@@ -86,7 +88,7 @@ export const STOREFRONT_PRODUCTS_QUERY = `
 export const PRODUCT_BY_HANDLE_QUERY = `
   query ProductByHandle($handle: String!) {
     product(handle: $handle) {
-      id title description handle
+      id title description handle productType tags
       priceRange { minVariantPrice { amount currencyCode } }
       images(first: 10) { edges { node { url altText } } }
       variants(first: 20) {
@@ -100,6 +102,29 @@ export const PRODUCT_BY_HANDLE_QUERY = `
         }
       }
       options { name values }
+    }
+  }
+`;
+
+export const PRODUCTS_BY_IDS_QUERY = `
+  query ProductsByIds($ids: [ID!]!) {
+    nodes(ids: $ids) {
+      ... on Product {
+        id title description handle productType tags
+        priceRange { minVariantPrice { amount currencyCode } }
+        images(first: 5) { edges { node { url altText } } }
+        variants(first: 10) {
+          edges {
+            node {
+              id title
+              price { amount currencyCode }
+              availableForSale
+              selectedOptions { name value }
+            }
+          }
+        }
+        options { name values }
+      }
     }
   }
 `;
