@@ -229,15 +229,6 @@ const Auth = () => {
                 >
                   {loading ? "מתחבר..." : "כניסה"}
                 </Button>
-                <p className="text-center text-sm">
-                  <button
-                    type="button"
-                    onClick={() => navigate("/forgot-password")}
-                    className="text-primary hover:underline"
-                  >
-                    שכחתי את הסיסמה 🔑
-                  </button>
-                </p>
               </form>
             </TabsContent>
 

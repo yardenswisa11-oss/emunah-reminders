@@ -7,8 +7,6 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { useCartSync } from "@/hooks/useCartSync";
 import Index from "./pages/Index.tsx";
 import Auth from "./pages/Auth.tsx";
-import ForgotPassword from "./pages/ForgotPassword.tsx";
-import ResetPassword from "./pages/ResetPassword.tsx";
 import Terms from "./pages/Terms.tsx";
 import Privacy from "./pages/Privacy.tsx";
 import Accessibility from "./pages/Accessibility.tsx";
@@ -18,6 +16,10 @@ import AdminUsers from "./pages/AdminUsers.tsx";
 import Shop from "./pages/Shop.tsx";
 import ProductDetail from "./pages/ProductDetail.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import FeedbackButton from "./components/FeedbackButton";
+import ScrollToTopButton from "./components/ScrollToTopButton";
+import AccessibilityButton from "./components/AccessibilityButton";
+import GenderSelectDialog from "./components/GenderSelectDialog";
 import FeedbackButton from "./components/FeedbackButton";
 import ScrollToTopButton from "./components/ScrollToTopButton";
 import AccessibilityButton from "./components/AccessibilityButton";
@@ -32,8 +34,6 @@ const AppInner = () => {
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/auth" element={<Auth />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/accessibility" element={<Accessibility />} />
