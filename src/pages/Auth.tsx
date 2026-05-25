@@ -302,6 +302,33 @@ const Auth = () => {
                       {showSignupPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
+                  <div className="flex items-center gap-2 mt-1">
+                    <button
+                      type="button"
+                      onClick={generatePasswordIdea}
+                      className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      רעיון לסיסמה
+                    </button>
+                    {suggestedPass && (
+                      <span className="inline-flex items-center gap-1 bg-muted rounded-md px-2 py-0.5 text-xs text-foreground font-mono" dir="ltr">
+                        {suggestedPass}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard.writeText(suggestedPass);
+                            setCopied(true);
+                            setTimeout(() => setCopied(false), 1500);
+                          }}
+                          className="text-muted-foreground hover:text-foreground"
+                          aria-label="העתק סיסמה"
+                        >
+                          {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                        </button>
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <Button
                   type="submit"
