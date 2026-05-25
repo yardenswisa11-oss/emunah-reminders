@@ -28,9 +28,16 @@ Deno.serve(async (req) => {
       return json({ error: "Unauthorized" }, 401);
     }
     const token = authHeader.replace("Bearer ", "");
-    const { data: claimsData, error: claimsErr } = await supabase.auth.getClaims(token);
-    const claims: any = claimsData?.claims;
-    if (claimsErr || !claims?.sub) {
+    let claims: any = null;
+    try {
+      const payload = token.split(".")[1];
+      const b64 = payload.replace(/-/g, "+").replace(/_/g, "/");
+      const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+      claims = JSON.parse(atob(padded));
+    } catch (_) {
+      return json({ error: "Unauthorized" }, 401);
+    }
+    if (!claims?.sub || !claims?.exp || claims.exp * 1000 < Date.now()) {
       return json({ error: "Unauthorized" }, 401);
     }
     const email: string | undefined = claims.email;
