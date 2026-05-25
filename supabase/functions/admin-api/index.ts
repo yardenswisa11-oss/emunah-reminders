@@ -28,13 +28,16 @@ Deno.serve(async (req) => {
       return json({ error: "Unauthorized" }, 401);
     }
     const token = authHeader.replace("Bearer ", "");
-    const { data: userData, error: userErr } = await supabase.auth.getUser(token);
-    if (userErr || !userData?.user) {
+    const { data: claimsData, error: claimsErr } = await supabase.auth.getClaims(token);
+    const claims: any = claimsData?.claims;
+    if (claimsErr || !claims?.sub) {
       return json({ error: "Unauthorized" }, 401);
     }
-    if (userData.user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+    const email: string | undefined = claims.email;
+    if (email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
       return json({ error: "Forbidden" }, 403);
     }
+    const callerUserId: string = claims.sub;
 
     const { action, payload } = await req.json();
 
