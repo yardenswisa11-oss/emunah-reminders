@@ -25,13 +25,23 @@ interface FeedbackRow {
   user_id: string | null;
 }
 
+const ADMIN_EMAIL = "tslil157@gmail.com";
+
 const Admin = () => {
   const navigate = useNavigate();
+  const { user, loading: authLoading } = useAuth();
   const [stats, setStats] = useState<Stats | null>(null);
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const isAdmin = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+
   useEffect(() => {
+    if (authLoading) return;
+    if (!user || !isAdmin) {
+      setLoading(false);
+      return;
+    }
     (async () => {
       const { data, error } = await supabase.functions.invoke("admin-api", {
         body: { action: "dashboard" },
@@ -49,7 +59,7 @@ const Admin = () => {
       setFeedback(data.feedback);
       setLoading(false);
     })();
-  }, []);
+  }, [authLoading, user, isAdmin]);
 
   const toggleResolved = async (id: string, current: boolean) => {
     const { data, error } = await supabase.functions.invoke("admin-api", {
@@ -64,13 +74,30 @@ const Admin = () => {
     );
   };
 
-  if (loading) {
+  if (authLoading || (user && isAdmin && loading)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <Loader2 className="h-8 w-8 animate-spin text-gold" />
       </div>
     );
   }
+
+  if (!user) {
+    return <Navigate to="/auth" replace />;
+  }
+
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background px-4" dir="rtl">
+        <Card className="max-w-md w-full p-8 text-center border-gold/30">
+          <h1 className="text-2xl font-heading font-bold mb-3 text-foreground">אין גישה</h1>
+          <p className="text-muted-foreground mb-6">דף זה זמין למנהל בלבד.</p>
+          <Button onClick={() => navigate("/")}>חזרה לאתר</Button>
+        </Card>
+      </div>
+    );
+  }
+
 
 
   const unresolvedCount = feedback.filter((f) => !f.is_resolved).length;
