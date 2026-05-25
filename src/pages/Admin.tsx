@@ -112,7 +112,11 @@ const Admin = () => {
           </Button>
         </div>
 
-        <div className="mb-6">
+        <div className="mb-6 flex flex-wrap gap-2">
+          <Button onClick={() => navigate("/admin/users")} className="gap-2">
+            <Users className="h-4 w-4" />
+            ניהול נרשמים
+          </Button>
           <Button onClick={() => navigate("/admin/products")} className="gap-2">
             🧕 ניהול כיסויי ראש
           </Button>
