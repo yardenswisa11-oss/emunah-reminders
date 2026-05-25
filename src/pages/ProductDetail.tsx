@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import Footer from "@/components/Footer";
-import { CartDrawer } from "@/components/shop/CartDrawer";
+import ShopHeader from "@/components/shop/ShopHeader";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Loader2, ShoppingBag } from "lucide-react";
+
 import { storefrontApiRequest, PRODUCT_BY_HANDLE_QUERY } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
@@ -51,17 +52,17 @@ const ProductDetail = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      
+      <ShopHeader />
       <main className="max-w-6xl mx-auto px-4 py-8" dir="rtl">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-start mb-6">
           <Button asChild variant="ghost" className="gap-2">
             <Link to="/shop">
               <ArrowRight className="h-4 w-4" />
               חזרה לחנות
             </Link>
           </Button>
-          <CartDrawer />
         </div>
+
 
         {loading ? (
           <div className="flex justify-center py-20">
