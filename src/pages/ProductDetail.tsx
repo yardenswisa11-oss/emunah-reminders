@@ -51,7 +51,7 @@ const ProductDetail = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <TopNav />
+      
       <main className="max-w-6xl mx-auto px-4 py-8" dir="rtl">
         <div className="flex items-center justify-between mb-6">
           <Button asChild variant="ghost" className="gap-2">
