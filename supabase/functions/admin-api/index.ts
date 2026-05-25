@@ -87,7 +87,7 @@ Deno.serve(async (req) => {
     if (action === "delete_user") {
       const id = payload?.user_id as string;
       if (!id) return json({ error: "user_id required" }, 400);
-      if (id === userData.user.id) {
+      if (id === callerUserId) {
         return json({ error: "Cannot delete yourself" }, 400);
       }
       const { error } = await supabase.auth.admin.deleteUser(id);
