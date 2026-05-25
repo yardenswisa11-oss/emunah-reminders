@@ -27,7 +27,7 @@ export const buildIcs = (events: IcsEvent[], calendarName = "תזכורות יה
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Lovable//Jewish Reminders//HE",
+    "PRODID:-//BeEmunaShlema//Jewish Reminders//HE",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     `X-WR-CALNAME:${escapeText(calendarName)}`,

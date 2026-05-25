@@ -98,7 +98,7 @@ const MiraclesBook = () => {
       if (data?.error === "rate_limit") {
         toast({ title: "יותר מדי בקשות", description: g("נסי שוב בעוד דקה", "נסה שוב בעוד דקה"), variant: "destructive" });
       } else if (data?.error === "payment_required") {
-        toast({ title: "נדרשת הוספת קרדיטים", description: "ב-Lovable AI", variant: "destructive" });
+        toast({ title: "נדרשת הוספת קרדיטים", description: "השירות אינו זמין כרגע", variant: "destructive" });
       } else if (data?.transcript) {
         setTranscript(data.transcript);
         toast({ title: "תומלל בהצלחה ✨" });
