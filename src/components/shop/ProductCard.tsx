@@ -1,17 +1,24 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Loader2, ShoppingBag } from "lucide-react";
+import { Loader2, ShoppingBag, Heart, Eye } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
+import { useWishlistStore } from "@/stores/wishlistStore";
 import { ShopifyProduct } from "@/lib/shopify";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
 
 export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
   const addItem = useCartStore((s) => s.addItem);
   const isLoading = useCartStore((s) => s.isLoading);
+  const toggleWish = useWishlistStore((s) => s.toggle);
+  const inWish = useWishlistStore((s) => s.ids.includes(product.node.id));
+
   const node = product.node;
   const variant = node.variants.edges[0]?.node;
   const image = node.images.edges[0]?.node;
+  const image2 = node.images.edges[1]?.node;
+  const soldOut = !variant?.availableForSale;
+  const isNew = node.tags?.includes("new") || node.tags?.includes("חדש");
 
   const handleAdd = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -24,57 +31,126 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
       quantity: 1,
       selectedOptions: variant.selectedOptions || [],
     });
-    toast.success("נוסף לעגלה", {
-      description: node.title,
-      position: "top-center",
-    });
+    toast.success("נוסף לעגלה", { description: node.title, position: "top-center" });
+  };
+
+  const handleWish = (e: React.MouseEvent) => {
+    e.preventDefault();
+    toggleWish(node.id);
+    toast.success(inWish ? "הוסר מהמועדפים" : "נוסף למועדפים", { position: "top-center" });
   };
 
   return (
-    <Card className="overflow-hidden border-gold/20 bg-card/50 backdrop-blur hover:border-gold/50 transition-all hover:shadow-gold-lg group">
-      <Link to={`/product/${node.handle}`} className="block">
-        <div className="aspect-square bg-secondary/20 overflow-hidden">
-          {image ? (
+    <Link
+      to={`/product/${node.handle}`}
+      className="group relative block overflow-hidden rounded-2xl border border-gold/15 bg-gradient-to-b from-card to-black/60 transition-all duration-500 hover:border-gold/60 hover:shadow-gold-lg hover:-translate-y-1"
+    >
+      {/* Image */}
+      <div className="relative aspect-[4/5] overflow-hidden bg-secondary/30">
+        {image ? (
+          <>
             <img
               src={image.url}
               alt={image.altText || node.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className={cn(
+                "absolute inset-0 h-full w-full object-cover transition-all duration-700",
+                image2 ? "group-hover:opacity-0 group-hover:scale-110" : "group-hover:scale-110"
+              )}
             />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-muted-foreground">
-              <ShoppingBag className="h-12 w-12" />
-            </div>
+            {image2 && (
+              <img
+                src={image2.url}
+                alt={image2.altText || node.title}
+                className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-700 group-hover:opacity-100 group-hover:scale-105"
+              />
+            )}
+          </>
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+            <ShoppingBag className="h-12 w-12" />
+          </div>
+        )}
+
+        {/* Gradient overlay */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
+
+        {/* Top badges */}
+        <div className="absolute right-3 top-3 flex flex-col gap-2 z-10">
+          {isNew && (
+            <span className="rounded-full bg-gradient-to-l from-gold-bright to-gold px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-black shadow-gold">
+              חדש
+            </span>
+          )}
+          {soldOut && (
+            <span className="rounded-full bg-black/80 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gold border border-gold/40">
+              אזל
+            </span>
           )}
         </div>
-        <div className="p-4 space-y-2">
-          <h3 className="font-bold text-lg line-clamp-2 text-right">{node.title}</h3>
-          <p className="text-sm text-muted-foreground line-clamp-2 text-right">
-            {node.description}
-          </p>
-          <p className="text-xl font-bold text-gold text-right">
-            {parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}{" "}
-            {node.priceRange.minVariantPrice.currencyCode}
-          </p>
-        </div>
-      </Link>
-      <div className="p-4 pt-0">
-        <Button
-          onClick={handleAdd}
-          disabled={isLoading || !variant?.availableForSale}
-          className="w-full bg-gradient-gold text-navy-deep hover:opacity-90 font-bold"
+
+        {/* Wishlist */}
+        <button
+          onClick={handleWish}
+          aria-label="הוסף למועדפים"
+          className={cn(
+            "absolute left-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-all hover:scale-110",
+            inWish
+              ? "border-gold bg-gold text-black shadow-gold"
+              : "border-gold/40 bg-black/60 text-gold hover:border-gold"
+          )}
         >
-          {isLoading ? (
-            <Loader2 className="w-4 h-4 animate-spin" />
-          ) : !variant?.availableForSale ? (
-            "אזל מהמלאי"
-          ) : (
-            <>
-              <ShoppingBag className="w-4 h-4 ml-2" />
-              הוסף לעגלה
-            </>
-          )}
-        </Button>
+          <Heart className={cn("h-4 w-4", inWish && "fill-current")} />
+        </button>
+
+        {/* Hover action bar */}
+        <div className="absolute inset-x-3 bottom-3 z-10 flex translate-y-4 gap-2 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+          <Button
+            onClick={handleAdd}
+            disabled={isLoading || soldOut}
+            size="sm"
+            className="flex-1 bg-gradient-gold text-black font-bold shadow-gold hover:shadow-gold-lg"
+          >
+            {isLoading ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <>
+                <ShoppingBag className="h-4 w-4 ml-1" />
+                {soldOut ? "אזל" : "הוסיפי"}
+              </>
+            )}
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            className="h-9 w-9 p-0 border-gold/60 bg-black/70 text-gold backdrop-blur"
+            aria-label="צפי במוצר"
+          >
+            <Eye className="h-4 w-4" />
+          </Button>
+        </div>
       </div>
-    </Card>
+
+      {/* Info */}
+      <div className="p-4 text-right space-y-1.5">
+        {node.productType && (
+          <p className="text-[10px] uppercase tracking-[0.2em] text-gold/70 font-shop-body">
+            {node.productType}
+          </p>
+        )}
+        <h3 className="font-shop font-semibold text-base line-clamp-1 text-warm-white group-hover:text-gold transition-colors">
+          {node.title}
+        </h3>
+        <div className="flex items-center justify-between pt-1">
+          <span className="text-[11px] text-muted-foreground font-shop-body">משלוח חינם מעל ₪200</span>
+          <p className="text-lg font-shop font-bold text-gold">
+            ₪{parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
+          </p>
+        </div>
+      </div>
+
+      {/* Gold corner accent */}
+      <div className="pointer-events-none absolute -right-px -top-px h-12 w-12 border-r-2 border-t-2 border-gold/0 rounded-tr-2xl transition-all duration-500 group-hover:border-gold/80" />
+      <div className="pointer-events-none absolute -bottom-px -left-px h-12 w-12 border-b-2 border-l-2 border-gold/0 rounded-bl-2xl transition-all duration-500 group-hover:border-gold/80" />
+    </Link>
   );
 };

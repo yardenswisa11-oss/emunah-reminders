@@ -1,21 +1,28 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import ShopFooter from "@/components/shop/ShopFooter";
 import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
-import { Loader2, ShoppingBag } from "lucide-react";
+import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown } from "lucide-react";
 import {
   ShopifyProduct,
   storefrontApiRequest,
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
 
+type SortKey = "featured" | "price-asc" | "price-desc" | "name";
 
 const Shop = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
   const [loading, setLoading] = useState(true);
+  const [activeCat, setActiveCat] = useState<string>("all");
+  const [sort, setSort] = useState<SortKey>("featured");
+  const [params] = useSearchParams();
+  const searchQ = params.get("q")?.toLowerCase() || "";
+  const catParam = params.get("cat");
 
   useEffect(() => {
-    document.title = "חנות כיסויי ראש | באמונה שלמה";
+    document.title = "חנות מטפחות יוקרה | באמונה שלמה";
     (async () => {
       try {
         const data = await storefrontApiRequest(STOREFRONT_PRODUCTS_QUERY, { first: 50 });
@@ -28,43 +35,226 @@ const Shop = () => {
     })();
   }, []);
 
+  useEffect(() => {
+    if (catParam) setActiveCat(catParam);
+  }, [catParam]);
+
+  const categories = useMemo(() => {
+    const set = new Set<string>();
+    products.forEach((p) => p.node.productType && set.add(p.node.productType));
+    return Array.from(set);
+  }, [products]);
+
+  const filtered = useMemo(() => {
+    let list = [...products];
+    if (activeCat === "new") {
+      list = list.filter((p) => p.node.tags?.some((t) => ["new", "חדש"].includes(t)));
+    } else if (activeCat !== "all") {
+      list = list.filter((p) => p.node.productType === activeCat);
+    }
+    if (searchQ) {
+      list = list.filter(
+        (p) =>
+          p.node.title.toLowerCase().includes(searchQ) ||
+          p.node.description?.toLowerCase().includes(searchQ)
+      );
+    }
+    switch (sort) {
+      case "price-asc":
+        list.sort(
+          (a, b) =>
+            parseFloat(a.node.priceRange.minVariantPrice.amount) -
+            parseFloat(b.node.priceRange.minVariantPrice.amount)
+        );
+        break;
+      case "price-desc":
+        list.sort(
+          (a, b) =>
+            parseFloat(b.node.priceRange.minVariantPrice.amount) -
+            parseFloat(a.node.priceRange.minVariantPrice.amount)
+        );
+        break;
+      case "name":
+        list.sort((a, b) => a.node.title.localeCompare(b.node.title, "he"));
+        break;
+    }
+    return list;
+  }, [products, activeCat, searchQ, sort]);
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background font-shop-body">
       <ShopHeader />
-      <main className="max-w-7xl mx-auto px-4 py-8" dir="rtl">
-        <header className="text-center mb-12 space-y-4">
-          <p className="text-xl md:text-2xl text-gold font-heading font-bold">
-            מטפחות מעוצבות
-          </p>
-          <p className="text-lg text-gold/90 font-heading">
-            המטפחת שלך היא הכתר שלך 👑
-          </p>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            מבחר כיסויי ראש איכותיים לאישה היהודייה - בצניעות ובאהבה
-          </p>
-        </header>
 
+      {/* HERO */}
+      <section dir="rtl" className="relative overflow-hidden border-b border-gold/20">
+        <div className="absolute inset-0 bg-gradient-to-bl from-gold/10 via-black to-black" />
+        <div
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 20% 30%, hsl(48 100% 62% / 0.25), transparent 50%), radial-gradient(circle at 80% 70%, hsl(42 80% 55% / 0.18), transparent 50%)",
+          }}
+        />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
 
+        <div className="relative max-w-7xl mx-auto px-4 py-16 md:py-28 text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-black/40 px-4 py-1.5 mb-6 backdrop-blur">
+            <Crown className="h-3.5 w-3.5 text-gold" />
+            <span className="text-[11px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
+              קולקציה חדשה
+            </span>
+          </div>
+          <h1 className="font-shop text-5xl md:text-7xl font-extrabold tracking-tight bg-gradient-to-b from-gold-light via-gold to-gold-dark bg-clip-text text-transparent">
+            המטפחת היא הכתר שלך
+          </h1>
+          <p className="mt-5 text-base md:text-lg text-warm-white/80 max-w-2xl mx-auto leading-relaxed">
+            כיסויי ראש יוקרתיים לאישה היהודייה — איכות, צניעות ועיצוב נשי שמדבר בשפה של אלגנטיות.
+          </p>
+          <div className="mt-8 flex items-center justify-center gap-3">
+            <a
+              href="#products"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-7 py-3 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all"
+            >
+              <Sparkles className="h-4 w-4" />
+              גלי את הקולקציה
+            </a>
+            <a
+              href="#categories"
+              className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-7 py-3 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all"
+            >
+              קטגוריות
+            </a>
+          </div>
+        </div>
+
+        {/* Trust strip */}
+        <div className="relative border-t border-gold/15 bg-black/60 backdrop-blur">
+          <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 px-4 py-5 text-center">
+            {[
+              { icon: Truck, label: "משלוח חינם מעל ₪200" },
+              { icon: RotateCcw, label: "החזרה חינם 14 יום" },
+              { icon: ShieldCheck, label: "תשלום מאובטח" },
+              { icon: Crown, label: "איכות פרימיום" },
+            ].map(({ icon: Icon, label }) => (
+              <div key={label} className="flex items-center justify-center gap-2 text-warm-white/85">
+                <Icon className="h-4 w-4 text-gold shrink-0" />
+                <span className="text-xs md:text-sm">{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <main className="max-w-7xl mx-auto px-4 py-12" dir="rtl">
+        {/* Categories */}
+        {categories.length > 0 && (
+          <div id="categories" className="mb-8">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-shop text-2xl font-bold text-gold">קטגוריות</h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { key: "all", label: "הכל" },
+                { key: "new", label: "חדש" },
+                ...categories.map((c) => ({ key: c, label: c })),
+              ].map((c) => (
+                <button
+                  key={c.key}
+                  onClick={() => setActiveCat(c.key)}
+                  className={`rounded-full px-5 py-2 text-sm font-shop font-semibold border transition-all ${
+                    activeCat === c.key
+                      ? "bg-gradient-gold text-black border-transparent shadow-gold"
+                      : "border-gold/30 text-warm-white/80 hover:border-gold hover:text-gold bg-black/40"
+                  }`}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Toolbar */}
+        <div id="products" className="flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-gold/15 pb-4">
+          <p className="text-sm text-warm-white/70 font-shop-body">
+            {loading ? "טוען..." : `${filtered.length} ${filtered.length === 1 ? "מוצר" : "מוצרים"}`}
+            {searchQ && (
+              <span className="mr-2 text-gold">· חיפוש: "{searchQ}"</span>
+            )}
+          </p>
+          <div className="flex items-center gap-2">
+            <label className="text-xs text-warm-white/60 font-shop-body">מיון:</label>
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as SortKey)}
+              className="rounded-full border border-gold/30 bg-black/60 px-4 py-2 text-sm text-warm-white font-shop-body focus:outline-none focus:border-gold transition-colors"
+            >
+              <option value="featured">מומלצים</option>
+              <option value="price-asc">מחיר: מהנמוך לגבוה</option>
+              <option value="price-desc">מחיר: מהגבוה לנמוך</option>
+              <option value="name">לפי שם</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Grid */}
         {loading ? (
           <div className="flex justify-center py-20">
             <Loader2 className="h-10 w-10 animate-spin text-gold" />
           </div>
-        ) : products.length === 0 ? (
+        ) : filtered.length === 0 ? (
           <div className="text-center py-20 space-y-4">
             <ShoppingBag className="h-16 w-16 text-muted-foreground mx-auto" />
-            <h2 className="text-2xl font-bold">אין מוצרים עדיין</h2>
-            <p className="text-muted-foreground max-w-md mx-auto">
-              ספרי לי בצ'אט אילו כיסויי ראש את רוצה למכור (שם, תיאור, מחיר) ואני אוסיף אותם לחנות.
+            <h2 className="text-2xl font-shop font-bold text-warm-white">לא נמצאו מוצרים</h2>
+            <p className="text-muted-foreground max-w-md mx-auto font-shop-body">
+              נסי לשנות את הסינון או החיפוש.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {products.map((p) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
+            {filtered.map((p) => (
               <ProductCard key={p.node.id} product={p} />
             ))}
           </div>
         )}
+
+        {/* Editorial banner */}
+        <section className="mt-20 relative overflow-hidden rounded-3xl border border-gold/30 bg-gradient-to-l from-black via-black/95 to-gold/10 p-8 md:p-14">
+          <div className="absolute -top-20 -left-20 h-64 w-64 rounded-full bg-gold/10 blur-3xl" />
+          <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-gold/10 blur-3xl" />
+          <div className="relative grid md:grid-cols-2 gap-8 items-center">
+            <div className="space-y-4 text-right">
+              <p className="text-[11px] uppercase tracking-[0.3em] text-gold font-shop font-semibold">
+                סיפור המותג
+              </p>
+              <h3 className="font-shop text-3xl md:text-4xl font-bold text-warm-white leading-tight">
+                כל מטפחת היא סיפור<br />
+                <span className="text-gold">של אישה שמכתירה את עצמה</span>
+              </h3>
+              <p className="text-warm-white/75 leading-relaxed font-shop-body">
+                בחרנו לעצב מטפחות שיגרמו לכל אישה להרגיש כמו מלכה — בבחירת הבדים, בתפירה, בכל פרט.
+                כי הכבוד שאת נותנת לעצמך מתחיל באיך שאת מרגישה.
+              </p>
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { n: "100%", l: "איכות" },
+                { n: "14", l: "ימי החזרה" },
+                { n: "5★", l: "שירות" },
+              ].map((s) => (
+                <div
+                  key={s.l}
+                  className="rounded-2xl border border-gold/30 bg-black/50 px-3 py-6 text-center"
+                >
+                  <p className="font-shop text-3xl md:text-4xl font-extrabold text-gold">{s.n}</p>
+                  <p className="text-[11px] uppercase tracking-wider text-warm-white/70 mt-1">{s.l}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
+
       <ShopFooter />
     </div>
   );
