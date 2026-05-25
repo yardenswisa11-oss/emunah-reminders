@@ -38,6 +38,10 @@ const Auth = () => {
   // login state
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
+  const [rememberMe, setRememberMe] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return localStorage.getItem("rememberMe") !== "0";
+  });
 
   // signup state
   const [firstName, setFirstName] = useState("");
@@ -87,6 +91,8 @@ const Auth = () => {
       return;
     }
     setLoading(true);
+    localStorage.setItem("rememberMe", rememberMe ? "1" : "0");
+    sessionStorage.setItem("session_active", "1");
     const { error } = await supabase.auth.signInWithPassword({
       email: emailParse.data,
       password: loginPassword,
@@ -206,6 +212,15 @@ const Auth = () => {
                     </button>
                   </div>
                 </div>
+                <label className="flex items-center gap-2 text-sm text-foreground cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="w-4 h-4 accent-primary cursor-pointer"
+                  />
+                  זכור אותי — התחברות אוטומטית בפעם הבאה
+                </label>
                 <Button
                   type="submit"
                   disabled={loading || authLoading}
