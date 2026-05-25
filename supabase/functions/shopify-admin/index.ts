@@ -178,58 +178,67 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ ok: true, fulfilled: open.length }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
+    const isPermErr = (msg: string) => msg.includes("403") || msg.includes("read_locations") || msg.includes("read_inventory") || msg.includes("write_inventory");
+    const permWarning = "חסרות הרשאות מלאי/מיקומים באפליקציית Shopify (read_locations, read_inventory, write_inventory). יש לאשר את ההרשאות בלוח הניהול של Shopify.";
+
     if (action === "update_inventory") {
-      // body: { variant_id, available }
       const variantId = body.variant_id;
       const available = Number(body.available);
       if (!variantId || Number.isNaN(available)) throw new Error("Missing variant_id or available");
 
-      // Get inventory_item_id from variant
-      const v = await adminFetch(`/variants/${variantId}.json`) as { variant: { inventory_item_id: number } };
-      const inventoryItemId = v.variant.inventory_item_id;
-
-      // Get primary location
-      const locs = await adminFetch(`/locations.json`) as { locations: Array<{ id: number }> };
-      const locationId = locs.locations[0]?.id;
-      if (!locationId) throw new Error("No location found");
-
-      // Ensure inventory tracking is enabled
-      await adminFetch(`/inventory_items/${inventoryItemId}.json`, {
-        method: "PUT",
-        body: JSON.stringify({ inventory_item: { id: inventoryItemId, tracked: true } }),
-      });
-
-      // Set inventory level
-      const data = await adminFetch(`/inventory_levels/set.json`, {
-        method: "POST",
-        body: JSON.stringify({ location_id: locationId, inventory_item_id: inventoryItemId, available }),
-      });
-      return new Response(JSON.stringify(data), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      try {
+        const v = await adminFetch(`/variants/${variantId}.json`) as { variant: { inventory_item_id: number } };
+        const inventoryItemId = v.variant.inventory_item_id;
+        const locs = await adminFetch(`/locations.json`) as { locations: Array<{ id: number }> };
+        const locationId = locs.locations[0]?.id;
+        if (!locationId) throw new Error("No location found");
+        await adminFetch(`/inventory_items/${inventoryItemId}.json`, {
+          method: "PUT",
+          body: JSON.stringify({ inventory_item: { id: inventoryItemId, tracked: true } }),
+        });
+        const data = await adminFetch(`/inventory_levels/set.json`, {
+          method: "POST",
+          body: JSON.stringify({ location_id: locationId, inventory_item_id: inventoryItemId, available }),
+        });
+        return new Response(JSON.stringify(data), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      } catch (e) {
+        if (isPermErr((e as Error).message)) {
+          return new Response(JSON.stringify({ error: permWarning }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+        }
+        throw e;
+      }
     }
 
     if (action === "inventory") {
-      // Get inventory levels for all variants of all products
-      const products = await adminFetch(`/products.json?limit=100`) as { products: Array<{ id: number; title: string; variants: Array<{ id: number; inventory_item_id: number; price: string; title: string }> }> };
-      const itemIds = products.products.flatMap((p) => p.variants.map((v) => v.inventory_item_id));
-      if (itemIds.length === 0) {
-        return new Response(JSON.stringify({ items: [] }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      try {
+        const products = await adminFetch(`/products.json?limit=100`) as { products: Array<{ id: number; title: string; variants: Array<{ id: number; inventory_item_id: number; price: string; title: string }> }> };
+        const itemIds = products.products.flatMap((p) => p.variants.map((v) => v.inventory_item_id));
+        if (itemIds.length === 0) {
+          return new Response(JSON.stringify({ items: [] }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+        }
+        const locs = await adminFetch(`/locations.json`) as { locations: Array<{ id: number }> };
+        const locationId = locs.locations[0]?.id;
+        const lvls = await adminFetch(`/inventory_levels.json?inventory_item_ids=${itemIds.join(",")}&location_ids=${locationId}`) as { inventory_levels: Array<{ inventory_item_id: number; available: number }> };
+        const levelMap = new Map(lvls.inventory_levels.map((l) => [l.inventory_item_id, l.available]));
+        const items = products.products.flatMap((p) =>
+          p.variants.map((v) => ({
+            product_id: p.id,
+            product_title: p.title,
+            variant_id: v.id,
+            variant_title: v.title,
+            price: v.price,
+            available: levelMap.get(v.inventory_item_id) ?? null,
+          }))
+        );
+        return new Response(JSON.stringify({ items }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      } catch (e) {
+        if (isPermErr((e as Error).message)) {
+          return new Response(JSON.stringify({ items: [], warning: permWarning }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+        }
+        throw e;
       }
-      const locs = await adminFetch(`/locations.json`) as { locations: Array<{ id: number }> };
-      const locationId = locs.locations[0]?.id;
-      const lvls = await adminFetch(`/inventory_levels.json?inventory_item_ids=${itemIds.join(",")}&location_ids=${locationId}`) as { inventory_levels: Array<{ inventory_item_id: number; available: number }> };
-      const levelMap = new Map(lvls.inventory_levels.map((l) => [l.inventory_item_id, l.available]));
-      const items = products.products.flatMap((p) =>
-        p.variants.map((v) => ({
-          product_id: p.id,
-          product_title: p.title,
-          variant_id: v.id,
-          variant_title: v.title,
-          price: v.price,
-          available: levelMap.get(v.inventory_item_id) ?? null,
-        }))
-      );
-      return new Response(JSON.stringify({ items }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
+
 
     return new Response(JSON.stringify({ error: "Unknown action" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   } catch (e) {
