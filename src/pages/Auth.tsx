@@ -47,6 +47,19 @@ const Auth = () => {
   const [signupGender, setSignupGender] = useState<"female" | "male" | "">("");
   const [showLoginPass, setShowLoginPass] = useState(false);
   const [showSignupPass, setShowSignupPass] = useState(false);
+  const [suggestedPass, setSuggestedPass] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const generatePasswordIdea = () => {
+    const words = ["Emunah", "Tikva", "Or", "Simcha", "Shalom", "Bracha", "Ahava", "Torah", "Mitzvah", "Tefillah"];
+    const word = words[Math.floor(Math.random() * words.length)];
+    const year = new Date().getFullYear() + Math.floor(Math.random() * 3);
+    const suffix = Math.floor(Math.random() * 90) + 10;
+    const pass = `${word}${year}!${suffix}`;
+    setSuggestedPass(pass);
+    setSignupPassword(pass);
+    setCopied(false);
+  };
 
   useEffect(() => {
     if (!authLoading && user) {
