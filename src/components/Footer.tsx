@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import FeedbackButton from "./FeedbackButton";
+import { Instagram } from "lucide-react";
+
+const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema";
 
 const Footer = () => (
   <footer className="bg-secondary text-warm-white py-10 px-4">
