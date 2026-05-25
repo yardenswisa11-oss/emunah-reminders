@@ -32,6 +32,17 @@ const Footer = () => (
           הצהרת נגישות
         </Link>
       </nav>
+      <div className="flex items-center justify-center gap-4 mb-4">
+        <a
+          href={INSTAGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="אינסטגרם - b.emuna.shlema"
+          className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-gold/40 bg-gold/10 text-gold hover:bg-gold/20 hover:scale-110 transition-all"
+        >
+          <Instagram className="h-4 w-4" />
+        </a>
+      </div>
       <div className="mb-4 flex justify-center">
         <FeedbackButton />
       </div>
