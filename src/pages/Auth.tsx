@@ -91,6 +91,8 @@ const Auth = () => {
       return;
     }
     setLoading(true);
+    localStorage.setItem("rememberMe", rememberMe ? "1" : "0");
+    sessionStorage.setItem("session_active", "1");
     const { error } = await supabase.auth.signInWithPassword({
       email: emailParse.data,
       password: loginPassword,
