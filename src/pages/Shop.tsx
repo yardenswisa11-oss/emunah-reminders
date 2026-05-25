@@ -33,7 +33,6 @@ const Shop = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <TopNav />
       <main className="max-w-7xl mx-auto px-4 py-8" dir="rtl">
         <div className="flex items-center justify-between mb-8">
           <Button asChild variant="ghost" className="gap-2">
@@ -46,10 +45,17 @@ const Shop = () => {
         </div>
 
         <header className="text-center mb-12 space-y-4">
-          <h1 className="text-4xl md:text-5xl font-bold text-gradient-gold">
+          <div className="flex justify-center">
+            <img
+              src={logoShop}
+              alt="מטפחות מעוצבות"
+              className="h-32 md:h-40 w-auto object-contain"
+            />
+          </div>
+          <p className="text-xl md:text-2xl text-gold font-heading font-bold">
             מטפחות מעוצבות
-          </h1>
-          <p className="text-xl md:text-2xl text-gold font-heading">
+          </p>
+          <p className="text-lg text-gold/90 font-heading">
             המטפחת שלך היא הכתר שלך 👑
           </p>
           <p className="text-muted-foreground max-w-2xl mx-auto">
