@@ -1,11 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-
 import Footer from "@/components/Footer";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { CartDrawer } from "@/components/shop/CartDrawer";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Loader2, ShoppingBag } from "lucide-react";
+import { Loader2, ShoppingBag } from "lucide-react";
 import {
   ShopifyProduct,
   storefrontApiRequest,
@@ -34,13 +31,7 @@ const Shop = () => {
   return (
     <div className="min-h-screen bg-background">
       <main className="max-w-7xl mx-auto px-4 py-8" dir="rtl">
-        <div className="flex items-center justify-between mb-8">
-          <Button asChild variant="ghost" className="gap-2">
-            <Link to="/">
-              <ArrowRight className="h-4 w-4" />
-              חזרה לדף הבית
-            </Link>
-          </Button>
+        <div className="flex items-center justify-end mb-8">
           <CartDrawer />
         </div>
 
