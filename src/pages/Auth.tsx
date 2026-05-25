@@ -333,7 +333,7 @@ const Auth = () => {
                       className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
-                      רעיון לסיסמה
+                      לחץ לרעיון לסיסמה
                     </button>
                     {suggestedPass && (
                       <span className="inline-flex items-center gap-1 bg-muted rounded-md px-2 py-0.5 text-xs text-foreground font-mono" dir="ltr">
