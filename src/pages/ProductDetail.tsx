@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import TopNav from "@/components/TopNav";
+
 import Footer from "@/components/Footer";
 import { CartDrawer } from "@/components/shop/CartDrawer";
 import { Button } from "@/components/ui/button";
