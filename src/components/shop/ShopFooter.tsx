@@ -6,7 +6,7 @@ const INSTAGRAM_URL = "https://www.instagram.com/bemunashlema";
 const CONTACT_EMAIL = "notify@bemunashlema.co.il";
 
 const ShopFooter = () => (
-  <footer dir="rtl" className="bg-secondary text-warm-white py-12 px-4 border-t border-gold/20">
+  <footer dir="rtl" className="bg-black text-warm-white py-12 px-4 border-t border-gold/20">
     <div className="container max-w-5xl mx-auto">
       <div className="grid gap-8 md:grid-cols-3 text-center md:text-right">
         {/* Brand */}

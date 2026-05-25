@@ -25,7 +25,7 @@ export const ShopHeader = () => {
   return (
     <header
       dir="rtl"
-      className="sticky top-0 z-40 w-full border-b border-gold/20 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80"
+      className="sticky top-0 z-40 w-full border-b border-gold/20 bg-black"
     >
       {/* Announcement bar */}
       <div className="bg-gradient-to-l from-gold-dark via-gold to-gold-dark py-1.5 text-center text-[11px] font-bold text-black tracking-wider font-shop-body">
@@ -83,7 +83,7 @@ export const ShopHeader = () => {
 
       {/* Search panel */}
       {searchOpen && (
-        <div className="border-t border-gold/20 bg-background/95 backdrop-blur">
+        <div className="border-t border-gold/20 bg-black">
           <form onSubmit={submit} className="max-w-3xl mx-auto px-4 py-4 flex gap-2">
             <input
               autoFocus
