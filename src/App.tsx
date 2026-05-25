@@ -13,6 +13,7 @@ import Privacy from "./pages/Privacy.tsx";
 import Accessibility from "./pages/Accessibility.tsx";
 import Admin from "./pages/Admin.tsx";
 import AdminProducts from "./pages/AdminProducts.tsx";
+import AdminLogin from "./pages/AdminLogin.tsx";
 import AdminUsers from "./pages/AdminUsers.tsx";
 import Shop from "./pages/Shop.tsx";
 import ProductDetail from "./pages/ProductDetail.tsx";
@@ -35,6 +36,7 @@ const AppInner = () => {
         <Route path="/terms" element={<Terms />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/accessibility" element={<Accessibility />} />
+        <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="/admin/products" element={<AdminProducts />} />
         <Route path="/admin/users" element={<AdminUsers />} />
