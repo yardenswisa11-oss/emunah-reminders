@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import Footer from "@/components/Footer";
 import { ProductCard } from "@/components/shop/ProductCard";
-import { CartDrawer } from "@/components/shop/CartDrawer";
+import ShopHeader from "@/components/shop/ShopHeader";
 import { Loader2, ShoppingBag } from "lucide-react";
 import {
   ShopifyProduct,
   storefrontApiRequest,
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
-import logoShop from "@/assets/logo-shop.png";
+
 
 const Shop = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
@@ -30,19 +30,9 @@ const Shop = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <ShopHeader />
       <main className="max-w-7xl mx-auto px-4 py-8" dir="rtl">
-        <div className="flex items-center justify-end mb-8">
-          <CartDrawer />
-        </div>
-
         <header className="text-center mb-12 space-y-4">
-          <div className="flex justify-center">
-            <img
-              src={logoShop}
-              alt="מטפחות מעוצבות"
-              className="h-32 md:h-40 w-auto object-contain"
-            />
-          </div>
           <p className="text-xl md:text-2xl text-gold font-heading font-bold">
             מטפחות מעוצבות
           </p>
@@ -53,6 +43,7 @@ const Shop = () => {
             מבחר כיסויי ראש איכותיים לאישה היהודייה - בצניעות ובאהבה
           </p>
         </header>
+
 
         {loading ? (
           <div className="flex justify-center py-20">
