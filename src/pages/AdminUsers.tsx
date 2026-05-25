@@ -25,6 +25,10 @@ import {
 import { ArrowRight, Loader2, Search, Trash2, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
+import { Navigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+
+const ADMIN_EMAIL = "tslil157@gmail.com";
 
 interface UserRow {
   user_id: string;
