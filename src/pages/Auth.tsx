@@ -212,6 +212,15 @@ const Auth = () => {
                     </button>
                   </div>
                 </div>
+                <label className="flex items-center gap-2 text-sm text-foreground cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="w-4 h-4 accent-primary cursor-pointer"
+                  />
+                  זכור אותי — התחברות אוטומטית בפעם הבאה
+                </label>
                 <Button
                   type="submit"
                   disabled={loading || authLoading}
