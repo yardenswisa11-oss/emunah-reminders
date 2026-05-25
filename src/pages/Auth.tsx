@@ -38,6 +38,10 @@ const Auth = () => {
   // login state
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
+  const [rememberMe, setRememberMe] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return localStorage.getItem("rememberMe") !== "0";
+  });
 
   // signup state
   const [firstName, setFirstName] = useState("");
