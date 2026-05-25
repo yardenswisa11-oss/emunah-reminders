@@ -24,7 +24,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { ArrowRight, Loader2, Search, Trash2, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 
 interface UserRow {
@@ -39,9 +38,7 @@ interface UserRow {
 }
 
 const AdminUsers = () => {
-  const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
-  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   const [users, setUsers] = useState<UserRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -49,46 +46,26 @@ const AdminUsers = () => {
   const [deleting, setDeleting] = useState(false);
 
   const load = async () => {
-    const { data, error } = await supabase.rpc("admin_list_users");
-    if (error) {
-      toast({ title: "שגיאה בטעינה", description: error.message, variant: "destructive" });
+    const { data, error } = await supabase.functions.invoke("admin-api", {
+      body: { action: "list_users" },
+    });
+    if (error || data?.error) {
+      toast({
+        title: "שגיאה בטעינה",
+        description: error?.message || data?.error,
+        variant: "destructive",
+      });
       return;
     }
-    setUsers((data ?? []) as UserRow[]);
+    setUsers((data.users ?? []) as UserRow[]);
   };
 
   useEffect(() => {
-    if (authLoading) return;
     (async () => {
-      let currentUser = user;
-      if (!currentUser) {
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: "tslil157@gmail.com",
-          password: "123456",
-        });
-        if (error || !data.user) {
-          setIsAdmin(false);
-          setLoading(false);
-          return;
-        }
-        currentUser = data.user;
-      }
-      const { data: roleRow } = await supabase
-        .from("user_roles")
-        .select("role")
-        .eq("user_id", currentUser.id)
-        .eq("role", "admin")
-        .maybeSingle();
-      if (!roleRow) {
-        setIsAdmin(false);
-        setLoading(false);
-        return;
-      }
-      setIsAdmin(true);
       await load();
       setLoading(false);
     })();
-  }, [user, authLoading, navigate]);
+  }, []);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -103,10 +80,16 @@ const AdminUsers = () => {
   const handleDelete = async () => {
     if (!toDelete) return;
     setDeleting(true);
-    const { error } = await supabase.rpc("admin_delete_user", { _user_id: toDelete.user_id });
+    const { data, error } = await supabase.functions.invoke("admin-api", {
+      body: { action: "delete_user", payload: { user_id: toDelete.user_id } },
+    });
     setDeleting(false);
-    if (error) {
-      toast({ title: "שגיאה במחיקה", description: error.message, variant: "destructive" });
+    if (error || data?.error) {
+      toast({
+        title: "שגיאה במחיקה",
+        description: error?.message || data?.error,
+        variant: "destructive",
+      });
       return;
     }
     toast({ title: "המשתמש נמחק" });
@@ -114,7 +97,7 @@ const AdminUsers = () => {
     setToDelete(null);
   };
 
-  if (authLoading || loading) {
+  if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <Loader2 className="h-8 w-8 animate-spin text-gold" />
@@ -122,14 +105,6 @@ const AdminUsers = () => {
     );
   }
 
-  if (!isAdmin) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4 gap-4">
-        <h1 className="text-2xl font-bold text-foreground">אין הרשאת גישה</h1>
-        <Button onClick={() => navigate("/")}>חזרה לעמוד הבית</Button>
-      </div>
-    );
-  }
 
   const fmtDate = (s: string | null) =>
     s ? new Date(s).toLocaleDateString("he-IL", { day: "2-digit", month: "2-digit", year: "2-digit" }) : "—";
