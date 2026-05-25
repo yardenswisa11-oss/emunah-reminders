@@ -17,6 +17,8 @@ export default {
         heading: ['"Frank Ruhl Libre"', 'serif'],
         display: ['"Cormorant Garamond"', '"Frank Ruhl Libre"', 'serif'],
         body: ['"Heebo"', 'sans-serif'],
+        shop: ['"Outfit"', '"Heebo"', 'sans-serif'],
+        'shop-body': ['"Figtree"', '"Heebo"', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
