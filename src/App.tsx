@@ -12,6 +12,7 @@ import Privacy from "./pages/Privacy.tsx";
 import Accessibility from "./pages/Accessibility.tsx";
 import Admin from "./pages/Admin.tsx";
 import AdminProducts from "./pages/AdminProducts.tsx";
+import AdminUsers from "./pages/AdminUsers.tsx";
 import Shop from "./pages/Shop.tsx";
 import ProductDetail from "./pages/ProductDetail.tsx";
 import NotFound from "./pages/NotFound.tsx";
