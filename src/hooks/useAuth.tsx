@@ -36,7 +36,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       }
     });
 
-    supabase.auth.getSession().then(({ data: { session: existingSession } }) => {
+    supabase.auth.getSession().then(async ({ data: { session: existingSession } }) => {
+      // "זכור אותי" — אם המשתמש לא סימן לזכור אותו, ננתק בפתיחת דפדפן חדש
+      const remember = localStorage.getItem("rememberMe") !== "0";
+      const sessionActive = sessionStorage.getItem("session_active") === "1";
+      if (existingSession && !remember && !sessionActive) {
+        await supabase.auth.signOut();
+        setSession(null);
+        setUser(null);
+        setProfile(null);
+        setLoading(false);
+        return;
+      }
+      sessionStorage.setItem("session_active", "1");
       setSession(existingSession);
       setUser(existingSession?.user ?? null);
       if (existingSession?.user) fetchProfile(existingSession.user.id);
