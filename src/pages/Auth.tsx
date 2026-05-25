@@ -105,6 +105,24 @@ const Auth = () => {
     toast({ title: "ברוכים הבאים! 💛" });
   };
 
+  const handleForgotPassword = async () => {
+    const emailParse = emailSchema.safeParse(loginEmail);
+    if (!emailParse.success) {
+      toast({ title: "הזיני אימייל", description: "כתבי קודם את האימייל שלך בשדה למעלה, ואז לחצי 'שכחתי סיסמה'.", variant: "destructive" });
+      return;
+    }
+    setLoading(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(emailParse.data, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    setLoading(false);
+    if (error) {
+      toast({ title: "שגיאה", description: translateAuthError(error.message), variant: "destructive" });
+      return;
+    }
+    toast({ title: "נשלח מייל לאיפוס סיסמה 📧", description: "בדקי את תיבת המייל (כולל ספאם) ולחצי על הקישור." });
+  };
+
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     // בדיקות מפורטות אחת אחת — להגיד למשתמש בדיוק מה חסר
@@ -221,6 +239,13 @@ const Auth = () => {
                   />
                   זכור אותי — התחברות אוטומטית בפעם הבאה
                 </label>
+                <button
+                  type="button"
+                  onClick={handleForgotPassword}
+                  className="text-sm text-primary hover:underline text-right block w-full"
+                >
+                  שכחתי סיסמה
+                </button>
                 <Button
                   type="submit"
                   disabled={loading || authLoading}
