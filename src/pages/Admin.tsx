@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Users, MessageSquareWarning, CheckCircle2, Loader2, ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 
 interface Stats {
@@ -26,61 +25,37 @@ interface FeedbackRow {
 }
 
 const Admin = () => {
-  const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
-  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (authLoading) return;
     (async () => {
-      let currentUser = user;
-      if (!currentUser) {
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: "tslil157@gmail.com",
-          password: "123456",
+      const { data, error } = await supabase.functions.invoke("admin-api", {
+        body: { action: "dashboard" },
+      });
+      if (error || data?.error) {
+        toast({
+          title: "שגיאה בטעינה",
+          description: error?.message || data?.error,
+          variant: "destructive",
         });
-        if (error || !data.user) {
-          setIsAdmin(false);
-          setLoading(false);
-          return;
-        }
-        currentUser = data.user;
-      }
-      const { data: roleRow } = await supabase
-        .from("user_roles")
-        .select("role")
-        .eq("user_id", currentUser.id)
-        .eq("role", "admin")
-        .maybeSingle();
-      if (!roleRow) {
-        setIsAdmin(false);
         setLoading(false);
         return;
       }
-      setIsAdmin(true);
-      const [{ data: statsData }, { data: fbData }] = await Promise.all([
-        supabase.rpc("get_user_stats"),
-        supabase
-          .from("feedback")
-          .select("*")
-          .order("created_at", { ascending: false }),
-      ]);
-      if (statsData && statsData.length > 0) setStats(statsData[0] as Stats);
-      if (fbData) setFeedback(fbData as FeedbackRow[]);
+      setStats(data.stats);
+      setFeedback(data.feedback);
       setLoading(false);
     })();
-  }, [user, authLoading, navigate]);
+  }, []);
 
   const toggleResolved = async (id: string, current: boolean) => {
-    const { error } = await supabase
-      .from("feedback")
-      .update({ is_resolved: !current })
-      .eq("id", id);
-    if (error) {
-      toast({ title: "שגיאה", description: error.message, variant: "destructive" });
+    const { data, error } = await supabase.functions.invoke("admin-api", {
+      body: { action: "toggle_feedback", payload: { id, value: !current } },
+    });
+    if (error || data?.error) {
+      toast({ title: "שגיאה", description: error?.message || data?.error, variant: "destructive" });
       return;
     }
     setFeedback((prev) =>
@@ -88,7 +63,7 @@ const Admin = () => {
     );
   };
 
-  if (authLoading || loading) {
+  if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <Loader2 className="h-8 w-8 animate-spin text-gold" />
@@ -96,15 +71,6 @@ const Admin = () => {
     );
   }
 
-  if (!isAdmin) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4 gap-4">
-        <h1 className="text-2xl font-bold text-foreground">אין הרשאת גישה</h1>
-        <p className="text-muted-foreground">עמוד זה מיועד למנהלי המערכת בלבד.</p>
-        <Button onClick={() => navigate("/")}>חזרה לעמוד הבית</Button>
-      </div>
-    );
-  }
 
   const unresolvedCount = feedback.filter((f) => !f.is_resolved).length;
 
