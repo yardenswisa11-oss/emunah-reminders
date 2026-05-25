@@ -1,11 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-
 import Footer from "@/components/Footer";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { CartDrawer } from "@/components/shop/CartDrawer";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Loader2, ShoppingBag } from "lucide-react";
+import { Loader2, ShoppingBag } from "lucide-react";
 import {
   ShopifyProduct,
   storefrontApiRequest,
