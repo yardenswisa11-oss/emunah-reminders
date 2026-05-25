@@ -1,5 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
+const ADMIN_EMAIL = "tslil157@gmail.com";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -20,6 +22,20 @@ const json = (body: unknown, status = 200) =>
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   try {
+    // Verify caller is the admin
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader?.startsWith("Bearer ")) {
+      return json({ error: "Unauthorized" }, 401);
+    }
+    const token = authHeader.replace("Bearer ", "");
+    const { data: userData, error: userErr } = await supabase.auth.getUser(token);
+    if (userErr || !userData?.user) {
+      return json({ error: "Unauthorized" }, 401);
+    }
+    if (userData.user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+      return json({ error: "Forbidden" }, 403);
+    }
+
     const { action, payload } = await req.json();
 
     if (action === "dashboard") {
@@ -68,10 +84,8 @@ Deno.serve(async (req) => {
     if (action === "delete_user") {
       const id = payload?.user_id as string;
       if (!id) return json({ error: "user_id required" }, 400);
-      const { data: usersList } = await supabase.auth.admin.listUsers({ perPage: 1000 });
-      const target = usersList?.users.find((u) => u.id === id);
-      if (target?.email?.toLowerCase() === "tslil157@gmail.com") {
-        return json({ error: "Cannot delete the main admin" }, 400);
+      if (id === userData.user.id) {
+        return json({ error: "Cannot delete yourself" }, 400);
       }
       const { error } = await supabase.auth.admin.deleteUser(id);
       if (error) return json({ error: error.message }, 400);
