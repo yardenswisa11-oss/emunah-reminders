@@ -1,7 +1,9 @@
 project_id = "miqjlevntrncqoxhaoxk"
 
-[functions.halacha-chat]
-verify_jwt = false
-
-[functions.admin-api]
-verify_jwt = false
+[functions]
+  [functions.admin-api]
+    verify_jwt = false
+  [functions.auth-email-hook]
+    verify_jwt = false
+  [functions.halacha-chat]
+    verify_jwt = false
