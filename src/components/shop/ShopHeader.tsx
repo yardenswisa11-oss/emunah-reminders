@@ -32,12 +32,12 @@ export const ShopHeader = () => {
         ✨ משלוח חינם בהזמנה מעל ₪200 · החזרה חינם תוך 14 יום ✨
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 h-20 md:h-24 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 h-24 md:h-32 flex items-center justify-between gap-4">
         <Link to="/shop" className="flex items-center gap-2 shrink-0">
           <img
             src={logoShop}
             alt="מטפחות מעוצבות"
-            className="h-16 md:h-20 w-auto object-contain"
+            className="h-20 md:h-28 w-auto object-contain"
           />
         </Link>
 
