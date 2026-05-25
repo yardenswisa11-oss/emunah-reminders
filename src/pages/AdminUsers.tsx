@@ -25,6 +25,10 @@ import {
 import { ArrowRight, Loader2, Search, Trash2, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
+import { Navigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+
+const ADMIN_EMAIL = "tslil157@gmail.com";
 
 interface UserRow {
   user_id: string;
@@ -39,11 +43,14 @@ interface UserRow {
 
 const AdminUsers = () => {
   const navigate = useNavigate();
+  const { user, loading: authLoading } = useAuth();
   const [users, setUsers] = useState<UserRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [toDelete, setToDelete] = useState<UserRow | null>(null);
   const [deleting, setDeleting] = useState(false);
+
+  const isAdmin = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 
   const load = async () => {
     const { data, error } = await supabase.functions.invoke("admin-api", {
@@ -61,11 +68,16 @@ const AdminUsers = () => {
   };
 
   useEffect(() => {
+    if (authLoading) return;
+    if (!user || !isAdmin) {
+      setLoading(false);
+      return;
+    }
     (async () => {
       await load();
       setLoading(false);
     })();
-  }, []);
+  }, [authLoading, user, isAdmin]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -97,10 +109,26 @@ const AdminUsers = () => {
     setToDelete(null);
   };
 
-  if (loading) {
+  if (authLoading || (user && isAdmin && loading)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <Loader2 className="h-8 w-8 animate-spin text-gold" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Navigate to="/auth" replace />;
+  }
+
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background px-4" dir="rtl">
+        <Card className="max-w-md w-full p-8 text-center border-gold/30">
+          <h1 className="text-2xl font-heading font-bold mb-3 text-foreground">אין גישה</h1>
+          <p className="text-muted-foreground mb-6">דף זה זמין למנהל בלבד.</p>
+          <Button onClick={() => navigate("/")}>חזרה לאתר</Button>
+        </Card>
       </div>
     );
   }

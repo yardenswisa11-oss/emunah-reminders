@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Users, MessageSquareWarning, CheckCircle2, Loader2, ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
 
 interface Stats {
   total_users: number;
@@ -24,13 +25,23 @@ interface FeedbackRow {
   user_id: string | null;
 }
 
+const ADMIN_EMAIL = "tslil157@gmail.com";
+
 const Admin = () => {
   const navigate = useNavigate();
+  const { user, loading: authLoading } = useAuth();
   const [stats, setStats] = useState<Stats | null>(null);
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const isAdmin = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+
   useEffect(() => {
+    if (authLoading) return;
+    if (!user || !isAdmin) {
+      setLoading(false);
+      return;
+    }
     (async () => {
       const { data, error } = await supabase.functions.invoke("admin-api", {
         body: { action: "dashboard" },
@@ -48,7 +59,7 @@ const Admin = () => {
       setFeedback(data.feedback);
       setLoading(false);
     })();
-  }, []);
+  }, [authLoading, user, isAdmin]);
 
   const toggleResolved = async (id: string, current: boolean) => {
     const { data, error } = await supabase.functions.invoke("admin-api", {
@@ -63,13 +74,30 @@ const Admin = () => {
     );
   };
 
-  if (loading) {
+  if (authLoading || (user && isAdmin && loading)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <Loader2 className="h-8 w-8 animate-spin text-gold" />
       </div>
     );
   }
+
+  if (!user) {
+    return <Navigate to="/auth" replace />;
+  }
+
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background px-4" dir="rtl">
+        <Card className="max-w-md w-full p-8 text-center border-gold/30">
+          <h1 className="text-2xl font-heading font-bold mb-3 text-foreground">אין גישה</h1>
+          <p className="text-muted-foreground mb-6">דף זה זמין למנהל בלבד.</p>
+          <Button onClick={() => navigate("/")}>חזרה לאתר</Button>
+        </Card>
+      </div>
+    );
+  }
+
 
 
   const unresolvedCount = feedback.filter((f) => !f.is_resolved).length;
