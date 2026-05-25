@@ -130,8 +130,19 @@ Deno.serve(async (req) => {
 
     if (action === "orders") {
       const status = body?.status ?? "any";
-      const data = await adminFetch(`/orders.json?status=${encodeURIComponent(status)}&limit=50`);
-      return new Response(JSON.stringify(data), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      try {
+        const data = await adminFetch(`/orders.json?status=${encodeURIComponent(status)}&limit=50`);
+        return new Response(JSON.stringify(data), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      } catch (e) {
+        const msg = (e as Error).message;
+        if (msg.includes("403") || msg.includes("read_orders")) {
+          return new Response(
+            JSON.stringify({ orders: [], warning: "חסרה הרשאת read_orders באפליקציית Shopify. יש לאשר את ההרשאה בלוח הניהול של Shopify כדי לצפות בהזמנות." }),
+            { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+          );
+        }
+        throw e;
+      }
     }
 
     if (action === "fulfill_order") {
