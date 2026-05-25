@@ -109,10 +109,26 @@ const AdminUsers = () => {
     setToDelete(null);
   };
 
-  if (loading) {
+  if (authLoading || (user && isAdmin && loading)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <Loader2 className="h-8 w-8 animate-spin text-gold" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Navigate to="/auth" replace />;
+  }
+
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background px-4" dir="rtl">
+        <Card className="max-w-md w-full p-8 text-center border-gold/30">
+          <h1 className="text-2xl font-heading font-bold mb-3 text-foreground">אין גישה</h1>
+          <p className="text-muted-foreground mb-6">דף זה זמין למנהל בלבד.</p>
+          <Button onClick={() => navigate("/")}>חזרה לאתר</Button>
+        </Card>
       </div>
     );
   }
