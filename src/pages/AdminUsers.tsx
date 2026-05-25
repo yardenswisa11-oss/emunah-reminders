@@ -43,11 +43,14 @@ interface UserRow {
 
 const AdminUsers = () => {
   const navigate = useNavigate();
+  const { user, loading: authLoading } = useAuth();
   const [users, setUsers] = useState<UserRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [toDelete, setToDelete] = useState<UserRow | null>(null);
   const [deleting, setDeleting] = useState(false);
+
+  const isAdmin = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 
   const load = async () => {
     const { data, error } = await supabase.functions.invoke("admin-api", {
@@ -65,11 +68,16 @@ const AdminUsers = () => {
   };
 
   useEffect(() => {
+    if (authLoading) return;
+    if (!user || !isAdmin) {
+      setLoading(false);
+      return;
+    }
     (async () => {
       await load();
       setLoading(false);
     })();
-  }, []);
+  }, [authLoading, user, isAdmin]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
