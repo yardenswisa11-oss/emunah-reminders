@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Sparkles, Copy, Check } from "lucide-react";
 import { z } from "zod";
 
 const emailSchema = z.string().trim().email({ message: "כתובת אימייל לא תקינה (לדוגמה: name@gmail.com)" }).max(255);
