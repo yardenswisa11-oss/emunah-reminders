@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Sparkles, Copy, Check } from "lucide-react";
 import { z } from "zod";
 
 const emailSchema = z.string().trim().email({ message: "כתובת אימייל לא תקינה (לדוגמה: name@gmail.com)" }).max(255);
@@ -47,6 +47,19 @@ const Auth = () => {
   const [signupGender, setSignupGender] = useState<"female" | "male" | "">("");
   const [showLoginPass, setShowLoginPass] = useState(false);
   const [showSignupPass, setShowSignupPass] = useState(false);
+  const [suggestedPass, setSuggestedPass] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const generatePasswordIdea = () => {
+    const words = ["Emunah", "Tikva", "Or", "Simcha", "Shalom", "Bracha", "Ahava", "Torah", "Mitzvah", "Tefillah"];
+    const word = words[Math.floor(Math.random() * words.length)];
+    const year = new Date().getFullYear() + Math.floor(Math.random() * 3);
+    const suffix = Math.floor(Math.random() * 90) + 10;
+    const pass = `${word}${year}!${suffix}`;
+    setSuggestedPass(pass);
+    setSignupPassword(pass);
+    setCopied(false);
+  };
 
   useEffect(() => {
     if (!authLoading && user) {
@@ -288,6 +301,33 @@ const Auth = () => {
                     >
                       {showSignupPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
+                  </div>
+                  <div className="flex items-center gap-2 mt-1">
+                    <button
+                      type="button"
+                      onClick={generatePasswordIdea}
+                      className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      רעיון לסיסמה
+                    </button>
+                    {suggestedPass && (
+                      <span className="inline-flex items-center gap-1 bg-muted rounded-md px-2 py-0.5 text-xs text-foreground font-mono" dir="ltr">
+                        {suggestedPass}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard.writeText(suggestedPass);
+                            setCopied(true);
+                            setTimeout(() => setCopied(false), 1500);
+                          }}
+                          className="text-muted-foreground hover:text-foreground"
+                          aria-label="העתק סיסמה"
+                        >
+                          {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                        </button>
+                      </span>
+                    )}
                   </div>
                 </div>
                 <Button
