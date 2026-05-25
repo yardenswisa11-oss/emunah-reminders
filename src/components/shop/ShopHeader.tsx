@@ -1,38 +1,106 @@
-import { Link } from "react-router-dom";
-import { Instagram } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Instagram, Search, Heart, X } from "lucide-react";
 import { CartDrawer } from "./CartDrawer";
+import { useWishlistStore } from "@/stores/wishlistStore";
+import { Badge } from "@/components/ui/badge";
 import logoShop from "@/assets/logo-shop.png";
 
 const INSTAGRAM_URL = "https://www.instagram.com/bemunashlema";
 
 export const ShopHeader = () => {
+  const wishCount = useWishlistStore((s) => s.ids.length);
+  const navigate = useNavigate();
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [q, setQ] = useState("");
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!q.trim()) return;
+    navigate(`/shop?q=${encodeURIComponent(q.trim())}`);
+    setSearchOpen(false);
+    setQ("");
+  };
+
   return (
     <header
       dir="rtl"
       className="sticky top-0 z-40 w-full border-b border-gold/20 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80"
     >
-      <div className="max-w-7xl mx-auto px-4 h-24 md:h-28 flex items-center justify-between gap-4">
+      {/* Announcement bar */}
+      <div className="bg-gradient-to-l from-gold-dark via-gold to-gold-dark py-1.5 text-center text-[11px] font-bold text-black tracking-wider font-shop-body">
+        ✨ משלוח חינם בהזמנה מעל ₪200 · החזרה חינם תוך 14 יום ✨
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 h-20 md:h-24 flex items-center justify-between gap-4">
         <Link to="/shop" className="flex items-center gap-2 shrink-0">
           <img
             src={logoShop}
             alt="מטפחות מעוצבות"
-            className="h-20 md:h-24 w-auto object-contain"
+            className="h-16 md:h-20 w-auto object-contain"
           />
         </Link>
 
-        <div className="flex items-center gap-2">
+        <nav className="hidden md:flex items-center gap-7 font-shop-body text-sm text-warm-white/90">
+          <Link to="/shop" className="hover:text-gold transition-colors">חנות</Link>
+          <Link to="/shop?cat=new" className="hover:text-gold transition-colors">חדש</Link>
+          <Link to="/wishlist" className="hover:text-gold transition-colors">מועדפים</Link>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">אינסטגרם</a>
+        </nav>
+
+        <div className="flex items-center gap-1">
+          <button
+            onClick={() => setSearchOpen((v) => !v)}
+            aria-label="חיפוש"
+            className="inline-flex items-center justify-center h-10 w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
+          >
+            {searchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
+          </button>
+          <Link
+            to="/wishlist"
+            aria-label="מועדפים"
+            className="relative inline-flex items-center justify-center h-10 w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
+          >
+            <Heart className="h-5 w-5" />
+            {wishCount > 0 && (
+              <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-[10px] bg-gold text-black border border-black">
+                {wishCount}
+              </Badge>
+            )}
+          </Link>
           <a
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="עקבי אחרינו באינסטגרם"
-            className="inline-flex items-center justify-center h-10 w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
+            className="hidden sm:inline-flex items-center justify-center h-10 w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
           >
             <Instagram className="h-5 w-5" />
           </a>
           <CartDrawer />
         </div>
       </div>
+
+      {/* Search panel */}
+      {searchOpen && (
+        <div className="border-t border-gold/20 bg-background/95 backdrop-blur">
+          <form onSubmit={submit} className="max-w-3xl mx-auto px-4 py-4 flex gap-2">
+            <input
+              autoFocus
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="חפשי מטפחת, צבע, סגנון..."
+              className="flex-1 h-12 rounded-full border border-gold/30 bg-black/60 px-5 text-warm-white placeholder:text-warm-white/40 font-shop-body focus:outline-none focus:border-gold transition-colors"
+            />
+            <button
+              type="submit"
+              className="h-12 px-6 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg transition-all"
+            >
+              חפשי
+            </button>
+          </form>
+        </div>
+      )}
     </header>
   );
 };
