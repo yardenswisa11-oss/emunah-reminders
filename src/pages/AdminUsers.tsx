@@ -195,7 +195,7 @@ const AdminUsers = () => {
                       <Button
                         size="sm"
                         variant="destructive"
-                        disabled={u.user_id === user?.id}
+                        disabled={false}
                         onClick={() => setToDelete(u)}
                       >
                         <Trash2 className="h-4 w-4" />
@@ -239,7 +239,7 @@ const AdminUsers = () => {
                   size="sm"
                   variant="destructive"
                   className="w-full"
-                  disabled={u.user_id === user?.id}
+                  disabled={false}
                   onClick={() => setToDelete(u)}
                 >
                   <Trash2 className="h-4 w-4 ml-1" />
