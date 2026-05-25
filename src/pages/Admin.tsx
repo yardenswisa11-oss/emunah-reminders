@@ -83,7 +83,7 @@ const Admin = () => {
   }
 
   if (!user) {
-    return <Navigate to="/auth" replace />;
+    return <Navigate to="/admin/login" replace />;
   }
 
   if (!isAdmin) {
