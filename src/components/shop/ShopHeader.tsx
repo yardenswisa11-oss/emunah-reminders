@@ -83,7 +83,7 @@ export const ShopHeader = () => {
 
       {/* Search panel */}
       {searchOpen && (
-        <div className="border-t border-gold/20 bg-background/95 backdrop-blur">
+        <div className="border-t border-gold/20 bg-black">
           <form onSubmit={submit} className="max-w-3xl mx-auto px-4 py-4 flex gap-2">
             <input
               autoFocus
