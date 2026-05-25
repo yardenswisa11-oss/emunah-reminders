@@ -11,12 +11,12 @@ export const ShopHeader = () => {
       dir="rtl"
       className="sticky top-0 z-40 w-full border-b border-gold/20 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80"
     >
-      <div className="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 h-24 md:h-28 flex items-center justify-between gap-4">
         <Link to="/shop" className="flex items-center gap-2 shrink-0">
           <img
             src={logoShop}
             alt="מטפחות מעוצבות"
-            className="h-14 md:h-16 w-auto object-contain"
+            className="h-20 md:h-24 w-auto object-contain"
           />
         </Link>
 
