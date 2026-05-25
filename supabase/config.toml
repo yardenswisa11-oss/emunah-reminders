@@ -2,3 +2,6 @@ project_id = "miqjlevntrncqoxhaoxk"
 
 [functions.halacha-chat]
 verify_jwt = false
+
+[functions.admin-api]
+verify_jwt = false
