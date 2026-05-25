@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
-import Footer from "@/components/Footer";
+import ShopFooter from "@/components/shop/ShopFooter";
 import ShopHeader from "@/components/shop/ShopHeader";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Loader2, ShoppingBag } from "lucide-react";
@@ -136,7 +136,7 @@ const ProductDetail = () => {
           </div>
         )}
       </main>
-      <Footer />
+      <ShopFooter />
     </div>
   );
 };

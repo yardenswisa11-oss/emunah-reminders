@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Footer from "@/components/Footer";
+import ShopFooter from "@/components/shop/ShopFooter";
 import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
 import { Loader2, ShoppingBag } from "lucide-react";
@@ -65,7 +65,7 @@ const Shop = () => {
           </div>
         )}
       </main>
-      <Footer />
+      <ShopFooter />
     </div>
   );
 };
