@@ -7,3 +7,5 @@ project_id = "miqjlevntrncqoxhaoxk"
     verify_jwt = false
   [functions.halacha-chat]
     verify_jwt = false
+  [functions.process-email-queue]
+    verify_jwt = true
