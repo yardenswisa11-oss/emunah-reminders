@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import ShopFooter from "@/components/shop/ShopFooter";
 import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
-import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown } from "lucide-react";
+import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, MessageCircle } from "lucide-react";
 import {
   ShopifyProduct,
   storefrontApiRequest,
@@ -265,6 +265,18 @@ const Shop = () => {
       </main>
 
       <ShopFooter />
+
+      {/* WhatsApp Floating Button */}
+      <a
+        href="https://wa.me/972527020318?text=%D7%94%D7%99%D7%99!%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%97%D7%A0%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%91%D7%90%D7%9E%D7%95%D7%A0%D7%94%20%D7%A9%D7%9C%D7%9E%D7%94%20%D7%95%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%F0%9F%98%8A"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="שלחי הודעה בווצאפ"
+        className="fixed bottom-6 left-6 z-50 flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-white shadow-lg shadow-[#25D366]/30 hover:shadow-xl hover:shadow-[#25D366]/40 hover:scale-105 transition-all duration-300 font-shop-body font-bold"
+      >
+        <MessageCircle className="h-5 w-5 fill-white" />
+        <span className="hidden sm:inline">שלחי הודעה</span>
+      </a>
     </div>
   );
 };
