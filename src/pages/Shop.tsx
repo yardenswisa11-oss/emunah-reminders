@@ -10,7 +10,7 @@ import {
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
 import heroBanner from "@/assets/hero-collection-banner.jpg";
-import logoShop from "@/assets/logo-shop.png";
+
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "name";
 
@@ -87,14 +87,6 @@ const Shop = () => {
     <div className="min-h-screen bg-background font-shop-body">
       <ShopHeader />
 
-      {/* Brand logo - centered, frameless */}
-      <div dir="rtl" className="bg-black flex justify-center pt-3 pb-2 md:pt-4 md:pb-3">
-        <img
-          src={logoShop}
-          alt="באמונה שלמה - מטפחות מעוצבות"
-          className="h-24 md:h-32 w-auto object-contain"
-        />
-      </div>
 
 
       {/* HERO */}
