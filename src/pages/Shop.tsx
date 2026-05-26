@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import ShopFooter from "@/components/shop/ShopFooter";
 import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
-import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown } from "lucide-react";
+import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, MessageCircle } from "lucide-react";
 import {
   ShopifyProduct,
   storefrontApiRequest,
