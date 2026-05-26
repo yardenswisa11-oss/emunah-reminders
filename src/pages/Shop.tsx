@@ -88,11 +88,11 @@ const Shop = () => {
       <ShopHeader />
 
       {/* Brand logo - centered, frameless */}
-      <div dir="rtl" className="bg-black flex justify-center pt-8 pb-6 md:pt-12 md:pb-8">
+      <div dir="rtl" className="bg-black flex justify-center pt-3 pb-2 md:pt-4 md:pb-3">
         <img
           src={logoShop}
           alt="באמונה שלמה - מטפחות מעוצבות"
-          className="h-40 md:h-56 w-auto object-contain mix-blend-screen drop-shadow-[0_4px_30px_hsl(var(--gold)/0.5)]"
+          className="h-20 md:h-24 w-auto object-contain mix-blend-screen"
         />
       </div>
 
