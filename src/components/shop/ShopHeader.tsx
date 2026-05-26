@@ -4,7 +4,6 @@ import { Instagram, Search, Heart, X } from "lucide-react";
 import { CartDrawer } from "./CartDrawer";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { Badge } from "@/components/ui/badge";
-import logoShop from "@/assets/logo-shop.png";
 
 const INSTAGRAM_URL = "https://www.instagram.com/bemunashlema";
 
