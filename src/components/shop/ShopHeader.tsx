@@ -43,13 +43,11 @@ export const ShopHeader = () => {
         ✨ משלוח חינם בהזמנה מעל ₪200 · החזרה חינם תוך 14 יום ✨
       </div>
 
-      <div className={`max-w-7xl mx-auto px-4 flex items-center justify-between gap-4 transition-all duration-500 ${scrolled ? "h-24 md:h-28" : "h-32 md:h-44"}`}>
+      <div className={`max-w-7xl mx-auto px-4 flex items-center justify-between gap-4 transition-all duration-500 ${scrolled ? "h-16 md:h-20" : "h-20 md:h-24"}`}>
         <Link to="/shop" className="flex items-center gap-2 shrink-0">
-          <img
-            src={logoShop}
-            alt="מטפחות מעוצבות"
-            className={`w-auto object-contain transition-all duration-500 drop-shadow-[0_2px_12px_hsl(var(--gold)/0.4)] ${scrolled ? "h-20 md:h-24" : "h-28 md:h-40"}`}
-          />
+          <span className="font-shop text-xl md:text-2xl font-extrabold tracking-wide bg-gradient-to-b from-gold-light via-gold to-gold-dark bg-clip-text text-transparent">
+            באמונה שלמה
+          </span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-7 font-shop-body text-sm text-warm-white/90">
