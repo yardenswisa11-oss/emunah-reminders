@@ -9,6 +9,7 @@ import {
   storefrontApiRequest,
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
+import heroBanner from "@/assets/hero-collection-banner.jpg";
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "name";
 
