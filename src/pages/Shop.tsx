@@ -276,7 +276,7 @@ const Shop = () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="שלחי הודעה בווצאפ"
-        className="fixed bottom-6 left-6 z-50 flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-white shadow-lg shadow-[#25D366]/30 hover:shadow-xl hover:shadow-[#25D366]/40 hover:scale-105 transition-all duration-300 font-shop-body font-bold"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-white shadow-lg shadow-[#25D366]/30 hover:shadow-xl hover:shadow-[#25D366]/40 hover:scale-105 transition-all duration-300 font-shop-body font-bold"
       >
         <MessageCircle className="h-5 w-5 fill-white" />
         <span className="hidden sm:inline">שלחי הודעה</span>
