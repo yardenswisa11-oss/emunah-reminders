@@ -33,19 +33,23 @@ export const ShopHeader = () => {
   return (
     <header
       dir="rtl"
-      className="sticky top-0 z-40 w-full border-b border-gold/20 bg-black"
+      className={`sticky top-0 z-40 w-full border-b transition-all duration-500 ${
+        scrolled
+          ? "bg-gradient-to-b from-sapphire-dark via-black to-black border-gold/40 shadow-gold-lg backdrop-blur-md"
+          : "bg-black border-gold/20"
+      }`}
     >
       {/* Announcement bar */}
       <div className="bg-gradient-to-l from-gold-dark via-gold to-gold-dark py-1.5 text-center text-[11px] font-bold text-black tracking-wider font-shop-body">
         ✨ משלוח חינם בהזמנה מעל ₪200 · החזרה חינם תוך 14 יום ✨
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 h-24 md:h-32 flex items-center justify-between gap-4">
+      <div className={`max-w-7xl mx-auto px-4 flex items-center justify-between gap-4 transition-all duration-500 ${scrolled ? "h-24 md:h-28" : "h-32 md:h-44"}`}>
         <Link to="/shop" className="flex items-center gap-2 shrink-0">
           <img
             src={logoShop}
             alt="מטפחות מעוצבות"
-            className="h-20 md:h-28 w-auto object-contain"
+            className={`w-auto object-contain transition-all duration-500 drop-shadow-[0_2px_12px_hsl(var(--gold)/0.4)] ${scrolled ? "h-20 md:h-24" : "h-28 md:h-40"}`}
           />
         </Link>
 
