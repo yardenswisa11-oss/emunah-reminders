@@ -10,6 +10,7 @@ import {
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
 import heroBanner from "@/assets/hero-collection-banner.jpg";
+import logoShop from "@/assets/logo-shop.png";
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "name";
 
