@@ -45,12 +45,20 @@ export const ShopHeader = () => {
       </div>
 
       <div className={`max-w-7xl mx-auto px-4 flex items-center justify-between gap-4 transition-all duration-500 ${scrolled ? "h-24 md:h-32" : "h-32 md:h-40"}`}>
-        <Link to="/shop" className="flex items-center gap-2 shrink-0">
+        <Link to="/shop" className="flex items-center gap-3 shrink-0">
           <img
             src={logoShop}
             alt="באמונה שלמה"
             className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-24 md:h-32 scale-125" : "h-32 md:h-40 scale-125"} origin-right`}
           />
+          <div className="flex flex-col items-start leading-tight">
+            <span className={`font-shop font-extrabold tracking-wide text-[13px] md:text-base ${scrolled ? "text-gold-dark" : "text-gold"}`}>
+              מטפחות מעוצבות
+            </span>
+            <span className={`font-shop-body text-[10px] md:text-xs mt-0.5 ${scrolled ? "text-black/70" : "text-warm-white/80"}`}>
+              כי המטפחת שלך היא הכתר שלך
+            </span>
+          </div>
         </Link>
 
         <nav className={`hidden md:flex items-center gap-7 font-shop-body text-sm transition-colors ${scrolled ? "text-black/80" : "text-warm-white/90"}`}>
