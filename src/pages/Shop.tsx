@@ -97,28 +97,32 @@ const Shop = () => {
             alt="קולקציה חדשה - דוגמנית עם מטפחת פרימיום זהב ופייטים"
             width={1920}
             height={1080}
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-top md:object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-l from-black/90 via-black/55 to-black/20" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+          {/* Mobile: dark only at bottom so the model/image is visible at top */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent md:hidden" />
+          {/* Desktop: side gradient as before */}
+          <div className="absolute inset-0 hidden md:block bg-gradient-to-l from-black/90 via-black/55 to-black/20" />
+          <div className="absolute inset-0 hidden md:block bg-gradient-to-t from-black via-black/30 to-transparent" />
         </div>
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
 
-        <div className="relative max-w-7xl mx-auto px-4 py-20 md:py-36">
+        {/* Mobile: tall hero with text pinned to bottom; Desktop: original centered layout */}
+        <div className="relative max-w-7xl mx-auto px-4 min-h-[70vh] md:min-h-0 flex flex-col justify-end md:block md:py-36 pb-8 pt-10">
           <div className="max-w-2xl text-right">
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mb-6 backdrop-blur">
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mb-4 md:mb-6 backdrop-blur">
               <Crown className="h-3.5 w-3.5 text-gold" />
               <span className="text-[11px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
                 קולקציה חדשה
               </span>
             </div>
-            <h1 className="font-shop text-5xl md:text-7xl font-extrabold tracking-tight bg-gradient-to-b from-gold-light via-gold to-gold-dark bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)]">
+            <h1 className="font-shop text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight bg-gradient-to-b from-gold-light via-gold to-gold-dark bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)]">
               המטפחת היא<br/>הכתר שלך
             </h1>
-            <p className="mt-5 text-base md:text-lg text-warm-white/90 max-w-xl leading-relaxed">
+            <p className="mt-4 md:mt-5 text-sm md:text-lg text-warm-white/90 max-w-xl leading-relaxed">
               קולקציית פרימיום חדשה — תחרה, פייטים ועיטורי זהב בעבודת יד. אלגנטיות שמכתירה אותך.
             </p>
-            <div className="mt-8 flex items-center gap-3 flex-wrap">
+            <div className="mt-6 md:mt-8 flex items-center gap-3 flex-wrap">
               <a
                 href="#products"
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-7 py-3 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all"
