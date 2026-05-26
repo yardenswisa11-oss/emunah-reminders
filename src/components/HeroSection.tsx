@@ -17,10 +17,12 @@ const HeroSection = () => {
       className="relative min-h-[90vh] flex items-center justify-center overflow-hidden"
       style={{ backgroundImage: `url(${heroBg})`, backgroundSize: "cover", backgroundPosition: "center" }}
     >
-      {/* Dark overlay matching the black/gold theme */}
-      <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/85 via-navy/75 to-background/95" />
-      <div className="absolute inset-0 bg-black/40" />
-      <div className="absolute inset-0 bg-divine-glow opacity-50" />
+      {/* Dark overlay — lighter on mobile so the image stays visible behind the text */}
+      <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/50 via-navy/40 to-background/80 md:from-navy-deep/85 md:via-navy/75 md:to-background/95" />
+      <div className="absolute inset-0 bg-black/20 md:bg-black/40" />
+      <div className="absolute inset-0 bg-divine-glow opacity-30 md:opacity-50" />
+      {/* Radial focus behind the text block so the copy stays readable without darkening the whole image */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.65)_0%,rgba(0,0,0,0.25)_55%,transparent_80%)] md:hidden" />
 
       <div className="relative z-10 text-center px-4 animate-fade-in-up max-w-4xl">
         {/* Decorative top ornament */}
