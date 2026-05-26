@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Instagram, Search, Heart, X } from "lucide-react";
 import { CartDrawer } from "./CartDrawer";
 import { useWishlistStore } from "@/stores/wishlistStore";
@@ -10,6 +10,14 @@ const INSTAGRAM_URL = "https://www.instagram.com/bemunashlema";
 
 export const ShopHeader = () => {
   const wishCount = useWishlistStore((s) => s.ids.length);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const navigate = useNavigate();
   const [searchOpen, setSearchOpen] = useState(false);
   const [q, setQ] = useState("");
