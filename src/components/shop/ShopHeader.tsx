@@ -44,12 +44,12 @@ export const ShopHeader = () => {
         ✨ משלוח חינם בהזמנה מעל ₪200 · החזרה חינם תוך 14 יום ✨
       </div>
 
-      <div className={`max-w-7xl mx-auto px-4 flex items-center justify-between gap-4 transition-all duration-500 ${scrolled ? "h-20 md:h-24" : "h-24 md:h-28"}`}>
+      <div className={`max-w-7xl mx-auto px-4 flex items-center justify-between gap-4 transition-all duration-500 ${scrolled ? "h-24 md:h-32" : "h-32 md:h-40"}`}>
         <Link to="/shop" className="flex items-center gap-2 shrink-0">
           <img
             src={logoShop}
             alt="באמונה שלמה"
-            className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-16 md:h-20" : "h-20 md:h-24"}`}
+            className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-24 md:h-32 scale-125" : "h-32 md:h-40 scale-125"} origin-right`}
           />
         </Link>
 
