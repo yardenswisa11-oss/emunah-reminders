@@ -55,6 +55,9 @@ export const ShopHeader = () => {
             <span className={`font-shop font-extrabold tracking-wide text-[13px] md:text-base ${scrolled ? "text-gold-dark" : "text-gold"}`}>
               מטפחות מעוצבות
             </span>
+            <span className={`font-shop-body text-[10px] md:text-xs mt-0.5 ${scrolled ? "text-black/70" : "text-warm-white/80"}`}>
+              כי המטפחת שלך היא הכתר שלך
+            </span>
           </div>
         </Link>
 
