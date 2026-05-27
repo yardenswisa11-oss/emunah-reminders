@@ -116,9 +116,6 @@ const Shop = () => {
                 קולקציה חדשה
               </span>
             </div>
-            <h1 className="font-shop text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight bg-gradient-to-b from-gold-light via-gold to-gold-dark bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)]">
-              המטפחת היא<br/>הכתר שלך
-            </h1>
             <p className="mt-4 md:mt-5 text-sm md:text-lg text-warm-white/90 max-w-xl leading-relaxed">
               קולקציית פרימיום חדשה — תחרה, פייטים ועיטורי זהב בעבודת יד. אלגנטיות שמכתירה אותך.
             </p>
