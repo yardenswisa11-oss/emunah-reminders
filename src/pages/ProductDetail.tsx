@@ -155,13 +155,45 @@ const ProductDetail = () => {
             <div className="grid md:grid-cols-2 gap-10">
               {/* Gallery */}
               <div className="space-y-3">
-                <div className="relative aspect-square overflow-hidden rounded-2xl border border-gold/20 bg-secondary/20">
+                <div className="relative aspect-square overflow-hidden rounded-2xl border border-gold/20 bg-secondary/20 group">
                   {currentImg ? (
-                    <img
-                      src={currentImg.url}
-                      alt={currentImg.altText || product.title}
-                      className="w-full h-full object-cover"
-                    />
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setLightboxOpen(true)}
+                        className="w-full h-full block cursor-zoom-in"
+                        aria-label="הגדלת תמונה"
+                      >
+                        <img
+                          src={currentImg.url}
+                          alt={currentImg.altText || product.title}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </button>
+                      <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-black/60 backdrop-blur px-3 py-1 text-[10px] text-warm-white border border-gold/30 pointer-events-none">
+                        <ZoomIn className="h-3 w-3 text-gold" /> לחצי להגדלה
+                      </span>
+                      {images.length > 1 && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={prevImg}
+                            aria-label="תמונה קודמת"
+                            className="absolute top-1/2 -translate-y-1/2 right-3 h-10 w-10 rounded-full bg-black/60 backdrop-blur border border-gold/40 text-gold hover:bg-gold hover:text-black transition-all flex items-center justify-center"
+                          >
+                            <ArrowRight className="h-5 w-5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={nextImg}
+                            aria-label="תמונה הבאה"
+                            className="absolute top-1/2 -translate-y-1/2 left-3 h-10 w-10 rounded-full bg-black/60 backdrop-blur border border-gold/40 text-gold hover:bg-gold hover:text-black transition-all flex items-center justify-center"
+                          >
+                            <ArrowLeft className="h-5 w-5" />
+                          </button>
+                        </>
+                      )}
+                    </>
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
                       <ShoppingBag className="h-20 w-20 text-muted-foreground" />
