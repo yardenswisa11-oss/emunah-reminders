@@ -41,6 +41,8 @@ const ProductDetail = () => {
   const [qty, setQty] = useState(1);
   const [activeImg, setActiveImg] = useState(0);
 
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
   const addItem = useCartStore((s) => s.addItem);
   const isLoading = useCartStore((s) => s.isLoading);
   const toggleWish = useWishlistStore((s) => s.toggle);
@@ -54,7 +56,17 @@ const ProductDetail = () => {
         const p = data?.data?.product;
         setProduct(p);
         if (p?.variants?.edges?.[0]) setSelectedVariantId(p.variants.edges[0].node.id);
-        if (p) document.title = `${p.title} | באמונה שלמה`;
+        if (p) {
+          document.title = `${p.title} | באמונה שלמה`;
+          const desc = (p.description || "").slice(0, 155);
+          let meta = document.querySelector('meta[name="description"]');
+          if (!meta) {
+            meta = document.createElement("meta");
+            meta.setAttribute("name", "description");
+            document.head.appendChild(meta);
+          }
+          meta.setAttribute("content", desc);
+        }
       } finally {
         setLoading(false);
       }
@@ -66,6 +78,33 @@ const ProductDetail = () => {
   )?.node;
   const images = product?.images?.edges || [];
   const currentImg = images[activeImg]?.node || images[0]?.node;
+
+  const nextImg = () => setActiveImg((i) => (i + 1) % Math.max(1, images.length));
+  const prevImg = () =>
+    setActiveImg((i) => (i - 1 + Math.max(1, images.length)) % Math.max(1, images.length));
+
+  // JSON-LD structured data for SEO / rich snippets
+  const jsonLd = useMemo(() => {
+    if (!product || !variant) return null;
+    return {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      name: product.title,
+      description: product.description,
+      image: images.map((i: any) => i.node.url),
+      sku: variant.id,
+      brand: { "@type": "Brand", name: "באמונה שלמה" },
+      offers: {
+        "@type": "Offer",
+        priceCurrency: variant.price.currencyCode || "ILS",
+        price: variant.price.amount,
+        availability: variant.availableForSale
+          ? "https://schema.org/InStock"
+          : "https://schema.org/OutOfStock",
+        url: typeof window !== "undefined" ? window.location.href : "",
+      },
+    };
+  }, [product, variant, images]);
 
   const handleAdd = async () => {
     if (!variant || !product) return;
