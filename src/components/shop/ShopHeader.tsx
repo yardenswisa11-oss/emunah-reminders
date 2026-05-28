@@ -49,7 +49,7 @@ export const ShopHeader = () => {
           <img
             src={logoShop}
             alt="באמונה שלמה"
-            className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-10 md:h-12" : "h-12 md:h-14"} origin-center`}
+            className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-11 md:h-14" : "h-14 md:h-16"} origin-center`}
           />
           <div className="flex flex-col items-start leading-tight">
             <span className={`font-shop font-extrabold tracking-wide text-xs md:text-sm ${scrolled ? "text-gold-dark" : "text-gold"}`}>
