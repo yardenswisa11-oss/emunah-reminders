@@ -1,11 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import ShopFooter from "@/components/shop/ShopFooter";
 import ShopHeader from "@/components/shop/ShopHeader";
 import { Button } from "@/components/ui/button";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
+import {
   ArrowRight,
+  ArrowLeft,
   Loader2,
   ShoppingBag,
   Heart,
@@ -15,6 +23,8 @@ import {
   ShieldCheck,
   Plus,
   Minus,
+  Star,
+  ZoomIn,
 } from "lucide-react";
 
 import { storefrontApiRequest, PRODUCT_BY_HANDLE_QUERY } from "@/lib/shopify";
