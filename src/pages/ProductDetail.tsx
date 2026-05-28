@@ -339,6 +339,7 @@ const ProductDetail = () => {
                   ))}
               </div>
             </div>
+            </div>
 
             {/* FAQ / Details */}
             <section className="mt-16 max-w-3xl mx-auto">
