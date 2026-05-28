@@ -17,6 +17,7 @@ import AdminLogin from "./pages/AdminLogin.tsx";
 import AdminUsers from "./pages/AdminUsers.tsx";
 import Shop from "./pages/Shop.tsx";
 import ProductDetail from "./pages/ProductDetail.tsx";
+import About from "./pages/About.tsx";
 import Wishlist from "./pages/Wishlist.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import FeedbackButton from "./components/FeedbackButton";
