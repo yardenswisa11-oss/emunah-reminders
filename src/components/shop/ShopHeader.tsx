@@ -64,6 +64,7 @@ export const ShopHeader = () => {
         <nav className={`hidden md:flex items-center gap-7 font-shop-body text-sm transition-colors ${scrolled ? "text-black/80" : "text-warm-white/90"}`}>
           <Link to="/shop" className="hover:text-gold transition-colors">חנות</Link>
           <Link to="/shop?cat=new" className="hover:text-gold transition-colors">חדש</Link>
+          <Link to="/about" className="hover:text-gold transition-colors">אודות</Link>
           <Link to="/wishlist" className="hover:text-gold transition-colors">מועדפים</Link>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">אינסטגרם</a>
         </nav>
