@@ -337,12 +337,114 @@ const ProductDetail = () => {
                       <p className="text-[10px] text-warm-white/75 leading-tight">{label}</p>
                     </div>
                   ))}
-                </div>
               </div>
             </div>
+
+            {/* FAQ / Details */}
+            <section className="mt-16 max-w-3xl mx-auto">
+              <h2 className="font-shop text-2xl font-bold text-gold mb-4 text-right">פרטים ושאלות נפוצות</h2>
+              <Accordion type="single" collapsible className="space-y-2">
+                <AccordionItem value="fabric" className="border border-gold/20 rounded-xl px-4 bg-black/40">
+                  <AccordionTrigger className="text-warm-white hover:text-gold font-shop">
+                    בד ואיכות
+                  </AccordionTrigger>
+                  <AccordionContent className="text-warm-white/80 leading-relaxed">
+                    המטפחות שלנו עשויות מבדים נבחרים באיכות פרימיום - נעימים למגע, יציבים ומחזיקים את צורתם לאורך זמן.
+                    כל פריט עובר בקרת איכות לפני המשלוח.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="wash" className="border border-gold/20 rounded-xl px-4 bg-black/40">
+                  <AccordionTrigger className="text-warm-white hover:text-gold font-shop">
+                    הוראות כביסה וטיפול
+                  </AccordionTrigger>
+                  <AccordionContent className="text-warm-white/80 leading-relaxed">
+                    מומלץ לכבס ידנית או במכונה בתוכנית עדינה עד 30°C, ללא מלבין. לתלות לייבוש בצל. מטפחות עם
+                    עיטורים או פייטים - כביסה ידנית בלבד.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="shipping" className="border border-gold/20 rounded-xl px-4 bg-black/40">
+                  <AccordionTrigger className="text-warm-white hover:text-gold font-shop">
+                    משלוח וזמני אספקה
+                  </AccordionTrigger>
+                  <AccordionContent className="text-warm-white/80 leading-relaxed">
+                    משלוח חינם בהזמנה מעל ₪200. זמני אספקה: 3-7 ימי עסקים. אפשרות לאיסוף עצמי בתיאום מראש.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="returns" className="border border-gold/20 rounded-xl px-4 bg-black/40">
+                  <AccordionTrigger className="text-warm-white hover:text-gold font-shop">
+                    החזרות והחלפות
+                  </AccordionTrigger>
+                  <AccordionContent className="text-warm-white/80 leading-relaxed">
+                    14 ימי החזרה מרגע קבלת ההזמנה. המוצר חייב להיות במצב חדש, עם תוויות מקוריות. יש ליצור איתנו קשר
+                    טרם החזרה.
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </section>
+
+            {/* Reviews (empty state - no fake reviews) */}
+            <section className="mt-12 max-w-3xl mx-auto">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="font-shop text-2xl font-bold text-gold">ביקורות לקוחות</h2>
+                <div className="flex items-center gap-1" aria-label="ביקורות">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <Star key={i} className="h-4 w-4 text-gold/30" />
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-2xl border border-dashed border-gold/30 bg-black/30 p-8 text-center">
+                <Star className="h-10 w-10 text-gold/40 mx-auto mb-3" />
+                <p className="text-warm-white/80 font-shop">אין עדיין ביקורות למוצר זה</p>
+                <p className="text-sm text-warm-white/60 mt-1">
+                  קיבלת את המטפחת? נשמח לשמוע ממך ב-WhatsApp או באינסטגרם.
+                </p>
+              </div>
+            </section>
           </>
         )}
       </main>
+
+      {/* Lightbox / Zoom */}
+      <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
+        <DialogContent className="max-w-5xl p-0 bg-black border-gold/30">
+          {currentImg && (
+            <div className="relative">
+              <img
+                src={currentImg.url}
+                alt={currentImg.altText || product?.title || ""}
+                className="w-full h-auto max-h-[85vh] object-contain"
+              />
+              {images.length > 1 && (
+                <>
+                  <button
+                    onClick={prevImg}
+                    aria-label="תמונה קודמת"
+                    className="absolute top-1/2 -translate-y-1/2 right-3 h-12 w-12 rounded-full bg-black/70 border border-gold/40 text-gold hover:bg-gold hover:text-black transition-all flex items-center justify-center"
+                  >
+                    <ArrowRight className="h-6 w-6" />
+                  </button>
+                  <button
+                    onClick={nextImg}
+                    aria-label="תמונה הבאה"
+                    className="absolute top-1/2 -translate-y-1/2 left-3 h-12 w-12 rounded-full bg-black/70 border border-gold/40 text-gold hover:bg-gold hover:text-black transition-all flex items-center justify-center"
+                  >
+                    <ArrowLeft className="h-6 w-6" />
+                  </button>
+                </>
+              )}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* JSON-LD for SEO rich snippets */}
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
+
       <ShopFooter />
     </div>
   );
