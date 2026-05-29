@@ -287,6 +287,7 @@ const Shop = () => {
         </svg>
         <span className="hidden sm:inline">שלחי הודעה</span>
       </a>
+      <NewsletterPopup />
     </div>
   );
 };
