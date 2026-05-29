@@ -234,21 +234,6 @@ const Shop = () => {
           </div>
         )}
 
-        {/* Hidden legacy pill (kept for state) */}
-        <div className="hidden">
-          {[{ key: "all" }].map((c) => (
-                <button
-                  key={c.key}
-                  onClick={() => setActiveCat(c.key)}
-                  className=""
-                >
-
-                  {c.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
 
         {/* Toolbar */}
         <div id="products" className="flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-gold/15 pb-4">
