@@ -157,27 +157,92 @@ const Shop = () => {
       </section>
 
       <main className="max-w-7xl mx-auto px-4 py-12" dir="rtl">
-        {/* Categories */}
+        {/* Categories - Image Cards */}
         {categories.length > 0 && (
-          <div id="categories" className="mb-8">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-shop text-2xl font-bold text-gold">קטגוריות</h2>
+          <div id="categories" className="mb-12">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="font-shop text-2xl md:text-3xl font-bold text-gold">קטגוריות</h2>
+              {activeCat !== "all" && (
+                <button
+                  onClick={() => setActiveCat("all")}
+                  className="text-xs md:text-sm text-warm-white/70 hover:text-gold transition-colors font-shop-body"
+                >
+                  הצג הכל ✕
+                </button>
+              )}
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
               {[
-                { key: "all", label: "הכל" },
-                { key: "new", label: "חדש" },
-                ...categories.map((c) => ({ key: c, label: c })),
+                {
+                  key: "all",
+                  label: "כל הקולקציה",
+                  subtitle: "מטפחות לכל אירוע",
+                  img: products[0]?.node.images.edges[0]?.node.url,
+                },
+                {
+                  key: "new",
+                  label: "חדש",
+                  subtitle: "הגיע עכשיו",
+                  img: products.find((p) => p.node.tags?.some((t) => ["new", "חדש"].includes(t)))?.node.images.edges[0]?.node.url
+                    || products[1]?.node.images.edges[0]?.node.url,
+                },
+                ...categories.map((c) => ({
+                  key: c,
+                  label: c,
+                  subtitle: "קולקציה",
+                  img: products.find((p) => p.node.productType === c)?.node.images.edges[0]?.node.url,
+                })),
               ].map((c) => (
                 <button
                   key={c.key}
-                  onClick={() => setActiveCat(c.key)}
-                  className={`rounded-full px-5 py-2 text-sm font-shop font-semibold border transition-all ${
+                  onClick={() => {
+                    setActiveCat(c.key);
+                    document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
+                  className={`group relative aspect-square overflow-hidden rounded-2xl border transition-all ${
                     activeCat === c.key
-                      ? "bg-gradient-gold text-black border-transparent shadow-gold"
-                      : "border-gold/30 text-warm-white/80 hover:border-gold hover:text-gold bg-black/40"
+                      ? "border-gold shadow-gold-lg ring-2 ring-gold/40"
+                      : "border-gold/20 hover:border-gold/60 hover:shadow-gold"
                   }`}
                 >
+                  {c.img ? (
+                    <img
+                      src={c.img}
+                      alt={c.label}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 bg-gradient-to-br from-black via-zinc-900 to-gold/20" />
+                  )}
+                  {/* Inner gold frame like reference */}
+                  <div className="absolute inset-2 md:inset-3 border border-gold/40 rounded-xl pointer-events-none" />
+                  {/* Dark overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
+                  {/* Text */}
+                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
+                    <h3 className="font-shop text-lg md:text-2xl font-bold text-warm-white drop-shadow-lg tracking-wide">
+                      {c.label}
+                    </h3>
+                    <p className="mt-1 text-[10px] md:text-xs text-gold/90 tracking-[0.2em] uppercase font-shop">
+                      {c.subtitle}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Hidden legacy pill (kept for state) */}
+        <div className="hidden">
+          {[{ key: "all" }].map((c) => (
+                <button
+                  key={c.key}
+                  onClick={() => setActiveCat(c.key)}
+                  className=""
+                >
+
                   {c.label}
                 </button>
               ))}
