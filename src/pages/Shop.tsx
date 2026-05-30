@@ -261,7 +261,6 @@ const Shop = () => {
               ))}
             </div>
           </div>
-        )}
 
 
         {/* Toolbar */}
