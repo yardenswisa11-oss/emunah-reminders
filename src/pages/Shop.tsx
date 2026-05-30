@@ -57,12 +57,12 @@ const Shop = () => {
   // קטגוריות קבועות - יוצגו תמיד גם ללא מוצרים משוייכים
   const staticCategories = useMemo(
     () => [
-      { key: "lace", label: "תחרה", subtitle: "אלגנטיות", match: ["תחרה", "lace"] },
-      { key: "sequins", label: "פייטים", subtitle: "נוצצות", match: ["פייטים", "sequins", "נצנצים"] },
-      { key: "daily", label: "יומיומי", subtitle: "לכל יום", match: ["יומיומי", "daily", "casual"] },
-      { key: "evening", label: "ערב", subtitle: "אירועים", match: ["ערב", "evening", "אירוע"] },
-      { key: "silk", label: "משי", subtitle: "יוקרה", match: ["משי", "silk"] },
-      { key: "shabbat", label: "שבת וחג", subtitle: "מיוחד", match: ["שבת", "חג", "shabbat"] },
+      { key: "lace", label: "תחרה", subtitle: "אלגנטיות", img: catLace, match: ["תחרה", "lace"] },
+      { key: "sequins", label: "פייטים", subtitle: "נוצצות", img: catSequins, match: ["פייטים", "sequins", "נצנצים"] },
+      { key: "evening", label: "ערב", subtitle: "אירועים", img: catEvening, match: ["ערב", "evening", "אירוע"] },
+      { key: "silk", label: "משי", subtitle: "יוקרה", img: catSilk, match: ["משי", "silk"] },
+      { key: "shabbat", label: "שבת וחג", subtitle: "מיוחד", img: catShabbat, match: ["שבת", "חג", "shabbat"] },
+      { key: "daily", label: "יומיומי", subtitle: "לכל יום", img: catDaily, match: ["יומיומי", "daily", "casual"] },
     ],
     []
   );
