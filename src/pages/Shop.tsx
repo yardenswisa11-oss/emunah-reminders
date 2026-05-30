@@ -48,12 +48,35 @@ const Shop = () => {
     return Array.from(set);
   }, [products]);
 
+  // קטגוריות קבועות - יוצגו תמיד גם ללא מוצרים משוייכים
+  const staticCategories = useMemo(
+    () => [
+      { key: "lace", label: "תחרה", subtitle: "אלגנטיות", match: ["תחרה", "lace"] },
+      { key: "sequins", label: "פייטים", subtitle: "נוצצות", match: ["פייטים", "sequins", "נצנצים"] },
+      { key: "daily", label: "יומיומי", subtitle: "לכל יום", match: ["יומיומי", "daily", "casual"] },
+      { key: "evening", label: "ערב", subtitle: "אירועים", match: ["ערב", "evening", "אירוע"] },
+      { key: "silk", label: "משי", subtitle: "יוקרה", match: ["משי", "silk"] },
+      { key: "shabbat", label: "שבת וחג", subtitle: "מיוחד", match: ["שבת", "חג", "shabbat"] },
+    ],
+    []
+  );
+
+  const matchesStaticCat = (p: ShopifyProduct, cat: { match: string[] }) => {
+    const hay = `${p.node.title} ${p.node.productType || ""} ${(p.node.tags || []).join(" ")}`.toLowerCase();
+    return cat.match.some((m) => hay.includes(m.toLowerCase()));
+  };
+
   const filtered = useMemo(() => {
     let list = [...products];
     if (activeCat === "new") {
       list = list.filter((p) => p.node.tags?.some((t) => ["new", "חדש"].includes(t)));
     } else if (activeCat !== "all") {
-      list = list.filter((p) => p.node.productType === activeCat);
+      const staticCat = staticCategories.find((s) => s.key === activeCat);
+      if (staticCat) {
+        list = list.filter((p) => matchesStaticCat(p, staticCat));
+      } else {
+        list = list.filter((p) => p.node.productType === activeCat);
+      }
     }
     if (searchQ) {
       list = list.filter(
@@ -82,7 +105,8 @@ const Shop = () => {
         break;
     }
     return list;
-  }, [products, activeCat, searchQ, sort]);
+  }, [products, activeCat, searchQ, sort, staticCategories]);
+
 
   return (
     <div className="min-h-screen bg-background font-shop-body">
