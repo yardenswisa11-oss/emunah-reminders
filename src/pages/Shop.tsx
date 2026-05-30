@@ -188,41 +188,40 @@ const Shop = () => {
 
       <main className="max-w-7xl mx-auto px-4 py-12" dir="rtl">
         {/* Categories - Image Cards */}
-        {categories.length > 0 && (
-          <div id="categories" className="mb-12">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="font-shop text-2xl md:text-3xl font-bold text-gold">קטגוריות</h2>
-              {activeCat !== "all" && (
-                <button
-                  onClick={() => setActiveCat("all")}
-                  className="text-xs md:text-sm text-warm-white/70 hover:text-gold transition-colors font-shop-body"
-                >
-                  הצג הכל ✕
-                </button>
-              )}
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
-              {[
-                {
-                  key: "all",
-                  label: "כל הקולקציה",
-                  subtitle: "מטפחות לכל אירוע",
-                  img: products[0]?.node.images.edges[0]?.node.url,
-                },
-                {
-                  key: "new",
-                  label: "חדש",
-                  subtitle: "הגיע עכשיו",
-                  img: products.find((p) => p.node.tags?.some((t) => ["new", "חדש"].includes(t)))?.node.images.edges[0]?.node.url
-                    || products[1]?.node.images.edges[0]?.node.url,
-                },
-                ...categories.map((c) => ({
-                  key: c,
-                  label: c,
-                  subtitle: "קולקציה",
-                  img: products.find((p) => p.node.productType === c)?.node.images.edges[0]?.node.url,
-                })),
-              ].map((c) => (
+        <div id="categories" className="mb-12">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="font-shop text-2xl md:text-3xl font-bold text-gold">קטגוריות</h2>
+            {activeCat !== "all" && (
+              <button
+                onClick={() => setActiveCat("all")}
+                className="text-xs md:text-sm text-warm-white/70 hover:text-gold transition-colors font-shop-body"
+              >
+                הצג הכל ✕
+              </button>
+            )}
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
+            {[
+              {
+                key: "all",
+                label: "כל הקולקציה",
+                subtitle: "מטפחות לכל אירוע",
+                img: products[0]?.node.images.edges[0]?.node.url || catSilk,
+              },
+              {
+                key: "new",
+                label: "חדש",
+                subtitle: "הגיע עכשיו",
+                img: products.find((p) => p.node.tags?.some((t) => ["new", "חדש"].includes(t)))?.node.images.edges[0]?.node.url
+                  || catSequins,
+              },
+              ...staticCategories.map((c) => ({
+                key: c.key,
+                label: c.label,
+                subtitle: c.subtitle,
+                img: c.img,
+              })),
+            ].map((c) => (
                 <button
                   key={c.key}
                   onClick={() => {
