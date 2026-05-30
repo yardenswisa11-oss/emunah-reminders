@@ -11,6 +11,12 @@ import {
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
 import heroBanner from "@/assets/hero-collection-banner.jpg";
+import catLace from "@/assets/cat-lace.jpg";
+import catSequins from "@/assets/cat-sequins.jpg";
+import catDaily from "@/assets/cat-daily.jpg";
+import catEvening from "@/assets/cat-evening.jpg";
+import catSilk from "@/assets/cat-silk.jpg";
+import catShabbat from "@/assets/cat-shabbat.jpg";
 
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "name";
@@ -48,12 +54,35 @@ const Shop = () => {
     return Array.from(set);
   }, [products]);
 
+  // קטגוריות קבועות - יוצגו תמיד גם ללא מוצרים משוייכים
+  const staticCategories = useMemo(
+    () => [
+      { key: "lace", label: "תחרה", subtitle: "אלגנטיות", img: catLace, match: ["תחרה", "lace"] },
+      { key: "sequins", label: "פייטים", subtitle: "נוצצות", img: catSequins, match: ["פייטים", "sequins", "נצנצים"] },
+      { key: "evening", label: "ערב", subtitle: "אירועים", img: catEvening, match: ["ערב", "evening", "אירוע"] },
+      { key: "silk", label: "משי", subtitle: "יוקרה", img: catSilk, match: ["משי", "silk"] },
+      { key: "shabbat", label: "שבת וחג", subtitle: "מיוחד", img: catShabbat, match: ["שבת", "חג", "shabbat"] },
+      { key: "daily", label: "יומיומי", subtitle: "לכל יום", img: catDaily, match: ["יומיומי", "daily", "casual"] },
+    ],
+    []
+  );
+
+  const matchesStaticCat = (p: ShopifyProduct, cat: { match: string[] }) => {
+    const hay = `${p.node.title} ${p.node.productType || ""} ${(p.node.tags || []).join(" ")}`.toLowerCase();
+    return cat.match.some((m) => hay.includes(m.toLowerCase()));
+  };
+
   const filtered = useMemo(() => {
     let list = [...products];
     if (activeCat === "new") {
       list = list.filter((p) => p.node.tags?.some((t) => ["new", "חדש"].includes(t)));
     } else if (activeCat !== "all") {
-      list = list.filter((p) => p.node.productType === activeCat);
+      const staticCat = staticCategories.find((s) => s.key === activeCat);
+      if (staticCat) {
+        list = list.filter((p) => matchesStaticCat(p, staticCat));
+      } else {
+        list = list.filter((p) => p.node.productType === activeCat);
+      }
     }
     if (searchQ) {
       list = list.filter(
@@ -82,7 +111,8 @@ const Shop = () => {
         break;
     }
     return list;
-  }, [products, activeCat, searchQ, sort]);
+  }, [products, activeCat, searchQ, sort, staticCategories]);
+
 
   return (
     <div className="min-h-screen bg-background font-shop-body">
@@ -158,41 +188,40 @@ const Shop = () => {
 
       <main className="max-w-7xl mx-auto px-4 py-12" dir="rtl">
         {/* Categories - Image Cards */}
-        {categories.length > 0 && (
-          <div id="categories" className="mb-12">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="font-shop text-2xl md:text-3xl font-bold text-gold">קטגוריות</h2>
-              {activeCat !== "all" && (
-                <button
-                  onClick={() => setActiveCat("all")}
-                  className="text-xs md:text-sm text-warm-white/70 hover:text-gold transition-colors font-shop-body"
-                >
-                  הצג הכל ✕
-                </button>
-              )}
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
-              {[
-                {
-                  key: "all",
-                  label: "כל הקולקציה",
-                  subtitle: "מטפחות לכל אירוע",
-                  img: products[0]?.node.images.edges[0]?.node.url,
-                },
-                {
-                  key: "new",
-                  label: "חדש",
-                  subtitle: "הגיע עכשיו",
-                  img: products.find((p) => p.node.tags?.some((t) => ["new", "חדש"].includes(t)))?.node.images.edges[0]?.node.url
-                    || products[1]?.node.images.edges[0]?.node.url,
-                },
-                ...categories.map((c) => ({
-                  key: c,
-                  label: c,
-                  subtitle: "קולקציה",
-                  img: products.find((p) => p.node.productType === c)?.node.images.edges[0]?.node.url,
-                })),
-              ].map((c) => (
+        <div id="categories" className="mb-12">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="font-shop text-2xl md:text-3xl font-bold text-gold">קטגוריות</h2>
+            {activeCat !== "all" && (
+              <button
+                onClick={() => setActiveCat("all")}
+                className="text-xs md:text-sm text-warm-white/70 hover:text-gold transition-colors font-shop-body"
+              >
+                הצג הכל ✕
+              </button>
+            )}
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
+            {[
+              {
+                key: "all",
+                label: "כל הקולקציה",
+                subtitle: "מטפחות לכל אירוע",
+                img: products[0]?.node.images.edges[0]?.node.url || catSilk,
+              },
+              {
+                key: "new",
+                label: "חדש",
+                subtitle: "הגיע עכשיו",
+                img: products.find((p) => p.node.tags?.some((t) => ["new", "חדש"].includes(t)))?.node.images.edges[0]?.node.url
+                  || catSequins,
+              },
+              ...staticCategories.map((c) => ({
+                key: c.key,
+                label: c.label,
+                subtitle: c.subtitle,
+                img: c.img,
+              })),
+            ].map((c) => (
                 <button
                   key={c.key}
                   onClick={() => {
@@ -232,7 +261,6 @@ const Shop = () => {
               ))}
             </div>
           </div>
-        )}
 
 
         {/* Toolbar */}
