@@ -11,6 +11,12 @@ import {
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
 import heroBanner from "@/assets/hero-collection-banner.jpg";
+import catLace from "@/assets/cat-lace.jpg";
+import catSequins from "@/assets/cat-sequins.jpg";
+import catDaily from "@/assets/cat-daily.jpg";
+import catEvening from "@/assets/cat-evening.jpg";
+import catSilk from "@/assets/cat-silk.jpg";
+import catShabbat from "@/assets/cat-shabbat.jpg";
 
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "name";
