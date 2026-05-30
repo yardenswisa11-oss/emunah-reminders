@@ -60,9 +60,7 @@ const Shop = () => {
       { key: "lace", label: "תחרה", subtitle: "אלגנטיות", img: catLace, match: ["תחרה", "lace"] },
       { key: "sequins", label: "פייטים", subtitle: "נוצצות", img: catSequins, match: ["פייטים", "sequins", "נצנצים"] },
       { key: "evening", label: "ערב", subtitle: "אירועים", img: catEvening, match: ["ערב", "evening", "אירוע"] },
-      { key: "silk", label: "משי", subtitle: "יוקרה", img: catSilk, match: ["משי", "silk"] },
       { key: "shabbat", label: "שבת וחג", subtitle: "מיוחד", img: catShabbat, match: ["שבת", "חג", "shabbat"] },
-      { key: "daily", label: "יומיומי", subtitle: "לכל יום", img: catDaily, match: ["יומיומי", "daily", "casual"] },
     ],
     []
   );
@@ -200,28 +198,8 @@ const Shop = () => {
               </button>
             )}
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
-            {[
-              {
-                key: "all",
-                label: "כל הקולקציה",
-                subtitle: "מטפחות לכל אירוע",
-                img: products[0]?.node.images.edges[0]?.node.url || catSilk,
-              },
-              {
-                key: "new",
-                label: "חדש",
-                subtitle: "הגיע עכשיו",
-                img: products.find((p) => p.node.tags?.some((t) => ["new", "חדש"].includes(t)))?.node.images.edges[0]?.node.url
-                  || catSequins,
-              },
-              ...staticCategories.map((c) => ({
-                key: c.key,
-                label: c.label,
-                subtitle: c.subtitle,
-                img: c.img,
-              })),
-            ].map((c) => (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+            {staticCategories.map((c) => (
                 <button
                   key={c.key}
                   onClick={() => {
@@ -234,26 +212,20 @@ const Shop = () => {
                       : "border-gold/20 hover:border-gold/60 hover:shadow-gold"
                   }`}
                 >
-                  {c.img ? (
-                    <img
-                      src={c.img}
-                      alt={c.label}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 bg-gradient-to-br from-black via-zinc-900 to-gold/20" />
-                  )}
-                  {/* Inner gold frame like reference */}
+                  <img
+                    src={c.img}
+                    alt={c.label}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  {/* Inner gold frame */}
                   <div className="absolute inset-2 md:inset-3 border border-gold/40 rounded-xl pointer-events-none" />
-                  {/* Dark overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
-                  {/* Text */}
-                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
-                    <h3 className="font-shop text-lg md:text-2xl font-bold text-warm-white drop-shadow-lg tracking-wide">
+                  {/* Label badge at bottom */}
+                  <div className="absolute bottom-3 md:bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-gold/60 bg-black/80 backdrop-blur px-3 md:px-4 py-1.5 md:py-2 text-center min-w-[70%]">
+                    <h3 className="font-shop text-sm md:text-base font-bold text-gold tracking-wide leading-tight">
                       {c.label}
                     </h3>
-                    <p className="mt-1 text-[10px] md:text-xs text-gold/90 tracking-[0.2em] uppercase font-shop">
+                    <p className="text-[9px] md:text-[10px] text-warm-white/80 tracking-[0.2em] uppercase font-shop">
                       {c.subtitle}
                     </p>
                   </div>
