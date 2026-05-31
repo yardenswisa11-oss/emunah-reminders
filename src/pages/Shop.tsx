@@ -4,7 +4,7 @@ import ShopFooter from "@/components/shop/ShopFooter";
 import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
-import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, MessageCircle } from "lucide-react";
+import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown } from "lucide-react";
 import {
   ShopifyProduct,
   storefrontApiRequest,
@@ -13,9 +13,7 @@ import {
 import heroBanner from "@/assets/hero-collection-banner.jpg";
 import catLace from "@/assets/cat-lace.jpg";
 import catSequins from "@/assets/cat-sequins.jpg";
-import catDaily from "@/assets/cat-daily.jpg";
 import catEvening from "@/assets/cat-evening.jpg";
-import catSilk from "@/assets/cat-silk.jpg";
 import catShabbat from "@/assets/cat-shabbat.jpg";
 
 
@@ -198,7 +196,7 @@ const Shop = () => {
               </button>
             )}
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-5">
             {staticCategories.map((c) => (
                 <button
                   key={c.key}
