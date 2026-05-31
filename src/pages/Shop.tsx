@@ -196,7 +196,7 @@ const Shop = () => {
               </button>
             )}
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-5">
             {staticCategories.map((c) => (
                 <button
                   key={c.key}
