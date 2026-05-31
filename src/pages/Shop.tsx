@@ -218,8 +218,8 @@ const Shop = () => {
                   />
                   {/* Inner gold frame */}
                   <div className="absolute inset-2 md:inset-3 border border-gold/40 rounded-xl pointer-events-none" />
-                  {/* Label badge at bottom */}
-                  <div className="absolute bottom-3 md:bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-gold/60 bg-black/80 backdrop-blur px-3 md:px-4 py-1.5 md:py-2 text-center min-w-[70%]">
+                  {/* Label box at bottom - rectangular, aligned with inner frame */}
+                  <div className="absolute bottom-2 md:bottom-3 left-2 right-2 md:left-3 md:right-3 border border-gold/60 bg-black/85 backdrop-blur px-3 py-2 text-center">
                     <h3 className="font-shop text-sm md:text-base font-bold text-gold tracking-wide leading-tight">
                       {c.label}
                     </h3>
