@@ -55,10 +55,10 @@ const Shop = () => {
   // קטגוריות קבועות - יוצגו תמיד גם ללא מוצרים משוייכים
   const staticCategories = useMemo(
     () => [
-      { key: "lace", label: "תחרה", subtitle: "אלגנטיות", img: catLace, match: ["תחרה", "lace"] },
-      { key: "sequins", label: "פייטים", subtitle: "נוצצות", img: catSequins, match: ["פייטים", "sequins", "נצנצים"] },
-      { key: "evening", label: "ערב", subtitle: "אירועים", img: catEvening, match: ["ערב", "evening", "אירוע"] },
-      { key: "shabbat", label: "שבת וחג", subtitle: "מיוחד", img: catShabbat, match: ["שבת", "חג", "shabbat"] },
+      { key: "evening", label: "מטפחות ערב ואירועים", subtitle: "אלגנטיות", img: catEvening, match: ["ערב", "evening", "אירוע", "אירועים"] },
+      { key: "premium", label: "מטפחות פרימיום", subtitle: "יוקרה", img: catLace, match: ["פרימיום", "premium", "תחרה", "lace"] },
+      { key: "sale", label: "סייל", subtitle: "מבצעים", img: catSequins, match: ["sale", "סייל", "מבצע"] },
+      { key: "volume", label: "נפחים", subtitle: "וליום", img: catShabbat, match: ["נפח", "נפחים", "volume", "וליום"] },
     ],
     []
   );
