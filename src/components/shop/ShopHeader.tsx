@@ -64,7 +64,7 @@ export const ShopHeader = () => {
                 ? "brightness(0) saturate(100%) invert(58%) sepia(73%) saturate(580%) hue-rotate(7deg) brightness(92%) contrast(92%)"
                 : "drop-shadow(0 2px 8px rgba(212,175,55,0.35))",
             }}
-            className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-14 md:h-16" : "h-16 md:h-20"} origin-center`}
+            className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-[72px] md:h-[88px]" : "h-20 md:h-24"} origin-center`}
           />
         </Link>
 
@@ -162,7 +162,7 @@ export const ShopHeader = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="עקבי אחרינו באינסטגרם"
-            className="hidden sm:inline-flex items-center justify-center h-10 w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
+            className="inline-flex items-center justify-center h-10 w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
           >
             <Instagram className="h-5 w-5" />
           </a>
