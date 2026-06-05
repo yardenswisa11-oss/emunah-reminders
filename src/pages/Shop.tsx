@@ -178,7 +178,7 @@ const Shop = () => {
         <div className="relative border-t border-gold/15 bg-black/60 backdrop-blur">
           <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 px-4 py-5 text-center">
             {[
-              { icon: Truck, label: "משלוח חינם מעל ₪200" },
+              { icon: Truck, label: "משלוח חינם מעל ₪250" },
               { icon: RotateCcw, label: "החזרה חינם 14 יום" },
               { icon: ShieldCheck, label: "תשלום מאובטח" },
               { icon: Crown, label: "איכות פרימיום" },
