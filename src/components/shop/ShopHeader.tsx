@@ -44,8 +44,8 @@ export const ShopHeader = () => {
         ✨ משלוח חינם בהזמנה מעל ₪200 · החזרה חינם תוך 14 יום ✨
       </div>
 
-      <div className={`max-w-7xl mx-auto px-4 flex items-center justify-between gap-4 transition-all duration-500 ${scrolled ? "h-20 md:h-24" : "h-24 md:h-32"}`}>
-        <Link to="/shop" className="flex items-center gap-3 shrink-0">
+      <div className={`max-w-7xl mx-auto px-4 flex items-center justify-between gap-4 transition-all duration-500 ${scrolled ? "h-16 md:h-20" : "h-20 md:h-24"}`}>
+        <Link to="/shop" className="flex items-center shrink-0">
           <img
             src={logoShop}
             alt="באמונה שלמה"
@@ -54,16 +54,8 @@ export const ShopHeader = () => {
                 ? "brightness(0) saturate(100%) invert(58%) sepia(73%) saturate(580%) hue-rotate(7deg) brightness(92%) contrast(92%)"
                 : "drop-shadow(0 2px 8px rgba(212,175,55,0.35))",
             }}
-            className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-16 md:h-20" : "h-20 md:h-28"} origin-center`}
+            className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-14 md:h-16" : "h-16 md:h-20"} origin-center`}
           />
-          <div className="flex flex-col items-start leading-tight">
-            <span className={`font-shop font-extrabold tracking-wide text-xs md:text-sm ${scrolled ? "text-gold-dark" : "text-gold"}`}>
-              מטפחות מעוצבות
-            </span>
-            <span className={`font-shop-body text-[10px] md:text-[11px] ${scrolled ? "text-black/70" : "text-warm-white/80"}`}>
-              כי המטפחת שלך היא הכתר שלך
-            </span>
-          </div>
         </Link>
 
         <nav className={`hidden md:flex items-center gap-7 font-shop-body text-sm transition-colors ${scrolled ? "text-black/80" : "text-warm-white/90"}`}>
