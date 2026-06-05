@@ -11,6 +11,7 @@ import {
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
 import heroBanner from "@/assets/hero-collection-banner.jpg";
+import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import catLace from "@/assets/cat-lace.jpg";
 import catSequins from "@/assets/cat-sequins.jpg";
 import catEvening from "@/assets/cat-evening.jpg";
@@ -119,18 +120,21 @@ const Shop = () => {
       {/* HERO */}
       <section dir="rtl" className="relative overflow-hidden border-b border-gold/20">
         <div className="absolute inset-0">
-          <img
-            src={heroBanner}
-            alt="קולקציה חדשה - דוגמנית עם מטפחת פרימיום זהב ופייטים"
-            width={1920}
-            height={1080}
-            className="h-full w-full object-cover object-top md:object-center"
+          <video
+            src={heroVideo.url}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={heroBanner}
+            className="h-full w-full object-cover object-center"
           />
-          {/* Mobile: dark only at bottom so the model/image is visible at top */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent md:hidden" />
-          {/* Desktop: side gradient as before */}
-          <div className="absolute inset-0 hidden md:block bg-gradient-to-l from-black/90 via-black/55 to-black/20" />
-          <div className="absolute inset-0 hidden md:block bg-gradient-to-t from-black via-black/30 to-transparent" />
+          {/* Mobile: stronger dark at bottom so CTA/text stay readable over video */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/30 md:hidden" />
+          {/* Desktop: side + bottom gradient */}
+          <div className="absolute inset-0 hidden md:block bg-gradient-to-l from-black/90 via-black/60 to-black/30" />
+          <div className="absolute inset-0 hidden md:block bg-gradient-to-t from-black via-black/40 to-transparent" />
         </div>
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
 
