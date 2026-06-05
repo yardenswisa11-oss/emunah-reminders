@@ -135,7 +135,7 @@ const Shop = () => {
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
 
         {/* Mobile: tall hero with text pinned to bottom; Desktop: original centered layout */}
-        <div className="relative max-w-7xl mx-auto px-4 min-h-[70vh] md:min-h-0 flex flex-col justify-end md:block md:py-36 pb-8 pt-10">
+        <div className="relative max-w-7xl mx-auto px-4 min-h-[45vh] md:min-h-0 flex flex-col justify-end md:block md:py-36 pb-8 pt-10">
           <div className="max-w-2xl text-right">
             <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mb-4 md:mb-6 backdrop-blur">
               <Crown className="h-3.5 w-3.5 text-gold" />
