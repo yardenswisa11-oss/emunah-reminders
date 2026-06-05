@@ -77,6 +77,67 @@ export const ShopHeader = () => {
         </nav>
 
         <div className="flex items-center gap-1">
+          <Sheet>
+            <SheetTrigger asChild>
+              <button
+                aria-label="תפריט קטגוריות"
+                className="inline-flex items-center justify-center h-10 w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
+              >
+                <Menu className="h-5 w-5" />
+              </button>
+            </SheetTrigger>
+            <SheetContent side="right" dir="rtl" className="bg-black border-gold/30 text-warm-white w-[300px] sm:w-[360px]">
+              <SheetHeader>
+                <SheetTitle className="text-gold font-shop text-xl text-right">תפריט</SheetTitle>
+              </SheetHeader>
+              <div className="mt-6 space-y-6">
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.25em] text-gold/70 font-shop font-semibold mb-3">קטגוריות</p>
+                  <nav className="flex flex-col gap-1">
+                    {MENU_CATEGORIES.map((c) => (
+                      <SheetClose asChild key={c.key}>
+                        <Link
+                          to={c.key === "all" ? "/shop" : `/shop?cat=${c.key}`}
+                          className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-shop-body text-warm-white hover:bg-gold/10 hover:text-gold transition-colors border border-transparent hover:border-gold/30"
+                        >
+                          <c.icon className="h-4 w-4 text-gold" />
+                          <span>{c.label}</span>
+                        </Link>
+                      </SheetClose>
+                    ))}
+                  </nav>
+                </div>
+                <div className="border-t border-gold/20 pt-4">
+                  <p className="text-[11px] uppercase tracking-[0.25em] text-gold/70 font-shop font-semibold mb-3">ניווט</p>
+                  <nav className="flex flex-col gap-1">
+                    <SheetClose asChild>
+                      <Link to="/shop" className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors">
+                        <Home className="h-4 w-4 text-gold" /> חנות
+                      </Link>
+                    </SheetClose>
+                    <SheetClose asChild>
+                      <Link to="/about" className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors">
+                        <Info className="h-4 w-4 text-gold" /> אודות
+                      </Link>
+                    </SheetClose>
+                    <SheetClose asChild>
+                      <Link to="/wishlist" className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors">
+                        <HeartIcon className="h-4 w-4 text-gold" /> מועדפים
+                      </Link>
+                    </SheetClose>
+                    <a
+                      href={INSTAGRAM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors"
+                    >
+                      <Instagram className="h-4 w-4 text-gold" /> אינסטגרם
+                    </a>
+                  </nav>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
           <button
             onClick={() => setSearchOpen((v) => !v)}
             aria-label="חיפוש"
