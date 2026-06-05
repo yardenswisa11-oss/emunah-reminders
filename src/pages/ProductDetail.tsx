@@ -325,7 +325,7 @@ const ProductDetail = () => {
                 {/* Trust */}
                 <div className="grid grid-cols-3 gap-2 pt-4">
                   {[
-                    { icon: Truck, label: "משלוח חינם מעל ₪200" },
+                    { icon: Truck, label: "משלוח חינם מעל ₪250" },
                     { icon: RotateCcw, label: "החזרה 14 יום" },
                     { icon: ShieldCheck, label: "תשלום מאובטח" },
                   ].map(({ icon: Icon, label }) => (
@@ -368,7 +368,7 @@ const ProductDetail = () => {
                     משלוח וזמני אספקה
                   </AccordionTrigger>
                   <AccordionContent className="text-warm-white/80 leading-relaxed">
-                    משלוח חינם בהזמנה מעל ₪200. זמני אספקה: 3-7 ימי עסקים. אפשרות לאיסוף עצמי בתיאום מראש.
+                    משלוח חינם בהזמנה מעל ₪250. זמני אספקה: 3-7 ימי עסקים. אפשרות לאיסוף עצמי בתיאום מראש.
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="returns" className="border border-gold/20 rounded-xl px-4 bg-black/40">
