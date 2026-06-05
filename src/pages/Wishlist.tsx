@@ -35,7 +35,7 @@ const Wishlist = () => {
   }, [ids]);
 
   return (
-    <div className="shop-cream min-h-screen bg-background font-shop-body">
+    <div className="min-h-screen bg-background font-shop-body">
       <ShopHeader />
       <main dir="rtl" className="max-w-7xl mx-auto px-4 py-12">
         <header className="text-center mb-10 space-y-3">

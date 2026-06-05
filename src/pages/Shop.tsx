@@ -111,7 +111,7 @@ const Shop = () => {
 
 
   return (
-    <div className="shop-cream min-h-screen bg-background font-shop-body">
+    <div className="min-h-screen bg-background font-shop-body">
       <ShopHeader />
 
 

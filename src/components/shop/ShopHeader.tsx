@@ -44,15 +44,22 @@ export const ShopHeader = () => {
         ✨ משלוח חינם בהזמנה מעל ₪200 · החזרה חינם תוך 14 יום ✨
       </div>
 
-      <div className={`max-w-7xl mx-auto px-4 flex items-center justify-between gap-4 transition-all duration-500 ${scrolled ? "h-20 md:h-24" : "h-24 md:h-28"}`}>
+      <div className={`max-w-7xl mx-auto px-4 flex items-center justify-between gap-4 transition-all duration-500 ${scrolled ? "h-16 md:h-20" : "h-20 md:h-24"}`}>
         <Link to="/shop" className="flex items-center gap-2 shrink-0">
           <img
             src={logoShop}
-            alt="באמונה שלמה - המטפחת שלך היא הכתר שלך"
-            className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-16 md:h-20" : "h-20 md:h-24"} origin-center`}
+            alt="באמונה שלמה"
+            className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-11 md:h-14" : "h-14 md:h-16"} origin-center`}
           />
+          <div className="flex flex-col items-start leading-tight">
+            <span className={`font-shop font-extrabold tracking-wide text-xs md:text-sm ${scrolled ? "text-gold-dark" : "text-gold"}`}>
+              מטפחות מעוצבות
+            </span>
+            <span className={`font-shop-body text-[10px] md:text-[11px] ${scrolled ? "text-black/70" : "text-warm-white/80"}`}>
+              כי המטפחת שלך היא הכתר שלך
+            </span>
+          </div>
         </Link>
-
 
         <nav className={`hidden md:flex items-center gap-7 font-shop-body text-sm transition-colors ${scrolled ? "text-black/80" : "text-warm-white/90"}`}>
           <Link to="/shop" className="hover:text-gold transition-colors">חנות</Link>
