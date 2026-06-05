@@ -208,7 +208,7 @@ const Shop = () => {
                     setActiveCat(c.key);
                     document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
                   }}
-                  className={`group relative aspect-[3/4] overflow-hidden rounded-2xl border transition-all ${
+                  className={`group relative aspect-[2/3] overflow-hidden rounded-2xl border transition-all ${
                     activeCat === c.key
                       ? "border-gold shadow-gold-lg ring-2 ring-gold/40"
                       : "border-gold/20 hover:border-gold/60 hover:shadow-gold"
