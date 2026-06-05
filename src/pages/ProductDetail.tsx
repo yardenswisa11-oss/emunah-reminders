@@ -132,7 +132,7 @@ const ProductDetail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background font-shop-body">
+    <div className="shop-cream min-h-screen bg-background font-shop-body">
       <ShopHeader />
       <main className="max-w-6xl mx-auto px-4 py-8" dir="rtl">
         <div className="flex items-center justify-start mb-6">
