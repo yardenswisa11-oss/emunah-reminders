@@ -1,12 +1,22 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { Instagram, Search, Heart, X } from "lucide-react";
+import { Instagram, Search, Heart, X, Menu, Crown, Sparkles, Tag, Layers, Home, Info, Heart as HeartIcon } from "lucide-react";
 import { CartDrawer } from "./CartDrawer";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { Badge } from "@/components/ui/badge";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import logoShop from "@/assets/logo-shop.png";
 
 const INSTAGRAM_URL = "https://www.instagram.com/bemunashlema";
+
+const MENU_CATEGORIES = [
+  { key: "all", label: "כל המטפחות", icon: Layers },
+  { key: "new", label: "חדש", icon: Sparkles },
+  { key: "evening", label: "מטפחות ערב ואירועים", icon: Crown },
+  { key: "premium", label: "מטפחות פרימיום", icon: Crown },
+  { key: "volume", label: "נפחים", icon: Layers },
+  { key: "sale", label: "סייל", icon: Tag },
+];
 
 export const ShopHeader = () => {
   const wishCount = useWishlistStore((s) => s.ids.length);
