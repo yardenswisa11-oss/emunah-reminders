@@ -141,13 +141,19 @@ const Shop = () => {
         {/* Mobile: tall hero with text pinned to bottom; Desktop: original centered layout */}
         <div className="relative max-w-7xl mx-auto px-4 min-h-[75vh] md:min-h-[85vh] flex flex-col justify-end md:block md:py-44 pb-10 pt-10">
           <div className="max-w-2xl text-right">
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mb-4 md:mb-6 backdrop-blur">
+            <h1 className="font-shop text-4xl md:text-6xl font-extrabold text-warm-white leading-tight tracking-tight">
+              מטפחות מעוצבות
+            </h1>
+            <p className="mt-2 md:mt-3 text-lg md:text-2xl text-gold font-shop font-semibold tracking-wide">
+              כי המטפחת שלך היא הכתר שלך
+            </p>
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mt-4 md:mt-6 mb-4 md:mb-6 backdrop-blur">
               <Crown className="h-3.5 w-3.5 text-gold" />
               <span className="text-[11px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
                 קולקציה חדשה
               </span>
             </div>
-            <p className="mt-4 md:mt-5 text-sm md:text-lg text-warm-white/90 max-w-xl leading-relaxed">
+            <p className="mt-2 md:mt-3 text-sm md:text-lg text-warm-white/90 max-w-xl leading-relaxed">
               קולקציית פרימיום חדשה — תחרה, פייטים ועיטורי זהב בעבודת יד. אלגנטיות שמכתירה אותך.
             </p>
             <div className="mt-6 md:mt-8 flex items-center gap-3 flex-wrap">
