@@ -135,6 +135,7 @@ const Shop = () => {
           {/* Desktop: side + bottom gradient */}
           <div className="absolute inset-0 hidden md:block bg-gradient-to-l from-black/90 via-black/60 to-black/30" />
           <div className="absolute inset-0 hidden md:block bg-gradient-to-t from-black via-black/40 to-transparent" />
+        </div>
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
 
         {/* Mobile: tall hero with text pinned to bottom; Desktop: original centered layout */}
