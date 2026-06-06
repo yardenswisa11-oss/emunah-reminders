@@ -126,8 +126,7 @@ const Shop = () => {
             muted
             loop
             playsInline
-            preload="metadata"
-            poster={heroBanner}
+            preload="auto"
             className="h-full w-full object-cover object-center"
           />
           {/* Mobile: stronger dark at bottom so CTA/text stay readable over video */}
