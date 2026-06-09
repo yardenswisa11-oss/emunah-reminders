@@ -127,7 +127,7 @@ const Shop = () => {
             loop
             playsInline
             preload="auto"
-            className="h-full w-full object-cover object-top"
+            className="h-full w-full object-cover object-top md:object-contain bg-black"
           />
           {/* Mobile: stronger dark at bottom so CTA/text stay readable over video */}
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/30 md:hidden" />
