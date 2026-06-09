@@ -94,7 +94,8 @@ const AdminOrders = () => {
   }, [authLoading, user, navigate]);
 
   const updateStatus = async (id: string, field: "payment_status" | "fulfillment_status", value: string) => {
-    const { error } = await supabase.from("orders").update({ [field]: value }).eq("id", id);
+    const patch: any = { [field]: value };
+    const { error } = await supabase.from("orders").update(patch).eq("id", id);
     if (error) {
       toast({ title: "שגיאה", description: error.message, variant: "destructive" });
       return;
