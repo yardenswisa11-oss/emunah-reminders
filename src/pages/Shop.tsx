@@ -119,16 +119,19 @@ const Shop = () => {
 
       {/* HERO */}
       <section dir="rtl" className="relative overflow-hidden border-b border-gold/20 bg-black">
-        {/* Video fills width, height adjusts by aspect ratio — no cropping */}
-        <video
-          src={heroVideo.url}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="block w-full h-auto"
-        />
+        {/* Container at the video's visible-content aspect ratio (1080x1662 after trimming baked-in black bars) */}
+        <div className="relative w-full overflow-hidden" style={{ aspectRatio: "1080 / 1662" }}>
+          <video
+            src={heroVideo.url}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="absolute left-0 w-full"
+            style={{ height: `${(1920 / 1662) * 100}%`, top: `${-(206 / 1662) * 100}%` }}
+          />
+        </div>
         {/* Overlay for text readability — only on the bottom portion */}
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/70 to-transparent pointer-events-none" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
