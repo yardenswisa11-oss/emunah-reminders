@@ -1,7 +1,44 @@
-## Replace shop logo
 
-Replace `src/assets/logo-shop.png` with the uploaded crown logo image.
+# מעבר לחנות עצמאית
 
-Steps:
-1. Copy `user-uploads://1000178768-removebg-preview-3.png` to `src/assets/logo-shop.png` (overwrite).
-2. No code changes needed — `ShopHeader.tsx` already imports from this path and renders the subtitle text in HTML beside it.
+## שלב 1 - ניתוק Shopify
+- ניתוק החיבור ל-Shopify (מסיר את חיבור החנות הקיימת, לא מוחק נתונים בשופייפי שלך)
+- הסרת הקוד שמדבר עם Shopify API (קליינט, פונקציות edge ישנות, hooks)
+- הסרת הסודות `SHOPIFY_ACCESS_TOKEN` ו-`SHOPIFY_STOREFRONT_ACCESS_TOKEN`
+
+## שלב 2 - מסד נתונים לחנות
+טבלאות חדשות ב-Lovable Cloud:
+- **products** – שם, תיאור, מחיר, מלאי, פעיל/לא פעיל, סוג מוצר, slug
+- **product_images** – תמונות לכל מוצר (תמונה ראשית + נוספות)
+- **product_variants** – וריאציות אופציונליות (מידה/צבע) עם מחיר ומלאי משלהן
+- **orders** – הזמנות: לקוח, סכום, סטטוס תשלום, סטטוס משלוח, כתובת, מספר עסקה מטרנזילה
+- **order_items** – פריטים בכל הזמנה
+- **shipping_settings** – הגדרת משלוח (מחיר אחיד 35₪, אפשרות לשנות בעתיד)
+
+כל הטבלאות עם RLS: ציבור יכול לראות מוצרים פעילים, רק admin יכול לערוך, משתמש רואה רק את ההזמנות שלו.
+
+Storage bucket חדש: `product-images` ציבורי לקריאה.
+
+## שלב 3 - פאנל ניהול ב-`/admin/products`
+החלפת הפאנל הקיים (שמושך משופייפי) בפאנל שעובד מול ה-DB:
+- רשימת מוצרים עם חיפוש
+- יצירה/עריכה/מחיקה של מוצר
+- העלאת תמונות (drag & drop, כולל סידור)
+- ניהול מלאי וריאציות
+- מסך הזמנות `/admin/orders` – צפייה, סינון לפי סטטוס, סימון "נשלח"
+- מסך הגדרות משלוח `/admin/shipping`
+
+## שלב 4 - חזית החנות
+- דף הבית: hero + רשת מוצרים מה-DB
+- דף מוצר `/product/[slug]` עם תמונות, וריאציות, "הוסף לעגלה"
+- עגלת קנייה (Zustand, נשמרת ב-localStorage)
+- דף checkout: פרטי לקוח + כתובת + סיכום (סכום + 35₪ משלוח) + כפתור "מעבר לתשלום"
+
+## שלב 5 - תשלום בטרנזילה (תשתית מוכנה, מופעלת כשתביאי terminal)
+- Edge function `create-tranzila-payment` שיוצרת הזמנה במסד, מחזירה URL לדף תשלום של טרנזילה (iframe redirect של טרנזילה)
+- Edge function `tranzila-webhook` שמקבלת אישור מטרנזילה, מאמתת, ומעדכנת `orders.payment_status = paid`
+- Secrets שצריך כשפותחים חשבון: `TRANZILA_TERMINAL_NAME`, `TRANZILA_PASSWORD` (סיסמת נכס לאימות notify), `TRANZILA_SUCCESS_URL`, `TRANZILA_FAIL_URL`
+- עד שהחשבון יהיה מוכן: הכפתור "מעבר לתשלום" יראה הודעה "תשלום עדיין לא הופעל". כשתביאי terminal – אני מחבר ב-5 דקות.
+
+## שלב 6 - מיילים
+מייל אישור הזמנה ללקוח + התראה לאדמין אחרי תשלום מוצלח (מתבסס על מערכת המייל הקיימת בפ
