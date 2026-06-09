@@ -169,8 +169,10 @@ const Shop = () => {
             </div>
           </div>
         </div>
+        </div>
 
         {/* Trust strip */}
+
         <div className="relative border-t border-gold/15 bg-black/60 backdrop-blur">
           <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 px-4 py-5 text-center">
             {[
