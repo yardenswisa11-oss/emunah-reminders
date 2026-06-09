@@ -245,6 +245,127 @@ export type Database = {
         }
         Relationships: []
       }
+      order_items: {
+        Row: {
+          created_at: string
+          id: string
+          image_url: string | null
+          order_id: string
+          price: number
+          product_id: string | null
+          quantity: number
+          title: string
+          variant_id: string | null
+          variant_title: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          order_id: string
+          price: number
+          product_id?: string | null
+          quantity: number
+          title: string
+          variant_id?: string | null
+          variant_title?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          order_id?: string
+          price?: number
+          product_id?: string | null
+          quantity?: number
+          title?: string
+          variant_id?: string | null
+          variant_title?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          created_at: string
+          customer_email: string
+          customer_name: string
+          customer_phone: string | null
+          fulfillment_status: Database["public"]["Enums"]["fulfillment_status"]
+          id: string
+          notes: string | null
+          order_number: number
+          payment_status: Database["public"]["Enums"]["payment_status"]
+          shipping: number
+          shipping_address: Json
+          subtotal: number
+          total: number
+          tranzila_response: Json | null
+          tranzila_transaction_id: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          customer_email: string
+          customer_name: string
+          customer_phone?: string | null
+          fulfillment_status?: Database["public"]["Enums"]["fulfillment_status"]
+          id?: string
+          notes?: string | null
+          order_number?: number
+          payment_status?: Database["public"]["Enums"]["payment_status"]
+          shipping?: number
+          shipping_address: Json
+          subtotal: number
+          total: number
+          tranzila_response?: Json | null
+          tranzila_transaction_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          customer_email?: string
+          customer_name?: string
+          customer_phone?: string | null
+          fulfillment_status?: Database["public"]["Enums"]["fulfillment_status"]
+          id?: string
+          notes?: string | null
+          order_number?: number
+          payment_status?: Database["public"]["Enums"]["payment_status"]
+          shipping?: number
+          shipping_address?: Json
+          subtotal?: number
+          total?: number
+          tranzila_response?: Json | null
+          tranzila_transaction_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       personal_miracles: {
         Row: {
           audio_path: string | null
@@ -349,6 +470,127 @@ export type Database = {
           note?: string | null
           prayer_count?: number
           user_id?: string
+        }
+        Relationships: []
+      }
+      product_images: {
+        Row: {
+          alt_text: string | null
+          created_at: string
+          id: string
+          position: number
+          product_id: string
+          url: string
+        }
+        Insert: {
+          alt_text?: string | null
+          created_at?: string
+          id?: string
+          position?: number
+          product_id: string
+          url: string
+        }
+        Update: {
+          alt_text?: string | null
+          created_at?: string
+          id?: string
+          position?: number
+          product_id?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_images_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_variants: {
+        Row: {
+          created_at: string
+          id: string
+          options: Json
+          position: number
+          price: number
+          product_id: string
+          stock: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          options?: Json
+          position?: number
+          price?: number
+          product_id: string
+          stock?: number
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          options?: Json
+          position?: number
+          price?: number
+          product_id?: string
+          stock?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_variants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          active: boolean
+          created_at: string
+          description: string | null
+          id: string
+          price: number
+          product_type: string | null
+          slug: string
+          sort_order: number
+          tags: string[]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          description?: string | null
+          id?: string
+          price?: number
+          product_type?: string | null
+          slug: string
+          sort_order?: number
+          tags?: string[]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          description?: string | null
+          id?: string
+          price?: number
+          product_type?: string | null
+          slug?: string
+          sort_order?: number
+          tags?: string[]
+          title?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -511,6 +753,27 @@ export type Database = {
           title?: string
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      shipping_settings: {
+        Row: {
+          flat_rate: number
+          free_shipping_threshold: number | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          flat_rate?: number
+          free_shipping_threshold?: number | null
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          flat_rate?: number
+          free_shipping_threshold?: number | null
+          id?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -720,7 +983,9 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "user"
+      fulfillment_status: "unfulfilled" | "shipped" | "delivered" | "cancelled"
       miracle_scope: "private" | "family" | "public"
+      payment_status: "pending" | "paid" | "failed" | "refunded"
       prayer_category:
         | "refuah"
         | "shidduch"
@@ -857,7 +1122,9 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "user"],
+      fulfillment_status: ["unfulfilled", "shipped", "delivered", "cancelled"],
       miracle_scope: ["private", "family", "public"],
+      payment_status: ["pending", "paid", "failed", "refunded"],
       prayer_category: [
         "refuah",
         "shidduch",

@@ -1,9 +1,10 @@
-import { toast } from "sonner";
+// Shop data layer — now backed by Lovable Cloud (Supabase) instead of Shopify.
+// The exports keep the original "Shopify-like" shape so existing UI components
+// (ProductCard, ProductDetail, Shop, Wishlist, CartDrawer) keep working unchanged.
 
-export const SHOPIFY_API_VERSION = "2025-07";
-export const SHOPIFY_STORE_PERMANENT_DOMAIN = "emunah-reminders-z5uo4.myshopify.com";
-export const SHOPIFY_STOREFRONT_TOKEN = "8a798a7287b9dec2ae3a9c6d020999c3";
-export const SHOPIFY_STOREFRONT_URL = `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/api/${SHOPIFY_API_VERSION}/graphql.json`;
+import { supabase } from "@/integrations/supabase/client";
+
+export const CURRENCY_CODE = "ILS";
 
 export interface ShopifyProduct {
   node: {
@@ -34,97 +35,173 @@ export interface ShopifyProduct {
   };
 }
 
-export async function storefrontApiRequest(query: string, variables: any = {}) {
-  const response = await fetch(SHOPIFY_STOREFRONT_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Shopify-Storefront-Access-Token": SHOPIFY_STOREFRONT_TOKEN,
+// Sentinel query strings — kept exported for backwards-compatibility with
+// imports across the app. They're now opaque identifiers used by
+// storefrontApiRequest() to decide what to fetch from the database.
+export const STOREFRONT_PRODUCTS_QUERY = "__SHOP_PRODUCTS_QUERY__";
+export const PRODUCT_BY_HANDLE_QUERY = "__SHOP_PRODUCT_BY_HANDLE_QUERY__";
+export const PRODUCTS_BY_IDS_QUERY = "__SHOP_PRODUCTS_BY_IDS_QUERY__";
+
+// ---------------------------------------------------------------------------
+// internals
+// ---------------------------------------------------------------------------
+
+type DbProduct = {
+  id: string;
+  slug: string;
+  title: string;
+  description: string | null;
+  product_type: string | null;
+  tags: string[] | null;
+  price: number | string;
+  active: boolean;
+  sort_order: number;
+  product_images: Array<{ url: string; alt_text: string | null; position: number }>;
+  product_variants: Array<{
+    id: string;
+    title: string;
+    price: number | string;
+    stock: number;
+    options: Array<{ name: string; value: string }> | null;
+    position: number;
+  }>;
+};
+
+const SELECT_FIELDS = `
+  id, slug, title, description, product_type, tags, price, active, sort_order,
+  product_images ( url, alt_text, position ),
+  product_variants ( id, title, price, stock, options, position )
+`;
+
+function toShopifyProduct(p: DbProduct): ShopifyProduct {
+  const sortedImages = [...(p.product_images || [])].sort(
+    (a, b) => a.position - b.position
+  );
+  const sortedVariants = [...(p.product_variants || [])].sort(
+    (a, b) => a.position - b.position
+  );
+  // Make sure there's at least one variant so the cart works for simple products
+  const variants =
+    sortedVariants.length > 0
+      ? sortedVariants
+      : [
+          {
+            id: `${p.id}::default`,
+            title: "Default",
+            price: p.price,
+            stock: 999,
+            options: [],
+            position: 0,
+          },
+        ];
+
+  const minPrice = variants.reduce(
+    (m, v) => Math.min(m, parseFloat(String(v.price))),
+    parseFloat(String(p.price))
+  );
+
+  // Build options list from variants
+  const optionsMap: Record<string, Set<string>> = {};
+  variants.forEach((v) =>
+    (v.options || []).forEach((o) => {
+      if (!optionsMap[o.name]) optionsMap[o.name] = new Set();
+      optionsMap[o.name].add(o.value);
+    })
+  );
+
+  return {
+    node: {
+      id: p.id,
+      title: p.title,
+      description: p.description || "",
+      handle: p.slug,
+      productType: p.product_type || undefined,
+      tags: p.tags || [],
+      priceRange: {
+        minVariantPrice: {
+          amount: String(minPrice),
+          currencyCode: CURRENCY_CODE,
+        },
+      },
+      images: {
+        edges: sortedImages.map((img) => ({
+          node: { url: img.url, altText: img.alt_text },
+        })),
+      },
+      variants: {
+        edges: variants.map((v) => ({
+          node: {
+            id: v.id,
+            title: v.title || "Default",
+            price: { amount: String(v.price), currencyCode: CURRENCY_CODE },
+            availableForSale: (v.stock ?? 0) > 0,
+            selectedOptions: v.options || [],
+          },
+        })),
+      },
+      options: Object.entries(optionsMap).map(([name, vals]) => ({
+        name,
+        values: Array.from(vals),
+      })),
     },
-    body: JSON.stringify({ query, variables }),
-  });
-
-  if (response.status === 402) {
-    toast.error("Shopify: נדרש תשלום", {
-      description: "גישת ה-API דורשת מנוי פעיל בשופיפיי.",
-    });
-    return;
-  }
-
-  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-
-  const data = await response.json();
-  if (data.errors) {
-    throw new Error(`Shopify error: ${data.errors.map((e: any) => e.message).join(", ")}`);
-  }
-  return data;
+  };
 }
 
-export const STOREFRONT_PRODUCTS_QUERY = `
-  query GetProducts($first: Int!, $query: String) {
-    products(first: $first, query: $query) {
-      edges {
-        node {
-          id title description handle productType tags
-          priceRange { minVariantPrice { amount currencyCode } }
-          images(first: 5) { edges { node { url altText } } }
-          variants(first: 10) {
-            edges {
-              node {
-                id title
-                price { amount currencyCode }
-                availableForSale
-                selectedOptions { name value }
-              }
-            }
-          }
-          options { name values }
-        }
-      }
-    }
-  }
-`;
+// ---------------------------------------------------------------------------
+// Public API
+// ---------------------------------------------------------------------------
 
-export const PRODUCT_BY_HANDLE_QUERY = `
-  query ProductByHandle($handle: String!) {
-    product(handle: $handle) {
-      id title description handle productType tags
-      priceRange { minVariantPrice { amount currencyCode } }
-      images(first: 10) { edges { node { url altText } } }
-      variants(first: 20) {
-        edges {
-          node {
-            id title
-            price { amount currencyCode }
-            availableForSale
-            selectedOptions { name value }
-          }
-        }
-      }
-      options { name values }
-    }
+/**
+ * Drop-in replacement for the old Shopify storefront helper. It dispatches
+ * based on the well-known query sentinel strings exported above.
+ */
+export async function storefrontApiRequest(query: string, variables: any = {}) {
+  if (query === STOREFRONT_PRODUCTS_QUERY) {
+    const { data, error } = await supabase
+      .from("products")
+      .select(SELECT_FIELDS)
+      .eq("active", true)
+      .order("sort_order", { ascending: true })
+      .order("created_at", { ascending: false })
+      .limit(variables?.first ?? 50);
+    if (error) throw error;
+    return {
+      data: {
+        products: {
+          edges: (data as DbProduct[] | null)?.map((p) => toShopifyProduct(p)) ?? [],
+        },
+      },
+    };
   }
-`;
 
-export const PRODUCTS_BY_IDS_QUERY = `
-  query ProductsByIds($ids: [ID!]!) {
-    nodes(ids: $ids) {
-      ... on Product {
-        id title description handle productType tags
-        priceRange { minVariantPrice { amount currencyCode } }
-        images(first: 5) { edges { node { url altText } } }
-        variants(first: 10) {
-          edges {
-            node {
-              id title
-              price { amount currencyCode }
-              availableForSale
-              selectedOptions { name value }
-            }
-          }
-        }
-        options { name values }
-      }
-    }
+  if (query === PRODUCT_BY_HANDLE_QUERY) {
+    const { data, error } = await supabase
+      .from("products")
+      .select(SELECT_FIELDS)
+      .eq("slug", variables.handle)
+      .maybeSingle();
+    if (error) throw error;
+    return {
+      data: {
+        product: data ? toShopifyProduct(data as DbProduct).node : null,
+      },
+    };
   }
-`;
+
+  if (query === PRODUCTS_BY_IDS_QUERY) {
+    const ids: string[] = variables?.ids || [];
+    if (ids.length === 0) return { data: { nodes: [] } };
+    const { data, error } = await supabase
+      .from("products")
+      .select(SELECT_FIELDS)
+      .in("id", ids);
+    if (error) throw error;
+    return {
+      data: {
+        nodes: (data as DbProduct[] | null)?.map((p) => toShopifyProduct(p).node) ?? [],
+      },
+    };
+  }
+
+  return { data: {} };
+}

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -9,26 +10,22 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { ShoppingBag, Minus, Plus, Trash2, ExternalLink, Loader2 } from "lucide-react";
+import { ShoppingBag, Minus, Plus, Trash2, ArrowLeft, Loader2 } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 
 export const CartDrawer = () => {
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
-  const { items, isLoading, isSyncing, updateQuantity, removeItem, getCheckoutUrl, syncCart } =
-    useCartStore();
+  const { items, isLoading, isSyncing, updateQuantity, removeItem } = useCartStore();
   const totalItems = items.reduce((s, i) => s + i.quantity, 0);
-  const totalPrice = items.reduce((s, i) => s + parseFloat(i.price.amount) * i.quantity, 0);
-
-  useEffect(() => {
-    if (isOpen) syncCart();
-  }, [isOpen, syncCart]);
+  const totalPrice = items.reduce(
+    (s, i) => s + parseFloat(i.price.amount) * i.quantity,
+    0
+  );
 
   const handleCheckout = () => {
-    const url = getCheckoutUrl();
-    if (url) {
-      window.open(url, "_blank");
-      setIsOpen(false);
-    }
+    setIsOpen(false);
+    navigate("/checkout");
   };
 
   return (
@@ -84,7 +81,7 @@ export const CartDrawer = () => {
                           {item.selectedOptions.map((o) => o.value).join(" • ")}
                         </p>
                         <p className="font-semibold text-gold">
-                          {parseFloat(item.price.amount).toFixed(2)} {item.price.currencyCode}
+                          ₪{parseFloat(item.price.amount).toFixed(2)}
                         </p>
                       </div>
                       <div className="flex flex-col items-end gap-2 flex-shrink-0">
@@ -121,11 +118,17 @@ export const CartDrawer = () => {
                 </div>
               </div>
               <div className="flex-shrink-0 space-y-4 pt-4 border-t border-gold/30 bg-background">
-                <div className="flex justify-between items-center">
-                  <span className="text-lg font-semibold">סה"כ</span>
-                  <span className="text-xl font-bold text-gold">
-                    {totalPrice.toFixed(2)} {items[0]?.price.currencyCode || "ILS"}
-                  </span>
+                <div className="flex justify-between items-center text-sm text-muted-foreground">
+                  <span>סכום ביניים</span>
+                  <span>₪{totalPrice.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between items-center text-sm text-muted-foreground">
+                  <span>משלוח</span>
+                  <span>יחושב בקופה</span>
+                </div>
+                <div className="flex justify-between items-center pt-2 border-t border-gold/10">
+                  <span className="text-lg font-semibold">סה"כ ביניים</span>
+                  <span className="text-xl font-bold text-gold">₪{totalPrice.toFixed(2)}</span>
                 </div>
                 <Button
                   onClick={handleCheckout}
@@ -137,8 +140,8 @@ export const CartDrawer = () => {
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
                     <>
-                      <ExternalLink className="w-4 h-4 ml-2" />
-                      מעבר לתשלום מאובטח
+                      <ArrowLeft className="w-4 h-4 ml-2" />
+                      מעבר לקופה
                     </>
                   )}
                 </Button>
