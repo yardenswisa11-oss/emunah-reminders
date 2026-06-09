@@ -118,26 +118,24 @@ const Shop = () => {
 
 
       {/* HERO */}
-      <section dir="rtl" className="relative overflow-hidden border-b border-gold/20">
-        <div className="absolute inset-0">
-          <video
-            src={heroVideo.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            className="h-full w-full object-cover object-top md:object-contain bg-black"
-          />
-          {/* Mobile: stronger dark at bottom so CTA/text stay readable over video */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/30 md:hidden" />
-          {/* Desktop: subtle bottom-only darkening so video stays fully visible */}
-          <div className="absolute inset-0 hidden md:block bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-        </div>
+      <section dir="rtl" className="relative overflow-hidden border-b border-gold/20 bg-black">
+        {/* Video fills width, height adjusts by aspect ratio — no cropping */}
+        <video
+          src={heroVideo.url}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="block w-full h-auto"
+        />
+        {/* Overlay for text readability — only on the bottom portion */}
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/70 to-transparent pointer-events-none" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
 
-        {/* Mobile: tall hero with text pinned to bottom; Desktop: original centered layout */}
-        <div className="relative max-w-7xl mx-auto px-4 min-h-[75vh] md:min-h-[85vh] flex flex-col justify-end md:block md:py-44 pb-10 pt-10">
+        {/* Text overlay pinned to bottom of the video */}
+        <div className="absolute inset-x-0 bottom-0">
+        <div className="relative max-w-7xl mx-auto px-4 pb-6 md:pb-10 pt-10">
           <div className="max-w-2xl text-right">
             <h1 className="font-shop text-4xl md:text-6xl font-extrabold text-warm-white leading-tight tracking-tight">
               מטפחות מעוצבות
@@ -171,8 +169,10 @@ const Shop = () => {
             </div>
           </div>
         </div>
+        </div>
 
         {/* Trust strip */}
+
         <div className="relative border-t border-gold/15 bg-black/60 backdrop-blur">
           <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 px-4 py-5 text-center">
             {[
