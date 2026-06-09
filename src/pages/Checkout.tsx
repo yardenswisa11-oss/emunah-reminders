@@ -1,0 +1,270 @@
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import { useCartStore } from "@/stores/cartStore";
+import { useAuth } from "@/hooks/useAuth";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import ShopHeader from "@/components/shop/ShopHeader";
+import { ArrowRight, Loader2, ShieldCheck, ShoppingBag } from "lucide-react";
+import { toast } from "sonner";
+
+const Checkout = () => {
+  const { items, clearCart } = useCartStore();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [submitting, setSubmitting] = useState(false);
+  const [shipping, setShipping] = useState({ flat_rate: 35, free_shipping_threshold: null as number | null });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    address: "",
+    city: "",
+    zip: "",
+    notes: "",
+  });
+
+  useEffect(() => {
+    document.title = "קופה | באמונה שלמה";
+    (async () => {
+      const { data } = await supabase.from("shipping_settings").select("*").limit(1).maybeSingle();
+      if (data) {
+        setShipping({
+          flat_rate: Number(data.flat_rate),
+          free_shipping_threshold: data.free_shipping_threshold ? Number(data.free_shipping_threshold) : null,
+        });
+      }
+    })();
+  }, []);
+
+  useEffect(() => {
+    if (user?.email && !form.email) setForm((f) => ({ ...f, email: user.email || "" }));
+  }, [user, form.email]);
+
+  const subtotal = items.reduce((s, i) => s + parseFloat(i.price.amount) * i.quantity, 0);
+  const freeShip = shipping.free_shipping_threshold && subtotal >= shipping.free_shipping_threshold;
+  const shipPrice = freeShip ? 0 : shipping.flat_rate;
+  const total = subtotal + shipPrice;
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (items.length === 0) return;
+    if (!form.name || !form.email || !form.address || !form.city) {
+      toast.error("נא למלא את כל פרטי המשלוח");
+      return;
+    }
+    setSubmitting(true);
+    try {
+      // 1) Create the order row
+      const { data: order, error: orderErr } = await supabase
+        .from("orders")
+        .insert({
+          user_id: user?.id || null,
+          customer_name: form.name,
+          customer_email: form.email,
+          customer_phone: form.phone || null,
+          shipping_address: {
+            address: form.address,
+            city: form.city,
+            zip: form.zip,
+          },
+          subtotal,
+          shipping: shipPrice,
+          total,
+          notes: form.notes || null,
+        })
+        .select("id, order_number")
+        .single();
+      if (orderErr || !order) throw orderErr || new Error("יצירת הזמנה נכשלה");
+
+      // 2) Create order items
+      const itemRows = items.map((i) => ({
+        order_id: order.id,
+        product_id: i.product.node.id,
+        variant_id: i.variantId.includes("::default") ? null : i.variantId,
+        title: i.product.node.title,
+        variant_title: i.variantTitle,
+        price: Number(i.price.amount),
+        quantity: i.quantity,
+        image_url: i.product.node.images.edges[0]?.node.url || null,
+      }));
+      const { error: itemsErr } = await supabase.from("order_items").insert(itemRows);
+      if (itemsErr) throw itemsErr;
+
+      // 3) Try to start a Tranzila payment session. If not configured yet,
+      // the function returns { configured: false } and we land on the
+      // "thank you" page with payment pending.
+      const { data: payData, error: payErr } = await supabase.functions.invoke(
+        "create-tranzila-payment",
+        { body: { order_id: order.id } }
+      );
+
+      clearCart();
+
+      if (!payErr && payData?.configured && payData.payment_url) {
+        // Redirect the customer to the secure Tranzila checkout
+        window.location.href = payData.payment_url;
+        return;
+      }
+
+      // Tranzila not set up yet → show order received page
+      navigate(`/order-success?n=${order.order_number}&pending=1`);
+    } catch (err) {
+      toast.error("שגיאה ביצירת ההזמנה", { description: (err as Error).message });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (items.length === 0) {
+    return (
+      <div className="min-h-screen bg-background">
+        <ShopHeader />
+        <div className="max-w-md mx-auto py-20 px-4 text-center" dir="rtl">
+          <ShoppingBag className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
+          <h1 className="text-2xl font-shop font-bold mb-2">העגלה ריקה</h1>
+          <p className="text-muted-foreground mb-6">חזרי לחנות כדי להוסיף מוצרים.</p>
+          <Button asChild className="bg-gradient-gold text-black font-bold">
+            <Link to="/shop">לחנות</Link>
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <ShopHeader />
+      <main dir="rtl" className="max-w-5xl mx-auto px-4 py-8">
+        <div className="mb-6">
+          <Button asChild variant="ghost" className="gap-2">
+            <Link to="/shop">
+              <ArrowRight className="h-4 w-4" />
+              חזרה לחנות
+            </Link>
+          </Button>
+        </div>
+        <h1 className="font-shop text-3xl font-bold text-warm-white mb-6">קופה</h1>
+
+        <form onSubmit={submit} className="grid md:grid-cols-3 gap-6">
+          <div className="md:col-span-2 space-y-4">
+            <Card className="p-5 border-gold/30 space-y-4">
+              <h2 className="font-shop text-lg font-bold text-gold">פרטי הלקוח</h2>
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <Label>שם מלא *</Label>
+                  <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+                </div>
+                <div>
+                  <Label>טלפון</Label>
+                  <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} dir="ltr" />
+                </div>
+                <div className="sm:col-span-2">
+                  <Label>אימייל *</Label>
+                  <Input
+                    type="email"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    dir="ltr"
+                    required
+                  />
+                </div>
+              </div>
+            </Card>
+
+            <Card className="p-5 border-gold/30 space-y-4">
+              <h2 className="font-shop text-lg font-bold text-gold">כתובת למשלוח</h2>
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div className="sm:col-span-2">
+                  <Label>רחוב ומספר *</Label>
+                  <Input value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} required />
+                </div>
+                <div>
+                  <Label>עיר *</Label>
+                  <Input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} required />
+                </div>
+                <div>
+                  <Label>מיקוד</Label>
+                  <Input value={form.zip} onChange={(e) => setForm({ ...form, zip: e.target.value })} />
+                </div>
+              </div>
+              <div>
+                <Label>הערות להזמנה</Label>
+                <Textarea
+                  rows={3}
+                  value={form.notes}
+                  onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                  placeholder="הוראות לשליח, מתנה, וכו'"
+                />
+              </div>
+            </Card>
+          </div>
+
+          {/* Summary */}
+          <div className="md:col-span-1">
+            <Card className="p-5 border-gold/30 sticky top-24 space-y-4">
+              <h2 className="font-shop text-lg font-bold text-gold">סיכום הזמנה</h2>
+              <div className="space-y-3 max-h-64 overflow-y-auto pl-1">
+                {items.map((i) => (
+                  <div key={i.variantId} className="flex gap-3 text-sm">
+                    <div className="w-14 h-14 rounded bg-secondary/20 overflow-hidden flex-shrink-0">
+                      {i.product.node.images.edges[0]?.node && (
+                        <img
+                          src={i.product.node.images.edges[0].node.url}
+                          alt={i.product.node.title}
+                          className="w-full h-full object-cover"
+                        />
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="truncate">{i.product.node.title}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {i.quantity} × ₪{parseFloat(i.price.amount).toFixed(2)}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="border-t border-gold/20 pt-3 text-sm space-y-1">
+                <div className="flex justify-between"><span>סכום ביניים</span><span>₪{subtotal.toFixed(2)}</span></div>
+                <div className="flex justify-between">
+                  <span>משלוח</span>
+                  <span>{freeShip ? "חינם 🎉" : `₪${shipPrice.toFixed(2)}`}</span>
+                </div>
+                <div className="flex justify-between font-bold text-gold pt-2 text-base">
+                  <span>סה"כ לתשלום</span>
+                  <span>₪{total.toFixed(2)}</span>
+                </div>
+              </div>
+
+              <Button
+                type="submit"
+                disabled={submitting}
+                size="lg"
+                className="w-full bg-gradient-gold text-black font-bold"
+              >
+                {submitting ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <>
+                    <ShieldCheck className="h-4 w-4 ml-2" />
+                    מעבר לתשלום מאובטח
+                  </>
+                )}
+              </Button>
+              <p className="text-[11px] text-center text-muted-foreground">
+                התשלום מתבצע בטרנזילה — מאובטח ב-SSL.
+              </p>
+            </Card>
+          </div>
+        </form>
+      </main>
+    </div>
+  );
+};
+
+export default Checkout;
