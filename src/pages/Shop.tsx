@@ -4,6 +4,7 @@ import ShopFooter from "@/components/shop/ShopFooter";
 import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
+import PromoBanner from "@/components/shop/PromoBanner";
 import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown } from "lucide-react";
 import {
   ShopifyProduct,
@@ -114,6 +115,9 @@ const Shop = () => {
   return (
     <div className="min-h-screen bg-background font-shop-body">
       <ShopHeader />
+      <PromoBanner />
+
+
 
 
 
