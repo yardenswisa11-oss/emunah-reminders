@@ -12,7 +12,7 @@ export interface ShopifyProduct {
     title: string;
     description: string;
     handle: string;
-    productType?: string;
+    productType?: string[];
     tags?: string[];
     priceRange: {
       minVariantPrice: { amount: string; currencyCode: string };
@@ -51,7 +51,7 @@ type DbProduct = {
   slug: string;
   title: string;
   description: string | null;
-  product_type: string | null;
+  product_type: string[] | null;
   tags: string[] | null;
   price: number | string;
   active: boolean;
