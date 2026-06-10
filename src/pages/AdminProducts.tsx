@@ -103,6 +103,33 @@ const AdminProducts = () => {
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [showForm, setShowForm] = useState(false);
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
+
+  const handleReorderDrop = async (toIndex: number) => {
+    if (dragIndex === null || dragIndex === toIndex) return;
+    const reordered = [...products];
+    const [moved] = reordered.splice(dragIndex, 1);
+    reordered.splice(toIndex, 0, moved);
+    setProducts(reordered);
+    setDragIndex(null);
+    setDragOverIndex(null);
+    try {
+      await Promise.all(
+        reordered.map((p, i) =>
+          supabase.from("products").update({ sort_order: i }).eq("id", p.id)
+        )
+      );
+      toast({ title: "הסדר נשמר ✨" });
+    } catch (err) {
+      toast({
+        title: "שגיאה בשמירת הסדר",
+        description: (err as Error).message,
+        variant: "destructive",
+      });
+      await refresh();
+    }
+  };
 
   const refresh = async () => {
     const { data, error } = await supabase
