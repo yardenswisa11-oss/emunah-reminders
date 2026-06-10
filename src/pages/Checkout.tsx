@@ -78,7 +78,10 @@ const Checkout = () => {
           subtotal,
           shipping: shipPrice,
           total,
-          notes: form.notes || null,
+          notes: [
+            promo.discount > 0 ? `${PROMO_LABEL} — ${promo.pairs} זוג, הנחה ₪${promo.discount.toFixed(2)}` : null,
+            form.notes || null,
+          ].filter(Boolean).join("\n") || null,
         })
         .select("id, order_number")
         .single();
