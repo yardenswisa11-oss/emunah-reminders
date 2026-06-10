@@ -25,14 +25,25 @@ Deno.serve(async (req) => {
       });
     }
 
-    const prompt = `אתה מעצב אופנה צנועה מומחה למטפחות ראש.
-קיבלת שתי תמונות: התמונה הראשונה היא של אישה (לקוחה), והתמונה השנייה היא של מטפחת ראש בשם "${productTitle ?? 'מטפחת'}"${productCategories?.length ? ` בקטגוריות: ${productCategories.join(', ')}` : ''}.
+    const prompt = `You are a virtual try-on engine for headscarves (mitpachat / tichel).
 
-משימה:
-1. צור תמונה חדשה ופוטוריאליסטית של האישה מהתמונה הראשונה כשהיא חובשת בדיוק את המטפחת מהתמונה השנייה. שמור על פניה, מבנה הראש וגוון העור שלה — שנה רק את כיסוי הראש. הקפד שהמטפחת תיראה טבעית, חבושה כראוי, עם קפלים אמיתיים ותאורה תואמת.
-2. כתוב המלצת סטיילינג קצרה ומזמינה בעברית (3-5 משפטים): האם המטפחת מתאימה לה, לאיזה אירוע היא מתאימה, ואיזה תכשיטים/לבוש משלימים.
+INPUT:
+- IMAGE 1 = the customer (a woman). This is the PERSON.
+- IMAGE 2 = the EXACT product to place on her head: a headscarf called "${productTitle ?? 'mitpachat'}"${productCategories?.length ? ` (categories: ${productCategories.join(', ')})` : ''}.
 
-החזר את התמונה והטקסט יחד.`;
+ABSOLUTE RULES — do not deviate:
+1. The scarf in the output MUST be a faithful, identical copy of the scarf in IMAGE 2. Match it precisely:
+   - Same exact COLORS (every color, in the same proportions).
+   - Same exact PATTERN / print / motifs / stripes / embroidery / sequins / texture.
+   - Same FABRIC type and sheen (silk vs cotton vs velvet vs knit, matte vs shiny).
+   - Same overall STYLE and visible decorations (fringes, ties, volume, layers).
+   Do NOT invent a different scarf. Do NOT change the color. Do NOT swap the pattern. Do NOT generate a generic scarf. If unsure, copy IMAGE 2 literally.
+2. Keep the woman from IMAGE 1 fully intact: same face, same facial features, same skin tone, same expression, same earrings, same neckline/shoulders, same background and lighting. Change ONLY the hair/head covering area — wrap the scarf from IMAGE 2 on her head in a natural, modest, well-tied way (Jewish religious style) with realistic folds, shadows and lighting that match IMAGE 1.
+3. Photorealistic result. No cartoon, no illustration, no watermark, no text overlay.
+
+Then, in addition to the image, write a short, warm styling recommendation in HEBREW (3-5 sentences): whether this specific scarf flatters her, suitable occasions, and matching jewelry/clothing. Refer to the actual colors and pattern of the scarf in IMAGE 2.
+
+Return BOTH the generated image and the Hebrew text.`;
 
     const upstream = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
