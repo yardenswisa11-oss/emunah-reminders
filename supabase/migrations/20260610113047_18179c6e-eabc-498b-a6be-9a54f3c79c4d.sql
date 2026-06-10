@@ -1,0 +1,1 @@
+ALTER TABLE public.products ALTER COLUMN product_type TYPE text[] USING CASE WHEN product_type IS NULL THEN NULL ELSE ARRAY[product_type] END;
