@@ -44,12 +44,25 @@ type Image = {
   _objectUrl?: string;
 };
 
+const CATEGORY_OPTIONS = [
+  "מטפחות פרימיום",
+  "מטפחות ערב ואירועים",
+  "מטפחות שבת",
+  "מטפחות יומיומיות",
+  "נפחים",
+  "תחרה",
+  "משי",
+  "פייטים",
+  "סייל",
+  "אחר",
+];
+
 type FormState = {
   id?: string;
   slug: string;
   title: string;
   description: string;
-  product_type: string;
+  product_type: string[];
   tags: string;
   price: string;
   active: boolean;
@@ -61,7 +74,7 @@ const empty: FormState = {
   slug: "",
   title: "",
   description: "",
-  product_type: "",
+  product_type: [],
   tags: "",
   price: "",
   active: true,
@@ -297,7 +310,7 @@ const AdminProducts = () => {
       slug: data.slug,
       title: data.title,
       description: data.description || "",
-      product_type: data.product_type || "",
+      product_type: data.product_type || [],
       tags: (data.tags || []).join(", "),
       price: String(data.price),
       active: data.active,
@@ -452,25 +465,32 @@ const AdminProducts = () => {
                     required
                   />
                 </div>
-                <div>
-                  <Label>קטגוריה</Label>
-                  <select
-                    value={form.product_type}
-                    onChange={(e) => setForm({ ...form, product_type: e.target.value })}
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    <option value="">בחרי קטגוריה</option>
-                    <option value="מטפחות פרימיום">מטפחות פרימיום</option>
-                    <option value="מטפחות ערב ואירועים">מטפחות ערב ואירועים</option>
-                    <option value="מטפחות שבת">מטפחות שבת</option>
-                    <option value="מטפחות יומיומיות">מטפחות יומיומיות</option>
-                    <option value="נפחים">נפחים</option>
-                    <option value="תחרה">תחרה</option>
-                    <option value="משי">משי</option>
-                    <option value="פייטים">פייטים</option>
-                    <option value="סייל">סייל</option>
-                    <option value="אחר">אחר</option>
-                  </select>
+                <div className="sm:col-span-2">
+                  <Label>קטגוריות</Label>
+                  <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
+                    {CATEGORY_OPTIONS.map((cat) => (
+                      <label
+                        key={cat}
+                        className="flex items-center gap-2 rounded-md border border-gold/20 bg-black/40 px-3 py-2 cursor-pointer hover:border-gold/50 transition-colors"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={form.product_type.includes(cat)}
+                          onChange={(e) => {
+                            const checked = e.target.checked;
+                            setForm((f) => ({
+                              ...f,
+                              product_type: checked
+                                ? [...f.product_type, cat]
+                                : f.product_type.filter((c) => c !== cat),
+                            }));
+                          }}
+                          className="h-4 w-4 accent-gold shrink-0"
+                        />
+                        <span className="text-xs text-warm-white/90 font-shop-body">{cat}</span>
+                      </label>
+                    ))}
+                  </div>
                 </div>
                 <div>
                   <Label>תגיות (מופרדות בפסיק)</Label>

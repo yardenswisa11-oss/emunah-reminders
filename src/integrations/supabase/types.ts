@@ -559,7 +559,7 @@ export type Database = {
           description: string | null
           id: string
           price: number
-          product_type: string | null
+          product_type: string[] | null
           slug: string
           sort_order: number
           tags: string[]
@@ -572,7 +572,7 @@ export type Database = {
           description?: string | null
           id?: string
           price?: number
-          product_type?: string | null
+          product_type?: string[] | null
           slug: string
           sort_order?: number
           tags?: string[]
@@ -585,7 +585,7 @@ export type Database = {
           description?: string | null
           id?: string
           price?: number
-          product_type?: string | null
+          product_type?: string[] | null
           slug?: string
           sort_order?: number
           tags?: string[]

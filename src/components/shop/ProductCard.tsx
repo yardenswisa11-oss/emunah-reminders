@@ -132,9 +132,9 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
 
       {/* Info */}
       <div className="p-4 text-right space-y-1.5">
-        {node.productType && (
+        {node.productType && node.productType.length > 0 && (
           <p className="text-[10px] uppercase tracking-[0.2em] text-gold/70 font-shop-body">
-            {node.productType}
+            {node.productType.join(" · ")}
           </p>
         )}
         <h3 className="font-shop font-semibold text-base line-clamp-1 text-warm-white group-hover:text-gold transition-colors">
