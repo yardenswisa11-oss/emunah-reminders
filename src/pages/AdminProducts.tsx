@@ -653,16 +653,24 @@ const AdminProducts = () => {
           </Card>
         )}
 
-        <h2 className="text-xl font-heading font-bold text-foreground mb-4">
-          מוצרים בחנות ({products.length})
-        </h2>
+        <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
+          <h2 className="text-xl font-heading font-bold text-foreground">
+            מוצרים בחנות ({products.length})
+          </h2>
+          {products.length > 1 && (
+            <p className="text-xs text-muted-foreground inline-flex items-center gap-1">
+              <GripVertical className="h-3 w-3 text-gold" />
+              גררי מוצרים כדי לסדר אותם בחנות
+            </p>
+          )}
+        </div>
         {products.length === 0 ? (
           <Card className="p-8 text-center text-muted-foreground border-gold/30">
             עדיין אין מוצרים. לחצי "הוסיפי מוצר חדש" כדי להתחיל.
           </Card>
         ) : (
           <div className="grid sm:grid-cols-2 gap-3">
-            {products.map((p) => {
+            {products.map((p, index) => {
               const img = [...(p.product_images || [])].sort(
                 (a: any, b: any) => a.position - b.position
               )[0];
@@ -670,13 +678,44 @@ const AdminProducts = () => {
                 (s: number, v: any) => s + (v.stock || 0),
                 0
               );
+              const isDragging = dragIndex === index;
+              const isOver = dragOverIndex === index && dragIndex !== null && dragIndex !== index;
               return (
-                <Card key={p.id} className="p-4 border-gold/30 flex gap-3">
+                <Card
+                  key={p.id}
+                  draggable
+                  onDragStart={(e) => {
+                    setDragIndex(index);
+                    e.dataTransfer.effectAllowed = "move";
+                  }}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = "move";
+                    if (dragOverIndex !== index) setDragOverIndex(index);
+                  }}
+                  onDragLeave={() => {
+                    if (dragOverIndex === index) setDragOverIndex(null);
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    handleReorderDrop(index);
+                  }}
+                  onDragEnd={() => {
+                    setDragIndex(null);
+                    setDragOverIndex(null);
+                  }}
+                  className={`p-4 border-gold/30 flex gap-3 cursor-move transition-all ${
+                    isDragging ? "opacity-40" : ""
+                  } ${isOver ? "border-gold ring-2 ring-gold/50" : ""}`}
+                >
+                  <div className="flex items-center text-gold/60 -ml-1">
+                    <GripVertical className="h-5 w-5" />
+                  </div>
                   {img?.url ? (
                     <img
                       src={img.url}
                       alt={p.title}
-                      className="w-20 h-20 object-cover rounded"
+                      className="w-20 h-20 object-cover rounded pointer-events-none"
                     />
                   ) : (
                     <div className="w-20 h-20 rounded bg-secondary/30 flex items-center justify-center">
