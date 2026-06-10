@@ -454,11 +454,23 @@ const AdminProducts = () => {
                 </div>
                 <div>
                   <Label>קטגוריה</Label>
-                  <Input
+                  <select
                     value={form.product_type}
                     onChange={(e) => setForm({ ...form, product_type: e.target.value })}
-                    placeholder="מטפחות פרימיום"
-                  />
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <option value="">בחרי קטגוריה</option>
+                    <option value="מטפחות פרימיום">מטפחות פרימיום</option>
+                    <option value="מטפחות ערב ואירועים">מטפחות ערב ואירועים</option>
+                    <option value="מטפחות שבת">מטפחות שבת</option>
+                    <option value="מטפחות יומיומיות">מטפחות יומיומיות</option>
+                    <option value="נפחים">נפחים</option>
+                    <option value="תחרה">תחרה</option>
+                    <option value="משי">משי</option>
+                    <option value="פייטים">פייטים</option>
+                    <option value="סייל">סייל</option>
+                    <option value="אחר">אחר</option>
+                  </select>
                 </div>
                 <div>
                   <Label>תגיות (מופרדות בפסיק)</Label>
