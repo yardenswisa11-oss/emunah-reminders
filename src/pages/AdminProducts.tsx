@@ -44,12 +44,25 @@ type Image = {
   _objectUrl?: string;
 };
 
+const CATEGORY_OPTIONS = [
+  "מטפחות פרימיום",
+  "מטפחות ערב ואירועים",
+  "מטפחות שבת",
+  "מטפחות יומיומיות",
+  "נפחים",
+  "תחרה",
+  "משי",
+  "פייטים",
+  "סייל",
+  "אחר",
+];
+
 type FormState = {
   id?: string;
   slug: string;
   title: string;
   description: string;
-  product_type: string;
+  product_type: string[];
   tags: string;
   price: string;
   active: boolean;
@@ -61,7 +74,7 @@ const empty: FormState = {
   slug: "",
   title: "",
   description: "",
-  product_type: "",
+  product_type: [],
   tags: "",
   price: "",
   active: true,
