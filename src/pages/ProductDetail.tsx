@@ -220,9 +220,9 @@ const ProductDetail = () => {
 
               {/* Info */}
               <div className="space-y-6 text-right">
-                {product.productType && (
+                {product.productType && product.productType.length > 0 && (
                   <p className="text-[11px] uppercase tracking-[0.25em] text-gold/80 font-shop font-semibold">
-                    {product.productType}
+                    {product.productType.join(" · ")}
                   </p>
                 )}
                 <h1 className="font-shop text-3xl md:text-4xl font-bold text-warm-white leading-tight">

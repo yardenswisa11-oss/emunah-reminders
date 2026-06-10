@@ -50,7 +50,7 @@ const Shop = () => {
 
   const categories = useMemo(() => {
     const set = new Set<string>();
-    products.forEach((p) => p.node.productType && set.add(p.node.productType));
+    products.forEach((p) => p.node.productType?.forEach((cat) => set.add(cat)));
     return Array.from(set);
   }, [products]);
 
@@ -66,7 +66,7 @@ const Shop = () => {
   );
 
   const matchesStaticCat = (p: ShopifyProduct, cat: { match: string[] }) => {
-    const hay = `${p.node.title} ${p.node.productType || ""} ${(p.node.tags || []).join(" ")}`.toLowerCase();
+    const hay = `${p.node.title} ${(p.node.productType || []).join(" ")} ${(p.node.tags || []).join(" ")}`.toLowerCase();
     return cat.match.some((m) => hay.includes(m.toLowerCase()));
   };
 
@@ -79,7 +79,7 @@ const Shop = () => {
       if (staticCat) {
         list = list.filter((p) => matchesStaticCat(p, staticCat));
       } else {
-        list = list.filter((p) => p.node.productType === activeCat);
+        list = list.filter((p) => p.node.productType?.includes(activeCat));
       }
     }
     if (searchQ) {
