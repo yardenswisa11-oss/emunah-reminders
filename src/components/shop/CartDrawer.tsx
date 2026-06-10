@@ -12,16 +12,16 @@ import {
 } from "@/components/ui/sheet";
 import { ShoppingBag, Minus, Plus, Trash2, ArrowLeft, Loader2 } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
+import { calcPromo, PROMO_LABEL } from "@/lib/promo";
+import { Sparkles } from "lucide-react";
 
 export const CartDrawer = () => {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const { items, isLoading, isSyncing, updateQuantity, removeItem } = useCartStore();
   const totalItems = items.reduce((s, i) => s + i.quantity, 0);
-  const totalPrice = items.reduce(
-    (s, i) => s + parseFloat(i.price.amount) * i.quantity,
-    0
-  );
+  const promo = calcPromo(items);
+  const totalPrice = promo.subtotal;
 
   const handleCheckout = () => {
     setIsOpen(false);
@@ -117,18 +117,44 @@ export const CartDrawer = () => {
                   ))}
                 </div>
               </div>
-              <div className="flex-shrink-0 space-y-4 pt-4 border-t border-gold/30 bg-background">
+              <div className="flex-shrink-0 space-y-3 pt-4 border-t border-gold/30 bg-background">
+                {/* Promo callout */}
+                {promo.discount > 0 ? (
+                  <div className="rounded-lg border border-gold/40 bg-gradient-to-l from-gold/10 to-transparent p-3 text-right">
+                    <div className="flex items-center gap-2 text-gold font-shop font-bold text-sm">
+                      <Sparkles className="h-4 w-4" />
+                      {PROMO_LABEL}
+                    </div>
+                    <p className="text-xs text-warm-white/80 mt-1">
+                      {promo.pairs} זוג{promo.pairs > 1 ? "ות" : ""} במבצע · חסכת{" "}
+                      <span className="font-bold text-gold">₪{promo.discount.toFixed(2)}</span>
+                    </p>
+                  </div>
+                ) : promo.nextPairNeeded > 0 ? (
+                  <div className="rounded-lg border border-dashed border-gold/40 bg-black/40 p-3 text-right">
+                    <p className="text-xs text-warm-white/85">
+                      ✨ הוסיפי עוד מטפחת אחת וקבלי <span className="text-gold font-bold">2 ב-₪250</span>
+                    </p>
+                  </div>
+                ) : null}
+
                 <div className="flex justify-between items-center text-sm text-muted-foreground">
                   <span>סכום ביניים</span>
                   <span>₪{totalPrice.toFixed(2)}</span>
                 </div>
+                {promo.discount > 0 && (
+                  <div className="flex justify-between items-center text-sm text-gold">
+                    <span>הנחת מבצע</span>
+                    <span>-₪{promo.discount.toFixed(2)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between items-center text-sm text-muted-foreground">
                   <span>משלוח</span>
                   <span>יחושב בקופה</span>
                 </div>
                 <div className="flex justify-between items-center pt-2 border-t border-gold/10">
                   <span className="text-lg font-semibold">סה"כ ביניים</span>
-                  <span className="text-xl font-bold text-gold">₪{totalPrice.toFixed(2)}</span>
+                  <span className="text-xl font-bold text-gold">₪{promo.total.toFixed(2)}</span>
                 </div>
                 <Button
                   onClick={handleCheckout}
