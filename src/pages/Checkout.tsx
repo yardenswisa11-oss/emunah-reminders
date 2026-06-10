@@ -236,7 +236,24 @@ const Checkout = () => {
                 ))}
               </div>
               <div className="border-t border-gold/20 pt-3 text-sm space-y-1">
-                <div className="flex justify-between"><span>סכום ביניים</span><span>₪{subtotal.toFixed(2)}</span></div>
+                <div className="flex justify-between"><span>סכום ביניים</span><span>₪{originalSubtotal.toFixed(2)}</span></div>
+                {promo.discount > 0 && (
+                  <div className="rounded-md border border-gold/40 bg-gradient-to-l from-gold/10 to-transparent p-2 my-2">
+                    <div className="flex items-center gap-1.5 text-gold font-bold">
+                      <Sparkles className="h-3.5 w-3.5" />
+                      <span className="text-xs">{PROMO_LABEL}</span>
+                    </div>
+                    <div className="flex justify-between text-gold mt-1">
+                      <span>הנחה ({promo.pairs} זוג)</span>
+                      <span>-₪{promo.discount.toFixed(2)}</span>
+                    </div>
+                  </div>
+                )}
+                {promo.nextPairNeeded > 0 && promo.discount === 0 && (
+                  <p className="text-[11px] text-gold/80 py-1">
+                    ✨ הוסיפי עוד מטפחת אחת ותקבלי 2 ב-₪250
+                  </p>
+                )}
                 <div className="flex justify-between">
                   <span>משלוח</span>
                   <span>{freeShip ? "חינם 🎉" : `₪${shipPrice.toFixed(2)}`}</span>
