@@ -4,6 +4,7 @@ import ShopFooter from "@/components/shop/ShopFooter";
 import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
+import VirtualTryOn from "@/components/shop/VirtualTryOn";
 import PromoBanner from "@/components/shop/PromoBanner";
 import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown } from "lucide-react";
 import {
@@ -351,6 +352,7 @@ const Shop = () => {
         <span className="hidden sm:inline">שלחי הודעה</span>
       </a>
       <NewsletterPopup />
+      <VirtualTryOn />
     </div>
   );
 };
