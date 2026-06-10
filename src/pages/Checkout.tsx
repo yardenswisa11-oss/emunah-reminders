@@ -9,7 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import ShopHeader from "@/components/shop/ShopHeader";
-import { ArrowRight, Loader2, ShieldCheck, ShoppingBag } from "lucide-react";
+import { ArrowRight, Loader2, ShieldCheck, ShoppingBag, Sparkles } from "lucide-react";
+import { calcPromo, PROMO_LABEL } from "@/lib/promo";
 import { toast } from "sonner";
 
 const Checkout = () => {
@@ -45,7 +46,9 @@ const Checkout = () => {
     if (user?.email && !form.email) setForm((f) => ({ ...f, email: user.email || "" }));
   }, [user, form.email]);
 
-  const subtotal = items.reduce((s, i) => s + parseFloat(i.price.amount) * i.quantity, 0);
+  const promo = calcPromo(items);
+  const subtotal = promo.total; // promo-adjusted goods subtotal
+  const originalSubtotal = promo.subtotal;
   const freeShip = shipping.free_shipping_threshold && subtotal >= shipping.free_shipping_threshold;
   const shipPrice = freeShip ? 0 : shipping.flat_rate;
   const total = subtotal + shipPrice;
