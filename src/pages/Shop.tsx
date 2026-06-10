@@ -136,47 +136,47 @@ const Shop = () => {
             className="absolute left-0 w-full"
             style={{ height: `${(1920 / 1662) * 100}%`, top: `${-(206 / 1662) * 100}%` }}
           />
-        </div>
-        {/* Overlay for text readability — only on the bottom portion */}
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/70 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+          {/* Overlay for text readability — only on the bottom portion */}
+          <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/70 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
 
-        {/* Text overlay pinned to bottom of the video */}
-        <div className="absolute inset-x-0 bottom-0">
-        <div className="relative max-w-7xl mx-auto px-4 pb-6 md:pb-10 pt-10">
-          <div className="max-w-2xl text-right">
-            <h1 className="font-shop text-4xl md:text-6xl font-extrabold text-warm-white leading-tight tracking-tight">
-              מטפחות מעוצבות
-            </h1>
-            <p className="mt-2 md:mt-3 text-lg md:text-2xl text-gold font-shop font-semibold tracking-wide">
-              כי המטפחת שלך היא הכתר שלך
-            </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mt-4 md:mt-6 mb-4 md:mb-6 backdrop-blur">
-              <Crown className="h-3.5 w-3.5 text-gold" />
-              <span className="text-[11px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
-                קולקציה חדשה
-              </span>
-            </div>
-            <p className="mt-2 md:mt-3 text-sm md:text-lg text-warm-white/90 max-w-xl leading-relaxed">
-              קולקציית פרימיום חדשה — תחרה, פייטים ועיטורי זהב בעבודת יד. אלגנטיות שמכתירה אותך.
-            </p>
-            <div className="mt-6 md:mt-8 flex items-center gap-3 flex-wrap">
-              <a
-                href="#products"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-7 py-3 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all"
-              >
-                <Sparkles className="h-4 w-4" />
-                גלי את הקולקציה
-              </a>
-              <a
-                href="#categories"
-                className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/50 backdrop-blur px-7 py-3 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all"
-              >
-                קטגוריות
-              </a>
+          {/* Text overlay pinned to bottom of the video */}
+          <div className="absolute inset-x-0 bottom-0">
+            <div className="relative max-w-7xl mx-auto px-4 pb-6 md:pb-10 pt-10">
+              <div className="max-w-2xl text-right">
+                <h1 className="font-shop text-4xl md:text-6xl font-extrabold text-warm-white leading-tight tracking-tight">
+                  מטפחות מעוצבות
+                </h1>
+                <p className="mt-2 md:mt-3 text-lg md:text-2xl text-gold font-shop font-semibold tracking-wide">
+                  כי המטפחת שלך היא הכתר שלך
+                </p>
+                <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mt-4 md:mt-6 mb-4 md:mb-6 backdrop-blur">
+                  <Crown className="h-3.5 w-3.5 text-gold" />
+                  <span className="text-[11px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
+                    קולקציה חדשה
+                  </span>
+                </div>
+                <p className="mt-2 md:mt-3 text-sm md:text-lg text-warm-white/90 max-w-xl leading-relaxed">
+                  קולקציית פרימיום חדשה — תחרה, פייטים ועיטורי זהב בעבודת יד. אלגנטיות שמכתירה אותך.
+                </p>
+                <div className="mt-6 md:mt-8 flex items-center gap-3 flex-wrap">
+                  <a
+                    href="#products"
+                    className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-7 py-3 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all"
+                  >
+                    <Sparkles className="h-4 w-4" />
+                    גלי את הקולקציה
+                  </a>
+                  <a
+                    href="#categories"
+                    className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/50 backdrop-blur px-7 py-3 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all"
+                  >
+                    קטגוריות
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
         </div>
 
         {/* Trust strip */}
