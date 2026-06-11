@@ -102,11 +102,11 @@ const FeedbackButton = ({ variant = "error" }: { variant?: FeedbackVariant }) =>
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button
-          aria-label="דיווח על טעות"
+          aria-label={copy.trigger}
           className="h-auto py-1.5 px-3 rounded-full bg-royal-purple text-warm-white border border-royal-purple-light/60 shadow-elegant hover:bg-royal-purple-light transition-colors inline-flex items-center gap-1.5 font-medium whitespace-nowrap"
         >
-          <MessageSquareWarning className="h-4 w-4 shrink-0" />
-          <span className="text-xs whitespace-nowrap">מצאתם טעות?</span>
+          <Icon className="h-4 w-4 shrink-0" />
+          <span className="text-xs whitespace-nowrap">{copy.trigger}</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md border-gold/30">
