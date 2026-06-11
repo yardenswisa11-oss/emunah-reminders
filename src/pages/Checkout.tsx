@@ -302,15 +302,79 @@ const Checkout = () => {
                     </div>
                   </div>
                 )}
-                {promo.nextPairNeeded > 0 && promo.discount === 0 && (
-                  <p className="text-[11px] text-gold/80 py-1">
-                    ✨ הוסיפי עוד מטפחת אחת ותקבלי 2 ב-₪250
-                  </p>
+                {/* Promo / Gift card input */}
+                <div className="border-t border-gold/20 pt-3 space-y-2">
+                  {!discount && !giftCard && (
+                    <>
+                      <Label className="text-gold text-xs flex items-center gap-1">
+                        <Tag className="h-3 w-3" /> קוד הנחה / גיפטקארד
+                      </Label>
+                      <div className="flex gap-1.5">
+                        <Input
+                          value={codeInput}
+                          onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
+                          onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); applyCode(); } }}
+                          placeholder="WELCOME10 / GIFT-XXXX"
+                          maxLength={50}
+                          className="h-9 text-sm uppercase tracking-wider"
+                        />
+                        <Button
+                          type="button" size="sm" variant="outline"
+                          disabled={validatingCode || !codeInput.trim()}
+                          onClick={applyCode}
+                          className="h-9 px-3 border-gold/50 text-gold"
+                        >
+                          {validatingCode ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "החלי"}
+                        </Button>
+                      </div>
+                    </>
+                  )}
+                  {discount && (
+                    <div className="rounded-md border border-gold/40 bg-gold/5 p-2 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs">
+                        <Check className="h-3.5 w-3.5 text-gold shrink-0" />
+                        <div>
+                          <div className="font-bold text-gold">{discount.code}</div>
+                          <div className="text-warm-white/70">{discount.message}</div>
+                        </div>
+                      </div>
+                      <button type="button" onClick={() => setDiscount(null)} className="text-warm-white/50 hover:text-warm-white">
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
+                  )}
+                  {giftCard && (
+                    <div className="rounded-md border border-gold/40 bg-gold/5 p-2 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs">
+                        <Gift className="h-3.5 w-3.5 text-gold shrink-0" />
+                        <div>
+                          <div className="font-bold text-gold">{giftCard.code}</div>
+                          <div className="text-warm-white/70">{giftCard.message}</div>
+                        </div>
+                      </div>
+                      <button type="button" onClick={() => setGiftCard(null)} className="text-warm-white/50 hover:text-warm-white">
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {discountAmount > 0 && (
+                  <div className="flex justify-between text-gold">
+                    <span>הנחה ({discount?.code})</span>
+                    <span>-₪{discountAmount.toFixed(2)}</span>
+                  </div>
                 )}
                 <div className="flex justify-between">
                   <span>משלוח</span>
                   <span>{freeShip ? "חינם 🎉" : `₪${shipPrice.toFixed(2)}`}</span>
                 </div>
+                {giftAmount > 0 && (
+                  <div className="flex justify-between text-gold">
+                    <span>גיפטקארד ({giftCard?.code})</span>
+                    <span>-₪{giftAmount.toFixed(2)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between font-bold text-gold pt-2 text-base">
                   <span>סה"כ לתשלום</span>
                   <span>₪{total.toFixed(2)}</span>
