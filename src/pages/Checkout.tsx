@@ -147,6 +147,7 @@ const Checkout = () => {
   return (
     <div className="min-h-screen bg-background">
       <ShopHeader />
+      <InstallAppBanner className="md:hidden sticky top-[108px] sm:top-[124px] z-40 px-3 pt-3" />
       <main dir="rtl" className="max-w-5xl mx-auto px-4 py-8">
         <div className="mb-6">
           <Button asChild variant="ghost" className="gap-2">
