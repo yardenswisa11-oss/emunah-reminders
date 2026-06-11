@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { z } from "zod";
-import { MessageSquareWarning, Send } from "lucide-react";
+import { MessageSquareWarning, Send, LifeBuoy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -15,6 +15,43 @@ import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+
+type FeedbackVariant = "error" | "support";
+
+const COPY: Record<FeedbackVariant, {
+  trigger: string;
+  title: string;
+  description: string;
+  label: string;
+  placeholder: string;
+}> = {
+  error: {
+    trigger: "מצאתם טעות?",
+    title: "דיווח על טעות",
+    description: "מצאת טעות באפליקציה? נשמח לשמוע ולתקן בהקדם.",
+    label: "תיאור הטעות *",
+    placeholder: "ספר לנו מה מצאת...",
+  },
+  support: {
+    trigger: "תמיכה ופניות",
+    title: "תמיכה ופניות",
+    description: "יש לך שאלה, בקשה או דיווח? כתבי לנו ונחזור אלייך בהקדם.",
+    label: "תוכן הפנייה *",
+    placeholder: "כתבי לנו במה אפשר לעזור...",
+  },
+};
+
+const feedbackSchema = z.object({
+  message: z
+    .string()
+    .trim()
+    .min(3, { message: "אנא תאר את הפנייה (לפחות 3 תווים)" })
+    .max(2000, { message: "התיאור ארוך מדי" }),
+});
+
+const FeedbackButton = ({ variant = "error" }: { variant?: FeedbackVariant }) => {
+  const copy = COPY[variant];
+  const Icon = variant === "support" ? LifeBuoy : MessageSquareWarning;
 
 const feedbackSchema = z.object({
   message: z
