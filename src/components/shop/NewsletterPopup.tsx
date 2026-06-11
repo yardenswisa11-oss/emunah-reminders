@@ -89,9 +89,10 @@ export const NewsletterPopup = () => {
               />
               <button
                 type="submit"
-                className="w-full h-12 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg transition-all"
+                disabled={loading}
+                className="w-full h-12 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg transition-all disabled:opacity-60 flex items-center justify-center gap-2"
               >
-                קבלי את הקוד שלי
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "קבלי את הקוד שלי"}
               </button>
               <button
                 type="button"
