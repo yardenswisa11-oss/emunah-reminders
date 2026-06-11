@@ -18,16 +18,22 @@ export type Database = {
         Row: {
           image_url: string
           key: string
+          label: string | null
+          subtitle: string | null
           updated_at: string
         }
         Insert: {
           image_url: string
           key: string
+          label?: string | null
+          subtitle?: string | null
           updated_at?: string
         }
         Update: {
           image_url?: string
           key?: string
+          label?: string | null
+          subtitle?: string | null
           updated_at?: string
         }
         Relationships: []
