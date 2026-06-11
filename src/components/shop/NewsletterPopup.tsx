@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Sparkles, Gift } from "lucide-react";
+import { Sparkles, Gift, Loader2 } from "lucide-react";
 import { toast } from "@/components/ui/sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 const STORAGE_KEY = "newsletter_popup_v1";
 const DISCOUNT_CODE = "WELCOME10";
@@ -10,6 +11,7 @@ export const NewsletterPopup = () => {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     try {
@@ -25,19 +27,28 @@ export const NewsletterPopup = () => {
     try { localStorage.setItem(STORAGE_KEY, "1"); } catch {}
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!/^\S+@\S+\.\S+$/.test(email)) {
       toast.error("נא להזין כתובת מייל תקינה");
       return;
     }
+    setLoading(true);
     try {
-      const list = JSON.parse(localStorage.getItem("newsletter_emails") || "[]");
-      list.push({ email, ts: Date.now() });
-      localStorage.setItem("newsletter_emails", JSON.stringify(list));
-      localStorage.setItem(STORAGE_KEY, "1");
-    } catch {}
-    setSubmitted(true);
+      const { data, error } = await supabase.functions.invoke("subscribe-newsletter", {
+        body: { email: email.trim(), source: "popup" },
+      });
+      if (error) throw error;
+      if (!data?.ok) throw new Error(data?.error || "שגיאה");
+      try { localStorage.setItem(STORAGE_KEY, "1"); } catch {}
+      setSubmitted(true);
+      if (data.alreadySubscribed) toast.success("את כבר רשומה אצלנו — הנה הקוד שלך");
+    } catch (err: any) {
+      console.error(err);
+      toast.error("ההרשמה נכשלה, נסי שוב");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const copyCode = async () => {
