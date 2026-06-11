@@ -6,7 +6,11 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-const InstallAppBanner = () => {
+interface InstallAppBannerProps {
+  className?: string;
+}
+
+const InstallAppBanner = ({ className }: InstallAppBannerProps = {}) => {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isIOS, setIsIOS] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
