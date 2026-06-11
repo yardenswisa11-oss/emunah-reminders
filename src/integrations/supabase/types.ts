@@ -92,6 +92,54 @@ export type Database = {
         }
         Relationships: []
       }
+      discount_codes: {
+        Row: {
+          active: boolean
+          amount_off: number | null
+          code: string
+          created_at: string
+          description: string | null
+          expires_at: string | null
+          first_order_only: boolean
+          id: string
+          max_uses: number | null
+          min_order_amount: number | null
+          percent_off: number | null
+          updated_at: string
+          used_count: number
+        }
+        Insert: {
+          active?: boolean
+          amount_off?: number | null
+          code: string
+          created_at?: string
+          description?: string | null
+          expires_at?: string | null
+          first_order_only?: boolean
+          id?: string
+          max_uses?: number | null
+          min_order_amount?: number | null
+          percent_off?: number | null
+          updated_at?: string
+          used_count?: number
+        }
+        Update: {
+          active?: boolean
+          amount_off?: number | null
+          code?: string
+          created_at?: string
+          description?: string | null
+          expires_at?: string | null
+          first_order_only?: boolean
+          id?: string
+          max_uses?: number | null
+          min_order_amount?: number | null
+          percent_off?: number | null
+          updated_at?: string
+          used_count?: number
+        }
+        Relationships: []
+      }
       email_send_log: {
         Row: {
           created_at: string
@@ -426,7 +474,11 @@ export type Database = {
           customer_email: string
           customer_name: string
           customer_phone: string | null
+          discount_amount: number
+          discount_code: string | null
           fulfillment_status: Database["public"]["Enums"]["fulfillment_status"]
+          gift_card_amount: number
+          gift_card_code: string | null
           id: string
           notes: string | null
           order_number: number
@@ -445,7 +497,11 @@ export type Database = {
           customer_email: string
           customer_name: string
           customer_phone?: string | null
+          discount_amount?: number
+          discount_code?: string | null
           fulfillment_status?: Database["public"]["Enums"]["fulfillment_status"]
+          gift_card_amount?: number
+          gift_card_code?: string | null
           id?: string
           notes?: string | null
           order_number?: number
@@ -464,7 +520,11 @@ export type Database = {
           customer_email?: string
           customer_name?: string
           customer_phone?: string | null
+          discount_amount?: number
+          discount_code?: string | null
           fulfillment_status?: Database["public"]["Enums"]["fulfillment_status"]
+          gift_card_amount?: number
+          gift_card_code?: string | null
           id?: string
           notes?: string | null
           order_number?: number

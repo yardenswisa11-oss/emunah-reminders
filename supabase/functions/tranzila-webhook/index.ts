@@ -39,14 +39,50 @@ Deno.serve(async (req) => {
     const success = responseCode === "000";
 
     const supabase = createClient(SUPABASE_URL, SERVICE_ROLE);
-    await supabase
+    const { data: order } = await supabase
       .from("orders")
       .update({
         payment_status: success ? "paid" : "failed",
         tranzila_transaction_id: txnId || null,
         tranzila_response: payload,
       })
-      .eq("id", orderId);
+      .eq("id", orderId)
+      .select("id, discount_code, gift_card_code, gift_card_amount")
+      .maybeSingle();
+
+    // On successful payment: bump discount usage and deduct gift card balance.
+    if (success && order) {
+      if (order.discount_code) {
+        const { data: dc } = await supabase
+          .from("discount_codes")
+          .select("used_count")
+          .eq("code", order.discount_code)
+          .maybeSingle();
+        if (dc) {
+          await supabase
+            .from("discount_codes")
+            .update({ used_count: (dc.used_count ?? 0) + 1 })
+            .eq("code", order.discount_code);
+        }
+      }
+      if (order.gift_card_code && Number(order.gift_card_amount) > 0) {
+        const { data: gc } = await supabase
+          .from("gift_cards")
+          .select("balance")
+          .eq("code", order.gift_card_code)
+          .maybeSingle();
+        if (gc) {
+          const newBalance = Math.max(0, Number(gc.balance) - Number(order.gift_card_amount));
+          await supabase
+            .from("gift_cards")
+            .update({
+              balance: newBalance,
+              status: newBalance === 0 ? "redeemed" : "active",
+            })
+            .eq("code", order.gift_card_code);
+        }
+      }
+    }
 
     return new Response("ok", { status: 200, headers: corsHeaders });
   } catch (err) {
