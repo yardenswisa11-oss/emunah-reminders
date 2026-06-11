@@ -76,6 +76,32 @@ const ProductDetail = () => {
     })();
   }, [handle]);
 
+  // Fetch related products (same productType) + track recently viewed
+  useEffect(() => {
+    if (!product) return;
+    try {
+      const key = "recently_viewed_products";
+      const list: string[] = JSON.parse(localStorage.getItem(key) || "[]");
+      const next = [product.handle, ...list.filter((h) => h !== product.handle)].slice(0, 8);
+      localStorage.setItem(key, JSON.stringify(next));
+    } catch {}
+    (async () => {
+      try {
+        const data = await storefrontApiRequest(STOREFRONT_PRODUCTS_QUERY, { first: 50 });
+        const all: ShopifyProduct[] = data?.data?.products?.edges || [];
+        const types: string[] = product.productType || [];
+        const rel = all
+          .filter((p) => p.node.id !== product.id)
+          .filter((p) => {
+            if (types.length === 0) return true;
+            return p.node.productType?.some((t: string) => types.includes(t));
+          })
+          .slice(0, 4);
+        setRelated(rel.length > 0 ? rel : all.filter((p) => p.node.id !== product.id).slice(0, 4));
+      } catch {}
+    })();
+  }, [product]);
+
   const variant = product?.variants?.edges?.find(
     (v: any) => v.node.id === selectedVariantId
   )?.node;
