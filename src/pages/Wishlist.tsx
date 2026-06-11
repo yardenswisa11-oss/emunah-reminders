@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import InstallAppBanner from "@/components/InstallAppBanner";
 import ShopHeader from "@/components/shop/ShopHeader";
 import ShopFooter from "@/components/shop/ShopFooter";
 import { ProductCard } from "@/components/shop/ProductCard";
@@ -37,6 +38,7 @@ const Wishlist = () => {
   return (
     <div className="min-h-screen bg-background font-shop-body">
       <ShopHeader />
+      <InstallAppBanner className="md:hidden sticky top-[108px] sm:top-[124px] z-40 px-3 pt-3" />
       <main dir="rtl" className="max-w-7xl mx-auto px-4 py-12">
         <header className="text-center mb-10 space-y-3">
           <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-black/40 px-4 py-1.5">

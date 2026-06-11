@@ -5,6 +5,7 @@ import ShopFooter from "@/components/shop/ShopFooter";
 import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
+import InstallAppBanner from "@/components/InstallAppBanner";
 import VirtualTryOn from "@/components/shop/VirtualTryOn";
 import PromoBanner from "@/components/shop/PromoBanner";
 import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, Smartphone } from "lucide-react";
@@ -134,6 +135,7 @@ const Shop = () => {
   return (
     <div className="min-h-screen bg-background font-shop-body">
       <ShopHeader />
+      <InstallAppBanner className="md:hidden sticky top-[108px] sm:top-[124px] z-40 px-3 pt-3" />
       <PromoBanner />
 
 

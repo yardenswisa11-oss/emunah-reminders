@@ -6,7 +6,11 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-const InstallAppBanner = () => {
+interface InstallAppBannerProps {
+  className?: string;
+}
+
+const InstallAppBanner = ({ className }: InstallAppBannerProps = {}) => {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isIOS, setIsIOS] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
@@ -62,7 +66,7 @@ const InstallAppBanner = () => {
   if (isStandalone || dismissed) return null;
 
   return (
-    <div className="md:hidden sticky top-[88px] sm:top-[104px] z-40 px-3 pt-3" dir="rtl">
+    <div className={className || "md:hidden sticky top-[88px] sm:top-[104px] z-40 px-3 pt-3"} dir="rtl">
       <div className="container max-w-4xl mx-auto">
         <div className="relative overflow-hidden rounded-2xl border border-gold/40 bg-gradient-to-br from-navy-deep via-navy to-navy-deep shadow-2xl">
           {/* subtle gold shimmer */}
