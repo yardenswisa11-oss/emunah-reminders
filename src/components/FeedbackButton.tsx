@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { z } from "zod";
-import { MessageSquareWarning, Send } from "lucide-react";
+import { MessageSquareWarning, Send, LifeBuoy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -16,15 +16,44 @@ import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 
+type FeedbackVariant = "error" | "support";
+
+const COPY: Record<FeedbackVariant, {
+  trigger: string;
+  title: string;
+  description: string;
+  label: string;
+  placeholder: string;
+}> = {
+  error: {
+    trigger: "מצאתם טעות?",
+    title: "דיווח על טעות",
+    description: "מצאת טעות באפליקציה? נשמח לשמוע ולתקן בהקדם.",
+    label: "תיאור הטעות *",
+    placeholder: "ספר לנו מה מצאת...",
+  },
+  support: {
+    trigger: "תמיכה ופניות",
+    title: "תמיכה ופניות",
+    description: "יש לך שאלה, בקשה או דיווח? כתבי לנו ונחזור אלייך בהקדם.",
+    label: "תוכן הפנייה *",
+    placeholder: "כתבי לנו במה אפשר לעזור...",
+  },
+};
+
 const feedbackSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(3, { message: "אנא תאר את הטעות (לפחות 3 תווים)" })
+    .min(3, { message: "אנא תאר את הפנייה (לפחות 3 תווים)" })
     .max(2000, { message: "התיאור ארוך מדי" }),
 });
 
-const FeedbackButton = () => {
+const FeedbackButton = ({ variant = "error" }: { variant?: FeedbackVariant }) => {
+  const copy = COPY[variant];
+  const Icon = variant === "support" ? LifeBuoy : MessageSquareWarning;
+
+
   const { user, profile } = useAuth();
   const [open, setOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -73,25 +102,25 @@ const FeedbackButton = () => {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button
-          aria-label="דיווח על טעות"
+          aria-label={copy.trigger}
           className="h-auto py-1.5 px-3 rounded-full bg-royal-purple text-warm-white border border-royal-purple-light/60 shadow-elegant hover:bg-royal-purple-light transition-colors inline-flex items-center gap-1.5 font-medium whitespace-nowrap"
         >
-          <MessageSquareWarning className="h-4 w-4 shrink-0" />
-          <span className="text-xs whitespace-nowrap">מצאתם טעות?</span>
+          <Icon className="h-4 w-4 shrink-0" />
+          <span className="text-xs whitespace-nowrap">{copy.trigger}</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md border-gold/30">
         <DialogHeader>
           <DialogTitle className="text-gradient-gold text-right">
-            דיווח על טעות
+            {copy.title}
           </DialogTitle>
           <DialogDescription className="text-right">
-            מצאת טעות באפליקציה? נשמח לשמוע ולתקן בהקדם.
+            {copy.description}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-3" dir="rtl">
           <div>
-            <Label htmlFor="fb-message">תיאור הטעות *</Label>
+            <Label htmlFor="fb-message">{copy.label}</Label>
             <Textarea
               id="fb-message"
               value={message}
@@ -99,7 +128,7 @@ const FeedbackButton = () => {
               maxLength={2000}
               rows={5}
               required
-              placeholder="ספר לנו מה מצאת..."
+              placeholder={copy.placeholder}
             />
           </div>
           <Button

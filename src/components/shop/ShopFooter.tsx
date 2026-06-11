@@ -65,10 +65,10 @@ const ShopFooter = () => (
             </a>
           </div>
           <div className="flex md:justify-start justify-center pt-1">
-            <FeedbackButton />
+            <FeedbackButton variant="support" />
           </div>
           <p className="text-xs text-warm-white/70 leading-relaxed">
-            יש לך שאלה או הערה? שלחי לנו פנייה ונחזור אלייך בהקדם.
+            לכל שאלה, בקשה או תמיכה — הפנייה תגיע ישירות אלינו.
           </p>
         </div>
       </div>
