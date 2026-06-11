@@ -102,8 +102,8 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
           <Heart className={cn("h-4 w-4", inWish && "fill-current")} />
         </button>
 
-        {/* Hover action bar */}
-        <div className="absolute inset-x-3 bottom-3 z-10 flex translate-y-4 gap-2 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+        {/* Always-visible action bar */}
+        <div className="absolute inset-x-3 bottom-3 z-10 flex gap-2">
           <Button
             onClick={handleAdd}
             disabled={isLoading || soldOut}
@@ -115,7 +115,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
             ) : (
               <>
                 <ShoppingBag className="h-4 w-4 ml-1" />
-                {soldOut ? "אזל" : "הוסיפי"}
+                {soldOut ? "אזל" : "הוסיפי לעגלה"}
               </>
             )}
           </Button>
