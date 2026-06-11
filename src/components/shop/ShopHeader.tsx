@@ -51,7 +51,7 @@ export const ShopHeader = () => {
     >
       {/* Announcement bar */}
       <div className="bg-gradient-to-l from-gold-dark via-gold to-gold-dark py-1.5 text-center text-[11px] font-bold text-black tracking-wider font-shop-body">
-        ✨ משלוח חינם בהזמנה מעל ₪250 · החזרה חינם תוך 14 יום ✨
+        ✨ משלוח חינם בהזמנה מעל ₪350 · החזרה חינם תוך 14 יום ✨
       </div>
 
       <div className={`max-w-7xl mx-auto px-4 flex items-center justify-between gap-4 transition-all duration-500 ${scrolled ? "h-16 md:h-20" : "h-20 md:h-24"}`}>
