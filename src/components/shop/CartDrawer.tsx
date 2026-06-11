@@ -10,10 +10,13 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { ShoppingBag, Minus, Plus, Trash2, ArrowLeft, Loader2 } from "lucide-react";
+import { ShoppingBag, Minus, Plus, Trash2, ArrowLeft, Loader2, Truck } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { calcPromo, PROMO_LABEL } from "@/lib/promo";
 import { Sparkles } from "lucide-react";
+import { Progress } from "@/components/ui/progress";
+
+const FREE_SHIP_THRESHOLD = 350;
 
 export const CartDrawer = () => {
   const navigate = useNavigate();
