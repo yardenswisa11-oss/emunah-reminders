@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Sparkles, Upload, X, Loader2, Wand2, RefreshCcw, Download } from "lucide-react";
+import { Sparkles, Upload, X, Loader2, Wand2, RefreshCcw, Download, Camera } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
@@ -8,6 +8,26 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
 const MAX_BYTES = 4 * 1024 * 1024; // 4MB
+
+const TYING_STYLES = [
+  { key: "classic", label: "קלאסי", desc: "כיסוי מסורתי וצנוע, קשירה אחורית נקייה" },
+  { key: "turban", label: "טורבן", desc: "ליפוף הדוק בסגנון טורבן אלגנטי" },
+  { key: "bow", label: "פפיון", desc: "קשר פפיון מעוצב בצד או למעלה" },
+  { key: "volume", label: "נפח / וליום", desc: "כיסוי עם נפח גבוה ותפוח מאחור" },
+  { key: "tails", label: "זנבות נופלים", desc: "קצוות ארוכים נופלים על הכתפיים" },
+  { key: "side-knot", label: "קשר צד", desc: "קשר רומנטי בצד הראש" },
+] as const;
+
+type TyingKey = (typeof TYING_STYLES)[number]["key"];
+
+const TYING_PROMPTS: Record<TyingKey, string> = {
+  classic: "Tie the scarf in a classic modest Jewish style: smoothly wrapped around the head, fully covering the hair, with a clean knot at the back of the head and the ends tucked in neatly.",
+  turban: "Wrap the scarf as an elegant turban: tightly twisted around the head, crossed at the front, with the ends tucked in so no fabric hangs down.",
+  bow: "Tie the scarf with a decorative bow on the side (or top) of the head — the bow should be neat, symmetrical and clearly visible, while the rest of the hair is fully covered.",
+  volume: "Wrap the scarf with high volume / puff on the top-back of the head (popular Israeli 'nefach' style), creating a tall rounded silhouette, ends tied at the nape.",
+  tails: "Tie the scarf so two long fabric tails fall softly over the shoulders / down the back, while the crown of the head is fully and modestly covered.",
+  "side-knot": "Tie the scarf with a romantic knot on one side of the head, ends slightly visible, hair fully covered, soft draping around the face.",
+};
 
 function fileToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -23,10 +43,17 @@ const VirtualTryOn = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [userImage, setUserImage] = useState<string | null>(null);
+  const [tyingStyle, setTyingStyle] = useState<TyingKey>("classic");
   const [loadingGen, setLoadingGen] = useState(false);
   const [resultImage, setResultImage] = useState<string | null>(null);
   const [recommendation, setRecommendation] = useState<string>("");
   const fileRef = useRef<HTMLInputElement>(null);
+
+  // Camera capture state
+  const [cameraOn, setCameraOn] = useState(false);
+  const [cameraError, setCameraError] = useState<string | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
 
   useEffect(() => {
     if (!open || products.length) return;
@@ -39,6 +66,58 @@ const VirtualTryOn = () => {
       }
     })();
   }, [open, products.length]);
+
+  // Stop camera when dialog closes
+  useEffect(() => {
+    if (!open) stopCamera();
+  }, [open]);
+
+  const stopCamera = () => {
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+    setCameraOn(false);
+  };
+
+  const startCamera = async () => {
+    setCameraError(null);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user", width: { ideal: 1024 }, height: { ideal: 1024 } },
+        audio: false,
+      });
+      streamRef.current = stream;
+      setCameraOn(true);
+      // wait next tick so videoRef is mounted
+      setTimeout(() => {
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+          videoRef.current.play().catch(() => {});
+        }
+      }, 50);
+    } catch (e: any) {
+      console.error(e);
+      setCameraError("לא הצלחנו לפתוח את המצלמה. בדקי הרשאות בדפדפן.");
+      toast.error("אין גישה למצלמה");
+    }
+  };
+
+  const capturePhoto = () => {
+    const v = videoRef.current;
+    if (!v || !streamRef.current) return;
+    const w = v.videoWidth || 720;
+    const h = v.videoHeight || 720;
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.drawImage(v, 0, 0, w, h);
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+    setUserImage(dataUrl);
+    setResultImage(null);
+    setRecommendation("");
+    stopCamera();
+  };
 
   const selected = products.find((p) => p.node.id === selectedId);
 
@@ -67,12 +146,15 @@ const VirtualTryOn = () => {
     setResultImage(null);
     setRecommendation("");
     try {
+      const styleObj = TYING_STYLES.find((s) => s.key === tyingStyle)!;
       const { data, error } = await supabase.functions.invoke("virtual-tryon", {
         body: {
           userImage,
           scarfImage,
           productTitle: selected.node.title,
           productCategories: selected.node.productType || [],
+          tyingStyle: styleObj.label,
+          tyingInstructions: TYING_PROMPTS[tyingStyle],
         },
       });
       if (error) throw error;
@@ -92,6 +174,7 @@ const VirtualTryOn = () => {
     setResultImage(null);
     setRecommendation("");
     setSelectedId(null);
+    stopCamera();
   };
 
   return (
@@ -116,12 +199,12 @@ const VirtualTryOn = () => {
               מדידה וירטואלית AI
             </DialogTitle>
             <p className="text-sm text-warm-white/70 mt-1">
-              העלי תמונה שלך, בחרי מטפחת, וקבלי תצוגה איך זה ייראה עלייך + המלצת סטיילינג אישית
+              צלמי או העלי תמונה, בחרי מטפחת וסוג קשירה — וקבלי תצוגה איך זה ייראה עלייך
             </p>
           </DialogHeader>
 
           <div className="space-y-6 mt-4">
-            {/* Step 1: upload */}
+            {/* Step 1: photo */}
             <section>
               <h3 className="font-shop font-bold text-warm-white mb-2">1. תמונת פנים שלך</h3>
               <input
@@ -131,7 +214,34 @@ const VirtualTryOn = () => {
                 className="hidden"
                 onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])}
               />
-              {userImage ? (
+
+              {/* Live camera preview */}
+              {cameraOn && (
+                <div className="space-y-2">
+                  <div className="relative inline-block rounded-xl overflow-hidden border border-gold/40 bg-black">
+                    <video
+                      ref={videoRef}
+                      playsInline
+                      muted
+                      className="h-56 w-56 object-cover -scale-x-100"
+                    />
+                  </div>
+                  <div className="flex gap-2">
+                    <Button
+                      onClick={capturePhoto}
+                      className="bg-gradient-gold text-black font-shop font-bold"
+                    >
+                      <Camera className="h-4 w-4 ml-2" /> צלמי עכשיו
+                    </Button>
+                    <Button onClick={stopCamera} variant="outline" className="border-gold/40 text-warm-white">
+                      <X className="h-4 w-4 ml-2" /> ביטול
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Existing photo */}
+              {!cameraOn && userImage && (
                 <div className="relative inline-block">
                   <img src={userImage} alt="" className="h-40 w-40 object-cover rounded-xl border border-gold/40" />
                   <button
@@ -142,14 +252,32 @@ const VirtualTryOn = () => {
                     <X className="h-4 w-4" />
                   </button>
                 </div>
-              ) : (
-                <button
-                  onClick={() => fileRef.current?.click()}
-                  className="h-40 w-40 rounded-xl border-2 border-dashed border-gold/40 bg-black/30 flex flex-col items-center justify-center gap-2 text-gold hover:bg-gold/5 transition"
-                >
-                  <Upload className="h-8 w-8" />
-                  <span className="text-xs">העלי תמונה</span>
-                </button>
+              )}
+
+              {/* Empty state: choose camera or upload */}
+              {!cameraOn && !userImage && (
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    onClick={startCamera}
+                    className="h-40 w-40 rounded-xl border-2 border-dashed border-gold/40 bg-black/30 flex flex-col items-center justify-center gap-2 text-gold hover:bg-gold/5 transition"
+                  >
+                    <Camera className="h-8 w-8" />
+                    <span className="text-xs font-bold">צלמי עכשיו</span>
+                    <span className="text-[10px] text-warm-white/60">מצלמת הדפדפן</span>
+                  </button>
+                  <button
+                    onClick={() => fileRef.current?.click()}
+                    className="h-40 w-40 rounded-xl border-2 border-dashed border-gold/40 bg-black/30 flex flex-col items-center justify-center gap-2 text-gold hover:bg-gold/5 transition"
+                  >
+                    <Upload className="h-8 w-8" />
+                    <span className="text-xs font-bold">העלי תמונה</span>
+                    <span className="text-[10px] text-warm-white/60">מהמכשיר</span>
+                  </button>
+                </div>
+              )}
+
+              {cameraError && (
+                <p className="text-[11px] text-rose-400 mt-2">{cameraError}</p>
               )}
               <p className="text-[11px] text-warm-white/50 mt-2">
                 עד 4MB. מומלץ תמונת פנים ברורה, חזיתית, ברקע נקי.
@@ -185,7 +313,29 @@ const VirtualTryOn = () => {
               </div>
             </section>
 
-            {/* Step 3: generate */}
+            {/* Step 3: tying style */}
+            <section>
+              <h3 className="font-shop font-bold text-warm-white mb-2">3. בחרי סוג קשירה</h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {TYING_STYLES.map((s) => (
+                  <button
+                    key={s.key}
+                    onClick={() => setTyingStyle(s.key)}
+                    className={cn(
+                      "text-right rounded-lg border-2 p-3 transition",
+                      tyingStyle === s.key
+                        ? "border-gold bg-gold/10 shadow-gold"
+                        : "border-gold/20 bg-black/30 hover:border-gold/50"
+                    )}
+                  >
+                    <div className="font-shop font-bold text-warm-white text-sm">{s.label}</div>
+                    <div className="text-[11px] text-warm-white/60 mt-0.5 leading-snug">{s.desc}</div>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {/* Step 4: generate */}
             <section className="flex flex-wrap gap-2">
               <Button
                 onClick={generate}
