@@ -137,6 +137,9 @@ export const ShopHeader = () => {
                         <Smartphone className="h-4 w-4 text-gold" /> אפליקציית תזכורות
                       </a>
                     </SheetClose>
+                    <span className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-gold/80">
+                      <Gift className="h-4 w-4 text-gold/70" /> בקרוב מארזים לכלות
+                    </span>
                     <a
                       href={INSTAGRAM_URL}
                       target="_blank"
