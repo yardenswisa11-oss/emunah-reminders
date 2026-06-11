@@ -11,6 +11,7 @@ import ResetPassword from "./pages/ResetPassword.tsx";
 import Terms from "./pages/Terms.tsx";
 import Privacy from "./pages/Privacy.tsx";
 import Accessibility from "./pages/Accessibility.tsx";
+import Returns from "./pages/Returns.tsx";
 import Admin from "./pages/Admin.tsx";
 import AdminProducts from "./pages/AdminProducts.tsx";
 import AdminCategories from "./pages/AdminCategories.tsx";
