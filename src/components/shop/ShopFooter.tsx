@@ -33,6 +33,11 @@ const ShopFooter = () => (
               </Link>
             </li>
             <li>
+              <Link to="/returns" className="text-warm-white/90 hover:text-gold transition-colors">
+                מדיניות החזרות וביטולים
+              </Link>
+            </li>
+            <li>
               <Link to="/terms" className="text-warm-white/90 hover:text-gold transition-colors">
                 תקנון השימוש
               </Link>
