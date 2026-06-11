@@ -141,7 +141,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
           {node.title}
         </h3>
         <div className="flex items-center justify-between pt-1">
-          <span className="text-[11px] text-muted-foreground font-shop-body">משלוח חינם מעל ₪250</span>
+          <span className="text-[11px] text-muted-foreground font-shop-body">משלוח חינם מעל ₪350</span>
           <p className="text-lg font-shop font-bold text-gold">
             ₪{parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
           </p>
