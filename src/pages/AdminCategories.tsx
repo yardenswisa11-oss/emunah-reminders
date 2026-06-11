@@ -75,9 +75,18 @@ const AdminCategories = () => {
         .createSignedUrl(path, SIGNED_URL_EXPIRY);
       if (error || !data?.signedUrl) throw error || new Error("שגיאה");
 
+      const existing = overrides[key] || {};
       const { error: dbErr } = await supabase
         .from("category_images")
-        .upsert({ key, image_url: data.signedUrl }, { onConflict: "key" });
+        .upsert(
+          {
+            key,
+            image_url: data.signedUrl,
+            label: existing.label ?? null,
+            subtitle: existing.subtitle ?? null,
+          },
+          { onConflict: "key" }
+        );
       if (dbErr) throw dbErr;
 
       setOverrides((p) => ({ ...p, [key]: { ...p[key], image_url: data.signedUrl } }));
@@ -92,9 +101,13 @@ const AdminCategories = () => {
   const saveText = async (key: string) => {
     setSavingKey(key);
     const d = drafts[key];
+    const existingImg = overrides[key]?.image_url || "";
     const { error } = await supabase
       .from("category_images")
-      .upsert({ key, label: d.label, subtitle: d.subtitle }, { onConflict: "key" });
+      .upsert(
+        { key, label: d.label, subtitle: d.subtitle, image_url: existingImg } as any,
+        { onConflict: "key" }
+      );
     setSavingKey(null);
     if (error) {
       toast({ title: "שגיאה", description: error.message, variant: "destructive" });

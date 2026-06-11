@@ -28,7 +28,9 @@ const Shop = () => {
   const [loading, setLoading] = useState(true);
   const [activeCat, setActiveCat] = useState<string>("all");
   const [sort, setSort] = useState<SortKey>("featured");
-  const [categoryOverrides, setCategoryOverrides] = useState<Record<string, string>>({});
+  const [categoryOverrides, setCategoryOverrides] = useState<
+    Record<string, { image_url?: string | null; label?: string | null; subtitle?: string | null }>
+  >({});
   const [params] = useSearchParams();
   const searchQ = params.get("q")?.toLowerCase() || "";
   const catParam = params.get("cat");
@@ -36,11 +38,13 @@ const Shop = () => {
   useEffect(() => {
     supabase
       .from("category_images")
-      .select("key, image_url")
+      .select("key, image_url, label, subtitle")
       .then(({ data }) => {
         if (!data) return;
-        const map: Record<string, string> = {};
-        data.forEach((r: any) => { map[r.key] = r.image_url; });
+        const map: Record<string, any> = {};
+        data.forEach((r: any) => {
+          map[r.key] = { image_url: r.image_url, label: r.label, subtitle: r.subtitle };
+        });
         setCategoryOverrides(map);
       });
   }, []);
@@ -227,7 +231,12 @@ const Shop = () => {
             )}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-5">
-            {staticCategories.map((c) => (
+            {staticCategories.map((c) => {
+              const ov = categoryOverrides[c.key] || {};
+              const label = ov.label || c.label;
+              const subtitle = ov.subtitle || c.subtitle;
+              const img = ov.image_url || c.img;
+              return (
                 <button
                   key={c.key}
                   onClick={() => {
@@ -241,24 +250,23 @@ const Shop = () => {
                   }`}
                 >
                   <img
-                    src={categoryOverrides[c.key] || c.img}
-                    alt={c.label}
+                    src={img}
+                    alt={label}
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  {/* Inner gold frame */}
                   <div className="absolute inset-2 md:inset-3 border border-gold/40 rounded-xl pointer-events-none" />
-                  {/* Label box at bottom - rectangular, aligned with inner frame */}
                   <div className="absolute bottom-2 md:bottom-3 left-2 right-2 md:left-3 md:right-3 border border-gold/60 bg-black/85 backdrop-blur px-3 py-2 text-center">
                     <h3 className="font-shop text-sm md:text-base font-bold text-gold tracking-wide leading-tight">
-                      {c.label}
+                      {label}
                     </h3>
                     <p className="text-[9px] md:text-[10px] text-warm-white/80 tracking-[0.2em] uppercase font-shop">
-                      {c.subtitle}
+                      {subtitle}
                     </p>
                   </div>
                 </button>
-              ))}
+              );
+            })}
             </div>
           </div>
 
