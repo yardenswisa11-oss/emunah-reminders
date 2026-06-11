@@ -143,7 +143,7 @@ const Shop = () => {
       {/* HERO */}
       <section dir="rtl" className="relative overflow-hidden border-b border-gold/20 bg-black">
         {/* Container at the video's visible-content aspect ratio (1080x1662 after trimming baked-in black bars) */}
-        <div className="relative w-full overflow-hidden" style={{ aspectRatio: "1080 / 1662" }}>
+        <div className="relative w-full overflow-hidden md:max-w-lg md:mx-auto" style={{ aspectRatio: "1080 / 1662" }}>
           <video
             src={heroVideo.url}
             autoPlay
