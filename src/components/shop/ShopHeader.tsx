@@ -126,6 +126,16 @@ export const ShopHeader = () => {
                         <HeartIcon className="h-4 w-4 text-gold" /> מועדפים
                       </Link>
                     </SheetClose>
+                    <SheetClose asChild>
+                      <a
+                        href="https://bemunashlema.co.il/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors"
+                      >
+                        <Smartphone className="h-4 w-4 text-gold" /> אפליקציית תזכורות
+                      </a>
+                    </SheetClose>
                     <a
                       href={INSTAGRAM_URL}
                       target="_blank"
