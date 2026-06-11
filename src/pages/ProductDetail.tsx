@@ -431,9 +431,54 @@ const ProductDetail = () => {
                 </p>
               </div>
             </section>
+
+            {/* Related products */}
+            {related.length > 0 && (
+              <section className="mt-16">
+                <div className="flex items-center justify-between mb-6">
+                  <h2 className="font-shop text-2xl md:text-3xl font-bold text-gold text-right">
+                    אולי יעניין אותך גם
+                  </h2>
+                </div>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+                  {related.map((p) => (
+                    <ProductCard key={p.node.id} product={p} />
+                  ))}
+                </div>
+              </section>
+            )}
           </>
         )}
       </main>
+
+      {/* Sticky mobile add-to-cart bar */}
+      {product && variant && (
+        <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-gold/30 bg-black/95 backdrop-blur px-4 py-3 flex items-center gap-3" dir="rtl">
+          <div className="flex-1 min-w-0">
+            <p className="text-[11px] text-warm-white/70 truncate">{product.title}</p>
+            <p className="font-shop text-lg font-extrabold text-gold leading-none">
+              ₪{parseFloat(variant.price.amount).toFixed(2)}
+            </p>
+          </div>
+          <Button
+            onClick={handleAdd}
+            disabled={isLoading || !variant?.availableForSale}
+            className="h-12 px-5 bg-gradient-gold text-black font-shop font-bold shadow-gold"
+          >
+            {isLoading ? (
+              <Loader2 className="w-5 h-5 animate-spin" />
+            ) : !variant?.availableForSale ? (
+              "אזל מהמלאי"
+            ) : (
+              <>
+                <ShoppingBag className="w-4 h-4 ml-2" />
+                הוסיפי לעגלה
+              </>
+            )}
+          </Button>
+        </div>
+      )}
+
 
       {/* Lightbox / Zoom */}
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
