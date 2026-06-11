@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import InstallAppBanner from "@/components/InstallAppBanner";
 import ShopHeader from "@/components/shop/ShopHeader";
 import ShopFooter from "@/components/shop/ShopFooter";
 import { ProductCard } from "@/components/shop/ProductCard";
