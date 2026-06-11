@@ -10,9 +10,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import ShopHeader from "@/components/shop/ShopHeader";
-import { ArrowRight, Loader2, ShieldCheck, ShoppingBag, Sparkles } from "lucide-react";
+import { ArrowRight, Loader2, ShieldCheck, ShoppingBag, Sparkles, Tag, Gift, X, Check } from "lucide-react";
 import { calcPromo, PROMO_LABEL } from "@/lib/promo";
 import { toast } from "sonner";
+
+type AppliedCode = {
+  code: string;
+  type: "discount" | "gift_card";
+  amount: number;
+  message: string;
+};
 
 const Checkout = () => {
   const { items, clearCart } = useCartStore();
@@ -20,6 +27,10 @@ const Checkout = () => {
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
   const [shipping, setShipping] = useState({ flat_rate: 35, free_shipping_threshold: null as number | null });
+  const [codeInput, setCodeInput] = useState("");
+  const [validatingCode, setValidatingCode] = useState(false);
+  const [discount, setDiscount] = useState<AppliedCode | null>(null);
+  const [giftCard, setGiftCard] = useState<AppliedCode | null>(null);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -48,11 +59,46 @@ const Checkout = () => {
   }, [user, form.email]);
 
   const promo = calcPromo(items);
-  const subtotal = promo.total; // promo-adjusted goods subtotal
+  const promoSubtotal = promo.total; // after bundle promo
   const originalSubtotal = promo.subtotal;
-  const freeShip = shipping.free_shipping_threshold && subtotal >= shipping.free_shipping_threshold;
+  const discountAmount = discount?.amount ?? 0;
+  const subtotalAfterDiscount = Math.max(0, promoSubtotal - discountAmount);
+  const freeShip = shipping.free_shipping_threshold && subtotalAfterDiscount >= shipping.free_shipping_threshold;
   const shipPrice = freeShip ? 0 : shipping.flat_rate;
-  const total = subtotal + shipPrice;
+  const totalBeforeGift = subtotalAfterDiscount + shipPrice;
+  const giftAmount = Math.min(giftCard?.amount ?? 0, totalBeforeGift);
+  const total = Math.max(0, totalBeforeGift - giftAmount);
+
+  const applyCode = async () => {
+    const code = codeInput.trim().toUpperCase();
+    if (!code) return;
+    setValidatingCode(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("validate-promo-code", {
+        body: { code, subtotal: promoSubtotal, email: form.email || undefined },
+      });
+      if (error) throw error;
+      if (!data?.valid) {
+        toast.error(data?.message || "קוד לא תקין");
+        return;
+      }
+      const applied: AppliedCode = {
+        code: data.code, type: data.type, amount: Number(data.amount), message: data.message,
+      };
+      if (data.type === "gift_card") {
+        setGiftCard(applied);
+        toast.success("גיפטקארד הוחל!", { description: data.message });
+      } else {
+        setDiscount(applied);
+        toast.success("קוד הנחה הוחל!", { description: data.message });
+      }
+      setCodeInput("");
+    } catch (e) {
+      toast.error("שגיאה באימות הקוד");
+    } finally {
+      setValidatingCode(false);
+    }
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
