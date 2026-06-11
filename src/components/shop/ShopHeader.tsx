@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { Instagram, Search, Heart, X, Menu, Crown, Sparkles, Tag, Layers, Home, Info, Heart as HeartIcon } from "lucide-react";
+import { Instagram, Search, Heart, X, Menu, Crown, Sparkles, Tag, Layers, Home, Info, Heart as HeartIcon, Smartphone } from "lucide-react";
 import { CartDrawer } from "./CartDrawer";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { Badge } from "@/components/ui/badge";
@@ -73,6 +73,7 @@ export const ShopHeader = () => {
           <Link to="/shop?cat=new" className="hover:text-gold transition-colors">חדש</Link>
           <Link to="/about" className="hover:text-gold transition-colors">אודות</Link>
           <Link to="/wishlist" className="hover:text-gold transition-colors">מועדפים</Link>
+          <a href="https://bemunashlema.co.il/" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">תזכורות</a>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">אינסטגרם</a>
         </nav>
 
@@ -124,6 +125,16 @@ export const ShopHeader = () => {
                       <Link to="/wishlist" className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors">
                         <HeartIcon className="h-4 w-4 text-gold" /> מועדפים
                       </Link>
+                    </SheetClose>
+                    <SheetClose asChild>
+                      <a
+                        href="https://bemunashlema.co.il/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors"
+                      >
+                        <Smartphone className="h-4 w-4 text-gold" /> אפליקציית תזכורות
+                      </a>
                     </SheetClose>
                     <a
                       href={INSTAGRAM_URL}

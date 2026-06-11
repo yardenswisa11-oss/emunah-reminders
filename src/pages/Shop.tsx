@@ -7,7 +7,7 @@ import ShopHeader from "@/components/shop/ShopHeader";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
 import VirtualTryOn from "@/components/shop/VirtualTryOn";
 import PromoBanner from "@/components/shop/PromoBanner";
-import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown } from "lucide-react";
+import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, Smartphone } from "lucide-react";
 import {
   ShopifyProduct,
   storefrontApiRequest,
@@ -217,6 +217,23 @@ const Shop = () => {
       </section>
 
       <main className="max-w-7xl mx-auto px-4 py-12" dir="rtl">
+        {/* App download banner */}
+        <a
+          href="https://bemunashlema.co.il/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block mb-10 rounded-2xl border border-gold/30 bg-gradient-to-l from-gold/10 via-gold/5 to-transparent px-6 py-5 text-center hover:shadow-gold transition-all group"
+        >
+          <div className="flex items-center justify-center gap-3">
+            <Smartphone className="h-5 w-5 text-gold group-hover:scale-110 transition-transform" />
+            <p className="text-gold font-shop font-bold text-base md:text-lg">
+              הורידי את אפליקציית התזכורות — תזכורות יומיות, ברכות וליווי רוחני שמשנים את כל יום!
+            </p>
+            <span className="inline-flex items-center gap-1 rounded-full bg-gold/20 px-3 py-1 text-xs font-bold text-gold border border-gold/30">
+              הורידי עכשיו
+            </span>
+          </div>
+        </a>
         {/* Categories - Image Cards */}
         <div id="categories" className="mb-12">
           <div className="flex items-center justify-between mb-6">
