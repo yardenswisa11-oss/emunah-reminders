@@ -112,15 +112,15 @@ const FeedbackButton = ({ variant = "error" }: { variant?: FeedbackVariant }) =>
       <DialogContent className="max-w-md border-gold/30">
         <DialogHeader>
           <DialogTitle className="text-gradient-gold text-right">
-            דיווח על טעות
+            {copy.title}
           </DialogTitle>
           <DialogDescription className="text-right">
-            מצאת טעות באפליקציה? נשמח לשמוע ולתקן בהקדם.
+            {copy.description}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-3" dir="rtl">
           <div>
-            <Label htmlFor="fb-message">תיאור הטעות *</Label>
+            <Label htmlFor="fb-message">{copy.label}</Label>
             <Textarea
               id="fb-message"
               value={message}
@@ -128,7 +128,7 @@ const FeedbackButton = ({ variant = "error" }: { variant?: FeedbackVariant }) =>
               maxLength={2000}
               rows={5}
               required
-              placeholder="ספר לנו מה מצאת..."
+              placeholder={copy.placeholder}
             />
           </div>
           <Button
