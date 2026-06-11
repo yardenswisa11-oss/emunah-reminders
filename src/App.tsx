@@ -13,6 +13,7 @@ import Privacy from "./pages/Privacy.tsx";
 import Accessibility from "./pages/Accessibility.tsx";
 import Admin from "./pages/Admin.tsx";
 import AdminProducts from "./pages/AdminProducts.tsx";
+import AdminCategories from "./pages/AdminCategories.tsx";
 import AdminLogin from "./pages/AdminLogin.tsx";
 import AdminUsers from "./pages/AdminUsers.tsx";
 import AdminOrders from "./pages/AdminOrders.tsx";
