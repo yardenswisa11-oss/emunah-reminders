@@ -53,15 +53,7 @@ const FeedbackButton = ({ variant = "error" }: { variant?: FeedbackVariant }) =>
   const copy = COPY[variant];
   const Icon = variant === "support" ? LifeBuoy : MessageSquareWarning;
 
-const feedbackSchema = z.object({
-  message: z
-    .string()
-    .trim()
-    .min(3, { message: "אנא תאר את הטעות (לפחות 3 תווים)" })
-    .max(2000, { message: "התיאור ארוך מדי" }),
-});
 
-const FeedbackButton = () => {
   const { user, profile } = useAuth();
   const [open, setOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
