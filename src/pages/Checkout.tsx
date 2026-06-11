@@ -131,6 +131,7 @@ const Checkout = () => {
     return (
       <div className="min-h-screen bg-background">
         <ShopHeader />
+        <InstallAppBanner className="md:hidden sticky top-[108px] sm:top-[124px] z-40 px-3 pt-3" />
         <div className="max-w-md mx-auto py-20 px-4 text-center" dir="rtl">
           <ShoppingBag className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
           <h1 className="text-2xl font-shop font-bold mb-2">העגלה ריקה</h1>
