@@ -28,9 +28,22 @@ const Shop = () => {
   const [loading, setLoading] = useState(true);
   const [activeCat, setActiveCat] = useState<string>("all");
   const [sort, setSort] = useState<SortKey>("featured");
+  const [categoryOverrides, setCategoryOverrides] = useState<Record<string, string>>({});
   const [params] = useSearchParams();
   const searchQ = params.get("q")?.toLowerCase() || "";
   const catParam = params.get("cat");
+
+  useEffect(() => {
+    supabase
+      .from("category_images")
+      .select("key, image_url")
+      .then(({ data }) => {
+        if (!data) return;
+        const map: Record<string, string> = {};
+        data.forEach((r: any) => { map[r.key] = r.image_url; });
+        setCategoryOverrides(map);
+      });
+  }, []);
 
   useEffect(() => {
     document.title = "חנות מטפחות יוקרה | באמונה שלמה";
