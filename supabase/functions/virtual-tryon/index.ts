@@ -5,6 +5,8 @@ interface Body {
   scarfImage: string; // https URL
   productTitle?: string;
   productCategories?: string[];
+  tyingStyle?: string;
+  tyingInstructions?: string;
 }
 
 Deno.serve(async (req) => {
@@ -18,12 +20,16 @@ Deno.serve(async (req) => {
       });
     }
 
-    const { userImage, scarfImage, productTitle, productCategories } = (await req.json()) as Body;
+    const { userImage, scarfImage, productTitle, productCategories, tyingStyle, tyingInstructions } = (await req.json()) as Body;
     if (!userImage || !scarfImage) {
       return new Response(JSON.stringify({ error: 'userImage ו-scarfImage נדרשים' }), {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
+
+    const tyingBlock = tyingInstructions
+      ? `\n\nTYING STYLE — REQUIRED: "${tyingStyle ?? 'classic'}".\n${tyingInstructions}\nThe final wrap must clearly match this tying style.`
+      : '';
 
     const prompt = `You are a virtual try-on engine for headscarves (mitpachat / tichel).
 
@@ -39,9 +45,9 @@ ABSOLUTE RULES — do not deviate:
    - Same overall STYLE and visible decorations (fringes, ties, volume, layers).
    Do NOT invent a different scarf. Do NOT change the color. Do NOT swap the pattern. Do NOT generate a generic scarf. If unsure, copy IMAGE 2 literally.
 2. Keep the woman from IMAGE 1 fully intact: same face, same facial features, same skin tone, same expression, same earrings, same neckline/shoulders, same background and lighting. Change ONLY the hair/head covering area — wrap the scarf from IMAGE 2 on her head in a natural, modest, well-tied way (Jewish religious style) with realistic folds, shadows and lighting that match IMAGE 1.
-3. Photorealistic result. No cartoon, no illustration, no watermark, no text overlay.
+3. Photorealistic result. No cartoon, no illustration, no watermark, no text overlay.${tyingBlock}
 
-Then, in addition to the image, write a short, warm styling recommendation in HEBREW (3-5 sentences): whether this specific scarf flatters her, suitable occasions, and matching jewelry/clothing. Refer to the actual colors and pattern of the scarf in IMAGE 2.
+Then, in addition to the image, write a short, warm styling recommendation in HEBREW (3-5 sentences): whether this specific scarf flatters her${tyingStyle ? ` in the "${tyingStyle}" tying style` : ''}, suitable occasions, and matching jewelry/clothing. Refer to the actual colors and pattern of the scarf in IMAGE 2.
 
 Return BOTH the generated image and the Hebrew text.`;
 
