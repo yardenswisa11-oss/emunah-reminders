@@ -1,0 +1,96 @@
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
+import { createClient } from 'npm:@supabase/supabase-js@2'
+import { z } from 'npm:zod@3'
+
+const BodySchema = z.object({
+  code: z.string().trim().min(1).max(50),
+  subtotal: z.number().min(0),
+  email: z.string().trim().email().max(255).optional(),
+})
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
+  try {
+    const parsed = BodySchema.safeParse(await req.json())
+    if (!parsed.success) {
+      return new Response(JSON.stringify({ valid: false, message: 'קלט לא תקין' }), {
+        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+    const code = parsed.data.code.toUpperCase()
+    const subtotal = parsed.data.subtotal
+    const email = parsed.data.email?.toLowerCase()
+    const supabase = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+    )
+
+    // Gift card?
+    if (code.startsWith('GIFT-')) {
+      const { data: gc } = await supabase
+        .from('gift_cards')
+        .select('code, balance, status')
+        .eq('code', code)
+        .maybeSingle()
+      if (!gc) return ok({ valid: false, message: 'גיפטקארד לא קיים' })
+      if (gc.status === 'redeemed' || Number(gc.balance) <= 0) {
+        return ok({ valid: false, message: 'הגיפטקארד מומש במלואו' })
+      }
+      const balance = Number(gc.balance)
+      const apply = Math.min(balance, subtotal)
+      return ok({
+        valid: true, type: 'gift_card', code: gc.code,
+        amount: apply, balance,
+        message: `יתרה ₪${balance.toFixed(2)} — יוחל ₪${apply.toFixed(2)}`,
+      })
+    }
+
+    // Discount code
+    const { data: dc } = await supabase
+      .from('discount_codes')
+      .select('*')
+      .eq('code', code)
+      .eq('active', true)
+      .maybeSingle()
+    if (!dc) return ok({ valid: false, message: 'קוד לא קיים או לא פעיל' })
+    if (dc.expires_at && new Date(dc.expires_at) < new Date()) {
+      return ok({ valid: false, message: 'הקוד פג תוקף' })
+    }
+    if (dc.max_uses && dc.used_count >= dc.max_uses) {
+      return ok({ valid: false, message: 'הקוד מוצה' })
+    }
+    if (dc.min_order_amount && subtotal < Number(dc.min_order_amount)) {
+      return ok({ valid: false, message: `נדרשת הזמנה מעל ₪${Number(dc.min_order_amount).toFixed(0)}` })
+    }
+    if (dc.first_order_only && email) {
+      const { count } = await supabase
+        .from('orders')
+        .select('id', { count: 'exact', head: true })
+        .ilike('customer_email', email)
+      if ((count ?? 0) > 0) {
+        return ok({ valid: false, message: 'הקוד תקף רק להזמנה ראשונה' })
+      }
+    }
+    let discount = 0
+    if (dc.percent_off) discount = Math.round(subtotal * (dc.percent_off / 100) * 100) / 100
+    if (dc.amount_off) discount = Math.max(discount, Number(dc.amount_off))
+    discount = Math.min(discount, subtotal)
+    return ok({
+      valid: true, type: 'discount', code: dc.code,
+      amount: discount,
+      percent_off: dc.percent_off ?? null,
+      message: dc.percent_off
+        ? `${dc.percent_off}% הנחה — חיסכון ₪${discount.toFixed(2)}`
+        : `הנחה ₪${discount.toFixed(2)}`,
+    })
+  } catch (e) {
+    console.error(e)
+    return ok({ valid: false, message: 'שגיאה זמנית' }, 500)
+  }
+})
+
+function ok(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  })
+}
