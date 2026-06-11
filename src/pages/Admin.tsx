@@ -123,6 +123,9 @@ const Admin = () => {
           <Button onClick={() => navigate("/admin/products")} className="gap-2">
             🧕 ניהול כיסויי ראש
           </Button>
+          <Button onClick={() => navigate("/admin/categories")} className="gap-2">
+            🖼️ תמונות קטגוריות
+          </Button>
         </div>
 
         {/* Stats */}

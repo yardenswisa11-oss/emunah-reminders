@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
 import ShopFooter from "@/components/shop/ShopFooter";
 import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
@@ -27,9 +28,22 @@ const Shop = () => {
   const [loading, setLoading] = useState(true);
   const [activeCat, setActiveCat] = useState<string>("all");
   const [sort, setSort] = useState<SortKey>("featured");
+  const [categoryOverrides, setCategoryOverrides] = useState<Record<string, string>>({});
   const [params] = useSearchParams();
   const searchQ = params.get("q")?.toLowerCase() || "";
   const catParam = params.get("cat");
+
+  useEffect(() => {
+    supabase
+      .from("category_images")
+      .select("key, image_url")
+      .then(({ data }) => {
+        if (!data) return;
+        const map: Record<string, string> = {};
+        data.forEach((r: any) => { map[r.key] = r.image_url; });
+        setCategoryOverrides(map);
+      });
+  }, []);
 
   useEffect(() => {
     document.title = "חנות מטפחות יוקרה | באמונה שלמה";
@@ -227,7 +241,7 @@ const Shop = () => {
                   }`}
                 >
                   <img
-                    src={c.img}
+                    src={categoryOverrides[c.key] || c.img}
                     alt={c.label}
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
