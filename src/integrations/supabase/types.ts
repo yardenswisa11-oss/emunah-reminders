@@ -14,6 +14,24 @@ export type Database = {
   }
   public: {
     Tables: {
+      category_images: {
+        Row: {
+          image_url: string
+          key: string
+          updated_at: string
+        }
+        Insert: {
+          image_url: string
+          key: string
+          updated_at?: string
+        }
+        Update: {
+          image_url?: string
+          key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       daily_mission_completions: {
         Row: {
           created_at: string
