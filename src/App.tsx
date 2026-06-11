@@ -25,6 +25,7 @@ import About from "./pages/About.tsx";
 import Wishlist from "./pages/Wishlist.tsx";
 import Checkout from "./pages/Checkout.tsx";
 import OrderSuccess from "./pages/OrderSuccess.tsx";
+import GiftCard from "./pages/GiftCard.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import FeedbackButton from "./components/FeedbackButton";
 import ScrollToTopButton from "./components/ScrollToTopButton";
@@ -58,6 +59,7 @@ const AppInner = () => {
         <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/order-success" element={<OrderSuccess />} />
+        <Route path="/gift-card" element={<GiftCard />} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
