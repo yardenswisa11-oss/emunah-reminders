@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
 import ShopFooter from "@/components/shop/ShopFooter";
 import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
