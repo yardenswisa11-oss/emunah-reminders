@@ -63,20 +63,13 @@ const ShopFooter = () => (
             >
               <Instagram className="h-5 w-5" />
             </a>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              aria-label="אימייל"
-              className="inline-flex items-center justify-center h-10 w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
-            >
-              <Mail className="h-5 w-5" />
-            </a>
           </div>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="block text-sm text-warm-white/80 hover:text-gold transition-colors break-all"
-          >
-            {CONTACT_EMAIL}
-          </a>
+          <div className="flex md:justify-start justify-center pt-1">
+            <FeedbackButton />
+          </div>
+          <p className="text-xs text-warm-white/70 leading-relaxed">
+            יש לך שאלה או הערה? שלחי לנו פנייה ונחזור אלייך בהקדם.
+          </p>
         </div>
       </div>
 
