@@ -99,7 +99,7 @@ const AdminShipping = () => {
         <Card className="p-6 border-gold/30">
           <form onSubmit={save} className="space-y-4">
             <div>
-              <Label>מחיר משלוח אחיד (₪)</Label>
+              <Label>מחיר דואר רשום (₪)</Label>
               <Input
                 type="number"
                 step="0.01"
@@ -107,7 +107,7 @@ const AdminShipping = () => {
                 onChange={(e) => setFlat(e.target.value)}
                 required
               />
-              <p className="text-xs text-muted-foreground mt-1">המחיר שייגבה על כל הזמנה.</p>
+              <p className="text-xs text-muted-foreground mt-1">המחיר שייגבה על כל הזמנה — משלוח בדואר רשום.</p>
             </div>
             <div>
               <Label>משלוח חינם מעל סכום (₪) — אופציונלי</Label>
