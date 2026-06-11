@@ -215,6 +215,66 @@ export type Database = {
         }
         Relationships: []
       }
+      gift_cards: {
+        Row: {
+          amount: number
+          balance: number
+          code: string
+          created_at: string
+          currency: string
+          delivered_at: string | null
+          delivery_date: string | null
+          delivery_method: string
+          id: string
+          message: string | null
+          order_id: string | null
+          recipient_email: string
+          recipient_name: string
+          sender_email: string | null
+          sender_name: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          balance: number
+          code: string
+          created_at?: string
+          currency?: string
+          delivered_at?: string | null
+          delivery_date?: string | null
+          delivery_method?: string
+          id?: string
+          message?: string | null
+          order_id?: string | null
+          recipient_email: string
+          recipient_name: string
+          sender_email?: string | null
+          sender_name: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          balance?: number
+          code?: string
+          created_at?: string
+          currency?: string
+          delivered_at?: string | null
+          delivery_date?: string | null
+          delivery_method?: string
+          id?: string
+          message?: string | null
+          order_id?: string | null
+          recipient_email?: string
+          recipient_name?: string
+          sender_email?: string | null
+          sender_name?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       gratitude_entries: {
         Row: {
           content: string
@@ -266,6 +326,36 @@ export type Database = {
           title?: string
           url?: string | null
           user_id?: string
+        }
+        Relationships: []
+      }
+      newsletter_subscribers: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          source: string
+          unsubscribed_at: string | null
+          updated_at: string
+          welcome_sent_at: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          source?: string
+          unsubscribed_at?: string | null
+          updated_at?: string
+          welcome_sent_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          source?: string
+          unsubscribed_at?: string | null
+          updated_at?: string
+          welcome_sent_at?: string | null
         }
         Relationships: []
       }
