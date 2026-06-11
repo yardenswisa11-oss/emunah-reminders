@@ -42,6 +42,7 @@ const ProductDetail = () => {
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const [activeImg, setActiveImg] = useState(0);
+  const [related, setRelated] = useState<ShopifyProduct[]>([]);
 
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
