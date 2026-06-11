@@ -28,7 +28,8 @@ import {
   ZoomIn,
 } from "lucide-react";
 
-import { storefrontApiRequest, PRODUCT_BY_HANDLE_QUERY } from "@/lib/shopify";
+import { storefrontApiRequest, PRODUCT_BY_HANDLE_QUERY, STOREFRONT_PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
+import { ProductCard } from "@/components/shop/ProductCard";
 import { useCartStore } from "@/stores/cartStore";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { toast } from "sonner";
@@ -41,6 +42,7 @@ const ProductDetail = () => {
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const [activeImg, setActiveImg] = useState(0);
+  const [related, setRelated] = useState<ShopifyProduct[]>([]);
 
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
@@ -73,6 +75,32 @@ const ProductDetail = () => {
       }
     })();
   }, [handle]);
+
+  // Fetch related products (same productType) + track recently viewed
+  useEffect(() => {
+    if (!product) return;
+    try {
+      const key = "recently_viewed_products";
+      const list: string[] = JSON.parse(localStorage.getItem(key) || "[]");
+      const next = [product.handle, ...list.filter((h) => h !== product.handle)].slice(0, 8);
+      localStorage.setItem(key, JSON.stringify(next));
+    } catch {}
+    (async () => {
+      try {
+        const data = await storefrontApiRequest(STOREFRONT_PRODUCTS_QUERY, { first: 50 });
+        const all: ShopifyProduct[] = data?.data?.products?.edges || [];
+        const types: string[] = product.productType || [];
+        const rel = all
+          .filter((p) => p.node.id !== product.id)
+          .filter((p) => {
+            if (types.length === 0) return true;
+            return p.node.productType?.some((t: string) => types.includes(t));
+          })
+          .slice(0, 4);
+        setRelated(rel.length > 0 ? rel : all.filter((p) => p.node.id !== product.id).slice(0, 4));
+      } catch {}
+    })();
+  }, [product]);
 
   const variant = product?.variants?.edges?.find(
     (v: any) => v.node.id === selectedVariantId
@@ -136,7 +164,7 @@ const ProductDetail = () => {
     <div className="min-h-screen bg-background font-shop-body">
       <ShopHeader />
       <InstallAppBanner className="md:hidden sticky top-[108px] sm:top-[124px] z-40 px-3 pt-3" />
-      <main className="max-w-6xl mx-auto px-4 py-8" dir="rtl">
+      <main className="max-w-6xl mx-auto px-4 py-8 pb-28 md:pb-8" dir="rtl">
         <div className="flex items-center justify-start mb-6">
           <Button asChild variant="ghost" className="gap-2">
             <Link to="/shop">
@@ -403,9 +431,54 @@ const ProductDetail = () => {
                 </p>
               </div>
             </section>
+
+            {/* Related products */}
+            {related.length > 0 && (
+              <section className="mt-16">
+                <div className="flex items-center justify-between mb-6">
+                  <h2 className="font-shop text-2xl md:text-3xl font-bold text-gold text-right">
+                    אולי יעניין אותך גם
+                  </h2>
+                </div>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+                  {related.map((p) => (
+                    <ProductCard key={p.node.id} product={p} />
+                  ))}
+                </div>
+              </section>
+            )}
           </>
         )}
       </main>
+
+      {/* Sticky mobile add-to-cart bar */}
+      {product && variant && (
+        <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-gold/30 bg-black/95 backdrop-blur px-4 py-3 flex items-center gap-3" dir="rtl">
+          <div className="flex-1 min-w-0">
+            <p className="text-[11px] text-warm-white/70 truncate">{product.title}</p>
+            <p className="font-shop text-lg font-extrabold text-gold leading-none">
+              ₪{parseFloat(variant.price.amount).toFixed(2)}
+            </p>
+          </div>
+          <Button
+            onClick={handleAdd}
+            disabled={isLoading || !variant?.availableForSale}
+            className="h-12 px-5 bg-gradient-gold text-black font-shop font-bold shadow-gold"
+          >
+            {isLoading ? (
+              <Loader2 className="w-5 h-5 animate-spin" />
+            ) : !variant?.availableForSale ? (
+              "אזל מהמלאי"
+            ) : (
+              <>
+                <ShoppingBag className="w-4 h-4 ml-2" />
+                הוסיפי לעגלה
+              </>
+            )}
+          </Button>
+        </div>
+      )}
+
 
       {/* Lightbox / Zoom */}
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
