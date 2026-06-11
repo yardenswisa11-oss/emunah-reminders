@@ -3,7 +3,8 @@ import { Instagram, ShoppingBag } from "lucide-react";
 import logoShop from "@/assets/logo-shop.png";
 import FeedbackButton from "@/components/FeedbackButton";
 
-const INSTAGRAM_URL = "https://www.instagram.com/bemunashlema";
+const INSTAGRAM_HANDLE = "b.emuna.shlema.store";
+const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}`;
 
 const ShopFooter = () => (
   <footer dir="rtl" className="bg-black text-warm-white py-12 px-4 border-t border-gold/20">
@@ -55,26 +56,42 @@ const ShopFooter = () => (
           </ul>
         </div>
 
-        {/* Contact */}
+        {/* Instagram */}
         <div className="space-y-3">
-          <h4 className="text-gold font-heading font-bold text-lg">צרי קשר</h4>
-          <div className="flex md:justify-start justify-center gap-3">
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="אינסטגרם"
-              className="inline-flex items-center justify-center h-10 w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
-            >
-              <Instagram className="h-5 w-5" />
-            </a>
-          </div>
-          <div className="flex md:justify-start justify-center pt-1">
+          <h4 className="text-gold font-heading font-bold text-lg">עקבו אחרינו באינסטגרם</h4>
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`אינסטגרם ${INSTAGRAM_HANDLE}`}
+            className="group block rounded-xl border border-gold/30 bg-gradient-to-br from-pink-500/10 via-purple-500/10 to-orange-400/10 p-4 hover:border-gold/60 transition-all hover:shadow-lg hover:shadow-gold/10"
+          >
+            <div className="flex items-center gap-3">
+              <div className="flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 text-white shrink-0">
+                <Instagram className="h-6 w-6" />
+              </div>
+              <div className="text-right flex-1 min-w-0">
+                <div className="text-warm-white font-semibold truncate">@{INSTAGRAM_HANDLE}</div>
+                <div className="text-xs text-warm-white/70">לחצי לעקוב • תוכן חדש מדי שבוע</div>
+              </div>
+            </div>
+            <div className="mt-3 grid grid-cols-3 gap-1.5">
+              {[0, 1, 2].map((i) => (
+                <div
+                  key={i}
+                  className="aspect-square rounded-md bg-gradient-to-br from-pink-500/30 via-purple-500/30 to-orange-400/30 border border-gold/10 flex items-center justify-center"
+                >
+                  <Instagram className="h-4 w-4 text-warm-white/50" />
+                </div>
+              ))}
+            </div>
+            <div className="mt-3 text-center text-xs font-semibold text-gold group-hover:underline">
+              עקבו עכשיו ←
+            </div>
+          </a>
+          <div className="flex md:justify-start justify-center pt-2">
             <FeedbackButton variant="support" />
           </div>
-          <p className="text-xs text-warm-white/70 leading-relaxed">
-            לכל שאלה, בקשה או תמיכה — הפנייה תגיע ישירות אלינו.
-          </p>
         </div>
       </div>
 
