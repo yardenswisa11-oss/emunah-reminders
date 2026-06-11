@@ -135,6 +135,7 @@ const ProductDetail = () => {
   return (
     <div className="min-h-screen bg-background font-shop-body">
       <ShopHeader />
+      <InstallAppBanner className="md:hidden sticky top-[108px] sm:top-[124px] z-40 px-3 pt-3" />
       <main className="max-w-6xl mx-auto px-4 py-8" dir="rtl">
         <div className="flex items-center justify-start mb-6">
           <Button asChild variant="ghost" className="gap-2">
