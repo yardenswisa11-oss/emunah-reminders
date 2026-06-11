@@ -135,6 +135,7 @@ const Shop = () => {
   return (
     <div className="min-h-screen bg-background font-shop-body">
       <ShopHeader />
+      <InstallAppBanner className="md:hidden sticky top-[108px] sm:top-[124px] z-40 px-3 pt-3" />
       <PromoBanner />
 
 
