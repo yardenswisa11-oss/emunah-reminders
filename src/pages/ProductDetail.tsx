@@ -52,6 +52,10 @@ const ProductDetail = () => {
   const inWish = useWishlistStore((s) => (product ? s.ids.includes(product.id) : false));
 
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [handle]);
+
+  useEffect(() => {
     if (!handle) return;
     (async () => {
       try {
