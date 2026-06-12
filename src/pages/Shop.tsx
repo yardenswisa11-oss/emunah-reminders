@@ -82,8 +82,8 @@ const Shop = () => {
     () => [
       { key: "evening", label: "מטפחות ערב ואירועים", subtitle: "אלגנטיות", img: catEvening, match: ["מטפחות ערב ואירועים"] },
       { key: "premium", label: "מטפחות פרימיום", subtitle: "יוקרה", img: catLace, match: ["מטפחות פרימיום"] },
-      { key: "sale", label: "סייל", subtitle: "מבצעים", img: catSequins, match: ["סייל"] },
-      { key: "volume", label: "נפחים", subtitle: "וליום", img: catShabbat, match: ["נפחים"] },
+      { key: "sale", label: "סייל", subtitle: "מבצעים", img: catSequins, match: ["סייל"], comingSoon: true },
+      { key: "volume", label: "נפחים", subtitle: "וליום", img: catShabbat, match: ["נפחים"], comingSoon: true },
     ],
     []
   );
