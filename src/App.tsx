@@ -32,6 +32,7 @@ import FeedbackButton from "./components/FeedbackButton";
 import ScrollToTopButton from "./components/ScrollToTopButton";
 import AccessibilityButton from "./components/AccessibilityButton";
 import GenderSelectDialog from "./components/GenderSelectDialog";
+import FloatingCartButton from "./components/shop/FloatingCartButton";
 
 const queryClient = new QueryClient();
 
@@ -69,6 +70,7 @@ const AppInner = () => {
       <ScrollToTopButton />
       <AccessibilityButton />
       <GenderSelectDialog />
+      <FloatingCartButton />
     </>
   );
 };
