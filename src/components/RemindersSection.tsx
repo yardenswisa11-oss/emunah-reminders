@@ -16,6 +16,7 @@ interface Reminder {
   category: "daily" | "weekly" | "monthly" | "yearly";
   defaultTime?: string;
   scheduleLabel: string;
+  fixedTime?: boolean; // אם true — אין בחירת שעה (שולחים אוטומטית)
 }
 
 // Default times per reminder (Israel local time, HH:MM)
