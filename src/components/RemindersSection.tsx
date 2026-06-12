@@ -112,8 +112,7 @@ const REMINDERS: Reminder[] = [
   { title: "קריאת שמע על המיטה", description: "תזכורת לקריאת שמע על המיטה לפני השינה", icon: "🛏️", category: "daily", scheduleLabel: "יומי" },
   { title: "תיקון חצות", description: "תזכורת לאמירת תיקון חצות בחצות הלילה", icon: "🕛", category: "daily", scheduleLabel: "יומי" },
   { title: "ברכת המזון", description: "תזכורת לברך ברכת המזון בכוונה אחרי סעודה עם לחם", icon: "🍞", category: "daily", scheduleLabel: "יומי" },
-  { title: "לימוד יומי", description: "תזכורת יומית ברגע שעולה חידוש חדש ללימוד", icon: "📖", category: "daily", scheduleLabel: "יומי" },
-  { title: "חמש דקות של נחת", description: "רגע יומי קצר של שקט ונחת — חמש דקות לעצמך", icon: "🌿", category: "daily", scheduleLabel: "יומי" },
+  { title: "לימוד יומי", description: "תזכורת אוטומטית ברגע שעולה חידוש חדש לדף הלימוד היומי — חמש דקות של נחת ולימוד לעצמך", icon: "📖", category: "daily", scheduleLabel: "אוטומטי עם עליית חידוש חדש", fixedTime: true },
 
   // שבועי
   { title: "הדלקת נרות שבת", description: "תזכורת להדלקת נרות 18-40 דקות לפני השקיעה בערב שבת", icon: "🕯️", category: "weekly", scheduleLabel: "כל ערב שבת" },
