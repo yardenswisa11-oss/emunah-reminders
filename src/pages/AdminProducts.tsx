@@ -504,30 +504,39 @@ const AdminProducts = () => {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <Label>קטגוריות</Label>
+                  <Label>קטגוריות * (חובה לבחור 'פרימיום' או 'ערב ואירועים')</Label>
                   <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
-                    {CATEGORY_OPTIONS.map((cat) => (
-                      <label
-                        key={cat}
-                        className="flex items-center gap-2 rounded-md border border-gold/20 bg-black/40 px-3 py-2 cursor-pointer hover:border-gold/50 transition-colors"
-                      >
-                        <input
-                          type="checkbox"
-                          checked={form.product_type.includes(cat)}
-                          onChange={(e) => {
-                            const checked = e.target.checked;
-                            setForm((f) => ({
-                              ...f,
-                              product_type: checked
-                                ? [...f.product_type, cat]
-                                : f.product_type.filter((c) => c !== cat),
-                            }));
-                          }}
-                          className="h-4 w-4 accent-gold shrink-0"
-                        />
-                        <span className="text-xs text-warm-white/90 font-shop-body">{cat}</span>
-                      </label>
-                    ))}
+                    {CATEGORY_OPTIONS.map((cat) => {
+                      const isRequired = cat === "מטפחות פרימיום" || cat === "מטפחות ערב ואירועים";
+                      return (
+                        <label
+                          key={cat}
+                          className={`flex items-center gap-2 rounded-md border px-3 py-2 cursor-pointer transition-colors ${
+                            isRequired
+                              ? "border-gold/60 bg-gold/10 hover:border-gold"
+                              : "border-gold/20 bg-black/40 hover:border-gold/50"
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={form.product_type.includes(cat)}
+                            onChange={(e) => {
+                              const checked = e.target.checked;
+                              setForm((f) => ({
+                                ...f,
+                                product_type: checked
+                                  ? [...f.product_type, cat]
+                                  : f.product_type.filter((c) => c !== cat),
+                              }));
+                            }}
+                            className="h-4 w-4 accent-gold shrink-0"
+                          />
+                          <span className="text-xs text-warm-white/90 font-shop-body">
+                            {cat}{isRequired ? " *" : ""}
+                          </span>
+                        </label>
+                      );
+                    })}
                   </div>
                 </div>
                 <div>
