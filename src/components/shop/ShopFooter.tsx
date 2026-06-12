@@ -104,7 +104,7 @@ const ShopFooter = () => {
                 </Link>
               </li>
               <li><Link to="/about" className="text-warm-white/90 hover:text-gold transition-colors">אודות</Link></li>
-              <li><Link to="/returns" className="text-warm-white/90 hover:text-gold transition-colors">מדיניות החזרות וביטולים</Link></li>
+              
               <li><Link to="/terms" className="text-warm-white/90 hover:text-gold transition-colors">תקנון השימוש</Link></li>
               <li><Link to="/privacy" className="text-warm-white/90 hover:text-gold transition-colors">מדיניות פרטיות</Link></li>
               <li><Link to="/accessibility" className="text-warm-white/90 hover:text-gold transition-colors">הצהרת נגישות</Link></li>

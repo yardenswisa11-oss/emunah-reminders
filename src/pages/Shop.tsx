@@ -209,7 +209,6 @@ const Shop = () => {
           <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 px-4 py-5 text-center">
             {[
               { icon: Truck, label: "משלוח חינם מעל ₪350" },
-              { icon: RotateCcw, label: "החזרה חינם 14 יום" },
               { icon: ShieldCheck, label: "תשלום מאובטח" },
               { icon: Crown, label: "איכות פרימיום" },
             ].map(({ icon: Icon, label }) => (
@@ -415,7 +414,7 @@ const Shop = () => {
             <div className="grid grid-cols-3 gap-3">
               {[
                 { n: "100%", l: "איכות" },
-                { n: "14", l: "ימי החזרה" },
+                { n: "3-7", l: "ימי אספקה" },
                 { n: "5★", l: "שירות" },
               ].map((s) => (
                 <div
