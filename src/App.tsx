@@ -26,6 +26,7 @@ import Wishlist from "./pages/Wishlist.tsx";
 import Checkout from "./pages/Checkout.tsx";
 import OrderSuccess from "./pages/OrderSuccess.tsx";
 import GiftCard from "./pages/GiftCard.tsx";
+import Club from "./pages/Club.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import FeedbackButton from "./components/FeedbackButton";
 import ScrollToTopButton from "./components/ScrollToTopButton";
