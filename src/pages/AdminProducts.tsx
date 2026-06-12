@@ -105,6 +105,63 @@ const AdminProducts = () => {
   const [showForm, setShowForm] = useState(false);
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
+  const [quickEdit, setQuickEdit] = useState(false);
+  const [quickDraft, setQuickDraft] = useState<Record<string, { price: string; active: boolean; variants: Record<string, string> }>>({});
+  const [quickSavingId, setQuickSavingId] = useState<string | null>(null);
+
+  const getDraft = (p: any) => {
+    return (
+      quickDraft[p.id] || {
+        price: String(p.price ?? ""),
+        active: !!p.active,
+        variants: Object.fromEntries((p.product_variants || []).map((v: any) => [v.id, String(v.stock ?? 0)])),
+      }
+    );
+  };
+
+  const updateDraft = (
+    pid: string,
+    p: any,
+    patch: Partial<{ price: string; active: boolean; variants: Record<string, string> }>
+  ) => {
+    setQuickDraft((d) => {
+      const cur = d[pid] || getDraft(p);
+      return { ...d, [pid]: { ...cur, ...patch, variants: patch.variants ?? cur.variants } };
+    });
+  };
+
+  const saveQuick = async (p: any) => {
+    const draft = getDraft(p);
+    setQuickSavingId(p.id);
+    try {
+      const price = Number(draft.price);
+      if (!Number.isFinite(price) || price < 0) throw new Error("מחיר לא תקין");
+      const { error: pErr } = await supabase
+        .from("products")
+        .update({ price, active: draft.active })
+        .eq("id", p.id);
+      if (pErr) throw pErr;
+      for (const [vid, val] of Object.entries(draft.variants)) {
+        const stock = parseInt(val, 10);
+        if (!Number.isFinite(stock) || stock < 0) throw new Error("מלאי לא תקין");
+        const { error: vErr } = await supabase
+          .from("product_variants")
+          .update({ stock })
+          .eq("id", vid);
+        if (vErr) throw vErr;
+      }
+      toast({ title: "נשמר ✨" });
+      setQuickDraft((d) => {
+        const { [p.id]: _omit, ...rest } = d;
+        return rest;
+      });
+      await refresh();
+    } catch (err) {
+      toast({ title: "שגיאה בשמירה", description: (err as Error).message, variant: "destructive" });
+    } finally {
+      setQuickSavingId(null);
+    }
+  };
 
   const handleReorderDrop = async (toIndex: number) => {
     if (dragIndex === null || dragIndex === toIndex) return;
