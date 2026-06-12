@@ -31,6 +31,9 @@ const Checkout = () => {
   const [validatingCode, setValidatingCode] = useState(false);
   const [discount, setDiscount] = useState<AppliedCode | null>(null);
   const [giftCard, setGiftCard] = useState<AppliedCode | null>(null);
+  const [isClubMember, setIsClubMember] = useState(false);
+  const [joiningClub, setJoiningClub] = useState(false);
+  const [joinClubEmail, setJoinClubEmail] = useState("");
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -54,9 +57,38 @@ const Checkout = () => {
     })();
   }, []);
 
+  // Auto-fill from profile when logged in
   useEffect(() => {
-    if (user?.email && !form.email) setForm((f) => ({ ...f, email: user.email || "" }));
-  }, [user, form.email]);
+    if (!user) return;
+    (async () => {
+      if (user.email && !form.email) setForm((f) => ({ ...f, email: user.email || "" }));
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("first_name, last_name")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (profile && (profile.first_name || profile.last_name)) {
+        setForm((f) =>
+          f.name ? f : { ...f, name: `${profile.first_name ?? ""} ${profile.last_name ?? ""}`.trim() }
+        );
+      }
+    })();
+  }, [user]);
+
+  // Check club membership whenever email changes
+  useEffect(() => {
+    const email = form.email.trim();
+    if (!email || !email.includes("@")) {
+      setIsClubMember(false);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      const { data } = await supabase.rpc("is_club_member", { _email: email });
+      if (!cancelled) setIsClubMember(Boolean(data));
+    })();
+    return () => { cancelled = true; };
+  }, [form.email]);
 
   const promo = calcPromo(items);
   const promoSubtotal = promo.total; // after bundle promo
