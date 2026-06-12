@@ -132,7 +132,6 @@ const About = () => {
               { icon: Truck, label: "משלוח חינם מעל ₪350" },
               { icon: ShieldCheck, label: "תשלום מאובטח" },
               { icon: Award, label: "איכות מובטחת" },
-              { icon: Crown, label: "החזרה תוך 14 יום" },
             ].map(({ icon: Icon, label }) => (
               <div
                 key={label}
