@@ -131,6 +131,12 @@ export const NewsletterPopup = () => {
               {DISCOUNT_CODE}
             </button>
             <p className="text-xs text-warm-white/60 font-shop-body">לחצי כדי להעתיק את הקוד</p>
+            <a
+              href="/auth?redirect=/club"
+              className="block w-full h-12 rounded-full bg-gradient-gold text-black font-shop font-bold leading-[3rem] text-center shadow-gold hover:shadow-gold-lg transition-all"
+            >
+              צרי חשבון למועדון ✨
+            </a>
             <button
               onClick={close}
               className="w-full h-11 rounded-full border border-gold/40 text-gold font-shop-body hover:bg-gold/10 transition-colors"
