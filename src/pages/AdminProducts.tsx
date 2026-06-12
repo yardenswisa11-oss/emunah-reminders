@@ -105,6 +105,63 @@ const AdminProducts = () => {
   const [showForm, setShowForm] = useState(false);
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
+  const [quickEdit, setQuickEdit] = useState(false);
+  const [quickDraft, setQuickDraft] = useState<Record<string, { price: string; active: boolean; variants: Record<string, string> }>>({});
+  const [quickSavingId, setQuickSavingId] = useState<string | null>(null);
+
+  const getDraft = (p: any) => {
+    return (
+      quickDraft[p.id] || {
+        price: String(p.price ?? ""),
+        active: !!p.active,
+        variants: Object.fromEntries((p.product_variants || []).map((v: any) => [v.id, String(v.stock ?? 0)])),
+      }
+    );
+  };
+
+  const updateDraft = (
+    pid: string,
+    p: any,
+    patch: Partial<{ price: string; active: boolean; variants: Record<string, string> }>
+  ) => {
+    setQuickDraft((d) => {
+      const cur = d[pid] || getDraft(p);
+      return { ...d, [pid]: { ...cur, ...patch, variants: patch.variants ?? cur.variants } };
+    });
+  };
+
+  const saveQuick = async (p: any) => {
+    const draft = getDraft(p);
+    setQuickSavingId(p.id);
+    try {
+      const price = Number(draft.price);
+      if (!Number.isFinite(price) || price < 0) throw new Error("מחיר לא תקין");
+      const { error: pErr } = await supabase
+        .from("products")
+        .update({ price, active: draft.active })
+        .eq("id", p.id);
+      if (pErr) throw pErr;
+      for (const [vid, val] of Object.entries(draft.variants)) {
+        const stock = parseInt(val, 10);
+        if (!Number.isFinite(stock) || stock < 0) throw new Error("מלאי לא תקין");
+        const { error: vErr } = await supabase
+          .from("product_variants")
+          .update({ stock })
+          .eq("id", vid);
+        if (vErr) throw vErr;
+      }
+      toast({ title: "נשמר ✨" });
+      setQuickDraft((d) => {
+        const { [p.id]: _omit, ...rest } = d;
+        return rest;
+      });
+      await refresh();
+    } catch (err) {
+      toast({ title: "שגיאה בשמירה", description: (err as Error).message, variant: "destructive" });
+    } finally {
+      setQuickSavingId(null);
+    }
+  };
 
   const handleReorderDrop = async (toIndex: number) => {
     if (dragIndex === null || dragIndex === toIndex) return;
@@ -134,7 +191,7 @@ const AdminProducts = () => {
   const refresh = async () => {
     const { data, error } = await supabase
       .from("products")
-      .select("id, slug, title, price, active, product_type, product_images(url, position), product_variants(stock)")
+      .select("id, slug, title, price, active, product_type, product_images(url, position), product_variants(id, title, stock, position)")
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false });
     if (error) {
@@ -704,19 +761,25 @@ const AdminProducts = () => {
           <h2 className="text-xl font-heading font-bold text-foreground">
             מוצרים בחנות ({products.length})
           </h2>
-          {products.length > 1 && (
-            <p className="text-xs text-muted-foreground inline-flex items-center gap-1">
-              <GripVertical className="h-3 w-3 text-gold" />
-              גררי מוצרים כדי לסדר אותם בחנות
-            </p>
-          )}
+          <div className="flex items-center gap-3 flex-wrap">
+            <div className="flex items-center gap-2">
+              <Switch checked={quickEdit} onCheckedChange={setQuickEdit} />
+              <span className="text-xs text-foreground">עריכה מהירה (מחיר/מלאי)</span>
+            </div>
+            {products.length > 1 && !quickEdit && (
+              <p className="text-xs text-muted-foreground inline-flex items-center gap-1">
+                <GripVertical className="h-3 w-3 text-gold" />
+                גררי מוצרים כדי לסדר אותם בחנות
+              </p>
+            )}
+          </div>
         </div>
         {products.length === 0 ? (
           <Card className="p-8 text-center text-muted-foreground border-gold/30">
             עדיין אין מוצרים. לחצי "הוסיפי מוצר חדש" כדי להתחיל.
           </Card>
         ) : (
-          <div className="grid sm:grid-cols-2 gap-3">
+          <div className={quickEdit ? "flex flex-col gap-2" : "grid sm:grid-cols-2 gap-3"}>
             {products.map((p, index) => {
               const img = [...(p.product_images || [])].sort(
                 (a: any, b: any) => a.position - b.position
@@ -727,6 +790,83 @@ const AdminProducts = () => {
               );
               const isDragging = dragIndex === index;
               const isOver = dragOverIndex === index && dragIndex !== null && dragIndex !== index;
+              const variants = [...(p.product_variants || [])].sort(
+                (a: any, b: any) => a.position - b.position
+              );
+              const draft = getDraft(p);
+              const isDirty = !!quickDraft[p.id];
+
+              if (quickEdit) {
+                return (
+                  <Card key={p.id} className={`p-3 border-gold/30 ${isDirty ? "ring-1 ring-gold/60" : ""}`}>
+                    <div className="flex items-center gap-3 flex-wrap">
+                      {img?.url ? (
+                        <img src={img.url} alt={p.title} className="w-14 h-14 object-cover rounded" />
+                      ) : (
+                        <div className="w-14 h-14 rounded bg-secondary/30 flex items-center justify-center">
+                          <ShoppingBag className="h-5 w-5 text-muted-foreground" />
+                        </div>
+                      )}
+                      <div className="flex-1 min-w-[140px]">
+                        <h3 className="font-bold text-foreground text-sm truncate">{p.title}</h3>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Label className="text-xs">מחיר ₪</Label>
+                        <Input
+                          type="number"
+                          step="0.01"
+                          inputMode="decimal"
+                          className="w-24 h-9"
+                          value={draft.price}
+                          onChange={(e) => updateDraft(p.id, p, { price: e.target.value })}
+                        />
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Switch
+                          checked={draft.active}
+                          onCheckedChange={(v) => updateDraft(p.id, p, { active: v })}
+                        />
+                        <span className="text-xs">{draft.active ? "פעיל" : "מוסתר"}</span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {variants.map((v: any) => (
+                          <div key={v.id} className="flex items-center gap-1">
+                            <Label className="text-xs text-muted-foreground">
+                              {variants.length > 1 ? v.title : "מלאי"}
+                            </Label>
+                            <Input
+                              type="number"
+                              inputMode="numeric"
+                              className="w-20 h-9"
+                              value={draft.variants[v.id] ?? "0"}
+                              onChange={(e) =>
+                                updateDraft(p.id, p, {
+                                  variants: { ...draft.variants, [v.id]: e.target.value },
+                                })
+                              }
+                            />
+                          </div>
+                        ))}
+                      </div>
+                      <Button
+                        size="sm"
+                        className="bg-gradient-gold text-black font-bold"
+                        disabled={!isDirty || quickSavingId === p.id}
+                        onClick={() => saveQuick(p)}
+                      >
+                        {quickSavingId === p.id ? (
+                          <Loader2 className="h-3 w-3 animate-spin" />
+                        ) : (
+                          <>
+                            <Save className="h-3 w-3 ml-1" /> שמרי
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  </Card>
+                );
+              }
+
               return (
                 <Card
                   key={p.id}
