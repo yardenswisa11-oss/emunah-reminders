@@ -259,6 +259,8 @@ const Checkout = () => {
                 />
               </div>
             </Card>
+
+            <PaymentMethods />
           </div>
 
           {/* Summary */}
