@@ -218,23 +218,71 @@ const Shop = () => {
       </section>
 
       <main className="max-w-7xl mx-auto px-4 py-12" dir="rtl">
-        {/* App download banner */}
-        <a
-          href="https://bemunashlema.co.il/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block mb-10 rounded-2xl border border-gold/30 bg-gradient-to-l from-gold/10 via-gold/5 to-transparent px-6 py-5 text-center hover:shadow-gold transition-all group"
-        >
-          <div className="flex items-center justify-center gap-3">
-            <Smartphone className="h-5 w-5 text-gold group-hover:scale-110 transition-transform" />
-            <p className="text-gold font-shop font-bold text-base md:text-lg">
-              הורידי את אפליקציית התזכורות — תזכורות יומיות, ברכות וליווי רוחני שמשנים את כל יום!
-            </p>
-            <span className="inline-flex items-center gap-1 rounded-full bg-gold/20 px-3 py-1 text-xs font-bold text-gold border border-gold/30">
-              הורידי עכשיו
-            </span>
-          </div>
-        </a>
+        {/* Gift Card + Loyalty Club banners */}
+        <div className="mb-12 grid gap-5 md:grid-cols-2">
+          {/* Gift Card Banner */}
+          <Link
+            to="/gift-card"
+            className="group relative overflow-hidden rounded-3xl border border-gold/40 bg-gradient-to-br from-black via-[#1a1208] to-gold/20 p-7 md:p-8 hover:shadow-gold-lg transition-all duration-500"
+          >
+            <div className="absolute -top-16 -left-16 h-48 w-48 rounded-full bg-gold/20 blur-3xl group-hover:bg-gold/30 transition-all" />
+            <div className="absolute -bottom-20 -right-10 h-56 w-56 rounded-full bg-gold/10 blur-3xl" />
+            <div className="absolute top-4 left-4 opacity-30 group-hover:opacity-60 transition-opacity">
+              <Sparkles className="h-5 w-5 text-gold" />
+            </div>
+            <div className="relative flex flex-col items-end text-right gap-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/60 px-3 py-1 backdrop-blur">
+                <Gift className="h-3.5 w-3.5 text-gold" />
+                <span className="text-[10px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
+                  המתנה המושלמת
+                </span>
+              </div>
+              <h3 className="font-shop text-2xl md:text-3xl font-extrabold text-warm-white leading-tight">
+                גיפט קארד מעוצב
+                <span className="block text-gold mt-1">לכל אישה שאת אוהבת</span>
+              </h3>
+              <p className="text-sm text-warm-white/75 leading-relaxed font-shop-body max-w-md">
+                בחרי סכום, הוסיפי ברכה אישית — ושלחי במייל או בהדפסה. מתנה שתמיד תתאים.
+              </p>
+              <span className="mt-2 inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-2.5 text-sm font-shop font-bold text-black shadow-gold group-hover:shadow-gold-lg group-hover:scale-105 transition-all">
+                <Gift className="h-4 w-4" />
+                רכשי גיפט קארד
+              </span>
+            </div>
+          </Link>
+
+          {/* Loyalty Club Banner */}
+          <button
+            onClick={() => window.dispatchEvent(new CustomEvent("open-newsletter-popup"))}
+            className="group relative overflow-hidden rounded-3xl border border-gold/40 bg-gradient-to-bl from-gold/25 via-black to-black p-7 md:p-8 hover:shadow-gold-lg transition-all duration-500 text-right"
+          >
+            <div className="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-gold/25 blur-3xl group-hover:bg-gold/35 transition-all" />
+            <div className="absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-gold/10 blur-3xl" />
+            <div className="absolute top-4 right-4 opacity-30 group-hover:opacity-60 transition-opacity">
+              <Star className="h-5 w-5 text-gold" />
+            </div>
+            <div className="relative flex flex-col items-end gap-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/60 px-3 py-1 backdrop-blur">
+                <Crown className="h-3.5 w-3.5 text-gold" />
+                <span className="text-[10px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
+                  מועדון לקוחות VIP
+                </span>
+              </div>
+              <h3 className="font-shop text-2xl md:text-3xl font-extrabold text-warm-white leading-tight">
+                הצטרפי וקבלי
+                <span className="block text-gold mt-1">10% הנחה על הזמנה ראשונה</span>
+              </h3>
+              <p className="text-sm text-warm-white/75 leading-relaxed font-shop-body max-w-md">
+                מבצעים בלעדיים, גישה מוקדמת לקולקציות חדשות והפתעות לחברות המועדון בלבד.
+              </p>
+              <span className="mt-2 inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-2.5 text-sm font-shop font-bold text-black shadow-gold group-hover:shadow-gold-lg group-hover:scale-105 transition-all">
+                <Heart className="h-4 w-4" />
+                הצטרפי עכשיו — חינם
+              </span>
+            </div>
+          </button>
+        </div>
+
         {/* Categories - Image Cards */}
         <div id="categories" className="mb-12">
           <div className="flex items-center justify-between mb-6">
