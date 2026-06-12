@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import ShopHeader from "@/components/shop/ShopHeader";
+import PaymentMethods from "@/components/shop/PaymentMethods";
 import { ArrowRight, Loader2, ShieldCheck, ShoppingBag, Sparkles, Tag, Gift, X, Check } from "lucide-react";
 import { calcPromo, PROMO_LABEL } from "@/lib/promo";
 import { toast } from "sonner";
@@ -258,6 +259,8 @@ const Checkout = () => {
                 />
               </div>
             </Card>
+
+            <PaymentMethods />
           </div>
 
           {/* Summary */}
