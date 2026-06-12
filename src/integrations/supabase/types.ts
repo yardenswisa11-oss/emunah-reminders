@@ -1128,6 +1128,11 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_club_member: { Args: { _email: string }; Returns: boolean }
+      join_club: {
+        Args: { _email: string; _source?: string }
+        Returns: boolean
+      }
       live_prayer_count: { Args: { window_minutes?: number }; Returns: number }
       move_to_dlq: {
         Args: {
