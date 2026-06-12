@@ -93,13 +93,34 @@ const Checkout = () => {
   const promo = calcPromo(items);
   const promoSubtotal = promo.total; // after bundle promo
   const originalSubtotal = promo.subtotal;
+  const clubDiscount = isClubMember ? Math.round(promoSubtotal * 0.10 * 100) / 100 : 0;
   const discountAmount = discount?.amount ?? 0;
-  const subtotalAfterDiscount = Math.max(0, promoSubtotal - discountAmount);
+  const subtotalAfterDiscount = Math.max(0, promoSubtotal - clubDiscount - discountAmount);
   const freeShip = shipping.free_shipping_threshold && subtotalAfterDiscount >= shipping.free_shipping_threshold;
   const shipPrice = freeShip ? 0 : shipping.flat_rate;
   const totalBeforeGift = subtotalAfterDiscount + shipPrice;
   const giftAmount = Math.min(giftCard?.amount ?? 0, totalBeforeGift);
   const total = Math.max(0, totalBeforeGift - giftAmount);
+
+  const handleJoinClub = async () => {
+    const email = (joinClubEmail || form.email).trim();
+    if (!email || !email.includes("@")) {
+      toast.error("נא להזין אימייל תקין");
+      return;
+    }
+    setJoiningClub(true);
+    try {
+      const { error } = await supabase.rpc("join_club", { _email: email, _source: "checkout" });
+      if (error) throw error;
+      if (!form.email) setForm((f) => ({ ...f, email }));
+      setIsClubMember(true);
+      toast.success("ברוכה הבאה למועדון! 10% הנחה הוחלו 🎉");
+    } catch (e) {
+      toast.error("שגיאה בהצטרפות למועדון", { description: (e as Error).message });
+    } finally {
+      setJoiningClub(false);
+    }
+  };
 
   const applyCode = async () => {
     const code = codeInput.trim().toUpperCase();
