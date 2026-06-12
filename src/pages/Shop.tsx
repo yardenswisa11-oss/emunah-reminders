@@ -355,6 +355,42 @@ const Shop = () => {
           </div>
         )}
 
+        {/* Loyalty Club Banner */}
+        <button
+          onClick={() => window.dispatchEvent(new CustomEvent("open-newsletter-popup"))}
+          className="group relative block w-full mt-16 overflow-hidden rounded-3xl border border-gold/40 hover:shadow-gold-lg transition-all duration-500 text-right"
+        >
+          <img
+            src={loyaltyBg.url}
+            alt="מועדון לקוחות"
+            loading="lazy"
+            width={1280}
+            height={768}
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/70 to-black/30" />
+          <div className="absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-gold/20 blur-3xl" />
+          <div className="relative p-7 md:p-10 flex flex-col items-start text-left gap-3 min-h-[220px] md:min-h-[260px]" dir="rtl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/60 px-3 py-1 backdrop-blur">
+              <Crown className="h-3.5 w-3.5 text-gold" />
+              <span className="text-[10px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
+                מועדון לקוחות VIP
+              </span>
+            </div>
+            <h3 className="font-shop text-2xl md:text-4xl font-extrabold text-warm-white leading-tight drop-shadow-lg text-right">
+              הצטרפי וקבלי
+              <span className="block text-gold mt-1">10% הנחה על הזמנה ראשונה</span>
+            </h3>
+            <p className="text-sm md:text-base text-warm-white/85 leading-relaxed font-shop-body max-w-md text-right">
+              מבצעים בלעדיים, גישה מוקדמת לקולקציות חדשות והפתעות לחברות המועדון בלבד.
+            </p>
+            <span className="mt-2 inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-2.5 text-sm font-shop font-bold text-black shadow-gold group-hover:shadow-gold-lg group-hover:scale-105 transition-all">
+              <Heart className="h-4 w-4" />
+              הצטרפי עכשיו — חינם
+            </span>
+          </div>
+        </button>
+
         {/* Editorial banner */}
         <section className="mt-20 relative overflow-hidden rounded-3xl border border-gold/30 bg-gradient-to-l from-black via-black/95 to-gold/10 p-8 md:p-14">
           <div className="absolute -top-20 -left-20 h-64 w-64 rounded-full bg-gold/10 blur-3xl" />
