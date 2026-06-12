@@ -130,6 +130,11 @@ export const ShopHeader = () => {
                       </Link>
                     </SheetClose>
                     <SheetClose asChild>
+                      <Link to="/club" className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors">
+                        <Crown className="h-4 w-4 text-gold" /> מועדון לקוחות
+                      </Link>
+                    </SheetClose>
+                    <SheetClose asChild>
                       <a
                         href="https://bemunashlema.co.il/"
                         target="_blank"
