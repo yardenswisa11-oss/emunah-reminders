@@ -139,6 +139,8 @@ const Shop = () => {
     <div className="min-h-screen bg-background font-shop-body">
       <ShopHeader />
       <PromoBanner />
+      <InstallAppBanner />
+
 
 
 
