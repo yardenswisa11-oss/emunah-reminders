@@ -19,7 +19,7 @@ import {
   Heart,
   Share2,
   Truck,
-  RotateCcw,
+  Crown,
   ShieldCheck,
   Plus,
   Minus,
