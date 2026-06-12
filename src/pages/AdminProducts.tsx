@@ -241,6 +241,17 @@ const AdminProducts = () => {
       toast({ title: "שם מוצר חסר", variant: "destructive" });
       return;
     }
+    const hasMainCategory =
+      form.product_type.includes("מטפחות פרימיום") ||
+      form.product_type.includes("מטפחות ערב ואירועים");
+    if (!hasMainCategory) {
+      toast({
+        title: "חובה לבחור קטגוריה ראשית",
+        description: "יש לסמן 'מטפחות פרימיום' או 'מטפחות ערב ואירועים'. שאר הקטגוריות הן בחירה.",
+        variant: "destructive",
+      });
+      return;
+    }
     setSaving(true);
     try {
       const slug = form.slug.trim() || slugify(form.title);
