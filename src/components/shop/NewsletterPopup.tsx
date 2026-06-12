@@ -14,12 +14,22 @@ export const NewsletterPopup = () => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    const openHandler = () => {
+      setSubmitted(false);
+      setOpen(true);
+    };
+    window.addEventListener("open-newsletter-popup", openHandler);
+
+    let t: ReturnType<typeof setTimeout> | undefined;
     try {
       const seen = localStorage.getItem(STORAGE_KEY);
-      if (seen) return;
+      if (!seen) t = setTimeout(() => setOpen(true), 8000);
     } catch {}
-    const t = setTimeout(() => setOpen(true), 8000);
-    return () => clearTimeout(t);
+
+    return () => {
+      window.removeEventListener("open-newsletter-popup", openHandler);
+      if (t) clearTimeout(t);
+    };
   }, []);
 
   const close = () => {
