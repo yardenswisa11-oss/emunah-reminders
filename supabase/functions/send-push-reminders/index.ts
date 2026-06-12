@@ -141,6 +141,8 @@ const REMINDER_META: Record<string, ScheduleEntry> = {
   "קריאת שמע על המיטה": { body: "🛏️ רגע לפני שאת נרדמת — קריאת שמע על המיטה", dailyDefault: true, scheduleLabel: "יומי" },
   "תיקון חצות": { body: "🕛 שעת חסד מיוחדת — זמן תיקון חצות", dailyDefault: true, scheduleLabel: "יומי" },
   "ברכת המזון": { body: "🍞 אכלת לחם? אל תשכחי לברך ברכת המזון בכוונה", dailyDefault: true, scheduleLabel: "יומי" },
+  "לימוד יומי": { body: "📖 חידוש חדש עלה היום באפליקציה — רגע ללמוד משהו חדש", dailyDefault: true, scheduleLabel: "יומי" },
+  "חמש דקות של נחת": { body: "🌿 חמש דקות של נחת — נשימה, שקט ורוגע באמצע היום", dailyDefault: true, scheduleLabel: "יומי" },
 
   // ---- Weekly ----
   "הדלקת נרות שבת": { body: "🕯️ עוד מעט שבת — התכונני להדלקת נרות בנחת", dateCheck: onWeekday(5), scheduleLabel: "כל ערב שבת" },
