@@ -16,6 +16,7 @@ interface Reminder {
   category: "daily" | "weekly" | "monthly" | "yearly";
   defaultTime?: string;
   scheduleLabel: string;
+  fixedTime?: boolean; // אם true — אין בחירת שעה (שולחים אוטומטית)
 }
 
 // Default times per reminder (Israel local time, HH:MM)
@@ -28,8 +29,7 @@ const DEFAULT_TIMES: Record<string, string> = {
   "קריאת שמע על המיטה": "22:30", // לפני השינה
   "תיקון חצות": "00:00",        // חצות הלילה
   "ברכת המזון": "14:00",        // אחרי ארוחת צהריים
-  "לימוד יומי": "09:00",        // בוקר — עם עליית חידוש חדש
-  "חמש דקות של נחת": "21:00",  // ערב — רגע של שקט לפני סוף היום
+  "לימוד יומי": "09:00",        // בוקר — אוטומטי עם עליית החידוש היומי
   "הדלקת נרות שבת": "17:30",    // תזכורת לפני הדלקה (משתנה לפי עונה)
   "פרשת השבוע": "14:00",        // יום שישי אחה"צ — זמן לשניים מקרא
   "הבדלה": "20:30",             // אחרי צאת השבת ברוב השנה
@@ -112,8 +112,7 @@ const REMINDERS: Reminder[] = [
   { title: "קריאת שמע על המיטה", description: "תזכורת לקריאת שמע על המיטה לפני השינה", icon: "🛏️", category: "daily", scheduleLabel: "יומי" },
   { title: "תיקון חצות", description: "תזכורת לאמירת תיקון חצות בחצות הלילה", icon: "🕛", category: "daily", scheduleLabel: "יומי" },
   { title: "ברכת המזון", description: "תזכורת לברך ברכת המזון בכוונה אחרי סעודה עם לחם", icon: "🍞", category: "daily", scheduleLabel: "יומי" },
-  { title: "לימוד יומי", description: "תזכורת יומית ברגע שעולה חידוש חדש ללימוד", icon: "📖", category: "daily", scheduleLabel: "יומי" },
-  { title: "חמש דקות של נחת", description: "רגע יומי קצר של שקט ונחת — חמש דקות לעצמך", icon: "🌿", category: "daily", scheduleLabel: "יומי" },
+  { title: "לימוד יומי", description: "תזכורת אוטומטית ברגע שעולה חידוש חדש לדף הלימוד היומי — חמש דקות של נחת ולימוד לעצמך", icon: "📖", category: "daily", scheduleLabel: "אוטומטי עם עליית חידוש חדש", fixedTime: true },
 
   // שבועי
   { title: "הדלקת נרות שבת", description: "תזכורת להדלקת נרות 18-40 דקות לפני השקיעה בערב שבת", icon: "🕯️", category: "weekly", scheduleLabel: "כל ערב שבת" },
@@ -195,6 +194,12 @@ const RemindersSection = () => {
     let cancelled = false;
     (async () => {
       setLoading(true);
+      // נקה תזכורת ישנה שאוחדה לתוך "לימוד יומי"
+      await supabase
+        .from("reminders")
+        .delete()
+        .eq("user_id", user.id)
+        .eq("title", "חמש דקות של נחת");
       const { data, error } = await supabase
         .from("reminders")
         .select("title, remind_at")
@@ -660,38 +665,46 @@ const RemindersSection = () => {
                                   {reminder.description}
                                 </p>
                                 <p className="mt-2 text-[11px] font-semibold text-primary bg-primary/10 rounded-full px-2 py-1 inline-flex">
-                                  {reminder.scheduleLabel === "יומי" ? "תדירות: יומי" : `תאריך התראה: ${reminder.scheduleLabel}`}
+                                  {reminder.fixedTime
+                                    ? `⚡ ${reminder.scheduleLabel}`
+                                    : reminder.scheduleLabel === "יומי"
+                                    ? "תדירות: יומי"
+                                    : `תאריך התראה: ${reminder.scheduleLabel}`}
                                 </p>
-                                <div
-                                  className="mt-3 flex items-center justify-between gap-2 flex-wrap"
-                                  onClick={(e) => e.stopPropagation()}
-                                >
-                                  <label className="text-[11px] text-muted-foreground">שעת התראה:</label>
-                                  <DigitalTimePicker
-                                    value={times[reminder.title] || DEFAULT_TIMES[reminder.title] || "08:00"}
-                                    onChange={(v) => updateTime(reminder.title, v)}
-                                  />
-                                </div>
-                                {(() => {
-                                  const current = times[reminder.title] || DEFAULT_TIMES[reminder.title] || "08:00";
-                                  const saved = savedTimes[reminder.title] || DEFAULT_TIMES[reminder.title] || "08:00";
-                                  const dirty = current !== saved;
-                                  if (!dirty) return null;
-                                  const isSaving = savingTime === reminder.title;
-                                  return (
-                                    <div className="mt-2 flex justify-end" onClick={(e) => e.stopPropagation()}>
-                                      <button
-                                        type="button"
-                                        onClick={() => saveTime(reminder.title)}
-                                        disabled={isSaving}
-                                        className="text-[11px] font-bold px-3 py-1.5 rounded-full bg-gradient-gold text-navy-deep shadow-gold hover:shadow-gold-lg transition disabled:opacity-60 inline-flex items-center gap-1.5"
-                                      >
-                                        {isSaving ? <Loader2 className="w-3 h-3 animate-spin" /> : "💾"}
-                                        שמרי שעה
-                                      </button>
+                                {!reminder.fixedTime && (
+                                  <>
+                                    <div
+                                      className="mt-3 flex items-center justify-between gap-2 flex-wrap"
+                                      onClick={(e) => e.stopPropagation()}
+                                    >
+                                      <label className="text-[11px] text-muted-foreground">שעת התראה:</label>
+                                      <DigitalTimePicker
+                                        value={times[reminder.title] || DEFAULT_TIMES[reminder.title] || "08:00"}
+                                        onChange={(v) => updateTime(reminder.title, v)}
+                                      />
                                     </div>
-                                  );
-                                })()}
+                                    {(() => {
+                                      const current = times[reminder.title] || DEFAULT_TIMES[reminder.title] || "08:00";
+                                      const saved = savedTimes[reminder.title] || DEFAULT_TIMES[reminder.title] || "08:00";
+                                      const dirty = current !== saved;
+                                      if (!dirty) return null;
+                                      const isSaving = savingTime === reminder.title;
+                                      return (
+                                        <div className="mt-2 flex justify-end" onClick={(e) => e.stopPropagation()}>
+                                          <button
+                                            type="button"
+                                            onClick={() => saveTime(reminder.title)}
+                                            disabled={isSaving}
+                                            className="text-[11px] font-bold px-3 py-1.5 rounded-full bg-gradient-gold text-navy-deep shadow-gold hover:shadow-gold-lg transition disabled:opacity-60 inline-flex items-center gap-1.5"
+                                          >
+                                            {isSaving ? <Loader2 className="w-3 h-3 animate-spin" /> : "💾"}
+                                            שמרי שעה
+                                          </button>
+                                        </div>
+                                      );
+                                    })()}
+                                  </>
+                                )}
                               </div>
                             </CardContent>
                           </Card>
