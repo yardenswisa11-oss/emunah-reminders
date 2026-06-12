@@ -98,17 +98,27 @@ export const ShopHeader = () => {
                 <div>
                   <p className="text-[11px] uppercase tracking-[0.25em] text-gold/70 font-shop font-semibold mb-3">קטגוריות</p>
                   <nav className="flex flex-col gap-1">
-                    {MENU_CATEGORIES.map((c) => (
-                      <SheetClose asChild key={c.key}>
-                        <Link
-                          to={c.key === "all" ? "/shop" : `/shop?cat=${c.key}`}
-                          className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-shop-body text-warm-white hover:bg-gold/10 hover:text-gold transition-colors border border-transparent hover:border-gold/30"
+                    {MENU_CATEGORIES.map((c) =>
+                      c.comingSoon ? (
+                        <span
+                          key={c.key}
+                          className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-shop-body text-gold/60 border border-transparent"
                         >
-                          <c.icon className="h-4 w-4 text-gold" />
-                          <span>{c.label}</span>
-                        </Link>
-                      </SheetClose>
-                    ))}
+                          <c.icon className="h-4 w-4 text-gold/50" />
+                          <span>{c.label} — בקרוב</span>
+                        </span>
+                      ) : (
+                        <SheetClose asChild key={c.key}>
+                          <Link
+                            to={c.key === "all" ? "/shop" : `/shop?cat=${c.key}`}
+                            className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-shop-body text-warm-white hover:bg-gold/10 hover:text-gold transition-colors border border-transparent hover:border-gold/30"
+                          >
+                            <c.icon className="h-4 w-4 text-gold" />
+                            <span>{c.label}</span>
+                          </Link>
+                        </SheetClose>
+                      )
+                    )}
                   </nav>
                 </div>
                 <div className="border-t border-gold/20 pt-4">
