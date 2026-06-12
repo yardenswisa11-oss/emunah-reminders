@@ -178,12 +178,13 @@ const Checkout = () => {
           subtotal: promoSubtotal,
           shipping: shipPrice,
           total,
-          discount_code: discount?.code ?? null,
-          discount_amount: discountAmount,
+          discount_code: clubDiscount > 0 ? (discount?.code ?? "CLUB10") : (discount?.code ?? null),
+          discount_amount: discountAmount + clubDiscount,
           gift_card_code: giftCard?.code ?? null,
           gift_card_amount: giftAmount,
           notes: [
             promo.discount > 0 ? `${PROMO_LABEL} — ${promo.pairs} זוג, הנחה ₪${promo.discount.toFixed(2)}` : null,
+            clubDiscount > 0 ? `הנחת חברת מועדון 10% — ₪${clubDiscount.toFixed(2)}` : null,
             form.notes || null,
           ].filter(Boolean).join("\n") || null,
         })
