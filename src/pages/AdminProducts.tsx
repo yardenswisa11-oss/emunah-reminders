@@ -134,7 +134,7 @@ const AdminProducts = () => {
   const refresh = async () => {
     const { data, error } = await supabase
       .from("products")
-      .select("id, slug, title, price, active, product_type, product_images(url, position), product_variants(stock)")
+      .select("id, slug, title, price, active, product_type, product_images(url, position), product_variants(id, title, stock, position)")
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false });
     if (error) {
