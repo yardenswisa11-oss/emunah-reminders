@@ -368,7 +368,7 @@ const Shop = () => {
             height={768}
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/70 to-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
           <div className="absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-gold/20 blur-3xl" />
           <div className="relative p-7 md:p-10 flex flex-col items-start text-left gap-3 min-h-[220px] md:min-h-[260px]" dir="rtl">
             <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/60 px-3 py-1 backdrop-blur">
