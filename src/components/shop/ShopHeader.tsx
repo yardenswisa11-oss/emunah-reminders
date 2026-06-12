@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import logoShop from "@/assets/logo-shop.png";
 
-const INSTAGRAM_URL = "https://www.instagram.com/bemunashlema";
+const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 
 const MENU_CATEGORIES = [
   { key: "all", label: "כל המטפחות", icon: Layers },
