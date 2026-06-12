@@ -22,7 +22,7 @@ const FloatingCartButton = () => {
       onClick={() => navigate("/checkout")}
       aria-label="מעבר לקופה"
       dir="rtl"
-      className="fixed right-4 bottom-6 sm:left-4 sm:right-auto z-40 flex items-center gap-2 rounded-full bg-navy-deep text-gold font-bold shadow-2xl border-2 border-gold/30 px-4 py-3 hover:scale-105 active:scale-95 transition-transform"
+      className="fixed right-4 bottom-24 sm:left-4 sm:right-auto sm:bottom-6 z-40 flex items-center gap-2 rounded-full bg-navy-deep text-gold font-bold shadow-2xl border-2 border-gold/30 px-4 py-3 hover:scale-105 active:scale-95 transition-transform"
     >
       <span className="relative inline-flex">
         <ShoppingBag className="h-5 w-5" />
