@@ -194,6 +194,12 @@ const RemindersSection = () => {
     let cancelled = false;
     (async () => {
       setLoading(true);
+      // נקה תזכורת ישנה שאוחדה לתוך "לימוד יומי"
+      await supabase
+        .from("reminders")
+        .delete()
+        .eq("user_id", user.id)
+        .eq("title", "חמש דקות של נחת");
       const { data, error } = await supabase
         .from("reminders")
         .select("title, remind_at")
