@@ -263,6 +263,55 @@ const Checkout = () => {
 
         <form onSubmit={submit} className="grid md:grid-cols-3 gap-6">
           <div className="md:col-span-2 space-y-4">
+            {/* Club member status / join banner */}
+            {isClubMember ? (
+              <Card className="p-4 border-gold bg-gradient-to-l from-gold/15 to-transparent flex items-center gap-3">
+                <Crown className="h-6 w-6 text-gold shrink-0" />
+                <div className="flex-1">
+                  <p className="font-bold text-gold text-sm">חברת מועדון מזוהה ✨</p>
+                  <p className="text-xs text-warm-white/80">קיבלת 10% הנחה אוטומטית על ההזמנה</p>
+                </div>
+              </Card>
+            ) : (
+              <Card className="p-4 border-gold/50 bg-gradient-to-l from-gold/10 to-transparent space-y-3">
+                <div className="flex items-center gap-2">
+                  <Crown className="h-5 w-5 text-gold" />
+                  <p className="font-bold text-gold text-sm">הצטרפי למועדון וקבלי 10% הנחה על ההזמנה!</p>
+                </div>
+                <div className="flex gap-2">
+                  <Input
+                    type="email"
+                    value={joinClubEmail || form.email}
+                    onChange={(e) => setJoinClubEmail(e.target.value)}
+                    placeholder="האימייל שלך"
+                    dir="ltr"
+                    className="h-9 text-sm"
+                  />
+                  <Button
+                    type="button"
+                    onClick={handleJoinClub}
+                    disabled={joiningClub}
+                    size="sm"
+                    className="bg-gradient-gold text-black font-bold whitespace-nowrap"
+                  >
+                    {joiningClub ? <Loader2 className="h-4 w-4 animate-spin" /> : "הצטרפי 10% הנחה"}
+                  </Button>
+                </div>
+              </Card>
+            )}
+
+            {!user && (
+              <Card className="p-4 border-gold/30 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-sm">
+                  <UserCheck className="h-4 w-4 text-gold" />
+                  <span>כבר חברת מועדון? היכנסי לחשבון למילוי מהיר</span>
+                </div>
+                <Button asChild type="button" size="sm" variant="outline" className="border-gold/50 text-gold">
+                  <Link to={`/auth?redirect=${encodeURIComponent("/checkout")}`}>כניסה</Link>
+                </Button>
+              </Card>
+            )}
+
             <Card className="p-5 border-gold/30 space-y-4">
               <h2 className="font-shop text-lg font-bold text-gold">פרטי הלקוח</h2>
               <div className="grid sm:grid-cols-2 gap-3">
