@@ -462,6 +462,12 @@ const Checkout = () => {
                   )}
                 </div>
 
+                {clubDiscount > 0 && (
+                  <div className="flex justify-between text-gold">
+                    <span className="flex items-center gap-1"><Crown className="h-3 w-3" /> חברת מועדון (10%)</span>
+                    <span>-₪{clubDiscount.toFixed(2)}</span>
+                  </div>
+                )}
                 {discountAmount > 0 && (
                   <div className="flex justify-between text-gold">
                     <span>הנחה ({discount?.code})</span>
