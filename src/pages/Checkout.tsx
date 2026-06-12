@@ -194,9 +194,9 @@ const Checkout = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background overflow-x-hidden">
       <ShopHeader />
-      <main dir="rtl" className="max-w-5xl mx-auto px-4 py-8">
+      <main dir="rtl" className="max-w-5xl mx-auto px-4 py-8 overflow-x-hidden">
         <div className="mb-6">
           <Button asChild variant="ghost" className="gap-2">
             <Link to="/shop">
