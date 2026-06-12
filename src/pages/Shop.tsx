@@ -80,17 +80,18 @@ const Shop = () => {
   // קטגוריות קבועות - יוצגו תמיד גם ללא מוצרים משוייכים
   const staticCategories = useMemo(
     () => [
-      { key: "evening", label: "מטפחות ערב ואירועים", subtitle: "אלגנטיות", img: catEvening, match: ["ערב", "evening", "אירוע", "אירועים"] },
-      { key: "premium", label: "מטפחות פרימיום", subtitle: "יוקרה", img: catLace, match: ["פרימיום", "premium", "תחרה", "lace"] },
-      { key: "sale", label: "סייל", subtitle: "מבצעים", img: catSequins, match: ["sale", "סייל", "מבצע"] },
-      { key: "volume", label: "נפחים", subtitle: "וליום", img: catShabbat, match: ["נפח", "נפחים", "volume", "וליום"] },
+      { key: "evening", label: "מטפחות ערב ואירועים", subtitle: "אלגנטיות", img: catEvening, match: ["מטפחות ערב ואירועים"] },
+      { key: "premium", label: "מטפחות פרימיום", subtitle: "יוקרה", img: catLace, match: ["מטפחות פרימיום"] },
+      { key: "sale", label: "סייל", subtitle: "מבצעים", img: catSequins, match: ["סייל"] },
+      { key: "volume", label: "נפחים", subtitle: "וליום", img: catShabbat, match: ["נפחים"] },
     ],
     []
   );
 
+  // התאמה מדויקת בלבד לפי הקטגוריה שנבחרה בדשבורד (product_type)
   const matchesStaticCat = (p: ShopifyProduct, cat: { match: string[] }) => {
-    const hay = `${p.node.title} ${(p.node.productType || []).join(" ")} ${(p.node.tags || []).join(" ")}`.toLowerCase();
-    return cat.match.some((m) => hay.includes(m.toLowerCase()));
+    const types = p.node.productType || [];
+    return cat.match.some((m) => types.includes(m));
   };
 
   const filtered = useMemo(() => {
