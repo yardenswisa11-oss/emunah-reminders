@@ -310,11 +310,13 @@ Deno.serve(async (req) => {
         continue;
       }
 
+      const urlForTitle = r.title === "לימוד יומי" ? "/#daily-learning" : "/";
+
       await supabase.from("in_app_notifications").insert({
         user_id: r.user_id,
         title: r.title,
         body,
-        url: "/",
+        url: urlForTitle,
       });
 
       const userSubs = (subs || []).filter((s) => s.user_id === r.user_id);
@@ -322,7 +324,7 @@ Deno.serve(async (req) => {
         title: r.title,
         body,
         tag: `${r.title}-${ymd}`,
-        url: "/",
+        url: urlForTitle,
       });
 
       for (const s of userSubs) {
