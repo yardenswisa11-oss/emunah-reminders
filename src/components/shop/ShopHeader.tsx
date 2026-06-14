@@ -79,7 +79,7 @@ export const ShopHeader = () => {
           <a href="https://bemunashlema.co.il/" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">תזכורות</a>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">אינסטגרם</a>
           <span className="inline-flex items-center gap-1.5 text-gold/80 cursor-default">
-            <img src={brideIcon} alt="" className="h-5 w-5 object-contain" />
+            <img src={brideIcon} alt="" width={28} height={28} className="h-7 w-7 object-contain drop-shadow" />
             בקרוב מארזים לכלות
           </span>
         </nav>
@@ -159,7 +159,7 @@ export const ShopHeader = () => {
                       </a>
                     </SheetClose>
                     <span className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-gold/80">
-                      <img src={brideIcon} alt="" className="h-5 w-5 object-contain" />
+                      <img src={brideIcon} alt="" width={32} height={32} className="h-8 w-8 object-contain" />
                       בקרוב מארזים לכלות
                     </span>
                     <a
