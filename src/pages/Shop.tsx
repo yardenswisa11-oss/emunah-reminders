@@ -343,6 +343,7 @@ const Shop = () => {
             </div>
           </div>
 
+        <RemindersAppBanner />
 
         {/* Toolbar */}
         <div id="products" className="flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-gold/15 pb-4">
