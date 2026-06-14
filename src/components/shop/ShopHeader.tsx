@@ -159,7 +159,7 @@ export const ShopHeader = () => {
                       </a>
                     </SheetClose>
                     <span className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-gold/80">
-                      <img src={brideIcon} alt="" className="h-5 w-5 object-contain" />
+                      <img src={brideIcon} alt="" width={32} height={32} className="h-8 w-8 object-contain" />
                       בקרוב מארזים לכלות
                     </span>
                     <a
