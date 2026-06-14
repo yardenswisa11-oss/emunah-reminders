@@ -78,7 +78,10 @@ export const ShopHeader = () => {
           <Link to="/club" className="hover:text-gold transition-colors inline-flex items-center gap-1"><Crown className="h-3.5 w-3.5" />מועדון</Link>
           <a href="https://bemunashlema.co.il/" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">תזכורות</a>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">אינסטגרם</a>
-          <span className="text-gold/80 cursor-default">בקרוב מארזים לכלות</span>
+          <span className="inline-flex items-center gap-1.5 text-gold/80 cursor-default">
+            <img src={brideIcon} alt="" className="h-5 w-5 object-contain" />
+            בקרוב מארזים לכלות
+          </span>
         </nav>
 
         <div className="flex items-center gap-1">
