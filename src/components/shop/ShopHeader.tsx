@@ -1,11 +1,12 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { Instagram, Search, Heart, X, Menu, Crown, Sparkles, Tag, Layers, Home, Info, Heart as HeartIcon, Smartphone, Gift } from "lucide-react";
+import { Instagram, Search, Heart, X, Menu, Crown, Sparkles, Tag, Layers, Home, Info, Heart as HeartIcon, Smartphone } from "lucide-react";
 import { CartDrawer } from "./CartDrawer";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import logoShop from "@/assets/logo-shop.png";
+import brideIcon from "@/assets/bride-icon.png";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 
@@ -77,7 +78,10 @@ export const ShopHeader = () => {
           <Link to="/club" className="hover:text-gold transition-colors inline-flex items-center gap-1"><Crown className="h-3.5 w-3.5" />מועדון</Link>
           <a href="https://bemunashlema.co.il/" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">תזכורות</a>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">אינסטגרם</a>
-          <span className="text-gold/80 cursor-default">בקרוב מארזים לכלות</span>
+          <span className="inline-flex items-center gap-1.5 text-gold/80 cursor-default">
+            <img src={brideIcon} alt="" className="h-5 w-5 object-contain" />
+            בקרוב מארזים לכלות
+          </span>
         </nav>
 
         <div className="flex items-center gap-1">
@@ -155,7 +159,8 @@ export const ShopHeader = () => {
                       </a>
                     </SheetClose>
                     <span className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-gold/80">
-                      <Gift className="h-4 w-4 text-gold/70" /> בקרוב מארזים לכלות
+                      <img src={brideIcon} alt="" className="h-5 w-5 object-contain" />
+                      בקרוב מארזים לכלות
                     </span>
                     <a
                       href={INSTAGRAM_URL}
