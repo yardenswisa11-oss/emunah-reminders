@@ -25,6 +25,8 @@ self.addEventListener("push", (event) => {
       data: { url: payload.url || "/" },
       dir: "rtl",
       lang: "he",
+      requireInteraction: true,
+      renotify: true,
     })
   );
 });
