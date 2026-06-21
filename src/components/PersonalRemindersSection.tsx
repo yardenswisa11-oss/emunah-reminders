@@ -1,0 +1,418 @@
+import { useEffect, useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "@/hooks/use-toast";
+import {
+  Bell,
+  Plus,
+  Trash2,
+  Loader2,
+  Share2,
+  Pencil,
+  X,
+  Calendar as CalendarIcon,
+  Sparkles,
+} from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+
+type Recurrence = "once" | "daily" | "weekly" | "monthly";
+
+interface PersonalReminder {
+  id: string;
+  title: string;
+  description: string | null;
+  recurrence: Recurrence;
+  remind_time: string;
+  remind_date: string | null;
+  weekday: number | null;
+  day_of_month: number | null;
+  is_active: boolean;
+}
+
+const WEEKDAYS = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
+
+const formatSchedule = (r: PersonalReminder) => {
+  const t = r.remind_time;
+  switch (r.recurrence) {
+    case "once":
+      return r.remind_date
+        ? `${new Date(r.remind_date).toLocaleDateString("he-IL")} בשעה ${t}`
+        : `בשעה ${t}`;
+    case "daily":
+      return `כל יום בשעה ${t}`;
+    case "weekly":
+      return `כל יום ${WEEKDAYS[r.weekday ?? 0]} בשעה ${t}`;
+    case "monthly":
+      return `כל ${r.day_of_month ?? 1} בחודש בשעה ${t}`;
+  }
+};
+
+const emptyForm = (): Omit<PersonalReminder, "id" | "is_active"> => ({
+  title: "",
+  description: "",
+  recurrence: "daily",
+  remind_time: "08:00",
+  remind_date: new Date().toISOString().slice(0, 10),
+  weekday: 0,
+  day_of_month: 1,
+});
+
+const PersonalRemindersSection = () => {
+  const { user } = useAuth();
+  const [items, setItems] = useState<PersonalReminder[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [form, setForm] = useState(emptyForm());
+  const [saving, setSaving] = useState(false);
+
+  const load = async () => {
+    if (!user) return;
+    setLoading(true);
+    const { data, error } = await supabase
+      .from("personal_reminders")
+      .select("*")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false });
+    if (error) {
+      toast({ title: "שגיאה בטעינת תזכורות אישיות", description: error.message, variant: "destructive" });
+    } else {
+      setItems((data ?? []) as PersonalReminder[]);
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    if (user) load();
+    else setItems([]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
+
+  if (!user) return null;
+
+  const openNew = () => {
+    setEditingId(null);
+    setForm(emptyForm());
+    setOpen(true);
+  };
+
+  const openEdit = (r: PersonalReminder) => {
+    setEditingId(r.id);
+    setForm({
+      title: r.title,
+      description: r.description ?? "",
+      recurrence: r.recurrence,
+      remind_time: r.remind_time,
+      remind_date: r.remind_date ?? new Date().toISOString().slice(0, 10),
+      weekday: r.weekday ?? 0,
+      day_of_month: r.day_of_month ?? 1,
+    });
+    setOpen(true);
+  };
+
+  const save = async () => {
+    if (!user) return;
+    if (!form.title.trim()) {
+      toast({ title: "צריך לתת לתזכורת כותרת", variant: "destructive" });
+      return;
+    }
+    setSaving(true);
+    const payload = {
+      user_id: user.id,
+      title: form.title.trim().slice(0, 200),
+      description: form.description?.trim().slice(0, 1000) || null,
+      recurrence: form.recurrence,
+      remind_time: form.remind_time,
+      remind_date: form.recurrence === "once" ? form.remind_date : null,
+      weekday: form.recurrence === "weekly" ? form.weekday : null,
+      day_of_month: form.recurrence === "monthly" ? form.day_of_month : null,
+      is_active: true,
+    };
+    let error;
+    if (editingId) {
+      ({ error } = await supabase
+        .from("personal_reminders")
+        .update(payload)
+        .eq("id", editingId)
+        .eq("user_id", user.id));
+    } else {
+      ({ error } = await supabase.from("personal_reminders").insert(payload));
+    }
+    if (error) {
+      toast({ title: "שגיאה בשמירה", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: editingId ? "התזכורת עודכנה ✨" : "התזכורת נוספה ✨" });
+      setOpen(false);
+      load();
+    }
+    setSaving(false);
+  };
+
+  const remove = async (id: string) => {
+    if (!user) return;
+    if (!confirm("למחוק את התזכורת?")) return;
+    const { error } = await supabase.from("personal_reminders").delete().eq("id", id).eq("user_id", user.id);
+    if (error) {
+      toast({ title: "שגיאה במחיקה", description: error.message, variant: "destructive" });
+    } else {
+      setItems((prev) => prev.filter((p) => p.id !== id));
+    }
+  };
+
+  const toggleActive = async (r: PersonalReminder) => {
+    const { error } = await supabase
+      .from("personal_reminders")
+      .update({ is_active: !r.is_active })
+      .eq("id", r.id)
+      .eq("user_id", user.id);
+    if (!error) setItems((prev) => prev.map((p) => (p.id === r.id ? { ...p, is_active: !r.is_active } : p)));
+  };
+
+  const shareToWhatsApp = (r: PersonalReminder) => {
+    const lines = [
+      `🔔 תזכורת מבאמונה שלמה`,
+      ``,
+      `*${r.title}*`,
+      r.description ? r.description : "",
+      ``,
+      `🕒 ${formatSchedule(r)}`,
+      ``,
+      `רוצה לקבל תזכורות יומיות לתפילות, חגים, ראש חודש ועוד?`,
+      `הצטרפי לאפליקציית התזכורות החינמית של באמונה שלמה ❤️`,
+      `${window.location.origin}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    const url = `https://wa.me/?text=${encodeURIComponent(lines)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
+  return (
+    <section id="personal-reminders" className="pt-8 pb-12 px-4">
+      <div className="container max-w-5xl mx-auto">
+        <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold">
+              <Bell className="w-5 h-5 text-navy-deep" strokeWidth={2.5} />
+            </div>
+            <div>
+              <h3 className="text-2xl font-heading font-bold text-foreground flex items-center gap-2">
+                התזכורות שלי
+                <Sparkles className="w-4 h-4 text-gold" />
+              </h3>
+              <p className="text-sm text-muted-foreground">תזכורות אישיות שאת יוצרת — וגם משתפת עם החברות</p>
+            </div>
+          </div>
+          <Button onClick={openNew} className="gap-2">
+            <Plus className="w-4 h-4" />
+            תזכורת חדשה
+          </Button>
+        </div>
+
+        {loading ? (
+          <div className="text-center py-8 text-muted-foreground">
+            <Loader2 className="w-5 h-5 animate-spin inline" />
+          </div>
+        ) : items.length === 0 ? (
+          <Card className="border-dashed border-gold/40 bg-card/60">
+            <CardContent className="p-8 text-center">
+              <Bell className="w-10 h-10 mx-auto mb-3 text-gold/70" />
+              <p className="font-bold text-foreground mb-1">עדיין אין לך תזכורות אישיות</p>
+              <p className="text-sm text-muted-foreground mb-4">
+                הוסיפי תזכורת ראשונה — לשתיית מים, ללימוד, ליום הולדת, לכל מה שחשוב לך ✨
+              </p>
+              <Button onClick={openNew} className="gap-2">
+                <Plus className="w-4 h-4" />
+                צרי תזכורת ראשונה
+              </Button>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {items.map((r) => (
+              <Card
+                key={r.id}
+                className={`transition-all ${r.is_active ? "border-primary/40 shadow-gold" : "border-border opacity-60"}`}
+              >
+                <CardContent className="p-4 space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <h4 className="font-heading font-bold text-foreground leading-tight">{r.title}</h4>
+                    <button
+                      onClick={() => toggleActive(r)}
+                      aria-label={r.is_active ? "כבי תזכורת" : "הפעילי תזכורת"}
+                      className={`w-9 h-5 rounded-full flex items-center transition-all px-0.5 ${
+                        r.is_active ? "bg-gradient-gold justify-end" : "bg-muted justify-start"
+                      }`}
+                    >
+                      <span className="w-4 h-4 rounded-full bg-background shadow" />
+                    </button>
+                  </div>
+                  {r.description && (
+                    <p className="text-xs text-muted-foreground leading-relaxed">{r.description}</p>
+                  )}
+                  <p className="text-xs text-gold inline-flex items-center gap-1.5">
+                    <CalendarIcon className="w-3.5 h-3.5" />
+                    {formatSchedule(r)}
+                  </p>
+                  <div className="flex items-center gap-2 pt-2 border-t border-border/50">
+                    <button
+                      onClick={() => shareToWhatsApp(r)}
+                      className="inline-flex items-center gap-1 text-xs text-[#25D366] hover:underline"
+                    >
+                      <Share2 className="w-3.5 h-3.5" />
+                      שתפי בוואטסאפ
+                    </button>
+                    <button
+                      onClick={() => openEdit(r)}
+                      className="ml-auto text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
+                    >
+                      <Pencil className="w-3.5 h-3.5" />
+                      עריכה
+                    </button>
+                    <button
+                      onClick={() => remove(r.id)}
+                      className="text-xs text-destructive hover:opacity-80 inline-flex items-center gap-1"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogContent dir="rtl" className="max-w-md">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2">
+                <Bell className="w-5 h-5 text-gold" />
+                {editingId ? "עריכת תזכורת" : "תזכורת אישית חדשה"}
+              </DialogTitle>
+              <DialogDescription>תזכורת רק בשבילך — תקבלי התראה לטלפון בזמן שתבחרי.</DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-3">
+              <div>
+                <Label>כותרת</Label>
+                <Input
+                  value={form.title}
+                  onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
+                  placeholder="למשל: לשתות מים"
+                  maxLength={200}
+                />
+              </div>
+              <div>
+                <Label>תיאור (לא חובה)</Label>
+                <Textarea
+                  value={form.description}
+                  onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
+                  placeholder="פרטים נוספים"
+                  maxLength={1000}
+                  rows={2}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <Label>חזרה</Label>
+                  <Select
+                    value={form.recurrence}
+                    onValueChange={(v: Recurrence) => setForm((f) => ({ ...f, recurrence: v }))}
+                  >
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="once">חד-פעמי</SelectItem>
+                      <SelectItem value="daily">יומי</SelectItem>
+                      <SelectItem value="weekly">שבועי</SelectItem>
+                      <SelectItem value="monthly">חודשי</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <Label>שעה</Label>
+                  <Input
+                    type="time"
+                    value={form.remind_time}
+                    onChange={(e) => setForm((f) => ({ ...f, remind_time: e.target.value }))}
+                  />
+                </div>
+              </div>
+
+              {form.recurrence === "once" && (
+                <div>
+                  <Label>תאריך</Label>
+                  <Input
+                    type="date"
+                    value={form.remind_date ?? ""}
+                    onChange={(e) => setForm((f) => ({ ...f, remind_date: e.target.value }))}
+                  />
+                </div>
+              )}
+
+              {form.recurrence === "weekly" && (
+                <div>
+                  <Label>יום בשבוע</Label>
+                  <Select
+                    value={String(form.weekday ?? 0)}
+                    onValueChange={(v) => setForm((f) => ({ ...f, weekday: Number(v) }))}
+                  >
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      {WEEKDAYS.map((w, i) => (
+                        <SelectItem key={i} value={String(i)}>יום {w}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+
+              {form.recurrence === "monthly" && (
+                <div>
+                  <Label>יום בחודש (1–31)</Label>
+                  <Input
+                    type="number"
+                    min={1}
+                    max={31}
+                    value={form.day_of_month ?? 1}
+                    onChange={(e) => setForm((f) => ({ ...f, day_of_month: Math.max(1, Math.min(31, Number(e.target.value) || 1)) }))}
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <Button variant="ghost" onClick={() => setOpen(false)}>
+                <X className="w-4 h-4" />
+                ביטול
+              </Button>
+              <Button onClick={save} disabled={saving}>
+                {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : "שמרי"}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+      </div>
+    </section>
+  );
+};
+
+export default PersonalRemindersSection;
