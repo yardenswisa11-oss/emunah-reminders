@@ -694,46 +694,71 @@ const AdminProducts = () => {
                   </Button>
                 </div>
                 <div className="space-y-2">
-                  {form.variants.map((v, i) => (
-                    <div
-                      key={i}
-                      className="grid grid-cols-12 gap-2 items-center p-2 rounded-md border border-gold/20"
-                    >
-                      <GripVertical className="col-span-1 h-4 w-4 text-muted-foreground mx-auto" />
-                      <Input
-                        className="col-span-4"
-                        value={v.title}
-                        onChange={(e) => updateVariant(i, { title: e.target.value })}
-                        placeholder="שם וריאציה (לדוגמה M / שחור)"
-                      />
-                      <Input
-                        type="number"
-                        step="0.01"
-                        className="col-span-3"
-                        value={v.price}
-                        onChange={(e) => updateVariant(i, { price: e.target.value })}
-                        placeholder="מחיר"
-                      />
-                      <Input
-                        type="number"
-                        className="col-span-3"
-                        value={v.stock}
-                        onChange={(e) => updateVariant(i, { stock: e.target.value })}
-                        placeholder="מלאי"
-                      />
-                      {form.variants.length > 1 && (
-                        <Button
-                          type="button"
-                          size="icon"
-                          variant="ghost"
-                          className="col-span-1 h-8 w-8"
-                          onClick={() => removeVariant(i)}
-                        >
-                          <Trash2 className="h-3.5 w-3.5 text-red-400" />
-                        </Button>
-                      )}
-                    </div>
-                  ))}
+                  {form.variants.map((v, i) => {
+                    const colorOpt = v.options.find((o) => o.name === "צבע");
+                    const colorVal = colorOpt?.value || "";
+                    const setColor = (val: string) => {
+                      const others = v.options.filter((o) => o.name !== "צבע");
+                      const next = val ? [...others, { name: "צבע", value: val }] : others;
+                      updateVariant(i, { options: next });
+                    };
+                    return (
+                      <div
+                        key={i}
+                        className="grid grid-cols-12 gap-2 items-center p-2 rounded-md border border-gold/20"
+                      >
+                        <GripVertical className="col-span-1 h-4 w-4 text-muted-foreground mx-auto" />
+                        <Input
+                          className="col-span-3"
+                          value={v.title}
+                          onChange={(e) => updateVariant(i, { title: e.target.value })}
+                          placeholder="שם וריאציה (לדוגמה M / שחור)"
+                        />
+                        <div className="col-span-2 flex items-center gap-1">
+                          <input
+                            type="color"
+                            value={colorVal || "#000000"}
+                            onChange={(e) => setColor(e.target.value)}
+                            className="h-9 w-9 rounded border border-gold/30 bg-transparent cursor-pointer shrink-0"
+                            title="בחרי צבע מטפחת"
+                          />
+                          <Input
+                            className="h-9 text-xs"
+                            value={colorVal}
+                            onChange={(e) => setColor(e.target.value)}
+                            placeholder="#צבע"
+                            dir="ltr"
+                          />
+                        </div>
+                        <Input
+                          type="number"
+                          step="0.01"
+                          className="col-span-2"
+                          value={v.price}
+                          onChange={(e) => updateVariant(i, { price: e.target.value })}
+                          placeholder="מחיר"
+                        />
+                        <Input
+                          type="number"
+                          className="col-span-3"
+                          value={v.stock}
+                          onChange={(e) => updateVariant(i, { stock: e.target.value })}
+                          placeholder="מלאי"
+                        />
+                        {form.variants.length > 1 && (
+                          <Button
+                            type="button"
+                            size="icon"
+                            variant="ghost"
+                            className="col-span-1 h-8 w-8"
+                            onClick={() => removeVariant(i)}
+                          >
+                            <Trash2 className="h-3.5 w-3.5 text-red-400" />
+                          </Button>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">
                   אם יש למוצר רק גרסה אחת, השאירי וריאציה אחת בשם "ברירת מחדל" עם המלאי הכולל.
