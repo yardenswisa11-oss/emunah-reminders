@@ -24,6 +24,7 @@ import {
   Truck,
   PackageCheck,
 } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { toast } from "@/hooks/use-toast";
 
 type Variant = {
@@ -191,7 +192,7 @@ const AdminProducts = () => {
   const refresh = async () => {
     const { data, error } = await supabase
       .from("products")
-      .select("id, slug, title, price, active, product_type, product_images(url, position), product_variants(id, title, stock, position)")
+      .select("id, slug, title, price, active, product_type, product_images(url, position), product_variants(id, title, stock, options, position)")
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false });
     if (error) {
@@ -694,46 +695,71 @@ const AdminProducts = () => {
                   </Button>
                 </div>
                 <div className="space-y-2">
-                  {form.variants.map((v, i) => (
-                    <div
-                      key={i}
-                      className="grid grid-cols-12 gap-2 items-center p-2 rounded-md border border-gold/20"
-                    >
-                      <GripVertical className="col-span-1 h-4 w-4 text-muted-foreground mx-auto" />
-                      <Input
-                        className="col-span-4"
-                        value={v.title}
-                        onChange={(e) => updateVariant(i, { title: e.target.value })}
-                        placeholder="שם וריאציה (לדוגמה M / שחור)"
-                      />
-                      <Input
-                        type="number"
-                        step="0.01"
-                        className="col-span-3"
-                        value={v.price}
-                        onChange={(e) => updateVariant(i, { price: e.target.value })}
-                        placeholder="מחיר"
-                      />
-                      <Input
-                        type="number"
-                        className="col-span-3"
-                        value={v.stock}
-                        onChange={(e) => updateVariant(i, { stock: e.target.value })}
-                        placeholder="מלאי"
-                      />
-                      {form.variants.length > 1 && (
-                        <Button
-                          type="button"
-                          size="icon"
-                          variant="ghost"
-                          className="col-span-1 h-8 w-8"
-                          onClick={() => removeVariant(i)}
-                        >
-                          <Trash2 className="h-3.5 w-3.5 text-red-400" />
-                        </Button>
-                      )}
-                    </div>
-                  ))}
+                  {form.variants.map((v, i) => {
+                    const colorOpt = v.options.find((o) => o.name === "צבע");
+                    const colorVal = colorOpt?.value || "";
+                    const setColor = (val: string) => {
+                      const others = v.options.filter((o) => o.name !== "צבע");
+                      const next = val ? [...others, { name: "צבע", value: val }] : others;
+                      updateVariant(i, { options: next });
+                    };
+                    return (
+                      <div
+                        key={i}
+                        className="grid grid-cols-12 gap-2 items-center p-2 rounded-md border border-gold/20"
+                      >
+                        <GripVertical className="col-span-1 h-4 w-4 text-muted-foreground mx-auto" />
+                        <Input
+                          className="col-span-3"
+                          value={v.title}
+                          onChange={(e) => updateVariant(i, { title: e.target.value })}
+                          placeholder="שם וריאציה (לדוגמה M / שחור)"
+                        />
+                        <div className="col-span-2 flex items-center gap-1">
+                          <input
+                            type="color"
+                            value={colorVal || "#000000"}
+                            onChange={(e) => setColor(e.target.value)}
+                            className="h-9 w-9 rounded border border-gold/30 bg-transparent cursor-pointer shrink-0"
+                            title="בחרי צבע מטפחת"
+                          />
+                          <Input
+                            className="h-9 text-xs"
+                            value={colorVal}
+                            onChange={(e) => setColor(e.target.value)}
+                            placeholder="#צבע"
+                            dir="ltr"
+                          />
+                        </div>
+                        <Input
+                          type="number"
+                          step="0.01"
+                          className="col-span-2"
+                          value={v.price}
+                          onChange={(e) => updateVariant(i, { price: e.target.value })}
+                          placeholder="מחיר"
+                        />
+                        <Input
+                          type="number"
+                          className="col-span-3"
+                          value={v.stock}
+                          onChange={(e) => updateVariant(i, { stock: e.target.value })}
+                          placeholder="מלאי"
+                        />
+                        {form.variants.length > 1 && (
+                          <Button
+                            type="button"
+                            size="icon"
+                            variant="ghost"
+                            className="col-span-1 h-8 w-8"
+                            onClick={() => removeVariant(i)}
+                          >
+                            <Trash2 className="h-3.5 w-3.5 text-red-400" />
+                          </Button>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">
                   אם יש למוצר רק גרסה אחת, השאירי וריאציה אחת בשם "ברירת מחדל" עם המלאי הכולל.
@@ -797,18 +823,74 @@ const AdminProducts = () => {
               const isDirty = !!quickDraft[p.id];
 
               if (quickEdit) {
+                const allImgs = [...(p.product_images || [])].sort((a: any, b: any) => a.position - b.position);
+                const colors: string[] = Array.from(
+                  new Set<string>(
+                    (p.product_variants || [])
+                      .flatMap((v: any) => v.options || [])
+                      .filter((o: any) => o?.name === "צבע" && o?.value)
+                      .map((o: any) => o.value as string)
+                  )
+                );
                 return (
                   <Card key={p.id} className={`p-3 border-gold/30 ${isDirty ? "ring-1 ring-gold/60" : ""}`}>
                     <div className="flex items-center gap-3 flex-wrap">
                       {img?.url ? (
-                        <img src={img.url} alt={p.title} className="w-14 h-14 object-cover rounded" />
+                        <Popover>
+                          <PopoverTrigger asChild>
+                            <button
+                              type="button"
+                              className="relative shrink-0 rounded overflow-hidden border border-gold/30 hover:border-gold transition"
+                              aria-label="הציגי תמונה"
+                            >
+                              <img src={img.url} alt={p.title} className="w-20 h-20 object-cover" />
+                              {allImgs.length > 1 && (
+                                <span className="absolute bottom-0 right-0 bg-black/70 text-gold text-[10px] px-1 rounded-tl">
+                                  +{allImgs.length - 1}
+                                </span>
+                              )}
+                            </button>
+                          </PopoverTrigger>
+                          <PopoverContent side="left" className="w-72 p-2 bg-card border-gold/40">
+                            <img
+                              src={img.url}
+                              alt={p.title}
+                              className="w-full h-64 object-cover rounded-md"
+                            />
+                            {allImgs.length > 1 && (
+                              <div className="grid grid-cols-4 gap-1 mt-2">
+                                {allImgs.slice(0, 8).map((im: any, idx: number) => (
+                                  <img
+                                    key={idx}
+                                    src={im.url}
+                                    alt=""
+                                    className="w-full aspect-square object-cover rounded border border-gold/20"
+                                  />
+                                ))}
+                              </div>
+                            )}
+                          </PopoverContent>
+                        </Popover>
                       ) : (
-                        <div className="w-14 h-14 rounded bg-secondary/30 flex items-center justify-center">
+                        <div className="w-20 h-20 rounded bg-secondary/30 flex items-center justify-center">
                           <ShoppingBag className="h-5 w-5 text-muted-foreground" />
                         </div>
                       )}
                       <div className="flex-1 min-w-[140px]">
                         <h3 className="font-bold text-foreground text-sm truncate">{p.title}</h3>
+                        {colors.length > 0 && (
+                          <div className="flex items-center gap-1 mt-1.5">
+                            <span className="text-[10px] text-muted-foreground">צבעים:</span>
+                            {colors.slice(0, 8).map((c: string) => (
+                              <span
+                                key={c}
+                                title={c}
+                                className="inline-block h-4 w-4 rounded-full border border-gold/40"
+                                style={{ background: c }}
+                              />
+                            ))}
+                          </div>
+                        )}
                       </div>
                       <div className="flex items-center gap-1">
                         <Label className="text-xs">מחיר ₪</Label>
