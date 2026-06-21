@@ -824,8 +824,8 @@ const AdminProducts = () => {
 
               if (quickEdit) {
                 const allImgs = [...(p.product_images || [])].sort((a: any, b: any) => a.position - b.position);
-                const colors = Array.from(
-                  new Set(
+                const colors: string[] = Array.from(
+                  new Set<string>(
                     (p.product_variants || [])
                       .flatMap((v: any) => v.options || [])
                       .filter((o: any) => o?.name === "צבע" && o?.value)
