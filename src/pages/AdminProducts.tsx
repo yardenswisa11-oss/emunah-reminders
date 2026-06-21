@@ -985,6 +985,16 @@ const AdminProducts = () => {
                         )}
                       </Button>
                     </div>
+                    <div className="mt-2 w-full">
+                      <Label className="text-xs text-muted-foreground">תיאור</Label>
+                      <Textarea
+                        className="mt-1 min-h-[60px] text-sm"
+                        rows={2}
+                        value={draft.description}
+                        onChange={(e) => updateDraft(p.id, p, { description: e.target.value })}
+                        placeholder="תיאור המוצר..."
+                      />
+                    </div>
                   </Card>
                 );
               }
