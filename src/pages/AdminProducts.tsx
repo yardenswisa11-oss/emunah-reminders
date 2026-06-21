@@ -108,7 +108,7 @@ const AdminProducts = () => {
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
   const [quickEdit, setQuickEdit] = useState(false);
-  const [quickDraft, setQuickDraft] = useState<Record<string, { price: string; active: boolean; variants: Record<string, string> }>>({});
+  const [quickDraft, setQuickDraft] = useState<Record<string, { price: string; active: boolean; description: string; variants: Record<string, string> }>>({});
   const [quickSavingId, setQuickSavingId] = useState<string | null>(null);
   const [previewImgIdx, setPreviewImgIdx] = useState<number | null>(null);
 
@@ -117,6 +117,7 @@ const AdminProducts = () => {
       quickDraft[p.id] || {
         price: String(p.price ?? ""),
         active: !!p.active,
+        description: String(p.description ?? ""),
         variants: Object.fromEntries((p.product_variants || []).map((v: any) => [v.id, String(v.stock ?? 0)])),
       }
     );
@@ -125,7 +126,7 @@ const AdminProducts = () => {
   const updateDraft = (
     pid: string,
     p: any,
-    patch: Partial<{ price: string; active: boolean; variants: Record<string, string> }>
+    patch: Partial<{ price: string; active: boolean; description: string; variants: Record<string, string> }>
   ) => {
     setQuickDraft((d) => {
       const cur = d[pid] || getDraft(p);
@@ -141,7 +142,7 @@ const AdminProducts = () => {
       if (!Number.isFinite(price) || price < 0) throw new Error("מחיר לא תקין");
       const { error: pErr } = await supabase
         .from("products")
-        .update({ price, active: draft.active })
+        .update({ price, active: draft.active, description: draft.description || null })
         .eq("id", p.id);
       if (pErr) throw pErr;
       for (const [vid, val] of Object.entries(draft.variants)) {
@@ -206,7 +207,7 @@ const AdminProducts = () => {
   const refresh = async () => {
     const { data, error } = await supabase
       .from("products")
-      .select("id, slug, title, price, active, product_type, updated_at, product_images(url, position), product_variants(id, title, stock, options, position)")
+      .select("id, slug, title, description, price, active, product_type, updated_at, product_images(url, position), product_variants(id, title, stock, options, position)")
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false });
     if (error) {
@@ -983,6 +984,16 @@ const AdminProducts = () => {
                           </>
                         )}
                       </Button>
+                    </div>
+                    <div className="mt-2 w-full">
+                      <Label className="text-xs text-muted-foreground">תיאור</Label>
+                      <Textarea
+                        className="mt-1 min-h-[60px] text-sm"
+                        rows={2}
+                        value={draft.description}
+                        onChange={(e) => updateDraft(p.id, p, { description: e.target.value })}
+                        placeholder="תיאור המוצר..."
+                      />
                     </div>
                   </Card>
                 );
