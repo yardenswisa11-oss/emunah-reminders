@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { Bell } from "lucide-react";
 import UserMenu from "@/components/UserMenu";
 import NotificationsBell from "@/components/NotificationsBell";
 import MainMenu from "@/components/MainMenu";
 import StreakBadge from "@/components/StreakBadge";
 import CandleLightingFloat from "@/components/CandleLightingFloat";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo-new.png";
 
 
 const TopNav = () => {
@@ -62,18 +61,10 @@ const TopNav = () => {
                 src={currentLogo}
                 alt="באמונה שלמה"
                 width={200}
-                height={112}
+                height={200}
                 style={{ mixBlendMode: "lighten" }}
-                className="relative h-20 w-auto max-w-[160px] object-contain transition-all duration-500 sm:h-24 sm:max-w-none"
+                className="relative h-20 w-auto max-w-[160px] object-contain transition-all duration-500 sm:h-24 sm:max-w-none drop-shadow-[0_0_12px_hsl(var(--gold)/0.4)]"
               />
-              {/* Gold bell badge — sits next to the crown in the logo */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-1 -left-1 sm:-top-2 sm:-left-2 inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-gold shadow-[0_0_12px_hsl(var(--gold)/0.7)] border border-gold/60 animate-pulse-glow"
-              >
-                <Bell className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-navy-deep" strokeWidth={2.5} fill="currentColor" />
-                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-destructive border border-background" />
-              </span>
             </div>
 
           </button>
