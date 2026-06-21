@@ -110,6 +110,7 @@ const AdminProducts = () => {
   const [quickEdit, setQuickEdit] = useState(false);
   const [quickDraft, setQuickDraft] = useState<Record<string, { price: string; active: boolean; variants: Record<string, string> }>>({});
   const [quickSavingId, setQuickSavingId] = useState<string | null>(null);
+  const [previewImgIdx, setPreviewImgIdx] = useState<number | null>(null);
 
   const getDraft = (p: any) => {
     return (
