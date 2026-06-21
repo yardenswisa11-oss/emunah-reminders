@@ -25,6 +25,7 @@ import {
   PackageCheck,
 } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { toast } from "@/hooks/use-toast";
 
 type Variant = {
@@ -109,6 +110,7 @@ const AdminProducts = () => {
   const [quickEdit, setQuickEdit] = useState(false);
   const [quickDraft, setQuickDraft] = useState<Record<string, { price: string; active: boolean; variants: Record<string, string> }>>({});
   const [quickSavingId, setQuickSavingId] = useState<string | null>(null);
+  const [previewImgIdx, setPreviewImgIdx] = useState<number | null>(null);
 
   const getDraft = (p: any) => {
     return (
@@ -636,52 +638,72 @@ const AdminProducts = () => {
                     </div>
                   </label>
                   {form.images.length > 0 && (
-                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-3">
-                      {form.images.map((img, i) => (
-                        <div
-                          key={i}
-                          className="relative group rounded-lg overflow-hidden border border-gold/30"
-                        >
-                          <img
-                            src={img._objectUrl || img.url}
-                            alt={img.alt_text || ""}
-                            className="w-full aspect-square object-cover"
-                          />
-                          <Badge className="absolute top-1 right-1 bg-black/70 text-gold text-[10px]">
-                            {i === 0 ? "ראשית" : i + 1}
-                          </Badge>
-                          <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-1">
-                            <Button
+                    <>
+                      <Dialog open={previewImgIdx !== null} onOpenChange={(open) => !open && setPreviewImgIdx(null)}>
+                        <DialogContent className="max-w-3xl p-0 bg-black border-gold/30">
+                          {previewImgIdx !== null && (
+                            <img
+                              src={form.images[previewImgIdx]._objectUrl || form.images[previewImgIdx].url}
+                              alt={form.images[previewImgIdx].alt_text || form.title || ""}
+                              className="w-full h-auto max-h-[80vh] object-contain"
+                            />
+                          )}
+                        </DialogContent>
+                      </Dialog>
+                      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-3">
+                        {form.images.map((img, i) => (
+                          <div
+                            key={i}
+                            className="relative group rounded-lg overflow-hidden border border-gold/30"
+                          >
+                            <button
                               type="button"
-                              size="icon"
-                              variant="ghost"
-                              className="h-7 w-7 text-white"
-                              onClick={() => moveImage(i, -1)}
+                              onClick={() => setPreviewImgIdx(i)}
+                              className="w-full block cursor-zoom-in"
+                              aria-label="הגדלת תמונה"
                             >
-                              →
-                            </Button>
-                            <Button
-                              type="button"
-                              size="icon"
-                              variant="ghost"
-                              className="h-7 w-7 text-white"
-                              onClick={() => moveImage(i, 1)}
-                            >
-                              ←
-                            </Button>
-                            <Button
-                              type="button"
-                              size="icon"
-                              variant="ghost"
-                              className="h-7 w-7 text-red-400"
-                              onClick={() => removeImage(i)}
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </Button>
+                              <img
+                                src={img._objectUrl || img.url}
+                                alt={img.alt_text || ""}
+                                className="w-full aspect-square object-cover"
+                              />
+                            </button>
+                            <Badge className="absolute top-1 right-1 bg-black/70 text-gold text-[10px]">
+                              {i === 0 ? "ראשית" : i + 1}
+                            </Badge>
+                            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-1">
+                              <Button
+                                type="button"
+                                size="icon"
+                                variant="ghost"
+                                className="h-7 w-7 text-white"
+                                onClick={() => moveImage(i, -1)}
+                              >
+                                →
+                              </Button>
+                              <Button
+                                type="button"
+                                size="icon"
+                                variant="ghost"
+                                className="h-7 w-7 text-white"
+                                onClick={() => moveImage(i, 1)}
+                              >
+                                ←
+                              </Button>
+                              <Button
+                                type="button"
+                                size="icon"
+                                variant="ghost"
+                                className="h-7 w-7 text-red-400"
+                                onClick={() => removeImage(i)}
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </Button>
+                            </div>
                           </div>
-                        </div>
-                      ))}
-                    </div>
+                        ))}
+                      </div>
+                    </>
                   )}
                 </div>
               </div>
