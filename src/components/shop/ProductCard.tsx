@@ -7,6 +7,22 @@ import { ShopifyProduct } from "@/lib/shopify";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
+function getVariantColors(product: ShopifyProduct) {
+  const colors: string[] = [];
+  const seen = new Set<string>();
+  product.node.variants.edges.forEach((v) => {
+    v.node.selectedOptions?.forEach((o) => {
+      if (o.name === "צבע" && o.value?.startsWith("#")) {
+        if (!seen.has(o.value)) {
+          seen.add(o.value);
+          colors.push(o.value);
+        }
+      }
+    });
+  });
+  return colors;
+}
+
 export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
   const addItem = useCartStore((s) => s.addItem);
   const isLoading = useCartStore((s) => s.isLoading);
@@ -146,6 +162,25 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
             ₪{parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
           </p>
         </div>
+        {(() => {
+          const colors = getVariantColors(product);
+          if (colors.length === 0) return null;
+          return (
+            <div className="flex items-center gap-1.5 pt-1 flex-row-reverse">
+              {colors.slice(0, 5).map((c) => (
+                <span
+                  key={c}
+                  className="h-4 w-4 rounded-full border border-white/20 shadow-sm"
+                  style={{ backgroundColor: c }}
+                  title={c}
+                />
+              ))}
+              {colors.length > 5 && (
+                <span className="text-[10px] text-muted-foreground font-shop-body">+{colors.length - 5}</span>
+              )}
+            </div>
+          );
+        })()}
       </div>
 
       {/* Gold corner accent */}
