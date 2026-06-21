@@ -19,8 +19,8 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(payload.title, {
       body: payload.body,
-      icon: payload.icon || "/favicon.ico",
-      badge: payload.badge || "/favicon.ico",
+      icon: payload.icon || "/favicon.png",
+      badge: payload.badge || "/favicon.png",
       tag: payload.tag,
       data: { url: payload.url || "/" },
       dir: "rtl",
