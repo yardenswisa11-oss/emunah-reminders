@@ -881,7 +881,7 @@ const AdminProducts = () => {
                         {colors.length > 0 && (
                           <div className="flex items-center gap-1 mt-1.5">
                             <span className="text-[10px] text-muted-foreground">צבעים:</span>
-                            {colors.slice(0, 8).map((c) => (
+                            {colors.slice(0, 8).map((c: string) => (
                               <span
                                 key={c}
                                 title={c}
