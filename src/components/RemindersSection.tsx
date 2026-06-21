@@ -736,7 +736,9 @@ const RemindersSection = () => {
           </>
         )}
       </div>
+      <PersonalRemindersSection />
     </section>
+
   );
 };
 
