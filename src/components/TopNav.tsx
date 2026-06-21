@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { Bell } from "lucide-react";
 import UserMenu from "@/components/UserMenu";
 import NotificationsBell from "@/components/NotificationsBell";
 import MainMenu from "@/components/MainMenu";
 import StreakBadge from "@/components/StreakBadge";
 import CandleLightingFloat from "@/components/CandleLightingFloat";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo-new.png";
 
 
 const TopNav = () => {
