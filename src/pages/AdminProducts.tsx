@@ -1031,11 +1031,46 @@ const AdminProducts = () => {
                     <GripVertical className="h-5 w-5" />
                   </div>
                   {img?.url ? (
-                    <img
-                      src={img.url}
-                      alt={p.title}
-                      className="w-20 h-20 object-cover rounded pointer-events-none"
-                    />
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <button
+                          type="button"
+                          onClick={(e) => e.stopPropagation()}
+                          onPointerDown={(e) => e.stopPropagation()}
+                          className="relative shrink-0 rounded overflow-hidden border border-gold/30 hover:border-gold transition cursor-zoom-in"
+                          aria-label="הציגי תמונה"
+                        >
+                          <img src={img.url} alt={p.title} className="w-20 h-20 object-cover" />
+                          {(p.product_images || []).length > 1 && (
+                            <span className="absolute bottom-0 right-0 bg-black/70 text-gold text-[10px] px-1 rounded-tl">
+                              +{(p.product_images || []).length - 1}
+                            </span>
+                          )}
+                        </button>
+                      </PopoverTrigger>
+                      <PopoverContent side="left" className="w-72 p-2 bg-card border-gold/40">
+                        <img
+                          src={img.url}
+                          alt={p.title}
+                          className="w-full h-64 object-cover rounded-md"
+                        />
+                        {(p.product_images || []).length > 1 && (
+                          <div className="grid grid-cols-4 gap-1 mt-2">
+                            {[...(p.product_images || [])]
+                              .sort((a: any, b: any) => a.position - b.position)
+                              .slice(0, 8)
+                              .map((im: any, idx: number) => (
+                                <img
+                                  key={idx}
+                                  src={im.url}
+                                  alt=""
+                                  className="w-full aspect-square object-cover rounded border border-gold/20"
+                                />
+                              ))}
+                          </div>
+                        )}
+                      </PopoverContent>
+                    </Popover>
                   ) : (
                     <div className="w-20 h-20 rounded bg-secondary/30 flex items-center justify-center">
                       <ShoppingBag className="h-7 w-7 text-muted-foreground" />
