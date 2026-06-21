@@ -350,6 +350,89 @@ Deno.serve(async (req) => {
       }
     }
 
+    // ---------- Personal reminders ----------
+    try {
+      const { data: personal } = await supabase
+        .from("personal_reminders")
+        .select("*")
+        .eq("is_active", true);
+
+      if (personal && personal.length > 0) {
+        const todayWeekday = weekday; // 0..6
+        const todayDayOfMonth = Number(ymd.split("-")[2]);
+
+        const duePersonal = personal.filter((p: any) => {
+          if (p.last_sent_date === ymd) return false;
+          const [hStr, mStr] = String(p.remind_time).split(":");
+          const target = parseInt(hStr, 10) * 60 + parseInt(mStr, 10);
+          const diff = currentMin - target;
+          if (!(diff >= 0 && diff <= 5)) return false;
+          if (p.recurrence === "once") return p.remind_date === ymd;
+          if (p.recurrence === "daily") return true;
+          if (p.recurrence === "weekly") return Number(p.weekday) === todayWeekday;
+          if (p.recurrence === "monthly") return Number(p.day_of_month) === todayDayOfMonth;
+          return false;
+        });
+
+        const personalUserIds = Array.from(new Set(duePersonal.map((p: any) => p.user_id)));
+        const { data: personalSubs } = personalUserIds.length
+          ? await supabase
+              .from("push_subscriptions")
+              .select("user_id, endpoint, p256dh, auth")
+              .in("user_id", personalUserIds)
+          : { data: [] as any[] };
+
+        for (const p of duePersonal) {
+          if (reminderIndex > 0) await new Promise((res) => setTimeout(res, 1500));
+          reminderIndex++;
+
+          const body = p.description || "תזכורת אישית מבאמונה שלמה";
+          const url = "/#personal-reminders";
+
+          await supabase.from("in_app_notifications").insert({
+            user_id: p.user_id,
+            title: p.title,
+            body,
+            url,
+          });
+
+          await supabase
+            .from("personal_reminders")
+            .update({ last_sent_date: ymd })
+            .eq("id", p.id);
+
+          // deactivate one-time reminders after firing
+          if (p.recurrence === "once") {
+            await supabase.from("personal_reminders").update({ is_active: false }).eq("id", p.id);
+          }
+
+          const payload = JSON.stringify({
+            title: p.title,
+            body,
+            tag: `personal-${p.id}-${ymd}`,
+            url,
+          });
+          const userSubs = (personalSubs || []).filter((s: any) => s.user_id === p.user_id);
+          for (const s of userSubs) {
+            try {
+              await webpush.sendNotification(
+                { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+                payload,
+              );
+              sent++;
+            } catch (e: any) {
+              failed++;
+              const code = e?.statusCode;
+              if (code === 404 || code === 410) invalidEndpoints.push(s.endpoint);
+              console.error("personal push failed", code, e?.body || e?.message);
+            }
+          }
+        }
+      }
+    } catch (e) {
+      console.error("personal reminders error", e);
+    }
+
     // Clean up dead subscriptions
     if (invalidEndpoints.length > 0) {
       await supabase
@@ -357,6 +440,7 @@ Deno.serve(async (req) => {
         .delete()
         .in("endpoint", invalidEndpoints);
     }
+
 
     return new Response(
       JSON.stringify({ ok: true, due: dueReminders.length, sent, skipped, failed }),
