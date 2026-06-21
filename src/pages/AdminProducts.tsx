@@ -142,7 +142,7 @@ const AdminProducts = () => {
       if (!Number.isFinite(price) || price < 0) throw new Error("מחיר לא תקין");
       const { error: pErr } = await supabase
         .from("products")
-        .update({ price, active: draft.active })
+        .update({ price, active: draft.active, description: draft.description || null })
         .eq("id", p.id);
       if (pErr) throw pErr;
       for (const [vid, val] of Object.entries(draft.variants)) {
