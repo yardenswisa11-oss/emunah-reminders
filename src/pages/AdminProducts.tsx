@@ -1033,6 +1033,11 @@ const AdminProducts = () => {
                   <div className="flex-1 min-w-0">
                     <h3 className="font-bold text-foreground truncate">{p.title}</h3>
                     <p className="text-sm text-gold font-semibold">₪{Number(p.price).toFixed(2)}</p>
+                    {p.updated_at && (
+                      <p className="text-[10px] text-muted-foreground">
+                        נערך: {formatDate(p.updated_at)}
+                      </p>
+                    )}
                     <div className="flex items-center gap-2 mt-1">
                       <Badge variant={p.active ? "default" : "secondary"} className="text-[10px]">
                         {p.active ? "פעיל" : "מוסתר"}
