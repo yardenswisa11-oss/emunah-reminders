@@ -162,6 +162,25 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
             ₪{parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
           </p>
         </div>
+        {(() => {
+          const colors = getVariantColors(product);
+          if (colors.length === 0) return null;
+          return (
+            <div className="flex items-center gap-1.5 pt-1 flex-row-reverse">
+              {colors.slice(0, 5).map((c) => (
+                <span
+                  key={c}
+                  className="h-4 w-4 rounded-full border border-white/20 shadow-sm"
+                  style={{ backgroundColor: c }}
+                  title={c}
+                />
+              ))}
+              {colors.length > 5 && (
+                <span className="text-[10px] text-muted-foreground font-shop-body">+{colors.length - 5}</span>
+              )}
+            </div>
+          );
+        })()}
       </div>
 
       {/* Gold corner accent */}
