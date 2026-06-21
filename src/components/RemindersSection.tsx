@@ -495,9 +495,14 @@ const RemindersSection = () => {
             ✨ הלב של האפליקציה
           </span>
         </div>
-        <h2 className="text-4xl font-heading font-bold text-center text-foreground mb-2">
-          🔔 תזכורות יהודיות
+        <h2 className="text-4xl font-heading font-bold text-center text-foreground mb-2 flex items-center justify-center gap-3">
+          <span className="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-gradient-gold shadow-gold-lg animate-pulse-glow">
+            <Bell className="w-6 h-6 text-navy-deep" strokeWidth={2.5} />
+            <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-destructive border-2 border-background" />
+          </span>
+          תזכורות יהודיות
         </h2>
+
         <p className="text-center text-muted-foreground mb-4 max-w-2xl mx-auto">
           לחיצה אחת מפעילה את כל התזכורות החשובות — תפילות, צומות, חגים, הדלקת נרות ועוד.
           ההתראות מגיעות בזמן הנכון, אוטומטית.
