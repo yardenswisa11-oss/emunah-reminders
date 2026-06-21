@@ -66,7 +66,16 @@ const TopNav = () => {
                 style={{ mixBlendMode: "lighten" }}
                 className="relative h-20 w-auto max-w-[160px] object-contain transition-all duration-500 sm:h-24 sm:max-w-none"
               />
+              {/* Gold bell badge — sits next to the crown in the logo */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-1 -left-1 sm:-top-2 sm:-left-2 inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-gold shadow-[0_0_12px_hsl(var(--gold)/0.7)] border border-gold/60 animate-pulse-glow"
+              >
+                <Bell className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-navy-deep" strokeWidth={2.5} fill="currentColor" />
+                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-destructive border border-background" />
+              </span>
             </div>
+
           </button>
           <div className="justify-self-end">
             <UserMenu />
