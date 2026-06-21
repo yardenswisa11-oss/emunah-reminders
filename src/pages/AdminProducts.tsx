@@ -191,10 +191,22 @@ const AdminProducts = () => {
     }
   };
 
+  const formatDate = (d: string | null) => {
+    if (!d) return "";
+    const date = new Date(d);
+    return date.toLocaleDateString("he-IL", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  };
+
   const refresh = async () => {
     const { data, error } = await supabase
       .from("products")
-      .select("id, slug, title, price, active, product_type, product_images(url, position), product_variants(id, title, stock, options, position)")
+      .select("id, slug, title, price, active, product_type, updated_at, product_images(url, position), product_variants(id, title, stock, options, position)")
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false });
     if (error) {
@@ -900,6 +912,11 @@ const AdminProducts = () => {
                       )}
                       <div className="flex-1 min-w-[140px]">
                         <h3 className="font-bold text-foreground text-sm truncate">{p.title}</h3>
+                        {p.updated_at && (
+                          <p className="text-[10px] text-muted-foreground mt-0.5">
+                            נערך: {formatDate(p.updated_at)}
+                          </p>
+                        )}
                         {colors.length > 0 && (
                           <div className="flex items-center gap-1 mt-1.5">
                             <span className="text-[10px] text-muted-foreground">צבעים:</span>
@@ -1016,6 +1033,11 @@ const AdminProducts = () => {
                   <div className="flex-1 min-w-0">
                     <h3 className="font-bold text-foreground truncate">{p.title}</h3>
                     <p className="text-sm text-gold font-semibold">₪{Number(p.price).toFixed(2)}</p>
+                    {p.updated_at && (
+                      <p className="text-[10px] text-muted-foreground">
+                        נערך: {formatDate(p.updated_at)}
+                      </p>
+                    )}
                     <div className="flex items-center gap-2 mt-1">
                       <Badge variant={p.active ? "default" : "secondary"} className="text-[10px]">
                         {p.active ? "פעיל" : "מוסתר"}
