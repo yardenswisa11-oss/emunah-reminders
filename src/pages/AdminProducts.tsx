@@ -24,6 +24,7 @@ import {
   Truck,
   PackageCheck,
 } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { toast } from "@/hooks/use-toast";
 
 type Variant = {
