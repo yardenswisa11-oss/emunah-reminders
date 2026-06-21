@@ -126,7 +126,7 @@ const AdminProducts = () => {
   const updateDraft = (
     pid: string,
     p: any,
-    patch: Partial<{ price: string; active: boolean; variants: Record<string, string> }>
+    patch: Partial<{ price: string; active: boolean; description: string; variants: Record<string, string> }>
   ) => {
     setQuickDraft((d) => {
       const cur = d[pid] || getDraft(p);
