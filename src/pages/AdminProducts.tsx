@@ -108,7 +108,7 @@ const AdminProducts = () => {
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
   const [quickEdit, setQuickEdit] = useState(false);
-  const [quickDraft, setQuickDraft] = useState<Record<string, { price: string; active: boolean; variants: Record<string, string> }>>({});
+  const [quickDraft, setQuickDraft] = useState<Record<string, { price: string; active: boolean; description: string; variants: Record<string, string> }>>({});
   const [quickSavingId, setQuickSavingId] = useState<string | null>(null);
   const [previewImgIdx, setPreviewImgIdx] = useState<number | null>(null);
 
