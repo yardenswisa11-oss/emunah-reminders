@@ -579,6 +579,54 @@ export type Database = {
         }
         Relationships: []
       }
+      personal_reminders: {
+        Row: {
+          created_at: string
+          day_of_month: number | null
+          description: string | null
+          id: string
+          is_active: boolean
+          last_sent_date: string | null
+          recurrence: string
+          remind_date: string | null
+          remind_time: string
+          title: string
+          updated_at: string
+          user_id: string
+          weekday: number | null
+        }
+        Insert: {
+          created_at?: string
+          day_of_month?: number | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          last_sent_date?: string | null
+          recurrence?: string
+          remind_date?: string | null
+          remind_time: string
+          title: string
+          updated_at?: string
+          user_id: string
+          weekday?: number | null
+        }
+        Update: {
+          created_at?: string
+          day_of_month?: number | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          last_sent_date?: string | null
+          recurrence?: string
+          remind_date?: string | null
+          remind_time?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+          weekday?: number | null
+        }
+        Relationships: []
+      }
       prayer_acknowledgments: {
         Row: {
           ack_date: string
