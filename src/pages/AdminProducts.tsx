@@ -191,10 +191,22 @@ const AdminProducts = () => {
     }
   };
 
+  const formatDate = (d: string | null) => {
+    if (!d) return "";
+    const date = new Date(d);
+    return date.toLocaleDateString("he-IL", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  };
+
   const refresh = async () => {
     const { data, error } = await supabase
       .from("products")
-      .select("id, slug, title, price, active, product_type, product_images(url, position), product_variants(id, title, stock, options, position)")
+      .select("id, slug, title, price, active, product_type, updated_at, product_images(url, position), product_variants(id, title, stock, options, position)")
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false });
     if (error) {
