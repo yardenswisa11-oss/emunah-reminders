@@ -8,6 +8,8 @@ import { toast } from "@/hooks/use-toast";
 import { useBrowserReminders } from "@/hooks/useBrowserReminders";
 import { subscribeUserToPush, isPushSupported } from "@/lib/push";
 import DigitalTimePicker from "@/components/DigitalTimePicker";
+import PersonalRemindersSection from "@/components/PersonalRemindersSection";
+
 
 interface Reminder {
   title: string;
