@@ -63,7 +63,7 @@ const TopNav = () => {
                 width={200}
                 height={200}
                 style={{ mixBlendMode: "lighten" }}
-                className="relative h-20 w-auto max-w-[160px] object-contain transition-all duration-500 sm:h-24 sm:max-w-none drop-shadow-[0_0_12px_hsl(var(--gold)/0.4)]"
+                className="relative h-24 w-auto max-w-[200px] object-contain transition-all duration-500 sm:h-32 sm:max-w-none drop-shadow-[0_0_12px_hsl(var(--gold)/0.4)]"
               />
             </div>
 
