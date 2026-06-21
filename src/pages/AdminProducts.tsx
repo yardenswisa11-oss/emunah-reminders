@@ -823,18 +823,74 @@ const AdminProducts = () => {
               const isDirty = !!quickDraft[p.id];
 
               if (quickEdit) {
+                const allImgs = [...(p.product_images || [])].sort((a: any, b: any) => a.position - b.position);
+                const colors = Array.from(
+                  new Set(
+                    (p.product_variants || [])
+                      .flatMap((v: any) => v.options || [])
+                      .filter((o: any) => o?.name === "צבע" && o?.value)
+                      .map((o: any) => o.value as string)
+                  )
+                );
                 return (
                   <Card key={p.id} className={`p-3 border-gold/30 ${isDirty ? "ring-1 ring-gold/60" : ""}`}>
                     <div className="flex items-center gap-3 flex-wrap">
                       {img?.url ? (
-                        <img src={img.url} alt={p.title} className="w-14 h-14 object-cover rounded" />
+                        <Popover>
+                          <PopoverTrigger asChild>
+                            <button
+                              type="button"
+                              className="relative shrink-0 rounded overflow-hidden border border-gold/30 hover:border-gold transition"
+                              aria-label="הציגי תמונה"
+                            >
+                              <img src={img.url} alt={p.title} className="w-20 h-20 object-cover" />
+                              {allImgs.length > 1 && (
+                                <span className="absolute bottom-0 right-0 bg-black/70 text-gold text-[10px] px-1 rounded-tl">
+                                  +{allImgs.length - 1}
+                                </span>
+                              )}
+                            </button>
+                          </PopoverTrigger>
+                          <PopoverContent side="left" className="w-72 p-2 bg-card border-gold/40">
+                            <img
+                              src={img.url}
+                              alt={p.title}
+                              className="w-full h-64 object-cover rounded-md"
+                            />
+                            {allImgs.length > 1 && (
+                              <div className="grid grid-cols-4 gap-1 mt-2">
+                                {allImgs.slice(0, 8).map((im: any, idx: number) => (
+                                  <img
+                                    key={idx}
+                                    src={im.url}
+                                    alt=""
+                                    className="w-full aspect-square object-cover rounded border border-gold/20"
+                                  />
+                                ))}
+                              </div>
+                            )}
+                          </PopoverContent>
+                        </Popover>
                       ) : (
-                        <div className="w-14 h-14 rounded bg-secondary/30 flex items-center justify-center">
+                        <div className="w-20 h-20 rounded bg-secondary/30 flex items-center justify-center">
                           <ShoppingBag className="h-5 w-5 text-muted-foreground" />
                         </div>
                       )}
                       <div className="flex-1 min-w-[140px]">
                         <h3 className="font-bold text-foreground text-sm truncate">{p.title}</h3>
+                        {colors.length > 0 && (
+                          <div className="flex items-center gap-1 mt-1.5">
+                            <span className="text-[10px] text-muted-foreground">צבעים:</span>
+                            {colors.slice(0, 8).map((c) => (
+                              <span
+                                key={c}
+                                title={c}
+                                className="inline-block h-4 w-4 rounded-full border border-gold/40"
+                                style={{ background: c }}
+                              />
+                            ))}
+                          </div>
+                        )}
                       </div>
                       <div className="flex items-center gap-1">
                         <Label className="text-xs">מחיר ₪</Label>
