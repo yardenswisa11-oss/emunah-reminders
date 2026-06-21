@@ -912,6 +912,11 @@ const AdminProducts = () => {
                       )}
                       <div className="flex-1 min-w-[140px]">
                         <h3 className="font-bold text-foreground text-sm truncate">{p.title}</h3>
+                        {p.updated_at && (
+                          <p className="text-[10px] text-muted-foreground mt-0.5">
+                            נערך: {formatDate(p.updated_at)}
+                          </p>
+                        )}
                         {colors.length > 0 && (
                           <div className="flex items-center gap-1 mt-1.5">
                             <span className="text-[10px] text-muted-foreground">צבעים:</span>
