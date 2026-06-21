@@ -117,6 +117,7 @@ const AdminProducts = () => {
       quickDraft[p.id] || {
         price: String(p.price ?? ""),
         active: !!p.active,
+        description: String(p.description ?? ""),
         variants: Object.fromEntries((p.product_variants || []).map((v: any) => [v.id, String(v.stock ?? 0)])),
       }
     );
