@@ -303,6 +303,33 @@ export const useBrowserReminders = () => {
           });
         }
       }
+
+      // ---------- Personal reminders (user-created) ----------
+      const { data: personal } = await supabase
+        .from("personal_reminders")
+        .select("id, title, description, recurrence, remind_time, remind_date, weekday, day_of_month, is_active")
+        .eq("user_id", user.id)
+        .eq("is_active", true);
+      if (personal && !stopped) {
+        const todayDayOfMonth = Number(today.split("-")[2]);
+        for (const p of personal as any[]) {
+          if (p.recurrence === "once" && p.remind_date !== today) continue;
+          if (p.recurrence === "weekly" && Number(p.weekday) !== weekday) continue;
+          if (p.recurrence === "monthly" && Number(p.day_of_month) !== todayDayOfMonth) continue;
+          const [hStr, mStr] = String(p.remind_time || "00:00").split(":");
+          const targetMin = (parseInt(hStr, 10) || 0) * 60 + (parseInt(mStr, 10) || 0);
+          if (currentMin < targetMin || currentMin > targetMin + 5) continue;
+          const key = `personal-${p.id}|${today}`;
+          if (firedRef.current.has(key)) continue;
+          firedRef.current.add(key);
+          persistFired();
+          await showNotif(p.title, {
+            body: p.description || "תזכורת אישית",
+            icon: "/favicon.ico",
+            tag: key,
+          });
+        }
+      }
     };
 
     // Run immediately, then every 60s
