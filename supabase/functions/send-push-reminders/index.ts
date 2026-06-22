@@ -364,6 +364,7 @@ Deno.serve(async (req) => {
           if (p.recurrence === "monthly") return Number(p.day_of_month) === todayDayOfMonth;
           return false;
         });
+        personalDue = duePersonal.length;
 
         const personalUserIds = Array.from(new Set(duePersonal.map((p: any) => p.user_id)));
         const { data: personalSubs } = personalUserIds.length
@@ -434,7 +435,7 @@ Deno.serve(async (req) => {
 
 
     return new Response(
-      JSON.stringify({ ok: true, due: dueReminders.length, sent, skipped, failed }),
+      JSON.stringify({ ok: true, due: dueReminders.length, personalDue, sent, skipped, failed }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (e: any) {
