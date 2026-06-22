@@ -179,6 +179,7 @@ const PersonalRemindersSection = () => {
       if (perm === "default") {
         perm = await Notification.requestPermission();
       }
+      setNotifPerm(perm);
       if (perm !== "granted") {
         toast({
           title: "כדי שתקבלי את התזכורת — צריך לאשר התראות",
