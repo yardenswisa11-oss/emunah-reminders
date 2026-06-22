@@ -257,6 +257,23 @@ const PersonalRemindersSection = () => {
           </Button>
         </div>
 
+        {items.length > 0 && notifPerm !== "granted" && notifPerm !== "unsupported" && (
+          <Card className="mb-3 border-amber-500/50 bg-amber-500/10">
+            <CardContent className="p-3 flex items-center justify-between gap-3 flex-wrap">
+              <div className="flex items-start gap-2 text-sm">
+                <Bell className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
+                <span className="text-foreground">
+                  כדי שהתזכורות באמת יישלחו אלייך — צריך לאשר התראות בדפדפן
+                </span>
+              </div>
+              <Button size="sm" onClick={ensureNotificationsEnabled} className="gap-1">
+                <Bell className="w-3.5 h-3.5" />
+                אפשרי התראות
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
         {loading ? (
           <div className="text-center py-8 text-muted-foreground">
             <Loader2 className="w-5 h-5 animate-spin inline" />
