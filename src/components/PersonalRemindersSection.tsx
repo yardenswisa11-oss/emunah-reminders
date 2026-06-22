@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
+import { subscribeUserToPush, isPushSupported } from "@/lib/push";
 import {
   Bell,
   Plus,
