@@ -260,17 +260,13 @@ Deno.serve(async (req) => {
       };
     };
 
-    // Fetch all reminders and filter by their per-user remind_at vs Israel current time
+    // Fetch all built-in reminders and filter by their per-user remind_at vs Israel current time.
+    // Personal reminders are processed later, so do not return early when built-in reminders are empty.
     const { data: allReminders } = await supabase
       .from("reminders")
       .select("id, user_id, title, remind_at");
-    if (!allReminders || allReminders.length === 0) {
-      return new Response(JSON.stringify({ ok: true, due: 0, sent: 0 }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
 
-    const dueReminders = allReminders.filter((r) => {
+    const dueReminders = (allReminders || []).filter((r) => {
       const meta = REMINDER_META[r.title];
       if (!meta) return false;
       // Apply per-title date filter if defined
@@ -282,23 +278,20 @@ Deno.serve(async (req) => {
       return diff >= 0 && diff <= 5;
     });
 
-    if (dueReminders.length === 0) {
-      return new Response(JSON.stringify({ ok: true, due: 0, sent: 0 }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
     // For each due reminder, get all subscriptions, send & log
     let sent = 0;
     let skipped = 0;
     let failed = 0;
+    let personalDue = 0;
     const invalidEndpoints: string[] = [];
 
     const userIds = Array.from(new Set(dueReminders.map((r) => r.user_id)));
-    const { data: subs } = await supabase
-      .from("push_subscriptions")
-      .select("user_id, endpoint, p256dh, auth")
-      .in("user_id", userIds);
+    const { data: subs } = userIds.length
+      ? await supabase
+          .from("push_subscriptions")
+          .select("user_id, endpoint, p256dh, auth")
+          .in("user_id", userIds)
+      : { data: [] as any[] };
 
     let reminderIndex = 0;
     for (const r of dueReminders) {
@@ -373,6 +366,7 @@ Deno.serve(async (req) => {
           if (p.recurrence === "monthly") return Number(p.day_of_month) === todayDayOfMonth;
           return false;
         });
+        personalDue = duePersonal.length;
 
         const personalUserIds = Array.from(new Set(duePersonal.map((p: any) => p.user_id)));
         const { data: personalSubs } = personalUserIds.length
@@ -443,7 +437,7 @@ Deno.serve(async (req) => {
 
 
     return new Response(
-      JSON.stringify({ ok: true, due: dueReminders.length, sent, skipped, failed }),
+      JSON.stringify({ ok: true, due: dueReminders.length, personalDue, sent, skipped, failed }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (e: any) {
