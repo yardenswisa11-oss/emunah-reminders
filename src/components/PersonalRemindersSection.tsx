@@ -163,8 +163,33 @@ const PersonalRemindersSection = () => {
       toast({ title: editingId ? "התזכורת עודכנה ✨" : "התזכורת נוספה ✨" });
       setOpen(false);
       load();
+      // Ensure notifications are enabled so the reminder actually fires
+      void ensureNotificationsEnabled();
     }
     setSaving(false);
+  };
+
+  const ensureNotificationsEnabled = async () => {
+    try {
+      if (typeof Notification === "undefined") return;
+      let perm: NotificationPermission = Notification.permission;
+      if (perm === "default") {
+        perm = await Notification.requestPermission();
+      }
+      if (perm !== "granted") {
+        toast({
+          title: "כדי שתקבלי את התזכורת — צריך לאשר התראות",
+          description: "אפשרי התראות בהגדרות הדפדפן ושמרי שוב",
+          variant: "destructive",
+        });
+        return;
+      }
+      if (isPushSupported()) {
+        await subscribeUserToPush();
+      }
+    } catch (e) {
+      console.warn("notifications setup failed", e);
+    }
   };
 
   const remove = async (id: string) => {
