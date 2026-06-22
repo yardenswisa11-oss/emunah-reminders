@@ -286,10 +286,12 @@ Deno.serve(async (req) => {
     const invalidEndpoints: string[] = [];
 
     const userIds = Array.from(new Set(dueReminders.map((r) => r.user_id)));
-    const { data: subs } = await supabase
-      .from("push_subscriptions")
-      .select("user_id, endpoint, p256dh, auth")
-      .in("user_id", userIds);
+    const { data: subs } = userIds.length
+      ? await supabase
+          .from("push_subscriptions")
+          .select("user_id, endpoint, p256dh, auth")
+          .in("user_id", userIds)
+      : { data: [] as any[] };
 
     let reminderIndex = 0;
     for (const r of dueReminders) {
