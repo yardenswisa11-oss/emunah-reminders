@@ -236,6 +236,7 @@ export type Database = {
           message: string
           name: string | null
           page_url: string | null
+          phone: string | null
           updated_at: string
           user_id: string | null
         }
@@ -247,6 +248,7 @@ export type Database = {
           message: string
           name?: string | null
           page_url?: string | null
+          phone?: string | null
           updated_at?: string
           user_id?: string | null
         }
@@ -258,6 +260,7 @@ export type Database = {
           message?: string
           name?: string | null
           page_url?: string | null
+          phone?: string | null
           updated_at?: string
           user_id?: string | null
         }
