@@ -16,7 +16,7 @@ const AdminShipping = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [id, setId] = useState<string | null>(null);
-  const [flat, setFlat] = useState("25");
+  const [flat, setFlat] = useState("35");
   const [threshold, setThreshold] = useState("");
 
   useEffect(() => {
