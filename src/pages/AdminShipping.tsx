@@ -16,7 +16,7 @@ const AdminShipping = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [id, setId] = useState<string | null>(null);
-  const [flat, setFlat] = useState("25");
+  const [flat, setFlat] = useState("35");
   const [threshold, setThreshold] = useState("");
 
   useEffect(() => {
@@ -99,7 +99,7 @@ const AdminShipping = () => {
         <Card className="p-6 border-gold/30">
           <form onSubmit={save} className="space-y-4">
             <div>
-              <Label>מחיר דואר רשום (₪)</Label>
+              <Label>מחיר שליח עד הבית (₪)</Label>
               <Input
                 type="number"
                 step="0.01"
@@ -107,7 +107,7 @@ const AdminShipping = () => {
                 onChange={(e) => setFlat(e.target.value)}
                 required
               />
-              <p className="text-xs text-muted-foreground mt-1">המחיר שייגבה על כל הזמנה — משלוח בדואר רשום.</p>
+              <p className="text-xs text-muted-foreground mt-1">המחיר שייגבה על כל הזמנה — שליח עד הבית.</p>
             </div>
             <div>
               <Label>משלוח חינם מעל סכום (₪) — אופציונלי</Label>
