@@ -1,7 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, PackageCheck, RotateCcw, XCircle, Truck, AlertTriangle, Mail } from "lucide-react";
+import { useRef } from "react";
+import { ArrowRight, PackageCheck, RotateCcw, XCircle, MapPin, AlertTriangle, Mail, LifeBuoy } from "lucide-react";
+import FeedbackButton, { type FeedbackButtonHandle } from "@/components/FeedbackButton";
 
 const Returns = () => {
+  const feedbackRef = useRef<FeedbackButtonHandle>(null);
+
   return (
     <div className="min-h-screen bg-background">
       <div className="container max-w-3xl mx-auto px-4 py-10" dir="rtl">
@@ -14,7 +18,7 @@ const Returns = () => {
         </Link>
 
         <h1 className="text-3xl sm:text-4xl font-heading font-bold text-gradient-gold mb-2">
-          מדיניות החזרות וביטולים
+          מדיניות ביטולים, החזרות והחלפות
         </h1>
         <p className="text-sm text-muted-foreground mb-8">
           עודכן לאחרונה: {new Date().toLocaleDateString("he-IL")}
@@ -23,92 +27,97 @@ const Returns = () => {
         <div className="prose prose-sm max-w-none text-foreground space-y-8">
           <section className="rounded-lg border border-gold/30 bg-gold/5 p-4">
             <p className="text-sm leading-relaxed m-0">
-              מדיניות זו נערכת בהתאם ל<strong>חוק הגנת הצרכן, התשמ"א-1981</strong> ולתקנות הגנת הצרכן
-              (ביטול עסקה), התשע"א-2010. בכל מקרה של סתירה — הוראות החוק גוברות.
+              לקוח/ה רשאי/ת לבטל עסקה בהתאם להוראות <strong>חוק הגנת הצרכן, התשמ"א–1981</strong> והתקנות שהותקנו מכוחו.
             </p>
           </section>
 
           <section>
             <h2 className="flex items-center gap-2 text-xl font-heading font-bold text-foreground mb-3">
               <RotateCcw className="w-5 h-5 text-gold" />
-              1. ביטול עסקה והחזרת מוצר
+              ביטול עסקה
             </h2>
-            <p>
-              ניתן לבטל עסקה ולהחזיר מוצר בתוך <strong>14 ימים</strong> מיום קבלת המוצר או מיום קבלת
-              מסמך פרטי העסקה — לפי המאוחר מביניהם.
-            </p>
-            <ul className="list-disc pr-5 space-y-1 mt-2">
-              <li>המוצר יוחזר כשהוא <strong>שלם, נקי, ללא שימוש</strong> ובאריזתו המקורית.</li>
-              <li>יש לצרף חשבונית או אישור הזמנה.</li>
-              <li>ההחזר הכספי יבוצע באותו אמצעי תשלום, תוך עד 14 ימי עסקים.</li>
+            <ul className="list-disc pr-5 space-y-2">
+              <li>
+                בקשת ביטול עסקה ניתן להגיש בתוך <strong>14 ימים</strong> מיום קבלת המוצר, באמצעות פנייה לשירות הלקוחות של החנות.
+              </li>
+              <li>
+                במקרה של ביטול עסקה שלא עקב פגם במוצר או אי-התאמה להזמנה, ייגבו דמי ביטול בשיעור של <strong>5% ממחיר העסקה או 100 ₪</strong>, לפי הנמוך מביניהם, בהתאם להוראות החוק.
+              </li>
+              <li>
+                החזר כספי יבוצע לאמצעי התשלום שבו בוצעה העסקה, בניכוי דמי הביטול ועלויות המשלוח, ככל שהדבר מותר על פי דין.
+              </li>
             </ul>
           </section>
 
           <section>
             <h2 className="flex items-center gap-2 text-xl font-heading font-bold text-foreground mb-3">
               <PackageCheck className="w-5 h-5 text-gold" />
-              2. מוצר פגום או שונה מהמתואר
+              החזרת המוצר
             </h2>
             <p>
-              אם המוצר התקבל פגום, פגוע או שונה מהותית מהמתואר באתר — נחליף או נחזיר את התמורה במלואה,
-              לרבות דמי המשלוח. יש ליצור קשר תוך <strong>48 שעות</strong> מקבלת המוצר ולצרף תמונות.
+              החזרת המוצר תתבצע על ידי הלקוח/ה לכתובת העסק ב<strong>יבנאל</strong>, כשהמוצר חדש, לא נעשה בו שימוש, הוא במצבו המקורי, בצירוף האריזה המקורית והוכחת רכישה.
             </p>
           </section>
 
           <section>
             <h2 className="flex items-center gap-2 text-xl font-heading font-bold text-foreground mb-3">
               <XCircle className="w-5 h-5 text-gold" />
-              3. מוצרים שלא ניתן להחזיר
+              מטעמי היגיינה
             </h2>
-            <ul className="list-disc pr-5 space-y-1">
-              <li>מטפחות וכיסויי ראש שנעשה בהם שימוש, נכבסו או הוסרו מהאריזה ההיגיינית.</li>
-              <li>מוצרים שיוצרו במיוחד עבור הלקוחה (תפירה אישית, רקמה בהזמנה).</li>
-              <li>מוצרים על תווית מבצע/סייל מסוים — בכפוף לחוק.</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="flex items-center gap-2 text-xl font-heading font-bold text-foreground mb-3">
-              <Truck className="w-5 h-5 text-gold" />
-              4. דמי משלוח והחזרה
-            </h2>
-            <ul className="list-disc pr-5 space-y-1">
-              <li>בביטול עסקה רגיל — דמי המשלוח לא יוחזרו, ועלות החזרת המוצר חלה על הלקוחה.</li>
-              <li>במקרה של פגם או טעות מצידנו — אנו נשלם את עלות ההחזרה במלואה.</li>
-              <li>ניתן לתאם איסוף שליח או החזרה לסניף דואר — בהתאם להנחיות שתישלחנה.</li>
-            </ul>
+            <p>
+              לא ניתן להחזיר או להחליף כיסויי ראש שנעשה בהם שימוש, נלבשו, כובסו, נפגמו או שהוסרו מהם התוויות המקוריות, אלא במקרה של פגם במוצר או אי-התאמה להזמנה.
+            </p>
           </section>
 
           <section>
             <h2 className="flex items-center gap-2 text-xl font-heading font-bold text-foreground mb-3">
               <AlertTriangle className="w-5 h-5 text-gold" />
-              5. דמי ביטול
+              מוצר פגום או אי-התאמה
             </h2>
-            <p>
-              בהתאם לחוק, אנו רשאים לגבות דמי ביטול בשיעור של עד <strong>5% מערך העסקה או 100 ₪</strong>
-              — הנמוך מביניהם — למעט במקרה של פגם או אי-התאמה.
-            </p>
+            <ul className="list-disc pr-5 space-y-2">
+              <li>
+                במידה והתקבל מוצר פגום או מוצר שאינו תואם את ההזמנה, יש לפנות לשירות הלקוחות בתוך <strong>7 ימים</strong> ממועד קבלת המוצר.
+              </li>
+              <li>
+                לאחר בדיקת הפנייה, ובכפוף להוראות הדין, יינתן ללקוח/ה לפי העניין מוצר חלופי, תיקון, או החזר כספי מלא.
+              </li>
+            </ul>
           </section>
 
           <section>
             <h2 className="flex items-center gap-2 text-xl font-heading font-bold text-foreground mb-3">
               <Mail className="w-5 h-5 text-gold" />
-              6. כיצד לפתוח בקשה
+              יצירת קשר
             </h2>
             <p>
-              ניתן לפתוח בקשת החזרה או ביטול דרך כפתור <strong>"תמיכה ופניות"</strong> בתחתית עמוד החנות,
-              ולציין את מספר ההזמנה, סיבת ההחזרה ופרטי יצירת קשר. ניצור איתך קשר תוך יום עסקים.
+              לשאלות, בקשות ביטול, החזרות או החלפות ניתן לפנות לשירות הלקוחות:
             </p>
-            <div className="mt-4">
-              <Link
-                to="/shop"
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <span className="font-medium">שליחת פנייה:</span>
+              <button
+                type="button"
+                onClick={() => feedbackRef.current?.open()}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-gold text-navy-deep font-medium hover:opacity-90 transition-opacity"
               >
-                חזרה לחנות
-              </Link>
+                <LifeBuoy className="w-4 h-4" />
+                פתיחת תיבת תמיכה
+              </button>
             </div>
+            <p className="mt-4 flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-gold" />
+              <span><strong>כתובת להחזרת מוצרים:</strong> יבנאל, ישראל.</span>
+            </p>
+          </section>
+
+          <section className="rounded-lg border border-gold/20 bg-muted/30 p-4">
+            <p className="text-sm leading-relaxed m-0">
+              האמור במדיניות זו כפוף להוראות חוק הגנת הצרכן, התשמ"א–1981, והתקנות שהותקנו מכוחו. בכל מקרה של סתירה בין הוראות מדיניות זו לבין הוראות הדין, יגברו הוראות הדין.
+            </p>
           </section>
         </div>
+
+        {/* Hidden trigger — opened programmatically from the link above */}
+        <FeedbackButton ref={feedbackRef} variant="support" hideTrigger />
       </div>
     </div>
   );

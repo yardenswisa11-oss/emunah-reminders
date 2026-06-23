@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, forwardRef, useImperativeHandle } from "react";
 import { z } from "zod";
 import { MessageSquareWarning, Send, LifeBuoy } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -47,21 +48,45 @@ const feedbackSchema = z.object({
     .trim()
     .min(3, { message: "אנא תאר את הפנייה (לפחות 3 תווים)" })
     .max(2000, { message: "התיאור ארוך מדי" }),
+  phone: z
+    .string()
+    .trim()
+    .max(30, { message: "מספר טלפון ארוך מדי" })
+    .optional()
+    .or(z.literal("")),
+  email: z
+    .string()
+    .trim()
+    .email({ message: "כתובת מייל לא תקינה" })
+    .max(255)
+    .optional()
+    .or(z.literal("")),
 });
 
-const FeedbackButton = ({ variant = "error" }: { variant?: FeedbackVariant }) => {
+export type FeedbackButtonHandle = { open: () => void };
+
+interface FeedbackButtonProps {
+  variant?: FeedbackVariant;
+  hideTrigger?: boolean;
+}
+
+const FeedbackButton = forwardRef<FeedbackButtonHandle, FeedbackButtonProps>(
+  ({ variant = "error", hideTrigger = false }, ref) => {
   const copy = COPY[variant];
   const Icon = variant === "support" ? LifeBuoy : MessageSquareWarning;
-
 
   const { user, profile } = useAuth();
   const [open, setOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+
+  useImperativeHandle(ref, () => ({ open: () => setOpen(true) }), []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = feedbackSchema.safeParse({ message });
+    const parsed = feedbackSchema.safeParse({ message, phone, email });
     if (!parsed.success) {
       const first = parsed.error.errors[0]?.message ?? "טופס לא תקין";
       toast({ title: "שגיאה", description: first, variant: "destructive" });
@@ -71,10 +96,13 @@ const FeedbackButton = ({ variant = "error" }: { variant?: FeedbackVariant }) =>
     const fullName = [profile?.first_name, profile?.last_name]
       .filter(Boolean)
       .join(" ");
+    const submittedEmail = parsed.data.email?.trim() || user?.email || null;
+    const submittedPhone = parsed.data.phone?.trim() || null;
     const { error } = await supabase.from("feedback").insert({
       user_id: user?.id ?? null,
       name: fullName || null,
-      email: user?.email ?? null,
+      email: submittedEmail,
+      phone: submittedPhone,
       message: parsed.data.message,
       page_url:
         typeof window !== "undefined"
@@ -95,20 +123,24 @@ const FeedbackButton = ({ variant = "error" }: { variant?: FeedbackVariant }) =>
       description: "הפנייה התקבלה ונבדוק אותה בהקדם",
     });
     setMessage("");
+    setPhone("");
+    setEmail("");
     setOpen(false);
   };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button
-          aria-label={copy.trigger}
-          className="h-auto py-1.5 px-3 rounded-full bg-royal-purple text-warm-white border border-royal-purple-light/60 shadow-elegant hover:bg-royal-purple-light transition-colors inline-flex items-center gap-1.5 font-medium whitespace-nowrap"
-        >
-          <Icon className="h-4 w-4 shrink-0" />
-          <span className="text-xs whitespace-nowrap">{copy.trigger}</span>
-        </Button>
-      </DialogTrigger>
+      {!hideTrigger && (
+        <DialogTrigger asChild>
+          <Button
+            aria-label={copy.trigger}
+            className="h-auto py-1.5 px-3 rounded-full bg-royal-purple text-warm-white border border-royal-purple-light/60 shadow-elegant hover:bg-royal-purple-light transition-colors inline-flex items-center gap-1.5 font-medium whitespace-nowrap"
+          >
+            <Icon className="h-4 w-4 shrink-0" />
+            <span className="text-xs whitespace-nowrap">{copy.trigger}</span>
+          </Button>
+        </DialogTrigger>
+      )}
       <DialogContent className="max-w-md border-gold/30">
         <DialogHeader>
           <DialogTitle className="text-gradient-gold text-right">
@@ -131,6 +163,33 @@ const FeedbackButton = ({ variant = "error" }: { variant?: FeedbackVariant }) =>
               placeholder={copy.placeholder}
             />
           </div>
+          <div>
+            <Label htmlFor="fb-phone">טלפון ליצירת קשר (לא חובה)</Label>
+            <Input
+              id="fb-phone"
+              type="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              maxLength={30}
+              placeholder="לדוגמה: 050-1234567"
+              dir="ltr"
+            />
+          </div>
+          <div>
+            <Label htmlFor="fb-email">מייל (לא חובה)</Label>
+            <Input
+              id="fb-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              maxLength={255}
+              placeholder={user?.email || "name@example.com"}
+              dir="ltr"
+            />
+          </div>
+          <p className="text-xs text-muted-foreground text-right">
+            השאירי טלפון או מייל כדי שנוכל לחזור אלייך — שניהם לא חובה.
+          </p>
           <Button
             type="submit"
             disabled={submitting}
@@ -143,6 +202,8 @@ const FeedbackButton = ({ variant = "error" }: { variant?: FeedbackVariant }) =>
       </DialogContent>
     </Dialog>
   );
-};
+});
+
+FeedbackButton.displayName = "FeedbackButton";
 
 export default FeedbackButton;
