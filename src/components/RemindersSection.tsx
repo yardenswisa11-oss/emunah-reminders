@@ -9,6 +9,7 @@ import { useBrowserReminders } from "@/hooks/useBrowserReminders";
 import { subscribeUserToPush, isPushSupported } from "@/lib/push";
 import DigitalTimePicker from "@/components/DigitalTimePicker";
 import PersonalRemindersSection from "@/components/PersonalRemindersSection";
+import HilulotSection from "@/components/HilulotSection";
 
 
 interface Reminder {
