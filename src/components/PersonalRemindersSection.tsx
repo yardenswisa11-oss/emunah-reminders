@@ -172,9 +172,12 @@ const PersonalRemindersSection = () => {
       remind_date: r.remind_date ?? new Date().toISOString().slice(0, 10),
       weekday: r.weekday ?? 0,
       day_of_month: r.day_of_month ?? 1,
+      hebrew_month: r.hebrew_month ?? 7,
+      hebrew_day: r.hebrew_day ?? 1,
     });
     setOpen(true);
   };
+
 
   const save = async () => {
     if (!user) return;
