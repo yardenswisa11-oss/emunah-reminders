@@ -460,6 +460,8 @@ const PersonalRemindersSection = () => {
                       <SelectItem value="daily">יומי</SelectItem>
                       <SelectItem value="weekly">שבועי</SelectItem>
                       <SelectItem value="monthly">חודשי</SelectItem>
+                      <SelectItem value="hebrew_yearly">שנתי לפי תאריך עברי</SelectItem>
+
                     </SelectContent>
                   </Select>
                 </div>
