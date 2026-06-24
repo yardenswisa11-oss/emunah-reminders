@@ -587,6 +587,8 @@ export type Database = {
           created_at: string
           day_of_month: number | null
           description: string | null
+          hebrew_day: number | null
+          hebrew_month: number | null
           id: string
           is_active: boolean
           last_sent_date: string | null
@@ -602,6 +604,8 @@ export type Database = {
           created_at?: string
           day_of_month?: number | null
           description?: string | null
+          hebrew_day?: number | null
+          hebrew_month?: number | null
           id?: string
           is_active?: boolean
           last_sent_date?: string | null
@@ -617,6 +621,8 @@ export type Database = {
           created_at?: string
           day_of_month?: number | null
           description?: string | null
+          hebrew_day?: number | null
+          hebrew_month?: number | null
           id?: string
           is_active?: boolean
           last_sent_date?: string | null
