@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { subscribeUserToPush, isPushSupported } from "@/lib/push";
+import { HDate } from "@hebcal/core";
 import {
   Bell,
   Plus,
@@ -13,6 +14,7 @@ import {
   X,
   Calendar as CalendarIcon,
   Sparkles,
+  Cake,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -34,7 +36,7 @@ import {
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 
-type Recurrence = "once" | "daily" | "weekly" | "monthly";
+type Recurrence = "once" | "daily" | "weekly" | "monthly" | "hebrew_yearly";
 
 interface PersonalReminder {
   id: string;
@@ -45,10 +47,32 @@ interface PersonalReminder {
   remind_date: string | null;
   weekday: number | null;
   day_of_month: number | null;
+  hebrew_month: number | null;
+  hebrew_day: number | null;
   is_active: boolean;
 }
 
 const WEEKDAYS = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
+
+const HEB_MONTHS: { value: number; label: string }[] = [
+  { value: 7, label: "תשרי" },
+  { value: 8, label: "חשון" },
+  { value: 9, label: "כסלו" },
+  { value: 10, label: "טבת" },
+  { value: 11, label: "שבט" },
+  { value: 12, label: "אדר" },
+  { value: 13, label: "אדר ב׳" },
+  { value: 1, label: "ניסן" },
+  { value: 2, label: "אייר" },
+  { value: 3, label: "סיון" },
+  { value: 4, label: "תמוז" },
+  { value: 5, label: "אב" },
+  { value: 6, label: "אלול" },
+];
+const hebMonthLabel = (m: number) => HEB_MONTHS.find((x) => x.value === m)?.label ?? "";
+
+const hebrewDateLabel = (month: number, day: number) =>
+  `${day} ${hebMonthLabel(month)}`;
 
 const formatSchedule = (r: PersonalReminder) => {
   const t = r.remind_time;
@@ -63,8 +87,13 @@ const formatSchedule = (r: PersonalReminder) => {
       return `כל יום ${WEEKDAYS[r.weekday ?? 0]} בשעה ${t}`;
     case "monthly":
       return `כל ${r.day_of_month ?? 1} בחודש בשעה ${t}`;
+    case "hebrew_yearly":
+      return r.hebrew_month && r.hebrew_day
+        ? `כל שנה ב־${hebrewDateLabel(r.hebrew_month, r.hebrew_day)} בשעה ${t}`
+        : `שנתי עברי בשעה ${t}`;
   }
 };
+
 
 const emptyForm = (): Omit<PersonalReminder, "id" | "is_active"> => ({
   title: "",
