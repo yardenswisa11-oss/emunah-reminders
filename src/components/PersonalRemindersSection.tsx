@@ -195,6 +195,8 @@ const PersonalRemindersSection = () => {
       remind_date: form.recurrence === "once" ? form.remind_date : null,
       weekday: form.recurrence === "weekly" ? form.weekday : null,
       day_of_month: form.recurrence === "monthly" ? form.day_of_month : null,
+      hebrew_month: form.recurrence === "hebrew_yearly" ? form.hebrew_month : null,
+      hebrew_day: form.recurrence === "hebrew_yearly" ? form.hebrew_day : null,
       is_active: true,
     };
     let error;
