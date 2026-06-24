@@ -103,7 +103,22 @@ const emptyForm = (): Omit<PersonalReminder, "id" | "is_active"> => ({
   remind_date: new Date().toISOString().slice(0, 10),
   weekday: 0,
   day_of_month: 1,
+  hebrew_month: 7,
+  hebrew_day: 1,
 });
+
+// Convert a Gregorian YYYY-MM-DD to a Hebrew {month, day}
+const gregToHebrew = (iso: string): { month: number; day: number } | null => {
+  try {
+    const [y, m, d] = iso.split("-").map(Number);
+    if (!y || !m || !d) return null;
+    const h = new HDate(new Date(y, m - 1, d));
+    return { month: h.getMonth(), day: h.getDate() };
+  } catch {
+    return null;
+  }
+};
+
 
 const PersonalRemindersSection = () => {
   const { user } = useAuth();
