@@ -300,10 +300,30 @@ const PersonalRemindersSection = () => {
               <p className="text-sm text-muted-foreground">תזכורות אישיות שאת יוצרת — וגם משתפת עם החברות</p>
             </div>
           </div>
-          <Button onClick={openNew} className="gap-2">
-            <Plus className="w-4 h-4" />
-            תזכורת חדשה
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              onClick={() => {
+                setEditingId(null);
+                setForm({
+                  ...emptyForm(),
+                  title: "יום הולדת עברי",
+                  recurrence: "hebrew_yearly",
+                  remind_time: "09:00",
+                });
+                setOpen(true);
+              }}
+              className="gap-2"
+            >
+              <Cake className="w-4 h-4" />
+              יום הולדת עברי
+            </Button>
+            <Button onClick={openNew} className="gap-2">
+              <Plus className="w-4 h-4" />
+              תזכורת חדשה
+            </Button>
+          </div>
+
         </div>
 
         {items.length > 0 && notifPerm !== "granted" && notifPerm !== "unsupported" && (
