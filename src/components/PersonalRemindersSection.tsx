@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { subscribeUserToPush, isPushSupported } from "@/lib/push";
+import { HDate } from "@hebcal/core";
 import {
   Bell,
   Plus,
@@ -13,6 +14,7 @@ import {
   X,
   Calendar as CalendarIcon,
   Sparkles,
+  Cake,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -34,7 +36,7 @@ import {
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 
-type Recurrence = "once" | "daily" | "weekly" | "monthly";
+type Recurrence = "once" | "daily" | "weekly" | "monthly" | "hebrew_yearly";
 
 interface PersonalReminder {
   id: string;
@@ -45,10 +47,32 @@ interface PersonalReminder {
   remind_date: string | null;
   weekday: number | null;
   day_of_month: number | null;
+  hebrew_month: number | null;
+  hebrew_day: number | null;
   is_active: boolean;
 }
 
 const WEEKDAYS = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
+
+const HEB_MONTHS: { value: number; label: string }[] = [
+  { value: 7, label: "תשרי" },
+  { value: 8, label: "חשון" },
+  { value: 9, label: "כסלו" },
+  { value: 10, label: "טבת" },
+  { value: 11, label: "שבט" },
+  { value: 12, label: "אדר" },
+  { value: 13, label: "אדר ב׳" },
+  { value: 1, label: "ניסן" },
+  { value: 2, label: "אייר" },
+  { value: 3, label: "סיון" },
+  { value: 4, label: "תמוז" },
+  { value: 5, label: "אב" },
+  { value: 6, label: "אלול" },
+];
+const hebMonthLabel = (m: number) => HEB_MONTHS.find((x) => x.value === m)?.label ?? "";
+
+const hebrewDateLabel = (month: number, day: number) =>
+  `${day} ${hebMonthLabel(month)}`;
 
 const formatSchedule = (r: PersonalReminder) => {
   const t = r.remind_time;
@@ -63,8 +87,13 @@ const formatSchedule = (r: PersonalReminder) => {
       return `כל יום ${WEEKDAYS[r.weekday ?? 0]} בשעה ${t}`;
     case "monthly":
       return `כל ${r.day_of_month ?? 1} בחודש בשעה ${t}`;
+    case "hebrew_yearly":
+      return r.hebrew_month && r.hebrew_day
+        ? `כל שנה ב־${hebrewDateLabel(r.hebrew_month, r.hebrew_day)} בשעה ${t}`
+        : `שנתי עברי בשעה ${t}`;
   }
 };
+
 
 const emptyForm = (): Omit<PersonalReminder, "id" | "is_active"> => ({
   title: "",
@@ -74,7 +103,22 @@ const emptyForm = (): Omit<PersonalReminder, "id" | "is_active"> => ({
   remind_date: new Date().toISOString().slice(0, 10),
   weekday: 0,
   day_of_month: 1,
+  hebrew_month: 7,
+  hebrew_day: 1,
 });
+
+// Convert a Gregorian YYYY-MM-DD to a Hebrew {month, day}
+const gregToHebrew = (iso: string): { month: number; day: number } | null => {
+  try {
+    const [y, m, d] = iso.split("-").map(Number);
+    if (!y || !m || !d) return null;
+    const h = new HDate(new Date(y, m - 1, d));
+    return { month: h.getMonth(), day: h.getDate() };
+  } catch {
+    return null;
+  }
+};
+
 
 const PersonalRemindersSection = () => {
   const { user } = useAuth();
@@ -128,9 +172,12 @@ const PersonalRemindersSection = () => {
       remind_date: r.remind_date ?? new Date().toISOString().slice(0, 10),
       weekday: r.weekday ?? 0,
       day_of_month: r.day_of_month ?? 1,
+      hebrew_month: r.hebrew_month ?? 7,
+      hebrew_day: r.hebrew_day ?? 1,
     });
     setOpen(true);
   };
+
 
   const save = async () => {
     if (!user) return;
@@ -148,6 +195,8 @@ const PersonalRemindersSection = () => {
       remind_date: form.recurrence === "once" ? form.remind_date : null,
       weekday: form.recurrence === "weekly" ? form.weekday : null,
       day_of_month: form.recurrence === "monthly" ? form.day_of_month : null,
+      hebrew_month: form.recurrence === "hebrew_yearly" ? form.hebrew_month : null,
+      hebrew_day: form.recurrence === "hebrew_yearly" ? form.hebrew_day : null,
       is_active: true,
     };
     let error;
@@ -251,10 +300,30 @@ const PersonalRemindersSection = () => {
               <p className="text-sm text-muted-foreground">תזכורות אישיות שאת יוצרת — וגם משתפת עם החברות</p>
             </div>
           </div>
-          <Button onClick={openNew} className="gap-2">
-            <Plus className="w-4 h-4" />
-            תזכורת חדשה
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              onClick={() => {
+                setEditingId(null);
+                setForm({
+                  ...emptyForm(),
+                  title: "יום הולדת עברי",
+                  recurrence: "hebrew_yearly",
+                  remind_time: "09:00",
+                });
+                setOpen(true);
+              }}
+              className="gap-2"
+            >
+              <Cake className="w-4 h-4" />
+              יום הולדת עברי
+            </Button>
+            <Button onClick={openNew} className="gap-2">
+              <Plus className="w-4 h-4" />
+              תזכורת חדשה
+            </Button>
+          </div>
+
         </div>
 
         {items.length > 0 && notifPerm !== "granted" && notifPerm !== "unsupported" && (
@@ -391,6 +460,8 @@ const PersonalRemindersSection = () => {
                       <SelectItem value="daily">יומי</SelectItem>
                       <SelectItem value="weekly">שבועי</SelectItem>
                       <SelectItem value="monthly">חודשי</SelectItem>
+                      <SelectItem value="hebrew_yearly">שנתי לפי תאריך עברי</SelectItem>
+
                     </SelectContent>
                   </Select>
                 </div>
@@ -444,7 +515,57 @@ const PersonalRemindersSection = () => {
                   />
                 </div>
               )}
+
+              {form.recurrence === "hebrew_yearly" && (
+                <div className="space-y-3 rounded-lg border border-gold/30 bg-gold/5 p-3">
+                  <div>
+                    <Label>תאריך לידה לועזי (להמרה אוטומטית)</Label>
+                    <Input
+                      type="date"
+                      onChange={(e) => {
+                        const conv = gregToHebrew(e.target.value);
+                        if (conv) {
+                          setForm((f) => ({ ...f, hebrew_month: conv.month, hebrew_day: conv.day, remind_date: e.target.value }));
+                        }
+                      }}
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      או בחרי ידנית למטה
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <Label>חודש עברי</Label>
+                      <Select
+                        value={String(form.hebrew_month ?? 7)}
+                        onValueChange={(v) => setForm((f) => ({ ...f, hebrew_month: Number(v) }))}
+                      >
+                        <SelectTrigger><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                          {HEB_MONTHS.map((m) => (
+                            <SelectItem key={m.value} value={String(m.value)}>{m.label}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label>יום בחודש (1–30)</Label>
+                      <Input
+                        type="number"
+                        min={1}
+                        max={30}
+                        value={form.hebrew_day ?? 1}
+                        onChange={(e) => setForm((f) => ({ ...f, hebrew_day: Math.max(1, Math.min(30, Number(e.target.value) || 1)) }))}
+                      />
+                    </div>
+                  </div>
+                  <p className="text-xs text-gold">
+                    תזכורת תיירה ב־{hebrewDateLabel(form.hebrew_month ?? 7, form.hebrew_day ?? 1)} בכל שנה
+                  </p>
+                </div>
+              )}
             </div>
+
 
             <div className="flex justify-end gap-2 pt-2">
               <Button variant="ghost" onClick={() => setOpen(false)}>
