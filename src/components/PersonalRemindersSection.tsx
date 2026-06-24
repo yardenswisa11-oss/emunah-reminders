@@ -515,7 +515,57 @@ const PersonalRemindersSection = () => {
                   />
                 </div>
               )}
+
+              {form.recurrence === "hebrew_yearly" && (
+                <div className="space-y-3 rounded-lg border border-gold/30 bg-gold/5 p-3">
+                  <div>
+                    <Label>תאריך לידה לועזי (להמרה אוטומטית)</Label>
+                    <Input
+                      type="date"
+                      onChange={(e) => {
+                        const conv = gregToHebrew(e.target.value);
+                        if (conv) {
+                          setForm((f) => ({ ...f, hebrew_month: conv.month, hebrew_day: conv.day, remind_date: e.target.value }));
+                        }
+                      }}
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      או בחרי ידנית למטה
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <Label>חודש עברי</Label>
+                      <Select
+                        value={String(form.hebrew_month ?? 7)}
+                        onValueChange={(v) => setForm((f) => ({ ...f, hebrew_month: Number(v) }))}
+                      >
+                        <SelectTrigger><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                          {HEB_MONTHS.map((m) => (
+                            <SelectItem key={m.value} value={String(m.value)}>{m.label}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label>יום בחודש (1–30)</Label>
+                      <Input
+                        type="number"
+                        min={1}
+                        max={30}
+                        value={form.hebrew_day ?? 1}
+                        onChange={(e) => setForm((f) => ({ ...f, hebrew_day: Math.max(1, Math.min(30, Number(e.target.value) || 1)) }))}
+                      />
+                    </div>
+                  </div>
+                  <p className="text-xs text-gold">
+                    תזכורת תיירה ב־{hebrewDateLabel(form.hebrew_month ?? 7, form.hebrew_day ?? 1)} בכל שנה
+                  </p>
+                </div>
+              )}
             </div>
+
 
             <div className="flex justify-end gap-2 pt-2">
               <Button variant="ghost" onClick={() => setOpen(false)}>
