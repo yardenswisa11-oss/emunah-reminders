@@ -354,6 +354,11 @@ Deno.serve(async (req) => {
         const todayWeekday = weekday; // 0..6
         const todayDayOfMonth = Number(ymd.split("-")[2]);
 
+        const todayH = hd(now);
+        const todayHebMonth = todayH.getMonth();
+        const todayHebDay = todayH.getDate();
+        const todayIsLeap = todayH.isLeapYear();
+
         const duePersonal = personal.filter((p: any) => {
           if (p.last_sent_date === ymd) return false;
           const [hStr, mStr] = String(p.remind_time).split(":");
@@ -364,6 +369,16 @@ Deno.serve(async (req) => {
           if (p.recurrence === "daily") return true;
           if (p.recurrence === "weekly") return Number(p.weekday) === todayWeekday;
           if (p.recurrence === "monthly") return Number(p.day_of_month) === todayDayOfMonth;
+          if (p.recurrence === "hebrew_yearly") {
+            const hm = Number(p.hebrew_month);
+            const hd_ = Number(p.hebrew_day);
+            if (!hm || !hd_) return false;
+            if (hd_ !== todayHebDay) return false;
+            if (hm === todayHebMonth) return true;
+            // In non-leap years, Adar II reminders fire on Adar (Adar I slot)
+            if (!todayIsLeap && hm === months.ADAR_II && todayHebMonth === months.ADAR_I) return true;
+            return false;
+          }
           return false;
         });
         personalDue = duePersonal.length;
