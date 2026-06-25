@@ -519,18 +519,25 @@ const PersonalRemindersSection = () => {
               {form.recurrence === "hebrew_yearly" && (
                 <div className="space-y-3 rounded-lg border border-gold/30 bg-gold/5 p-3">
                   <div>
-                    <Label>תאריך לידה לועזי (להמרה אוטומטית)</Label>
-                    <Input
-                      type="date"
-                      onChange={(e) => {
-                        const conv = gregToHebrew(e.target.value);
+                    <Label>תאריך לועזי (להמרה אוטומטית לעברי)</Label>
+                    <GregorianPicker
+                      value={form.remind_date}
+                      onChange={(iso) => {
+                        const conv = gregToHebrew(iso);
                         if (conv) {
-                          setForm((f) => ({ ...f, hebrew_month: conv.month, hebrew_day: conv.day, remind_date: e.target.value }));
+                          setForm((f) => ({
+                            ...f,
+                            hebrew_month: conv.month,
+                            hebrew_day: conv.day,
+                            remind_date: iso,
+                          }));
+                        } else {
+                          setForm((f) => ({ ...f, remind_date: iso }));
                         }
                       }}
                     />
                     <p className="text-xs text-muted-foreground mt-1">
-                      או בחרי ידנית למטה
+                      בחרי שנה / חודש / יום — או הזיני ידנית את התאריך העברי למטה
                     </p>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
@@ -549,18 +556,22 @@ const PersonalRemindersSection = () => {
                       </Select>
                     </div>
                     <div>
-                      <Label>יום בחודש (1–30)</Label>
-                      <Input
-                        type="number"
-                        min={1}
-                        max={30}
-                        value={form.hebrew_day ?? 1}
-                        onChange={(e) => setForm((f) => ({ ...f, hebrew_day: Math.max(1, Math.min(30, Number(e.target.value) || 1)) }))}
-                      />
+                      <Label>יום בחודש</Label>
+                      <Select
+                        value={String(form.hebrew_day ?? 1)}
+                        onValueChange={(v) => setForm((f) => ({ ...f, hebrew_day: Number(v) }))}
+                      >
+                        <SelectTrigger><SelectValue /></SelectTrigger>
+                        <SelectContent className="max-h-64">
+                          {Array.from({ length: 30 }, (_, i) => i + 1).map((d) => (
+                            <SelectItem key={d} value={String(d)}>{gematriya(d)}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </div>
                   </div>
                   <p className="text-xs text-gold">
-                    תזכורת תיירה ב־{hebrewDateLabel(form.hebrew_month ?? 7, form.hebrew_day ?? 1)} בכל שנה
+                    תזכורת תישלח ב־{hebrewDateLabel(form.hebrew_month ?? 7, form.hebrew_day ?? 1)} בכל שנה
                   </p>
                 </div>
               )}
