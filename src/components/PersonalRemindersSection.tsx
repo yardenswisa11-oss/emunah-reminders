@@ -3,7 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { subscribeUserToPush, isPushSupported } from "@/lib/push";
-import { HDate } from "@hebcal/core";
+import { HDate, gematriya } from "@hebcal/core";
 import {
   Bell,
   Plus,
@@ -72,7 +72,7 @@ const HEB_MONTHS: { value: number; label: string }[] = [
 const hebMonthLabel = (m: number) => HEB_MONTHS.find((x) => x.value === m)?.label ?? "";
 
 const hebrewDateLabel = (month: number, day: number) =>
-  `${day} ${hebMonthLabel(month)}`;
+  `${gematriya(day)} ${hebMonthLabel(month)}`;
 
 const formatSchedule = (r: PersonalReminder) => {
   const t = r.remind_time;
@@ -118,6 +118,52 @@ const gregToHebrew = (iso: string): { month: number; day: number } | null => {
     return null;
   }
 };
+
+const MONTHS_HE = ["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+
+const GregorianPicker = ({ value, onChange }: { value: string | null; onChange: (iso: string) => void }) => {
+  const today = new Date();
+  const cur = value ? value.split("-").map(Number) : [today.getFullYear(), today.getMonth() + 1, today.getDate()];
+  const [y, m, d] = cur;
+  const years: number[] = [];
+  for (let yr = today.getFullYear(); yr >= 1925; yr--) years.push(yr);
+  const daysInMonth = new Date(y, m, 0).getDate();
+  const emit = (ny: number, nm: number, nd: number) => {
+    const dim = new Date(ny, nm, 0).getDate();
+    const safeD = Math.min(nd, dim);
+    const iso = `${ny}-${String(nm).padStart(2, "0")}-${String(safeD).padStart(2, "0")}`;
+    onChange(iso);
+  };
+  return (
+    <div className="grid grid-cols-3 gap-2">
+      <Select value={String(d)} onValueChange={(v) => emit(y, m, Number(v))}>
+        <SelectTrigger><SelectValue placeholder="יום" /></SelectTrigger>
+        <SelectContent className="max-h-64">
+          {Array.from({ length: daysInMonth }, (_, i) => i + 1).map((n) => (
+            <SelectItem key={n} value={String(n)}>{n}</SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <Select value={String(m)} onValueChange={(v) => emit(y, Number(v), d)}>
+        <SelectTrigger><SelectValue placeholder="חודש" /></SelectTrigger>
+        <SelectContent className="max-h-64">
+          {MONTHS_HE.map((name, i) => (
+            <SelectItem key={i} value={String(i + 1)}>{name}</SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <Select value={String(y)} onValueChange={(v) => emit(Number(v), m, d)}>
+        <SelectTrigger><SelectValue placeholder="שנה" /></SelectTrigger>
+        <SelectContent className="max-h-64">
+          {years.map((yr) => (
+            <SelectItem key={yr} value={String(yr)}>{yr}</SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+};
+
 
 
 const PersonalRemindersSection = () => {
@@ -519,18 +565,25 @@ const PersonalRemindersSection = () => {
               {form.recurrence === "hebrew_yearly" && (
                 <div className="space-y-3 rounded-lg border border-gold/30 bg-gold/5 p-3">
                   <div>
-                    <Label>תאריך לידה לועזי (להמרה אוטומטית)</Label>
-                    <Input
-                      type="date"
-                      onChange={(e) => {
-                        const conv = gregToHebrew(e.target.value);
+                    <Label>תאריך לועזי (להמרה אוטומטית לעברי)</Label>
+                    <GregorianPicker
+                      value={form.remind_date}
+                      onChange={(iso) => {
+                        const conv = gregToHebrew(iso);
                         if (conv) {
-                          setForm((f) => ({ ...f, hebrew_month: conv.month, hebrew_day: conv.day, remind_date: e.target.value }));
+                          setForm((f) => ({
+                            ...f,
+                            hebrew_month: conv.month,
+                            hebrew_day: conv.day,
+                            remind_date: iso,
+                          }));
+                        } else {
+                          setForm((f) => ({ ...f, remind_date: iso }));
                         }
                       }}
                     />
                     <p className="text-xs text-muted-foreground mt-1">
-                      או בחרי ידנית למטה
+                      בחרי שנה / חודש / יום — או הזיני ידנית את התאריך העברי למטה
                     </p>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
@@ -549,18 +602,22 @@ const PersonalRemindersSection = () => {
                       </Select>
                     </div>
                     <div>
-                      <Label>יום בחודש (1–30)</Label>
-                      <Input
-                        type="number"
-                        min={1}
-                        max={30}
-                        value={form.hebrew_day ?? 1}
-                        onChange={(e) => setForm((f) => ({ ...f, hebrew_day: Math.max(1, Math.min(30, Number(e.target.value) || 1)) }))}
-                      />
+                      <Label>יום בחודש</Label>
+                      <Select
+                        value={String(form.hebrew_day ?? 1)}
+                        onValueChange={(v) => setForm((f) => ({ ...f, hebrew_day: Number(v) }))}
+                      >
+                        <SelectTrigger><SelectValue /></SelectTrigger>
+                        <SelectContent className="max-h-64">
+                          {Array.from({ length: 30 }, (_, i) => i + 1).map((d) => (
+                            <SelectItem key={d} value={String(d)}>{gematriya(d)}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </div>
                   </div>
                   <p className="text-xs text-gold">
-                    תזכורת תיירה ב־{hebrewDateLabel(form.hebrew_month ?? 7, form.hebrew_day ?? 1)} בכל שנה
+                    תזכורת תישלח ב־{hebrewDateLabel(form.hebrew_month ?? 7, form.hebrew_day ?? 1)} בכל שנה
                   </p>
                 </div>
               )}
