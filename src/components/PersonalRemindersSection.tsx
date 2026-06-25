@@ -72,7 +72,7 @@ const HEB_MONTHS: { value: number; label: string }[] = [
 const hebMonthLabel = (m: number) => HEB_MONTHS.find((x) => x.value === m)?.label ?? "";
 
 const hebrewDateLabel = (month: number, day: number) =>
-  `${day} ${hebMonthLabel(month)}`;
+  `${gematriya(day)} ${hebMonthLabel(month)}`;
 
 const formatSchedule = (r: PersonalReminder) => {
   const t = r.remind_time;
