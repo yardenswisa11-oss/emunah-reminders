@@ -69,6 +69,22 @@ const nextOccurrence = (hebMonth: number, hebDay: number): Date => {
 const formatGreg = (d: Date) =>
   d.toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric" });
 
+const MiniCandle = () => (
+  <span className="relative inline-block w-3 h-5 shrink-0" title="הנר דולק" aria-label="הנר דולק">
+    <span
+      className="absolute left-1/2 -translate-x-1/2 -top-2 w-2 h-3 rounded-full"
+      style={{
+        background:
+          "radial-gradient(circle at 50% 70%, #fff7c2 0%, #ffd166 40%, #ff8a1f 75%, rgba(255,138,31,0) 100%)",
+        filter: "drop-shadow(0 0 6px rgba(255,180,60,0.85))",
+        animation: "miniFlameFlicker 1.1s ease-in-out infinite alternate",
+      }}
+    />
+    <span className="absolute inset-x-0 bottom-0 h-4 rounded-sm bg-gradient-to-b from-amber-50 to-amber-200" />
+    <style>{`@keyframes miniFlameFlicker {0%{transform:translateX(-50%) scaleY(1);opacity:.9}50%{transform:translateX(-48%) scaleY(.92);opacity:.85}100%{transform:translateX(-52%) scaleY(1.08);opacity:1}}`}</style>
+  </span>
+);
+
 const HilulotSection = () => {
   const { user } = useAuth();
   const [existing, setExisting] = useState<Record<string, string>>({});
