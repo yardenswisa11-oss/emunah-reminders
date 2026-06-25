@@ -215,28 +215,44 @@ const HilulotSection = () => {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {sorted.map(({ h, next }) => {
               const isSet = !!existing[h.id];
+              const isLit = !!lit[h.id];
               return (
                 <Card
                   key={h.id}
-                  className={`transition-all ${isSet ? "border-gold/60 shadow-gold" : "border-border"}`}
+                  className={`transition-all ${isLit ? "border-amber-400/70 shadow-[0_0_24px_rgba(255,170,60,0.35)]" : isSet ? "border-gold/60 shadow-gold" : "border-border"}`}
                 >
                   <CardContent className="p-4 space-y-2">
-                    <h4 className="font-heading font-bold text-foreground leading-tight">{h.name}</h4>
+                    <div className="flex items-center gap-2">
+                      <h4 className="font-heading font-bold text-foreground leading-tight flex-1">{h.name}</h4>
+                      {isLit && <MiniCandle />}
+                    </div>
                     <p className="text-xs text-muted-foreground leading-relaxed">{h.short}</p>
                     <p className="text-xs text-gold inline-flex items-center gap-1.5">
                       <Flame className="w-3.5 h-3.5" />
                       {labelHeb(h)} · {formatGreg(next)}
                     </p>
                     <div className="grid grid-cols-1 gap-1.5 pt-1">
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        className="w-full gap-1"
-                        onClick={() => setCandle(h)}
-                      >
-                        <Sparkles className="w-3.5 h-3.5" />
-                        הדליקי נר וירטואלי
-                      </Button>
+                      {isLit ? (
+                        <div className="grid grid-cols-2 gap-1.5">
+                          <Button size="sm" variant="secondary" className="gap-1" onClick={() => setCandle(h)}>
+                            <Flame className="w-3.5 h-3.5 text-amber-500" />
+                            הנר דולק
+                          </Button>
+                          <Button size="sm" variant="outline" className="gap-1" onClick={() => extinguish(h)}>
+                            כיבוי הנר
+                          </Button>
+                        </div>
+                      ) : (
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          className="w-full gap-1"
+                          onClick={() => lightCandle(h)}
+                        >
+                          <Sparkles className="w-3.5 h-3.5" />
+                          הדליקי נר וירטואלי
+                        </Button>
+                      )}
                       {user ? (
                         isSet ? (
                           <Button
