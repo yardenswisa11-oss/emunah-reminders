@@ -75,6 +75,30 @@ const HilulotSection = () => {
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [candle, setCandle] = useState<Hilula | null>(null);
+  const [lit, setLit] = useState<Record<string, boolean>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem("lit_candles") || "{}");
+    } catch {
+      return {};
+    }
+  });
+
+  const persistLit = (next: Record<string, boolean>) => {
+    setLit(next);
+    try { localStorage.setItem("lit_candles", JSON.stringify(next)); } catch { /* noop */ }
+  };
+
+  const lightCandle = (h: Hilula) => {
+    persistLit({ ...lit, [h.id]: true });
+    setCandle(h);
+  };
+
+  const extinguish = (h: Hilula) => {
+    const n = { ...lit };
+    delete n[h.id];
+    persistLit(n);
+    toast({ title: `הנר כובה — ${h.name}` });
+  };
 
   const sorted = useMemo(
     () =>
