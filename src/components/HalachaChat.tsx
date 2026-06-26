@@ -24,6 +24,7 @@ const RABBI_NAME = "רבי";
 
 const HalachaChat = () => {
   const { g } = useGender();
+  const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
