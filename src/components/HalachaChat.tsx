@@ -72,6 +72,17 @@ const HalachaChat = () => {
     const trimmed = text.trim();
     if (!trimmed || loading) return;
 
+    if (!user) {
+      toast({
+        title: "נדרשת התחברות",
+        description: "כדי לשאול את הרב יש להתחבר תחילה",
+        variant: "destructive",
+      });
+      return;
+    }
+
+
+
     const newMessages: ChatMessage[] = [...messages, { role: "user", content: trimmed }];
     setMessages(newMessages);
     setInput("");
