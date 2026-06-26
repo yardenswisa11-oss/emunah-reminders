@@ -4,6 +4,8 @@ import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { useGender } from "@/hooks/useGender";
 import rabbiAvatar from "@/assets/rabbi-avatar.png";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 
 interface ChatMessage {
   role: "user" | "assistant";
