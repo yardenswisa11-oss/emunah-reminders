@@ -350,6 +350,27 @@ export type Database = {
         }
         Relationships: []
       }
+      halacha_chat_usage: {
+        Row: {
+          count: number
+          updated_at: string
+          usage_date: string
+          user_id: string
+        }
+        Insert: {
+          count?: number
+          updated_at?: string
+          usage_date?: string
+          user_id: string
+        }
+        Update: {
+          count?: number
+          updated_at?: string
+          usage_date?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       in_app_notifications: {
         Row: {
           body: string | null

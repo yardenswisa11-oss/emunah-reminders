@@ -4,6 +4,8 @@ import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { useGender } from "@/hooks/useGender";
 import rabbiAvatar from "@/assets/rabbi-avatar.png";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -22,6 +24,7 @@ const RABBI_NAME = "רבי";
 
 const HalachaChat = () => {
   const { g } = useGender();
+  const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -69,6 +72,17 @@ const HalachaChat = () => {
     const trimmed = text.trim();
     if (!trimmed || loading) return;
 
+    if (!user) {
+      toast({
+        title: "נדרשת התחברות",
+        description: "כדי לשאול את הרב יש להתחבר תחילה",
+        variant: "destructive",
+      });
+      return;
+    }
+
+
+
     const newMessages: ChatMessage[] = [...messages, { role: "user", content: trimmed }];
     setMessages(newMessages);
     setInput("");
@@ -81,12 +95,14 @@ const HalachaChat = () => {
     try {
       const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string) ?? "";
       const SUPABASE_KEY = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string) ?? "";
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken = sessionData.session?.access_token ?? SUPABASE_KEY;
       const res = await fetch(`${SUPABASE_URL}/functions/v1/halacha-chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
+          Authorization: `Bearer ${accessToken}`,
         },
         body: JSON.stringify({ messages: newMessages }),
         signal: controller.signal,
