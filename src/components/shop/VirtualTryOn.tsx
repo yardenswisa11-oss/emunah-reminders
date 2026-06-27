@@ -137,6 +137,11 @@ const VirtualTryOn = () => {
       toast.error("יש להעלות תמונה ולבחור מטפחת");
       return;
     }
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData.session) {
+      toast.error("יש להתחבר כדי להשתמש במדידה הוירטואלית");
+      return;
+    }
     const scarfImage = selected.node.images.edges[0]?.node.url;
     if (!scarfImage) {
       toast.error("למטפחת אין תמונה");
