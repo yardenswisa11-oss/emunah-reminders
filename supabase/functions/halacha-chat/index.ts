@@ -8,7 +8,7 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
-const DAILY_LIMIT = 10;
+const DAILY_LIMIT = 5;
 
 const SYSTEM_PROMPT = `אתה יועץ הלכתי דובר עברית. תפקידך לעזור למשתמשים להבין נושאים בהלכה היהודית.
 
