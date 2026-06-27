@@ -1,13 +1,16 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 
 interface Body {
-  userImage: string; // data URL or https URL
-  scarfImage: string; // https URL
+  userImage: string;
+  scarfImage: string;
   productTitle?: string;
   productCategories?: string[];
   tyingStyle?: string;
   tyingInstructions?: string;
 }
+
+const DAILY_LIMIT = 3;
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
@@ -20,12 +23,64 @@ Deno.serve(async (req) => {
       });
     }
 
+    // Require authenticated user
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader) {
+      return new Response(JSON.stringify({ error: 'יש להתחבר כדי להשתמש במדידה הוירטואלית' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
+    const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
+    const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+
+    const userClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      global: { headers: { Authorization: authHeader } },
+    });
+    const { data: userData, error: userErr } = await userClient.auth.getUser();
+    if (userErr || !userData?.user) {
+      return new Response(JSON.stringify({ error: 'יש להתחבר כדי להשתמש במדידה הוירטואלית' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    const userId = userData.user.id;
+
     const { userImage, scarfImage, productTitle, productCategories, tyingStyle, tyingInstructions } = (await req.json()) as Body;
     if (!userImage || !scarfImage) {
       return new Response(JSON.stringify({ error: 'userImage ו-scarfImage נדרשים' }), {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
+
+    // Daily limit check
+    const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const today = new Date(
+      new Date().toLocaleString('en-US', { timeZone: 'Asia/Jerusalem' }),
+    ).toISOString().slice(0, 10);
+
+    const { data: usageRow } = await adminClient
+      .from('virtual_tryon_usage')
+      .select('count')
+      .eq('user_id', userId)
+      .eq('usage_date', today)
+      .maybeSingle();
+
+    const currentCount = usageRow?.count ?? 0;
+    if (currentCount >= DAILY_LIMIT) {
+      return new Response(JSON.stringify({
+        error: `הגעת למקסימום ${DAILY_LIMIT} מדידות להיום. נסי שוב מחר 🌙`,
+      }), {
+        status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    await adminClient
+      .from('virtual_tryon_usage')
+      .upsert(
+        { user_id: userId, usage_date: today, count: currentCount + 1, updated_at: new Date().toISOString() },
+        { onConflict: 'user_id,usage_date' },
+      );
 
     const tyingBlock = tyingInstructions
       ? `\n\nTYING STYLE — REQUIRED: "${tyingStyle ?? 'classic'}".\n${tyingInstructions}\nThe final wrap must clearly match this tying style.`
@@ -76,13 +131,20 @@ Return BOTH the generated image and the Hebrew text.`;
     if (!upstream.ok) {
       const errText = await upstream.text();
       console.error('Gateway error', upstream.status, errText);
-      const status = upstream.status === 429 || upstream.status === 402 ? upstream.status : 500;
+      // Refund usage on upstream failure
+      await adminClient
+        .from('virtual_tryon_usage')
+        .upsert(
+          { user_id: userId, usage_date: today, count: currentCount, updated_at: new Date().toISOString() },
+          { onConflict: 'user_id,usage_date' },
+        );
+      const status = upstream.status === 429 ? 429 : upstream.status === 402 ? 503 : 500;
       const msg = upstream.status === 429
         ? 'יותר מדי בקשות, נסי שוב בעוד רגע'
         : upstream.status === 402
-        ? 'נגמרו הקרדיטים של ה-AI'
+        ? 'השירות לא זמין כרגע, נסי שוב מאוחר יותר 🙏'
         : 'שגיאה ביצירת תמונה';
-      return new Response(JSON.stringify({ error: msg, detail: errText }), {
+      return new Response(JSON.stringify({ error: msg }), {
         status, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
@@ -95,12 +157,23 @@ Return BOTH the generated image and the Hebrew text.`;
 
     if (!imageUrl) {
       console.error('No image in response', JSON.stringify(data).slice(0, 500));
+      // Refund usage
+      await adminClient
+        .from('virtual_tryon_usage')
+        .upsert(
+          { user_id: userId, usage_date: today, count: currentCount, updated_at: new Date().toISOString() },
+          { onConflict: 'user_id,usage_date' },
+        );
       return new Response(JSON.stringify({ error: 'המודל לא החזיר תמונה, נסי תמונה אחרת' }), {
         status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
-    return new Response(JSON.stringify({ image: imageUrl, recommendation: text }), {
+    return new Response(JSON.stringify({
+      image: imageUrl,
+      recommendation: text,
+      remaining: DAILY_LIMIT - currentCount - 1,
+    }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (e) {
