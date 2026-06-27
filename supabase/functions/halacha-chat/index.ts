@@ -125,8 +125,8 @@ Deno.serve(async (req) => {
     }
     if (upstream.status === 402) {
       return new Response(
-        JSON.stringify({ error: "נגמרו הקרדיטים. יש להוסיף קרדיטים בהגדרות." }),
-        { status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        JSON.stringify({ error: "הרב לא זמין כרגע, נסי שוב מאוחר יותר 🙏" }),
+        { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } },
       );
     }
     if (!upstream.ok || !upstream.body) {
