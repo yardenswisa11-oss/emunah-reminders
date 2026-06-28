@@ -269,31 +269,49 @@ const HilulotSection = () => {
                       {isLit && <MiniCandle />}
                     </div>
                     <p className="text-xs text-muted-foreground leading-relaxed">{h.short}</p>
-                    <p className="text-xs text-gold inline-flex items-center gap-1.5">
-                      <Flame className="w-3.5 h-3.5" />
-                      {labelHeb(h)} · {formatGreg(next)}
-                    </p>
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <p className="text-xs text-gold inline-flex items-center gap-1.5">
+                        <Flame className="w-3.5 h-3.5" />
+                        {labelHeb(h)} · {formatGreg(next)}
+                      </p>
+                      <span
+                        className="text-[11px] inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 px-2 py-0.5"
+                        title="סך הנרות שהודלקו"
+                      >
+                        🕯️ {(counts[h.id] ?? 0).toLocaleString("he-IL")} הדליקו
+                      </span>
+                    </div>
                     <div className="grid grid-cols-1 gap-1.5 pt-1">
                       {isLit ? (
-                        <div className="grid grid-cols-2 gap-1.5">
+                        <div className="grid grid-cols-3 gap-1.5">
                           <Button size="sm" variant="secondary" className="gap-1" onClick={() => setCandle(h)}>
                             <Flame className="w-3.5 h-3.5 text-amber-500" />
-                            הנר דולק
+                            דולק
+                          </Button>
+                          <Button size="sm" variant="outline" className="gap-1" onClick={() => shareCandle(h)}>
+                            <Share2 className="w-3.5 h-3.5" />
+                            שיתוף
                           </Button>
                           <Button size="sm" variant="outline" className="gap-1" onClick={() => extinguish(h)}>
-                            כיבוי הנר
+                            כיבוי
                           </Button>
                         </div>
                       ) : (
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          className="w-full gap-1"
-                          onClick={() => lightCandle(h)}
-                        >
-                          <Sparkles className="w-3.5 h-3.5" />
-                          הדליקי נר וירטואלי
-                        </Button>
+                        <div className="grid grid-cols-3 gap-1.5">
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            className="col-span-2 gap-1"
+                            onClick={() => lightCandle(h)}
+                          >
+                            <Sparkles className="w-3.5 h-3.5" />
+                            הדליקי נר וירטואלי
+                          </Button>
+                          <Button size="sm" variant="outline" className="gap-1" onClick={() => shareCandle(h)}>
+                            <Share2 className="w-3.5 h-3.5" />
+                            שיתוף
+                          </Button>
+                        </div>
                       )}
                       {user ? (
                         isSet ? (
