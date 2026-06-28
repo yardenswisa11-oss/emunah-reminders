@@ -13,7 +13,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Flame, Loader2, Check, Trash2, Sparkles } from "lucide-react";
+import { Flame, Loader2, Check, Trash2, Sparkles, Share2 } from "lucide-react";
 import { HDate, gematriya } from "@hebcal/core";
 
 interface Hilula {
