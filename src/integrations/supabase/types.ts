@@ -371,6 +371,24 @@ export type Database = {
         }
         Relationships: []
       }
+      hilula_lightings: {
+        Row: {
+          count: number
+          hilula_id: string
+          updated_at: string
+        }
+        Insert: {
+          count?: number
+          hilula_id: string
+          updated_at?: string
+        }
+        Update: {
+          count?: number
+          hilula_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       in_app_notifications: {
         Row: {
           body: string | null
@@ -1235,6 +1253,7 @@ export type Database = {
         Args: { _email: string; _source?: string }
         Returns: boolean
       }
+      light_hilula_candle: { Args: { _hilula_id: string }; Returns: number }
       live_prayer_count: { Args: { window_minutes?: number }; Returns: number }
       move_to_dlq: {
         Args: {

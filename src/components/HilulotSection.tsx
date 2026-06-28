@@ -5,6 +5,7 @@ import { toast } from "@/hooks/use-toast";
 import { subscribeUserToPush, isPushSupported } from "@/lib/push";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { shareNative } from "@/lib/share";
 import {
   Dialog,
   DialogContent,
@@ -12,7 +13,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Flame, Loader2, Check, Trash2, Sparkles } from "lucide-react";
+import { Flame, Loader2, Check, Trash2, Sparkles, Share2 } from "lucide-react";
 import { HDate, gematriya } from "@hebcal/core";
 
 interface Hilula {
@@ -98,15 +99,38 @@ const HilulotSection = () => {
       return {};
     }
   });
+  const [counts, setCounts] = useState<Record<string, number>>({});
 
   const persistLit = (next: Record<string, boolean>) => {
     setLit(next);
     try { localStorage.setItem("lit_candles", JSON.stringify(next)); } catch { /* noop */ }
   };
 
-  const lightCandle = (h: Hilula) => {
+  const loadCounts = async () => {
+    const { data } = await (supabase as any)
+      .from("hilula_lightings")
+      .select("hilula_id, count");
+    const m: Record<string, number> = {};
+    (data || []).forEach((r: any) => { m[r.hilula_id] = Number(r.count) || 0; });
+    setCounts(m);
+  };
+
+  useEffect(() => { loadCounts(); }, []);
+
+  const lightCandle = async (h: Hilula) => {
     persistLit({ ...lit, [h.id]: true });
     setCandle(h);
+    const { data, error } = await (supabase as any).rpc("light_hilula_candle", { _hilula_id: h.id });
+    if (!error && data != null) {
+      setCounts((c) => ({ ...c, [h.id]: Number(data) }));
+    }
+  };
+
+
+  const shareCandle = async (h: Hilula) => {
+    const url = `${window.location.origin}/#hilulot`;
+    const text = `🕯️ הדלקתי נר וירטואלי לעילוי נשמת ${h.name} (${labelHeb(h)}).\nהצטרפו גם אתם בהדלקת נר באפליקציית "באמונה שלמה" 🤍`;
+    await shareNative(text, `נר לעילוי נשמת ${h.name}`, url);
   };
 
   const extinguish = (h: Hilula) => {
@@ -115,6 +139,7 @@ const HilulotSection = () => {
     persistLit(n);
     toast({ title: `הנר כובה — ${h.name}` });
   };
+
 
   const sorted = useMemo(
     () =>
@@ -243,31 +268,49 @@ const HilulotSection = () => {
                       {isLit && <MiniCandle />}
                     </div>
                     <p className="text-xs text-muted-foreground leading-relaxed">{h.short}</p>
-                    <p className="text-xs text-gold inline-flex items-center gap-1.5">
-                      <Flame className="w-3.5 h-3.5" />
-                      {labelHeb(h)} · {formatGreg(next)}
-                    </p>
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <p className="text-xs text-gold inline-flex items-center gap-1.5">
+                        <Flame className="w-3.5 h-3.5" />
+                        {labelHeb(h)} · {formatGreg(next)}
+                      </p>
+                      <span
+                        className="text-[11px] inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 px-2 py-0.5"
+                        title="סך הנרות שהודלקו"
+                      >
+                        🕯️ {(counts[h.id] ?? 0).toLocaleString("he-IL")} הדליקו
+                      </span>
+                    </div>
                     <div className="grid grid-cols-1 gap-1.5 pt-1">
                       {isLit ? (
-                        <div className="grid grid-cols-2 gap-1.5">
+                        <div className="grid grid-cols-3 gap-1.5">
                           <Button size="sm" variant="secondary" className="gap-1" onClick={() => setCandle(h)}>
                             <Flame className="w-3.5 h-3.5 text-amber-500" />
-                            הנר דולק
+                            דולק
+                          </Button>
+                          <Button size="sm" variant="outline" className="gap-1" onClick={() => shareCandle(h)}>
+                            <Share2 className="w-3.5 h-3.5" />
+                            שיתוף
                           </Button>
                           <Button size="sm" variant="outline" className="gap-1" onClick={() => extinguish(h)}>
-                            כיבוי הנר
+                            כיבוי
                           </Button>
                         </div>
                       ) : (
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          className="w-full gap-1"
-                          onClick={() => lightCandle(h)}
-                        >
-                          <Sparkles className="w-3.5 h-3.5" />
-                          הדליקי נר וירטואלי
-                        </Button>
+                        <div className="grid grid-cols-3 gap-1.5">
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            className="col-span-2 gap-1"
+                            onClick={() => lightCandle(h)}
+                          >
+                            <Sparkles className="w-3.5 h-3.5" />
+                            הדליקי נר וירטואלי
+                          </Button>
+                          <Button size="sm" variant="outline" className="gap-1" onClick={() => shareCandle(h)}>
+                            <Share2 className="w-3.5 h-3.5" />
+                            שיתוף
+                          </Button>
+                        </div>
                       )}
                       {user ? (
                         isSet ? (
