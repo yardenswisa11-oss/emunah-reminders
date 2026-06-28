@@ -148,6 +148,11 @@ export const ShopHeader = () => {
                         <Crown className="h-4 w-4 text-gold" /> מועדון לקוחות
                       </Link>
                     </SheetClose>
+                    <SheetClose asChild>
+                      <Link to="/" className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors">
+                        <Smartphone className="h-4 w-4 text-gold" /> אפליקציית תזכורות
+                      </Link>
+                    </SheetClose>
                     <span className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-gold/80">
                       <img src={brideIcon} alt="" width={32} height={32} className="h-8 w-8 object-contain" />
                       בקרוב מארזים לכלות
