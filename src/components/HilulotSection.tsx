@@ -99,15 +99,39 @@ const HilulotSection = () => {
       return {};
     }
   });
+  const [counts, setCounts] = useState<Record<string, number>>({});
 
   const persistLit = (next: Record<string, boolean>) => {
     setLit(next);
     try { localStorage.setItem("lit_candles", JSON.stringify(next)); } catch { /* noop */ }
   };
 
-  const lightCandle = (h: Hilula) => {
+  const loadCounts = async () => {
+    const { data } = await supabase
+      .from("hilula_lightings")
+      .select("hilula_id, count");
+    const m: Record<string, number> = {};
+    (data || []).forEach((r: any) => { m[r.hilula_id] = Number(r.count) || 0; });
+    setCounts(m);
+  };
+
+  useEffect(() => { loadCounts(); }, []);
+
+  const lightCandle = async (h: Hilula) => {
     persistLit({ ...lit, [h.id]: true });
     setCandle(h);
+    const { data, error } = await supabase.rpc("light_hilula_candle", { _hilula_id: h.id });
+    if (!error && typeof data === "number") {
+      setCounts((c) => ({ ...c, [h.id]: data }));
+    } else if (!error && data != null) {
+      setCounts((c) => ({ ...c, [h.id]: Number(data) }));
+    }
+  };
+
+  const shareCandle = async (h: Hilula) => {
+    const url = `${window.location.origin}/#hilulot`;
+    const text = `🕯️ הדלקתי נר וירטואלי לעילוי נשמת ${h.name} (${labelHeb(h)}).\nהצטרפו גם אתם בהדלקת נר באפליקציית "באמונה שלמה" 🤍`;
+    await shareNative(text, `נר לעילוי נשמת ${h.name}`, url);
   };
 
   const extinguish = (h: Hilula) => {
@@ -116,6 +140,7 @@ const HilulotSection = () => {
     persistLit(n);
     toast({ title: `הנר כובה — ${h.name}` });
   };
+
 
   const sorted = useMemo(
     () =>
