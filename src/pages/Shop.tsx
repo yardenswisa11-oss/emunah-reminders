@@ -8,7 +8,6 @@ import NewsletterPopup from "@/components/shop/NewsletterPopup";
 import VirtualTryOn from "@/components/shop/VirtualTryOn";
 import PromoBanner from "@/components/shop/PromoBanner";
 import RemindersAppBanner from "@/components/shop/RemindersAppBanner";
-import InstallAppBanner from "@/components/InstallAppBanner";
 import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, Gift, Heart, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
@@ -141,7 +140,6 @@ const Shop = () => {
     <div className="min-h-screen bg-background font-shop-body">
       <ShopHeader />
       <PromoBanner />
-      <InstallAppBanner />
 
 
 
