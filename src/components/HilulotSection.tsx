@@ -107,7 +107,7 @@ const HilulotSection = () => {
   };
 
   const loadCounts = async () => {
-    const { data } = await supabase
+    const { data } = await (supabase as any)
       .from("hilula_lightings")
       .select("hilula_id, count");
     const m: Record<string, number> = {};
@@ -120,13 +120,12 @@ const HilulotSection = () => {
   const lightCandle = async (h: Hilula) => {
     persistLit({ ...lit, [h.id]: true });
     setCandle(h);
-    const { data, error } = await supabase.rpc("light_hilula_candle", { _hilula_id: h.id });
-    if (!error && typeof data === "number") {
-      setCounts((c) => ({ ...c, [h.id]: data }));
-    } else if (!error && data != null) {
+    const { data, error } = await (supabase as any).rpc("light_hilula_candle", { _hilula_id: h.id });
+    if (!error && data != null) {
       setCounts((c) => ({ ...c, [h.id]: Number(data) }));
     }
   };
+
 
   const shareCandle = async (h: Hilula) => {
     const url = `${window.location.origin}/#hilulot`;
