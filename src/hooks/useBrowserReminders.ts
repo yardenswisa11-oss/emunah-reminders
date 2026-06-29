@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { HDate, months } from "@hebcal/core";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
+import { getDailyStoryBody } from "@/lib/tzaddikStories";
 
 // ---------- Date helpers ----------
 const israelDateOnly = (d: Date) => {
@@ -101,14 +102,17 @@ const eruvTavshilin = (d: Date) => {
 };
 
 interface ScheduleEntry {
-  body: string;
+  body: string | ((d: Date) => string);
   dateCheck?: (d: Date) => boolean;
   dailyDefault?: boolean; // if true and no dateCheck → fire every day
   scheduleLabel: string;
 }
 
-const bodyWithSchedule = (entry: ScheduleEntry) =>
-  `${entry.body}\n${entry.dailyDefault ? "תדירות: יומי" : `תאריך התראה: ${entry.scheduleLabel}`}`;
+const resolveBody = (entry: ScheduleEntry, d: Date): string =>
+  typeof entry.body === "function" ? entry.body(d) : entry.body;
+
+const bodyWithSchedule = (entry: ScheduleEntry, d: Date = new Date()) =>
+  `${resolveBody(entry, d)}\n${entry.dailyDefault ? "תדירות: יומי" : `תאריך התראה: ${entry.scheduleLabel}`}`;
 
 const REMINDER_META: Record<string, ScheduleEntry> = {
   // Daily
@@ -119,6 +123,7 @@ const REMINDER_META: Record<string, ScheduleEntry> = {
   "קריאת שמע על המיטה": { body: "🛏️ רגע לפני שאת נרדמת — קריאת שמע על המיטה", dailyDefault: true, scheduleLabel: "יומי" },
   "תיקון חצות": { body: "🕛 שעת חסד מיוחדת — זמן תיקון חצות", dailyDefault: true, scheduleLabel: "יומי" },
   "ברכת המזון": { body: "🍞 אכלת לחם? אל תשכחי לברך ברכת המזון בכוונה", dailyDefault: true, scheduleLabel: "יומי" },
+  "חיזוק יומי מסיפורי צדיקים": { body: (d) => getDailyStoryBody(d), dailyDefault: true, scheduleLabel: "יומי" },
 
   // Weekly
   "הדלקת נרות שבת": { body: "🕯️ עוד מעט שבת — התכונני להדלקת נרות בנחת", dateCheck: isFriday, scheduleLabel: "כל ערב שבת" },
