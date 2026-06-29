@@ -69,6 +69,8 @@ const Index = () => {
         <QuickNav />
 
         {/* 4. תזכורות */}
+        {/* 4. תזכורות */}
+        <PrayerTimes />
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <TodayReminderBanner />
 
