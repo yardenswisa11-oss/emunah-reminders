@@ -2,6 +2,7 @@ import HeroSection from "@/components/HeroSection";
 import TodayReminderBanner from "@/components/TodayReminderBanner";
 import InstallAppBanner from "@/components/InstallAppBanner";
 import DailyCompanion from "@/components/DailyCompanion";
+import DailyStrengtheningBanner from "@/components/DailyStrengtheningBanner";
 
 import SefiratHaOmer from "@/components/SefiratHaOmer";
 import ParashatHashavua from "@/components/ParashatHashavua";
@@ -60,10 +61,13 @@ const Index = () => {
         <section id="hero"><HeroSection /></section>
         {/* PersonalizedBanner (כיסויי ראש) הוסר זמנית — עדיין נגיש דרך /shop ו-/admin/products */}
 
-        {/* 2. שערי הקודש — ניווט מהיר */}
+        {/* 2. חיזוק יומי מסיפורי צדיקים — באנר ראשי */}
+        <DailyStrengtheningBanner />
+
+        {/* 3. שערי הקודש — ניווט מהיר */}
         <QuickNav />
 
-        {/* 3. תזכורות */}
+        {/* 4. תזכורות */}
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <TodayReminderBanner />
 
