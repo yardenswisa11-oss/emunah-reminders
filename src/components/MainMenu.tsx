@@ -23,6 +23,7 @@ import {
   BookHeart,
   Heart,
   Footprints,
+  Clock,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -31,6 +32,7 @@ import { useAuth } from "@/hooks/useAuth";
 type Item = { id: string; label: string; icon: LucideIcon; route?: string; comingSoon?: boolean; femaleOnly?: boolean };
 
 const ITEMS: Item[] = [
+  { id: "prayer-times", label: "זמני תפילות", icon: Clock },
   { id: "reminders", label: "תזכורות", icon: Bell },
   { id: "personal-reminders", label: "תזכורות אישיות", icon: BookMarked },
   { id: "hilulot", label: "נר לצדיקים", icon: Flame },
