@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Sun, Sunrise, Sunset, Clock, Moon, MapPin, Sparkles } from "lucide-react";
+import { Sun, Sunrise, Sunset, Clock, Moon, MapPin, Sparkles, BookOpen } from "lucide-react";
 
 const CITIES: { id: string; name: string; geonameid: number }[] = [
   { id: "jerusalem", name: "ירושלים", geonameid: 281184 },
@@ -29,18 +29,19 @@ interface ZmanimRow {
   label: string;
   key: string;
   icon: typeof Sun;
+  prayerTag?: string;
 }
 
 const ROWS: ZmanimRow[] = [
-  { label: "עלות השחר", key: "alotHaShachar", icon: Sunrise },
+  { label: "עלות השחר", key: "alotHaShachar", icon: Sunrise, prayerTag: "תחילת שחרית" },
   { label: "זריחה", key: "sunrise", icon: Sun },
   { label: "סוף זמן ק״ש", key: "sofZmanShma", icon: Clock },
-  { label: "סוף זמן תפילה", key: "sofZmanTfilla", icon: Clock },
-  { label: "חצות היום", key: "chatzot", icon: Sun },
-  { label: "מנחה גדולה", key: "minchaGedola", icon: Clock },
-  { label: "פלג המנחה", key: "plagHaMincha", icon: Sunset },
-  { label: "שקיעה", key: "sunset", icon: Sunset },
-  { label: "צאת הכוכבים", key: "tzeit7083deg", icon: Moon },
+  { label: "סוף זמן תפילה", key: "sofZmanTfilla", icon: Clock, prayerTag: "סוף שחרית" },
+  { label: "חצות היום", key: "chatzot", icon: Sun, prayerTag: "סוף קבוע שחרית" },
+  { label: "מנחה גדולה", key: "minchaGedola", icon: Clock, prayerTag: "תחילת מנחה" },
+  { label: "פלג המנחה", key: "plagHaMincha", icon: Sunset, prayerTag: "מנחה קטנה" },
+  { label: "שקיעה", key: "sunset", icon: Sunset, prayerTag: "סוף מנחה" },
+  { label: "צאת הכוכבים", key: "tzeit7083deg", icon: Moon, prayerTag: "תחילת ערבית" },
 ];
 
 const formatTime = (iso?: string) => {
@@ -165,7 +166,14 @@ const PrayerTimes = () => {
                       <div className="w-7 h-7 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center">
                         <Icon className="w-3.5 h-3.5 text-gold" />
                       </div>
-                      <span className="text-sm text-warm-white/90">{row.label}</span>
+                      <div className="flex flex-col">
+                        <span className="text-sm text-warm-white/90">{row.label}</span>
+                        {row.prayerTag && (
+                          <span className="text-[10px] text-gold/80 font-semibold">
+                            {row.prayerTag}
+                          </span>
+                        )}
+                      </div>
                     </div>
                     <span className="text-sm font-bold text-gold tabular-nums">
                       {formatTime(times[row.key])}
@@ -173,6 +181,50 @@ const PrayerTimes = () => {
                   </div>
                 );
               })}
+            </div>
+          )}
+
+          {/* מדריך זמני תפילה */}
+          {!loading && !error && times && (
+            <div className="mt-5 rounded-xl border border-gold/40 bg-black/30 p-4">
+              <div className="flex items-center gap-2 mb-3">
+                <BookOpen className="w-4 h-4 text-gold" />
+                <h3 className="text-sm font-bold text-gold">מדריך זמני תפילה</h3>
+              </div>
+              <div className="space-y-2 text-xs text-warm-white/85 leading-relaxed">
+                <div className="flex items-start gap-2">
+                  <span className="inline-block w-2 h-2 rounded-full bg-gold mt-1.5 shrink-0" />
+                  <span>
+                    <strong className="text-gold">שחרית</strong> — אפשר להתפלל מ{" "}
+                    <span className="text-gold font-semibold">{formatTime(times.alotHaShachar)}</span>{" "}
+                    (עלות השחר) ועד{" "}
+                    <span className="text-gold font-semibold">{formatTime(times.chatzot)}</span>{" "}
+                    (חצות היום). הזמן האופטימלי עד{" "}
+                    <span className="text-gold font-semibold">{formatTime(times.sofZmanTfilla)}</span>{" "}
+                    (סוף זמן תפילה).
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="inline-block w-2 h-2 rounded-full bg-gold mt-1.5 shrink-0" />
+                  <span>
+                    <strong className="text-gold">מנחה</strong> — אפשר להתפלל מ{" "}
+                    <span className="text-gold font-semibold">{formatTime(times.minchaGedola)}</span>{" "}
+                    (מנחה גדולה) ועד{" "}
+                    <span className="text-gold font-semibold">{formatTime(times.sunset)}</span>{" "}
+                    (שקיעה). מי שצריך יכול להקדים מ{" "}
+                    <span className="text-gold font-semibold">{formatTime(times.plagHaMincha)}</span>{" "}
+                    (פלג המנחה).
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="inline-block w-2 h-2 rounded-full bg-gold mt-1.5 shrink-0" />
+                  <span>
+                    <strong className="text-gold">ערבית</strong> — מתפללים מ{" "}
+                    <span className="text-gold font-semibold">{formatTime(times.tzeit7083deg)}</span>{" "}
+                    (צאת הכוכבים) ואילך. לכתחילה עד חצות הלילה, ובשעת הדחק אפשר גם עד עלות השחר.
+                  </span>
+                </div>
+              </div>
             </div>
           )}
 
