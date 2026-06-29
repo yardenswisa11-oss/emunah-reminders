@@ -43,6 +43,19 @@ const TopNav = () => {
             <CandleLightingFloat />
             <NotificationsBell />
             <StreakBadge />
+            <button
+              onClick={() =>
+                shareNative(
+                  "באמונה שלמה — מקדש דיגיטלי לתפילה, תהילים, ספירת העומר ועוד",
+                  "באמונה שלמה",
+                  window.location.origin
+                )
+              }
+              aria-label="שתף את האפליקציה"
+              className="relative w-10 h-10 rounded-full flex items-center justify-center text-gold hover:bg-gold/10 transition-colors"
+            >
+              <Share2 className="w-5 h-5" />
+            </button>
             <div className="hidden sm:block">
               <MainMenu />
             </div>
