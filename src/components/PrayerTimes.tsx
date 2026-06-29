@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Sun, Sunrise, Sunset, Clock, Moon, MapPin, Sparkles } from "lucide-react";
+import { Sun, Sunrise, Sunset, Clock, Moon, MapPin, Sparkles, BookOpen } from "lucide-react";
 
 const CITIES: { id: string; name: string; geonameid: number }[] = [
   { id: "jerusalem", name: "ירושלים", geonameid: 281184 },
