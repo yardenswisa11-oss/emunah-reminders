@@ -166,7 +166,14 @@ const PrayerTimes = () => {
                       <div className="w-7 h-7 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center">
                         <Icon className="w-3.5 h-3.5 text-gold" />
                       </div>
-                      <span className="text-sm text-warm-white/90">{row.label}</span>
+                      <div className="flex flex-col">
+                        <span className="text-sm text-warm-white/90">{row.label}</span>
+                        {row.prayerTag && (
+                          <span className="text-[10px] text-gold/80 font-semibold">
+                            {row.prayerTag}
+                          </span>
+                        )}
+                      </div>
                     </div>
                     <span className="text-sm font-bold text-gold tabular-nums">
                       {formatTime(times[row.key])}
