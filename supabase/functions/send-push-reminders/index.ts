@@ -48,6 +48,7 @@ interface ScheduleEntry {
   body: string | ((d: Date) => string);
   dateCheck?: DateCheck;
   dailyDefault?: boolean;
+  fixedTime?: string; // HH:MM (IL) — overrides per-user remind_at
   scheduleLabel: string;
 }
 
@@ -192,7 +193,7 @@ const REMINDER_META: Record<string, ScheduleEntry> = {
   "תיקון חצות": { body: "🕛 שעת חסד מיוחדת — זמן תיקון חצות", dailyDefault: true, scheduleLabel: "יומי" },
   "ברכת המזון": { body: "🍞 אכלת לחם? אל תשכחי לברך ברכת המזון בכוונה", dailyDefault: true, scheduleLabel: "יומי" },
   "לימוד יומי": { body: "📖 חידוש חדש עלה לדף הלימוד היומי — חמש דקות לעצמך עם משהו חדש ללמוד 🌿", dailyDefault: true, scheduleLabel: "אוטומטי עם עליית חידוש חדש" },
-  "חיזוק יומי מסיפורי צדיקים": { body: (d) => getDailyStoryBody(d), dailyDefault: true, scheduleLabel: "יומי" },
+  "חיזוק יומי מסיפורי צדיקים": { body: (d) => getDailyStoryBody(d), dailyDefault: true, fixedTime: "08:30", scheduleLabel: "אוטומטי כל בוקר ב-08:30" },
 
   // ---- Weekly ----
   "הדלקת נרות שבת": { body: "🕯️ עוד מעט שבת — התכונני להדלקת נרות בנחת", dateCheck: onWeekday(5), scheduleLabel: "כל ערב שבת" },
@@ -323,6 +324,13 @@ Deno.serve(async (req) => {
       // Apply per-title date filter if defined
       if (meta.dateCheck && !meta.dateCheck(now)) return false;
       if (!meta.dateCheck && !meta.dailyDefault) return false;
+      // Fixed-time reminders ignore the per-user remind_at and fire at the same time for everyone
+      if (meta.fixedTime) {
+        const [fh, fm] = meta.fixedTime.split(":").map((x) => parseInt(x, 10));
+        const target = fh * 60 + fm;
+        const diff = currentMin - target;
+        return diff >= 0 && diff <= 5;
+      }
       const { h, m } = ilHourMin(r.remind_at);
       const target = h * 60 + m;
       const diff = currentMin - target;
