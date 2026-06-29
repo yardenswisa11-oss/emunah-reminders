@@ -6,7 +6,8 @@ const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema";
 const INSTAGRAM_HANDLE = "b.emuna.shlema";
 
 const DailyStrengtheningBanner = () => {
-  const story = useMemo(() => getDailyTzaddikStory(), []);
+const story = useMemo(() => getDailyTzaddikStory(), []);
+  const themeMeta = THEME_META[story.theme];
   const [open, setOpen] = useState(false);
 
   return (
