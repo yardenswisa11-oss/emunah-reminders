@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { Share2 } from "lucide-react";
 import UserMenu from "@/components/UserMenu";
 import NotificationsBell from "@/components/NotificationsBell";
 import MainMenu from "@/components/MainMenu";
 import StreakBadge from "@/components/StreakBadge";
 import CandleLightingFloat from "@/components/CandleLightingFloat";
+import { shareNative } from "@/lib/share";
 import logo from "@/assets/logo-new.png";
 
 
