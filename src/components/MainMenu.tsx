@@ -21,6 +21,8 @@ import {
   BookOpenCheck,
   Trophy,
   BookHeart,
+  Heart,
+  Footprints,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -29,23 +31,25 @@ import { useAuth } from "@/hooks/useAuth";
 type Item = { id: string; label: string; icon: LucideIcon; route?: string; comingSoon?: boolean; femaleOnly?: boolean };
 
 const ITEMS: Item[] = [
+  { id: "reminders", label: "תזכורות", icon: Bell },
   { id: "home", label: "דף הבית", icon: Home, route: "/" },
-  
+
   { id: "halacha-chat", label: "שאל את הרב", icon: MessageCircle },
   { id: "daily-companion", label: "ליווי יומי", icon: Sun },
   { id: "bedtime", label: "קריאת שמע", icon: Moon },
   { id: "journals", label: "יומנים וניסים", icon: BookHeart },
+  { id: "prayer-wall", label: "קיר התפילה", icon: Heart },
+  { id: "journeys", label: "מסע 7 ימים", icon: Footprints },
   { id: "daily-learning", label: "דף יומי", icon: BookOpenCheck },
   { id: "wheel", label: "כתר הברכות", icon: Trophy },
   { id: "torah-lessons", label: "שיעורי תורה", icon: GraduationCap },
   { id: "candles", label: "הדלקת נרות", icon: Flame },
-  
+
   { id: "omer", label: "ספירת העומר", icon: Sparkles },
   { id: "parasha", label: "פרשת השבוע", icon: BookOpen },
   { id: "rosh-chodesh", label: "ראש חודש", icon: Moon },
   { id: "tahara", label: "ספירת טהרה", icon: Droplet, femaleOnly: true },
   { id: "halachot", label: "הלכות", icon: ScrollText },
-  { id: "reminders", label: "תזכורות", icon: Bell },
   { id: "calendar", label: "יומן עברי", icon: Calendar },
   { id: "segulot", label: "סגולות", icon: Star },
   { id: "pidyon", label: "פדיון צדקה", icon: HandCoins },
