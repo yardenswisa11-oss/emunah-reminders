@@ -184,6 +184,50 @@ const PrayerTimes = () => {
             </div>
           )}
 
+          {/* מדריך זמני תפילה */}
+          {!loading && !error && times && (
+            <div className="mt-5 rounded-xl border border-gold/40 bg-black/30 p-4">
+              <div className="flex items-center gap-2 mb-3">
+                <BookOpen className="w-4 h-4 text-gold" />
+                <h3 className="text-sm font-bold text-gold">מדריך זמני תפילה</h3>
+              </div>
+              <div className="space-y-2 text-xs text-warm-white/85 leading-relaxed">
+                <div className="flex items-start gap-2">
+                  <span className="inline-block w-2 h-2 rounded-full bg-gold mt-1.5 shrink-0" />
+                  <span>
+                    <strong className="text-gold">שחרית</strong> — אפשר להתפלל מ{" "}
+                    <span className="text-gold font-semibold">{formatTime(times.alotHaShachar)}</span>{" "}
+                    (עלות השחר) ועד{" "}
+                    <span className="text-gold font-semibold">{formatTime(times.chatzot)}</span>{" "}
+                    (חצות היום). הזמן האופטימלי עד{" "}
+                    <span className="text-gold font-semibold">{formatTime(times.sofZmanTfilla)}</span>{" "}
+                    (סוף זמן תפילה).
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="inline-block w-2 h-2 rounded-full bg-gold mt-1.5 shrink-0" />
+                  <span>
+                    <strong className="text-gold">מנחה</strong> — אפשר להתפלל מ{" "}
+                    <span className="text-gold font-semibold">{formatTime(times.minchaGedola)}</span>{" "}
+                    (מנחה גדולה) ועד{" "}
+                    <span className="text-gold font-semibold">{formatTime(times.sunset)}</span>{" "}
+                    (שקיעה). מי שצריך יכול להקדים מ{" "}
+                    <span className="text-gold font-semibold">{formatTime(times.plagHaMincha)}</span>{" "}
+                    (פלג המנחה).
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="inline-block w-2 h-2 rounded-full bg-gold mt-1.5 shrink-0" />
+                  <span>
+                    <strong className="text-gold">ערבית</strong> — מתפללים מ{" "}
+                    <span className="text-gold font-semibold">{formatTime(times.tzeit7083deg)}</span>{" "}
+                    (צאת הכוכבים) ואילך. לכתחילה עד חצות הלילה, ובשעת הדחק אפשר גם עד עלות השחר.
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+
           <p className="mt-4 text-[11px] text-warm-white/60 text-center">
             הזמנים מסופקים על ידי Hebcal · להלכה למעשה התייעצו עם רב מקומי
           </p>
