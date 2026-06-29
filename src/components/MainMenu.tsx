@@ -21,6 +21,8 @@ import {
   BookOpenCheck,
   Trophy,
   BookHeart,
+  Heart,
+  Footprints,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
