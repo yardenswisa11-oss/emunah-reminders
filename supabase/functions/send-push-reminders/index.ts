@@ -350,7 +350,7 @@ Deno.serve(async (req) => {
       // get collapsed/swallowed by Android/FCM when they arrive in the same tick.
       if (reminderIndex > 0) await new Promise((res) => setTimeout(res, 1500));
       reminderIndex++;
-      const body = bodyWithSchedule(REMINDER_META[r.title]);
+      const body = bodyWithSchedule(REMINDER_META[r.title], now);
       const { error: logErr } = await supabase
         .from("push_send_log")
         .insert({ user_id: r.user_id, reminder_id: r.id, sent_for_date: ymd });
