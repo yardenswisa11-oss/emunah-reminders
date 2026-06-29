@@ -32,6 +32,8 @@ type Item = { id: string; label: string; icon: LucideIcon; route?: string; comin
 
 const ITEMS: Item[] = [
   { id: "reminders", label: "תזכורות", icon: Bell },
+  { id: "personal-reminders", label: "תזכורות אישיות", icon: BookMarked },
+  { id: "hilulot", label: "נר לצדיקים", icon: Flame },
   { id: "home", label: "דף הבית", icon: Home, route: "/" },
 
   { id: "halacha-chat", label: "שאל את הרב", icon: MessageCircle },
