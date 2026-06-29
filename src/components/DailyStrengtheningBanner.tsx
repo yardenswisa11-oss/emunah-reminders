@@ -82,10 +82,10 @@ const story = useMemo(() => getDailyTzaddikStory(), []);
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm font-bold px-4 py-2 rounded-full bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-warm-white shadow-md hover:shadow-lg hover:scale-[1.02] transition"
-                aria-label={`עקבי באינסטגרם — סיפור חדש כל יום @${INSTAGRAM_HANDLE}`}
+                aria-label={`עקבי באינסטגרם — חיזוקים יומיים @${INSTAGRAM_HANDLE}`}
               >
                 <Instagram className="w-4 h-4" />
-                סיפור חדש כל יום באינסטגרם
+                עקבו באינסטגרם לחיזוקים יומיים
               </a>
             </div>
 
