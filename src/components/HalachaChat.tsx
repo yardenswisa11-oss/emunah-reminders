@@ -261,7 +261,8 @@ const HalachaChat = () => {
                     className="w-24 h-24 rounded-full mb-3 shadow-gold border-2 border-primary/40 bg-card"
                   />
                   <h4 className="font-heading font-bold text-foreground mb-1">שלום, אני {RABBI_NAME} 🌟</h4>
-                  <p className="text-sm text-muted-foreground mb-4">{g("בחרי שאלה לדוגמה או כתבי שאלה משלך", "בחר שאלה לדוגמה או כתוב שאלה משלך")}</p>
+                  <p className="text-sm text-muted-foreground mb-1">{g("בחרי שאלה לדוגמה או כתבי שאלה משלך", "בחר שאלה לדוגמה או כתוב שאלה משלך")}</p>
+                  <p className="text-xs text-rose-500/90 mb-4">ⓘ מוגבל לשאלה אחת ביום למשתמש.</p>
                   <div className="grid gap-2 w-full">
                     {SUGGESTED_QUESTIONS.map((q) => (
                       <button

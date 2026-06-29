@@ -206,6 +206,9 @@ const VirtualTryOn = () => {
             <p className="text-sm text-warm-white/70 mt-1">
               צלמי או העלי תמונה, בחרי מטפחת וסוג קשירה — וקבלי תצוגה איך זה ייראה עלייך
             </p>
+            <p className="text-xs text-rose-300/90 mt-1">
+              ⓘ מוגבל למדידה אחת ביום למשתמשת.
+            </p>
           </DialogHeader>
 
           <div className="space-y-6 mt-4">
