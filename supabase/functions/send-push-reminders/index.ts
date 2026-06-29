@@ -192,6 +192,7 @@ const REMINDER_META: Record<string, ScheduleEntry> = {
   "תיקון חצות": { body: "🕛 שעת חסד מיוחדת — זמן תיקון חצות", dailyDefault: true, scheduleLabel: "יומי" },
   "ברכת המזון": { body: "🍞 אכלת לחם? אל תשכחי לברך ברכת המזון בכוונה", dailyDefault: true, scheduleLabel: "יומי" },
   "לימוד יומי": { body: "📖 חידוש חדש עלה לדף הלימוד היומי — חמש דקות לעצמך עם משהו חדש ללמוד 🌿", dailyDefault: true, scheduleLabel: "אוטומטי עם עליית חידוש חדש" },
+  "חיזוק יומי מסיפורי צדיקים": { body: (d) => getDailyStoryBody(d), dailyDefault: true, scheduleLabel: "יומי" },
 
   // ---- Weekly ----
   "הדלקת נרות שבת": { body: "🕯️ עוד מעט שבת — התכונני להדלקת נרות בנחת", dateCheck: onWeekday(5), scheduleLabel: "כל ערב שבת" },
