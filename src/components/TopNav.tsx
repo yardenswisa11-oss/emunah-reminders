@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { Share2 } from "lucide-react";
 import UserMenu from "@/components/UserMenu";
 import NotificationsBell from "@/components/NotificationsBell";
 import MainMenu from "@/components/MainMenu";
 import StreakBadge from "@/components/StreakBadge";
 import CandleLightingFloat from "@/components/CandleLightingFloat";
+import { shareNative } from "@/lib/share";
 import logo from "@/assets/logo-new.png";
 
 
@@ -41,6 +43,19 @@ const TopNav = () => {
             <CandleLightingFloat />
             <NotificationsBell />
             <StreakBadge />
+            <button
+              onClick={() =>
+                shareNative(
+                  "באמונה שלמה — מקדש דיגיטלי לתפילה, תהילים, ספירת העומר ועוד",
+                  "באמונה שלמה",
+                  window.location.origin
+                )
+              }
+              aria-label="שתף את האפליקציה"
+              className="relative w-10 h-10 rounded-full flex items-center justify-center text-gold hover:bg-gold/10 transition-colors"
+            >
+              <Share2 className="w-5 h-5" />
+            </button>
             <div className="hidden sm:block">
               <MainMenu />
             </div>
