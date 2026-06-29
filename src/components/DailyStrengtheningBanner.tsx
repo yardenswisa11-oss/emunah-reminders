@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
 import { Sparkles, Instagram, Bell, ChevronDown, ChevronUp } from "lucide-react";
-import { getDailyTzaddikStory } from "@/lib/tzaddikStories";
+import { getDailyTzaddikStory, THEME_META } from "@/lib/tzaddikStories";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema";
 const INSTAGRAM_HANDLE = "b.emuna.shlema";
 
 const DailyStrengtheningBanner = () => {
-  const story = useMemo(() => getDailyTzaddikStory(), []);
+const story = useMemo(() => getDailyTzaddikStory(), []);
+  const themeMeta = THEME_META[story.theme];
   const [open, setOpen] = useState(false);
 
   return (
@@ -25,7 +26,7 @@ const DailyStrengtheningBanner = () => {
             <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase text-primary bg-primary/15 px-3 py-1 rounded-full">
                 <Sparkles className="w-3.5 h-3.5" />
-                חיזוק יומי חדש
+                {themeMeta.emoji} {themeMeta.label} • היום
               </span>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-foreground/70 bg-background/60 border border-primary/30 px-3 py-1 rounded-full">
                 <Bell className="w-3.5 h-3.5 text-primary" />
