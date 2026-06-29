@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Sparkles, Instagram, Bell, ChevronDown, ChevronUp } from "lucide-react";
-import { getDailyTzaddikStory } from "@/lib/tzaddikStories";
+import { getDailyTzaddikStory, THEME_META } from "@/lib/tzaddikStories";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema";
 const INSTAGRAM_HANDLE = "b.emuna.shlema";
