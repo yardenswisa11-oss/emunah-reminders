@@ -29,18 +29,19 @@ interface ZmanimRow {
   label: string;
   key: string;
   icon: typeof Sun;
+  prayerTag?: string;
 }
 
 const ROWS: ZmanimRow[] = [
-  { label: "עלות השחר", key: "alotHaShachar", icon: Sunrise },
+  { label: "עלות השחר", key: "alotHaShachar", icon: Sunrise, prayerTag: "תחילת שחרית" },
   { label: "זריחה", key: "sunrise", icon: Sun },
   { label: "סוף זמן ק״ש", key: "sofZmanShma", icon: Clock },
-  { label: "סוף זמן תפילה", key: "sofZmanTfilla", icon: Clock },
-  { label: "חצות היום", key: "chatzot", icon: Sun },
-  { label: "מנחה גדולה", key: "minchaGedola", icon: Clock },
-  { label: "פלג המנחה", key: "plagHaMincha", icon: Sunset },
-  { label: "שקיעה", key: "sunset", icon: Sunset },
-  { label: "צאת הכוכבים", key: "tzeit7083deg", icon: Moon },
+  { label: "סוף זמן תפילה", key: "sofZmanTfilla", icon: Clock, prayerTag: "סוף שחרית" },
+  { label: "חצות היום", key: "chatzot", icon: Sun, prayerTag: "סוף קבוע שחרית" },
+  { label: "מנחה גדולה", key: "minchaGedola", icon: Clock, prayerTag: "תחילת מנחה" },
+  { label: "פלג המנחה", key: "plagHaMincha", icon: Sunset, prayerTag: "מנחה קטנה" },
+  { label: "שקיעה", key: "sunset", icon: Sunset, prayerTag: "סוף מנחה" },
+  { label: "צאת הכוכבים", key: "tzeit7083deg", icon: Moon, prayerTag: "תחילת ערבית" },
 ];
 
 const formatTime = (iso?: string) => {
