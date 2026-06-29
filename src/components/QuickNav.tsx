@@ -1,4 +1,4 @@
-import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, HandCoins, BookMarked, Flame, ShoppingBag, Sun, BookOpenCheck, Trophy, Heart, BookHeart } from "lucide-react";
+import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, HandCoins, BookMarked, Flame, ShoppingBag, Sun, BookOpenCheck, Trophy, Heart, BookHeart, Footprints, GraduationCap } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
