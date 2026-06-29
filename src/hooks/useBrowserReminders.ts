@@ -102,14 +102,17 @@ const eruvTavshilin = (d: Date) => {
 };
 
 interface ScheduleEntry {
-  body: string;
+  body: string | ((d: Date) => string);
   dateCheck?: (d: Date) => boolean;
   dailyDefault?: boolean; // if true and no dateCheck → fire every day
   scheduleLabel: string;
 }
 
-const bodyWithSchedule = (entry: ScheduleEntry) =>
-  `${entry.body}\n${entry.dailyDefault ? "תדירות: יומי" : `תאריך התראה: ${entry.scheduleLabel}`}`;
+const resolveBody = (entry: ScheduleEntry, d: Date): string =>
+  typeof entry.body === "function" ? entry.body(d) : entry.body;
+
+const bodyWithSchedule = (entry: ScheduleEntry, d: Date = new Date()) =>
+  `${resolveBody(entry, d)}\n${entry.dailyDefault ? "תדירות: יומי" : `תאריך התראה: ${entry.scheduleLabel}`}`;
 
 const REMINDER_META: Record<string, ScheduleEntry> = {
   // Daily
