@@ -70,7 +70,7 @@ const Index = () => {
 
         {/* 4. תזכורות */}
         {/* 4. תזכורות */}
-        <PrayerTimes />
+        <section id="prayer-times" className="scroll-mt-24"><PrayerTimes /></section>
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <TodayReminderBanner />
 
