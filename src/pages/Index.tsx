@@ -3,6 +3,7 @@ import TodayReminderBanner from "@/components/TodayReminderBanner";
 import InstallAppBanner from "@/components/InstallAppBanner";
 import DailyCompanion from "@/components/DailyCompanion";
 import DailyStrengtheningBanner from "@/components/DailyStrengtheningBanner";
+import PrayerTimes from "@/components/PrayerTimes";
 
 import SefiratHaOmer from "@/components/SefiratHaOmer";
 import ParashatHashavua from "@/components/ParashatHashavua";
@@ -68,6 +69,8 @@ const Index = () => {
         <QuickNav />
 
         {/* 4. תזכורות */}
+        {/* 4. תזכורות */}
+        <PrayerTimes />
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <TodayReminderBanner />
 
