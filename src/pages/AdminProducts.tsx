@@ -25,7 +25,7 @@ import {
   PackageCheck,
 } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "@/hooks/use-toast";
 
 type Variant = {
@@ -654,6 +654,8 @@ const AdminProducts = () => {
                     <>
                       <Dialog open={previewImgIdx !== null} onOpenChange={(open) => !open && setPreviewImgIdx(null)}>
                         <DialogContent className="max-w-3xl p-0 bg-black border-gold/30">
+                          <DialogTitle className="sr-only">תצוגת תמונת מוצר</DialogTitle>
+                          <DialogDescription className="sr-only">תצוגה מוגדלת של תמונת המוצר</DialogDescription>
                           {previewImgIdx !== null && (
                             <img
                               src={form.images[previewImgIdx]._objectUrl || form.images[previewImgIdx].url}
