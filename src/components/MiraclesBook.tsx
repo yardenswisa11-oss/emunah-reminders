@@ -267,33 +267,16 @@ const MiraclesBook = () => {
                 <DialogTitle>תיעוד נס חדש</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
-                {/* Recording */}
-                <div className="rounded-lg border bg-muted/30 p-4 text-center space-y-3">
-                  {recorder.recording ? (
-                    <>
-                      <div className="text-2xl font-mono text-rose-500 animate-pulse">
-                        ● {fmtTime(recorder.elapsed)}
-                      </div>
-                      <Button onClick={handleStop} variant="destructive">
-                        <Square className="w-4 h-4 ml-1" /> עצור והפיק תמלול
-                      </Button>
-                    </>
-                  ) : transcribing ? (
-                    <div className="flex items-center justify-center gap-2 text-muted-foreground py-3">
-                      <Loader2 className="w-4 h-4 animate-spin" /> מתמללת בעברית...
-                    </div>
-                  ) : pendingBlob ? (
-                    <div className="text-sm text-muted-foreground space-y-2">
-                      <div>✓ הקלטה נשמרה</div>
-                      <Button size="sm" variant="outline" onClick={() => { setPendingBlob(null); recorder.start(); }}>
-                        <Mic className="w-4 h-4 ml-1" /> הקלטה חדשה
-                      </Button>
-                    </div>
-                  ) : (
-                    <Button onClick={() => recorder.start()} className="bg-rose-500 hover:bg-rose-600 text-white">
-                      <Mic className="w-4 h-4 ml-1" /> {g("התחילי הקלטה", "התחל הקלטה")}
-                    </Button>
-                  )}
+                {/* Recording — blocked, coming soon */}
+                <div className="rounded-lg border border-dashed border-muted-foreground/30 bg-muted/20 p-4 text-center space-y-2">
+                  <div className="flex items-center justify-center gap-2 text-muted-foreground">
+                    <Mic className="w-5 h-5" />
+                    <span className="text-sm font-semibold">תמלול הקלטה</span>
+                  </div>
+                  <p className="text-xs text-muted-foreground">בקרוב — תוכלו להקליט ולתמלל את הנס אוטומטית</p>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
+                    <Lock className="w-3 h-3" /> 🔒 בקרוב
+                  </span>
                 </div>
 
                 <div>
