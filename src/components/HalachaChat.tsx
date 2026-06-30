@@ -171,27 +171,25 @@ const HalachaChat = () => {
     <>
       {/* Floating button */}
       {!open && (
-        <button
-          onClick={() => setOpen(true)}
-          aria-label={`פתח שיחה עם ${RABBI_NAME}`}
-          className="fixed right-3 bottom-4 md:top-1/2 md:bottom-auto md:-translate-y-1/2 z-40 flex flex-col items-center animate-fade-in-up"
+        <div
+          aria-label={`${RABBI_NAME} — בקרוב ייעוץ הלכתי`}
+          className="fixed right-3 bottom-4 md:top-1/2 md:bottom-auto md:-translate-y-1/2 z-40 flex flex-col items-center animate-fade-in-up cursor-not-allowed opacity-70"
           dir="rtl"
         >
           {/* Avatar */}
           <span className="relative">
             <span className="absolute inset-0 rounded-full bg-primary/40 blur-md animate-pulse-glow" />
-            <span className="relative block w-16 h-16 rounded-full bg-gradient-gold p-[3px] shadow-gold-lg hover:shadow-divine transition hover:scale-105 active:scale-95">
+            <span className="relative block w-16 h-16 rounded-full bg-gradient-gold p-[3px] shadow-gold-lg">
               <img
                 src={rabbiAvatar}
                 alt={RABBI_NAME}
                 width={512}
                 height={512}
                 loading="lazy"
-                className="w-full h-full rounded-full object-cover bg-card"
+                className="w-full h-full rounded-full object-cover bg-card grayscale"
               />
-              {/* Clear AI badge */}
-              <span className="absolute -top-1 -left-1 px-1.5 h-5 min-w-[28px] rounded-full bg-emerald-500 border-2 border-background flex items-center justify-center text-[9px] font-extrabold text-white shadow-md tracking-wider">
-                ✨AI
+              <span className="absolute -top-1 -left-1 px-1.5 h-5 min-w-[28px] rounded-full bg-muted border-2 border-background flex items-center justify-center text-[9px] font-extrabold text-muted-foreground shadow-md tracking-wider">
+                🔒
               </span>
             </span>
           </span>
@@ -200,11 +198,10 @@ const HalachaChat = () => {
           <span aria-hidden="true" className="w-px h-2 bg-gold/60" />
 
           {/* Speech bubble */}
-          <span className="relative bg-primary text-primary-foreground text-[11px] font-bold px-2.5 py-1.5 rounded-2xl shadow-gold-lg whitespace-nowrap border border-gold/40">
-            <span className="block leading-tight">שאל את {RABBI_NAME}</span>
-            <span className="block text-[9px] opacity-90 leading-tight mt-0.5">✨ נציג AI</span>
+          <span className="relative bg-muted text-muted-foreground text-[11px] font-bold px-2.5 py-1.5 rounded-2xl shadow-gold-lg whitespace-nowrap border border-gold/40">
+            <span className="block leading-tight">בקרוב ייעוץ הלכתי</span>
           </span>
-        </button>
+        </div>
       )}
 
       {/* Anchor for nav links */}
