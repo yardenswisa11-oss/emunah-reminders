@@ -10,7 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import {
   ArrowRight,
   ArrowLeft,
@@ -530,6 +530,8 @@ const ProductDetail = () => {
       {/* Lightbox / Zoom */}
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
         <DialogContent className="max-w-5xl p-0 bg-black border-gold/30">
+          <DialogTitle className="sr-only">{currentImg?.altText || product?.title || "תצוגת תמונה"}</DialogTitle>
+          <DialogDescription className="sr-only">תצוגה מוגדלת של תמונת המוצר</DialogDescription>
           {currentImg && (
             <div className="relative">
               <img

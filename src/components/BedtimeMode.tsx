@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Moon, X, Stars } from "lucide-react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import SpeakButton from "@/components/SpeakButton";
 import { BEDTIME_INTRO, SHEMA_SHORT, HAMAPIL, FULL_TEXT } from "@/lib/bedtimeShema";
 import { cn } from "@/lib/utils";
@@ -49,6 +49,8 @@ const BedtimeMode = () => {
             "bg-gradient-to-b from-indigo-950 via-slate-950 to-black text-indigo-50",
           )}
         >
+          <DialogTitle className="sr-only">קריאת שמע על המיטה</DialogTitle>
+          <DialogDescription className="sr-only">תפילת קריאת שמע ושאר התפילות לפני השינה</DialogDescription>
           {/* Starry background */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-60">
             {Array.from({ length: 30 }).map((_, i) => (

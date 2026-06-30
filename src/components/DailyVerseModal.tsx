@@ -3,6 +3,8 @@ import { Share2, Sparkles } from "lucide-react";
 import {
   Dialog,
   DialogContent,
+  DialogTitle,
+  DialogDescription,
 } from "@/components/ui/dialog";
 import { getVerseOfDay } from "@/lib/dailyVerses";
 import SpeakButton from "@/components/SpeakButton";
@@ -53,6 +55,8 @@ const DailyVerseModal = () => {
         dir="rtl"
         className="max-w-sm bg-gradient-to-br from-navy-deep via-black to-navy-deep border-gold/50 text-warm-white p-6 text-center"
       >
+        <DialogTitle className="sr-only">הפסוק היומי</DialogTitle>
+        <DialogDescription className="sr-only">{verse.text} — {verse.source}</DialogDescription>
         <div className="flex justify-center mb-2">
           <Sparkles className="w-6 h-6 text-gold animate-pulse" />
         </div>
