@@ -9,26 +9,26 @@ import { Bell, Check, Sparkles, Users } from "lucide-react";
  */
 
 const SAMPLE_NOTIFICATIONS = [
-  { time: "07:15", emoji: "☀️", title: "ברכות השחר", body: "בוקר טוב! רגע של הודיה לפני שמתחילים." },
-  { time: "16:42", emoji: "🌤️", title: "תפילת מנחה", body: "עצרי רגע באמצע היום — מנחה עכשיו." },
-  { time: "22:36", emoji: "🌙", title: "קריאת שמע על המיטה", body: "רגע לפני שנרדמים — שמע ישראל." },
+  { time: "08:00", emoji: "🌙", title: "ראש חודש היום", body: "ראש חודש שמח! זמן להלל, ברכת החודש ותפילה מיוחדת." },
+  { time: "13:20", emoji: "🎂", title: "יום הולדת עברי לדני", body: "היום ט״ו בכסלו — יום ההולדת העברי של דני. זמן לברך ולשמח." },
+  { time: "19:45", emoji: "📚", title: "שיעור חדש של הרב מאיר אליהו", body: "עלה עכשיו שיעור חדש — לחצו להאזין." },
 ];
 
 const OUTCOMES_NEUTRAL = [
   "אף תפילה או ברכה לא תישכח",
-  "סגולות היום מגיעות בזמן הנכון",
+  "ימי הולדת עבריים ותאריכים חשובים — תמיד בזמן",
   "שבת, ראש חודש ומועדים — מוכנים מראש",
 ];
 
 const OUTCOMES_FEMALE = [
   "לא תשכחי יותר תפילה או ברכה",
-  "סגולות היום מגיעות אלייך בזמן",
+  "ימי הולדת עבריים ותאריכים חשובים — תמיד תדעי",
   "שבת, ראש חודש ומועדים — מוכנה מראש",
 ];
 
 const OUTCOMES_MALE = [
   "לא תשכח יותר תפילה או ברכה",
-  "סגולות היום מגיעות אליך בזמן",
+  "ימי הולדת עבריים ותאריכים חשובים — תמיד תדע",
   "שבת, ראש חודש ומועדים — מוכן מראש",
 ];
 
@@ -39,7 +39,7 @@ const HeroSection = () => {
   const OUTCOMES = isGuest ? OUTCOMES_NEUTRAL : (isFemale ? OUTCOMES_FEMALE : OUTCOMES_MALE);
   // headline & subtitle text (neutral for guests, gendered after signup)
   const headlineLine1 = g("לא תשכחי יותר", "לא תשכח יותר", "אף רגע קדוש");
-  const headlineLine2 = g("אף תפילה, ברכה או סגולה", "אף תפילה, ברכה או סגולה", "לא ייעלם מהיומן");
+  const headlineLine2 = g("אף תפילה, ברכה או שיעור", "אף תפילה, ברכה או שיעור", "לא ייעלם מהיומן");
   const subtitle = g(
     "האפליקציה שולחת לך תזכורת עדינה ישר לנעילת המסך — ברגע הנכון, בלי לחשוב על זה.",
     "האפליקציה שולחת לך תזכורת עדינה ישר לנעילת המסך — ברגע הנכון, בלי לחשוב על זה.",
@@ -104,8 +104,8 @@ const HeroSection = () => {
 
                 {/* שעה וכותרת */}
                 <div className="mb-4 text-center">
-                  <div className="text-4xl font-light text-white">22:36</div>
-                  <div className="mt-1 text-[11px] text-slate-400">יום שלישי, כ״ג בכסלו</div>
+                  <div className="text-4xl font-light text-white">19:45</div>
+                  <div className="mt-1 text-[11px] text-slate-400">יום שלישי, א׳ בכסלו</div>
                 </div>
 
                 {/* התראות */}
