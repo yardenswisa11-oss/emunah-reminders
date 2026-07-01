@@ -38,7 +38,7 @@ const ITEMS: Item[] = [
   { id: "hilulot", label: "נר לצדיקים", icon: Flame },
   { id: "home", label: "דף הבית", icon: Home, route: "/" },
 
-  { id: "halacha-chat", label: "שאל את הרב", icon: MessageCircle },
+  { id: "halacha-chat", label: "שאל את הרב", icon: MessageCircle, comingSoon: true },
   { id: "daily-companion", label: "ליווי יומי", icon: Sun },
   { id: "bedtime", label: "קריאת שמע", icon: Moon },
   { id: "journals", label: "יומנים וניסים", icon: BookHeart },
