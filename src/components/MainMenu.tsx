@@ -50,7 +50,7 @@ const ITEMS: Item[] = [
   { id: "candles", label: "הדלקת נרות", icon: Flame },
 
   { id: "omer", label: "ספירת העומר", icon: Sparkles },
-  { id: "parasha", label: "פרשת השבוע", icon: BookOpen },
+  { id: "parasha", label: "פרשת השבוע", icon: BookOpen, route: "/parasha" },
   { id: "rosh-chodesh", label: "ראש חודש", icon: Moon },
   { id: "tahara", label: "ספירת טהרה", icon: Droplet, femaleOnly: true },
   { id: "halachot", label: "הלכות", icon: ScrollText },
