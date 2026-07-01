@@ -81,7 +81,6 @@ const Index = () => {
         {/* יומנים, קיר תפילה ומסע */}
         <JournalsHub />
         <PrayerWall />
-        <SevenDayJourney />
 
         {/* תוכן תורני */}
         <HalachaChat />
