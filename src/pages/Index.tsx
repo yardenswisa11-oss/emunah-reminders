@@ -65,11 +65,11 @@ const Index = () => {
         <section id="hero"><HeroSection /></section>
         {/* PersonalizedBanner (כיסויי ראש) הוסר זמנית — עדיין נגיש דרך /shop ו-/admin/products */}
 
-        {/* 2. חיזוק יומי מסיפורי צדיקים — באנר ראשי */}
-        <DailyStrengtheningBanner />
-
-        {/* 3. שערי הקודש — ניווט מהיר */}
+        {/* 2. שערי הקודש — ניווט מהיר */}
         <QuickNav />
+
+        {/* 3. חיזוק יומי מסיפורי צדיקים — באנר ראשי */}
+        <DailyStrengtheningBanner />
 
         {/* 4. תזכורות */}
         {/* 4. תזכורות */}
