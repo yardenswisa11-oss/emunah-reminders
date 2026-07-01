@@ -34,7 +34,23 @@ const OUTCOMES_MALE = [
 
 const HeroSection = () => {
   const { user } = useAuth();
-  const { g } = useGender();
+  const { g, isGuest } = useGender();
+
+  const OUTCOMES = isGuest ? OUTCOMES_NEUTRAL : (g("female", "male") === "female" ? OUTCOMES_FEMALE : OUTCOMES_MALE);
+  // headline & subtitle text (neutral for guests, gendered after signup)
+  const headlineLine1 = g("לא תשכחי יותר", "לא תשכח יותר", "אף רגע קדוש");
+  const headlineLine2 = g("אף תפילה, ברכה או סגולה", "אף תפילה, ברכה או סגולה", "לא ייעלם מהיומן");
+  const subtitle = g(
+    "האפליקציה שולחת לך תזכורת עדינה ישר לנעילת המסך — ברגע הנכון, בלי לחשוב על זה.",
+    "האפליקציה שולחת לך תזכורת עדינה ישר לנעילת המסך — ברגע הנכון, בלי לחשוב על זה.",
+    "האפליקציה שולחת תזכורת עדינה ישר לנעילת המסך — ברגע הנכון, בלי לחשוב על זה."
+  );
+  const socialProof = g(
+    "מצטרפות לאלפי נשים שמקבלות תזכורות יומיות",
+    "מצטרפים לאלפי משתמשים שמקבלים תזכורות יומיות",
+    "הצטרפו לאלפי משתמשים שמקבלים תזכורות יומיות"
+  );
+  const guestCta = "להתחיל עכשיו — חינם ב-30 שניות";
 
   const scrollToReminders = () => {
     const el = document.getElementById("reminders");
