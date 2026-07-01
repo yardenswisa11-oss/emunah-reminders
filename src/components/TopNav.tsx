@@ -6,7 +6,7 @@ import NotificationsBell from "@/components/NotificationsBell";
 import MainMenu from "@/components/MainMenu";
 import StreakBadge from "@/components/StreakBadge";
 import CandleLightingFloat from "@/components/CandleLightingFloat";
-import { shareNative } from "@/lib/share";
+import { shareNative, getPublicAppUrl } from "@/lib/share";
 import logo from "@/assets/logo-new.png";
 
 
