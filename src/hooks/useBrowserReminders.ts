@@ -114,6 +114,13 @@ const resolveBody = (entry: ScheduleEntry, d: Date): string =>
 const bodyWithSchedule = (entry: ScheduleEntry, d: Date = new Date()) =>
   `${resolveBody(entry, d)}\n${entry.dailyDefault ? "תדירות: יומי" : `תאריך התראה: ${entry.scheduleLabel}`}`;
 
+const NOTIFICATION_TARGETS: Record<string, string> = {
+  "לימוד יומי": "/#daily-learning",
+  "חיזוק יומי מסיפורי צדיקים": "/#daily-strengthening",
+};
+
+const targetUrlForTitle = (title: string) => NOTIFICATION_TARGETS[title] || "/";
+
 const REMINDER_META: Record<string, ScheduleEntry> = {
   // Daily
   "תפילת שחרית": { body: "בוקר טוב 🌅 אל תשכחי להתפלל שחרית — תתחילי את היום בחיבור", dailyDefault: true, scheduleLabel: "יומי" },
@@ -207,7 +214,14 @@ export const useBrowserReminders = () => {
           return;
         }
       }
-      new Notification(title, options);
+      const notification = new Notification(title, options);
+      notification.onclick = () => {
+        const dataUrl = typeof options.data === "object" && options.data && "url" in options.data
+          ? String((options.data as { url?: string }).url || "")
+          : "";
+        window.focus();
+        window.location.href = dataUrl || targetUrlForTitle(title);
+      };
     } catch (e) {
       console.warn("Notification failed:", e);
     }
@@ -301,12 +315,7 @@ export const useBrowserReminders = () => {
           if (firedRef.current.has(key)) continue;
           firedRef.current.add(key);
           persistFired();
-          const urlForTitle =
-            r.title === "לימוד יומי"
-              ? "/#daily-learning"
-              : r.title === "חיזוק יומי מסיפורי צדיקים"
-              ? "/#daily-strengthening"
-              : "/";
+          const urlForTitle = targetUrlForTitle(r.title);
           await showNotif(r.title, {
             body: bodyWithSchedule(meta),
             icon: "/favicon.ico",

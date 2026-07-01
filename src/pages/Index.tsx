@@ -38,10 +38,10 @@ import { useEffect } from "react";
 
 const Index = () => {
   useEffect(() => {
-    if (!window.location.hash) return;
-
-    const id = window.location.hash.slice(1);
     const scrollToHashSection = () => {
+      if (!window.location.hash) return;
+
+      const id = window.location.hash.slice(1);
       const el = document.getElementById(id);
       if (!el) return;
 
@@ -50,6 +50,9 @@ const Index = () => {
     };
 
     window.requestAnimationFrame(() => setTimeout(scrollToHashSection, 80));
+    window.addEventListener("hashchange", scrollToHashSection);
+
+    return () => window.removeEventListener("hashchange", scrollToHashSection);
   }, []);
 
   return (
