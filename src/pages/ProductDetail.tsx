@@ -153,7 +153,7 @@ const ProductDetail = () => {
   };
 
   const handleShare = async () => {
-    const url = window.location.href;
+    const url = getPublicAppUrl(window.location.pathname + window.location.search);
     if (navigator.share) {
       try {
         await navigator.share({ title: product?.title, url });
