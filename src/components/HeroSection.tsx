@@ -79,14 +79,15 @@ const HeroSection = () => {
 
         {/* כותרת ערך חדה */}
         <h1 className="text-center font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight text-warm-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
-          לא תשכחי יותר
+          {headlineLine1}
           <br />
-          <span className="text-gradient-gold">אף תפילה, ברכה או סגולה</span>
+          <span className="text-gradient-gold">{headlineLine2}</span>
         </h1>
 
         <p className="mx-auto mt-4 max-w-xl text-center text-base sm:text-lg leading-relaxed text-warm-white/90">
-          האפליקציה שולחת לך תזכורת עדינה ישר לנעילת המסך — ברגע הנכון, בלי לחשוב על זה.
+          {subtitle}
         </p>
+
 
         {/* מוקאפ טלפון גדול */}
         <div className="mt-8 flex justify-center">
