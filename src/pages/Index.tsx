@@ -32,6 +32,7 @@ import DailyVerseModal from "@/components/DailyVerseModal";
 import PrayerWall from "@/components/PrayerWall";
 import JournalsHub from "@/components/JournalsHub";
 import BedtimeMode from "@/components/BedtimeMode";
+import RemindersHighlightBanner from "@/components/RemindersHighlightBanner";
 import SevenDayJourney from "@/components/SevenDayJourney";
 
 import { useEffect } from "react";
