@@ -49,7 +49,7 @@ const Footer = () => (
 
 
       <p className="text-sm text-warm-white/70">
-        © {new Date().getFullYear()} כל הזכויות שמורות לקבוצת צ.י תוכנה ודיגיטל בע"מ | ט.ל.ח
+        © {new Date().getFullYear()} לבאמונה שלמה
       </p>
 
     </div>
