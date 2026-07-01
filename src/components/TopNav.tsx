@@ -48,7 +48,7 @@ const TopNav = () => {
                 shareNative(
                   "באמונה שלמה — מקדש דיגיטלי לתפילה, תהילים, ספירת העומר ועוד",
                   "באמונה שלמה",
-                  window.location.origin
+                  getPublicAppUrl()
                 )
               }
               aria-label="שתף את האפליקציה"
