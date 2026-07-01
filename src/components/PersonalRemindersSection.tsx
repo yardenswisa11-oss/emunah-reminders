@@ -322,7 +322,7 @@ const PersonalRemindersSection = () => {
       ``,
       `רוצה לקבל תזכורות יומיות לתפילות, חגים, ראש חודש ועוד?`,
       `הצטרפי לאפליקציית התזכורות החינמית של באמונה שלמה ❤️`,
-      `${window.location.origin}`,
+      `${getPublicAppUrl()}`,
     ]
       .filter(Boolean)
       .join("\n");
