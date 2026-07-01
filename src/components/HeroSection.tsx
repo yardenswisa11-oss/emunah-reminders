@@ -183,13 +183,14 @@ const HeroSection = () => {
               className="group relative flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-gold px-8 py-4 text-base font-bold text-navy-deep shadow-gold-lg transition-all active:scale-[0.98]"
             >
               <Sparkles className="h-5 w-5" />
-              התחילי עכשיו — חינם ב-30 שניות
+              {guestCta}
             </Link>
           )}
 
           <div className="flex items-center gap-2 text-xs text-warm-white/70">
             <Users className="h-3.5 w-3.5 text-gold-bright" />
-            <span>מצטרפות לאלפי נשים שמקבלות תזכורות יומיות</span>
+            <span>{socialProof}</span>
+
           </div>
         </div>
       </div>
