@@ -69,14 +69,17 @@ const Index = () => {
         {/* 2. שערי הקודש — ניווט מהיר */}
         <QuickNav />
 
-        {/* 3. חיזוק יומי מסיפורי צדיקים — באנר ראשי */}
-        <DailyStrengtheningBanner />
-
-        {/* 4. תזכורות */}
-        {/* 4. תזכורות */}
-        <section id="prayer-times" className="scroll-mt-24"><PrayerTimes /></section>
+        {/* 3. הלב של האפליקציה — באנר תזכורות + הגדרות תזכורות */}
+        <RemindersHighlightBanner />
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <TodayReminderBanner />
+
+        {/* 4. חיזוק יומי מסיפורי צדיקים — באנר ראשי */}
+        <DailyStrengtheningBanner />
+
+        {/* 5. זמני תפילה */}
+        <section id="prayer-times" className="scroll-mt-24"><PrayerTimes /></section>
+
 
         {/* 4. ליווי יומי */}
         <section id="daily-companion" className="scroll-mt-24"><DailyCompanion /></section>
