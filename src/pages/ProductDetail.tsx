@@ -134,7 +134,7 @@ const ProductDetail = () => {
         availability: variant.availableForSale
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
-        url: typeof window !== "undefined" ? window.location.href : "",
+        url: typeof window !== "undefined" ? getPublicAppUrl(window.location.pathname + window.location.search) : "",
       },
     };
   }, [product, variant, images]);
