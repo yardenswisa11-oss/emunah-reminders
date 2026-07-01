@@ -91,6 +91,12 @@ const HeroSection = () => {
           {subtitle}
         </p>
 
+        {/* תג "חינם" בולט */}
+        <div className="mx-auto mt-3 flex w-fit items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-500 px-3 py-1 shadow-lg shadow-emerald-900/30">
+          <Sparkles className="h-3 w-3 text-white" />
+          <span className="text-xs font-bold text-white">הצטרפות חינמית לחלוטין</span>
+        </div>
+
 
         {/* מוקאפ טלפון גדול */}
         <div className="mt-8 flex justify-center">
