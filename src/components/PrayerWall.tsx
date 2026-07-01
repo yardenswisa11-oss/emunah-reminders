@@ -410,9 +410,9 @@ const PrayerWall = () => {
                     <button
                       onClick={() =>
                         shareNative(
-                          `🙏 בקשת תפילה: ${p.name_for_prayer}\n${CATEGORY_LABEL[p.category]}${p.note ? `\n"${p.note}"` : ""}\n\n📖 אמרו פרק תהילים ${chapter} ולחצו "התפללתי" באפליקציה:\n${window.location.origin}/#prayer-wall\n\n"כל המתפלל על חברו נענה תחילה" 💛`,
+                          `🙏 בקשת תפילה: ${p.name_for_prayer}\n${CATEGORY_LABEL[p.category]}${p.note ? `\n"${p.note}"` : ""}\n\n📖 אמרו פרק תהילים ${chapter} ולחצו "התפללתי" באפליקציה:\n${getPublicAppUrl("/#prayer-wall")}\n\n"כל המתפלל על חברו נענה תחילה" 💛`,
                           "בקשת תפילה",
-                          window.location.origin + "/#prayer-wall",
+                          getPublicAppUrl("/#prayer-wall"),
                         )
                       }
                       className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-bold border border-emerald-400/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25"
