@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Play, Mail, Send, CheckCircle, Youtube, BookOpen, CalendarDays, BookMarked } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Play, Youtube, BookOpen, CalendarDays, BookMarked } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { getParashaDatesForYear } from "@/lib/parashaDates";
 import { HebrewCalendar, ParshaEvent, Locale, HDate } from "@hebcal/core";
@@ -91,10 +88,6 @@ const ParashaPage = () => {
     loading: true,
   });
 
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-  const [subError, setSubError] = useState("");
-  const [subLoading, setSubLoading] = useState(false);
 
   // Load latest video from Rabbi Meir Eliyahu
   useEffect(() => {
@@ -161,34 +154,6 @@ const ParashaPage = () => {
     return `${playlist}&${params}`;
   }, [videoState.videoId]);
 
-  const handleSubscribe = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubError("");
-    if (!email.trim() || !email.includes("@")) {
-      setSubError("יש להזין כתובת אימייל תקינה");
-      return;
-    }
-    setSubLoading(true);
-    try {
-      const { error } = await supabase.from("newsletter_subscribers").insert({
-        email: email.trim().toLowerCase(),
-        source: "parasha-weekly",
-      });
-      if (error) {
-        if (error.message?.includes("duplicate") || error.code === "23505") {
-          setSubscribed(true);
-        } else {
-          setSubError("אירעה שגיאה בהרשמה. נסו שוב.");
-        }
-      } else {
-        setSubscribed(true);
-      }
-    } catch {
-      setSubError("אירעה שגיאה בהרשמה. נסו שוב.");
-    } finally {
-      setSubLoading(false);
-    }
-  };
 
   const handlePlayPast = (parasha: ParashaInfo) => {
     // Navigate to YouTube search for this parasha by Rabbi Meir Eliyahu
@@ -214,14 +179,13 @@ const ParashaPage = () => {
               {currentParashaName ? `פרשת ${currentParashaName}` : "פרשת השבוע"}
             </h1>
             <p className="mt-3 text-base sm:text-lg text-warm-white/80 max-w-xl mx-auto">
-              צפו בשיעור הפרשה הישיר של הרב מאיר אליהו, והירשמו לרשימת התפוצה השבועית לקבלת שיעורים חדשים ישירות למייל.
+              צפו בשיעור הפרשה הישיר של הרב מאיר אליהו.
             </p>
           </div>
 
-          {/* Video + Newsletter */}
-          <div className="grid lg:grid-cols-3 gap-6 mb-14">
-            {/* Video player */}
-            <div className="lg:col-span-2">
+          {/* Video */}
+          <div className="mb-14">
+            <div className="max-w-4xl mx-auto">
               <div className="relative w-full overflow-hidden rounded-2xl border border-gold/30 shadow-gold-lg bg-navy-deep/40 aspect-video">
                 {videoState.loading ? (
                   <div className="absolute inset-0 flex items-center justify-center">
@@ -247,57 +211,6 @@ const ParashaPage = () => {
               </div>
             </div>
 
-            {/* Newsletter signup */}
-            <div className="lg:col-span-1">
-              <Card className="h-full border border-gold/30 bg-gradient-to-b from-navy-deep to-navy shadow-elegant">
-                <CardContent className="p-5 sm:p-6 flex flex-col justify-center h-full">
-                  <div className="flex items-center gap-2 mb-4">
-                    <div className="h-10 w-10 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold">
-                      <Mail className="h-5 w-5 text-navy-deep" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-heading font-bold text-warm-white">רשימת תפוצה שבועית</h3>
-                      <p className="text-xs text-warm-white/60">שיעור פרשה חדש כל שבוע ישירות למייל</p>
-                    </div>
-                  </div>
-
-                  {subscribed ? (
-                    <div className="flex flex-col items-center gap-3 py-6 text-center">
-                      <CheckCircle className="h-12 w-12 text-emerald-400" />
-                      <p className="text-lg font-bold text-warm-white">נרשמתם בהצלחה!</p>
-                      <p className="text-sm text-warm-white/70">שיעור הפרשה השבועי יגיע למייל שלכם בקרוב.</p>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleSubscribe} className="space-y-3">
-                      <div>
-                        <Input
-                          type="email"
-                          placeholder="האימייל שלך"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          className="border-gold/30 bg-black/40 text-warm-white placeholder:text-warm-white/40 focus-visible:ring-gold"
-                          dir="rtl"
-                        />
-                      </div>
-                      {subError && (
-                        <p className="text-xs text-red-400">{subError}</p>
-                      )}
-                      <Button
-                        type="submit"
-                        disabled={subLoading}
-                        className="w-full gap-2"
-                      >
-                        <Send className="h-4 w-4" />
-                        {subLoading ? "שולח…" : "הירשמו עכשיו"}
-                      </Button>
-                      <p className="text-[10px] text-warm-white/50 text-center leading-relaxed">
-                        בהרשמה אתם מאשרים קבלת דואר אלקטרוני שבועי. ניתן לבטל את ההרשמה בכל עת.
-                      </p>
-                    </form>
-                  )}
-                </CardContent>
-              </Card>
-            </div>
           </div>
 
           {/* Past parashot */}

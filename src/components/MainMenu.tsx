@@ -29,14 +29,14 @@ import type { LucideIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/useAuth";
 
-type Item = { id: string; label: string; icon: LucideIcon; route?: string; comingSoon?: boolean; femaleOnly?: boolean };
+type Item = { id: string; label: string; icon: LucideIcon; route?: string; comingSoon?: boolean; femaleOnly?: boolean; highlight?: boolean };
 
 const ITEMS: Item[] = [
+  { id: "home", label: "דף הבית", icon: Home, route: "/", highlight: true },
   { id: "prayer-times", label: "זמני תפילות", icon: Clock },
   { id: "reminders", label: "תזכורות", icon: Bell },
   { id: "personal-reminders", label: "תזכורות אישיות", icon: BookMarked },
   { id: "hilulot", label: "נר לצדיקים", icon: Flame },
-  { id: "home", label: "דף הבית", icon: Home, route: "/" },
 
   { id: "halacha-chat", label: "שאל את הרב", icon: MessageCircle, comingSoon: true },
   { id: "daily-companion", label: "ליווי יומי", icon: Sun },
@@ -118,21 +118,28 @@ const MainMenu = () => {
         <div className="mt-6 grid grid-cols-2 gap-2">
           {items.map((item) => {
             const Icon = item.icon;
+            const isHome = item.id === "home";
             return (
               <button
                 key={item.id}
                 onClick={() => handleClick(item)}
                 disabled={item.comingSoon}
-                className={`group relative flex flex-col items-center gap-2 p-3 rounded-lg border border-gold/20 bg-card/10 transition-all ${
-                  item.comingSoon
-                    ? "opacity-60 cursor-not-allowed"
-                    : "hover:bg-gold/20 hover:border-gold"
+                className={`group relative flex flex-col items-center gap-2 p-3 rounded-lg border transition-all ${
+                  isHome
+                    ? "border-emerald-400/40 bg-emerald-900/20 hover:bg-emerald-900/40 hover:border-emerald-400"
+                    : item.comingSoon
+                    ? "opacity-60 cursor-not-allowed border-gold/20 bg-card/10"
+                    : "border-gold/20 bg-card/10 hover:bg-gold/20 hover:border-gold"
                 }`}
               >
-                <div className="w-10 h-10 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold">
-                  <Icon className="w-4 h-4 text-navy-deep" strokeWidth={2.2} />
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center shadow-gold ${
+                  isHome ? "bg-gradient-to-br from-emerald-400 to-emerald-600" : "bg-gradient-gold"
+                }`}>
+                  <Icon className={`w-4 h-4 ${isHome ? "text-white" : "text-navy-deep"}`} strokeWidth={2.2} />
                 </div>
-                <span className="text-sm font-bold text-white text-center leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+                <span className={`text-sm font-bold text-center leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] ${
+                  isHome ? "text-emerald-300" : "text-white"
+                }`}>
                   {item.label}
                 </span>
                 {item.comingSoon && (
