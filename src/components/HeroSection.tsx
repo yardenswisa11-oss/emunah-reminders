@@ -9,9 +9,11 @@ import { Bell, Check, Sparkles, Users } from "lucide-react";
  */
 
 const SAMPLE_NOTIFICATIONS = [
+  { time: "06:30", emoji: "🌅", title: "ברכות השחר", body: "בוקר טוב! זמן לברכות השחר — להתחיל את היום בהכרת הטוב." },
   { time: "08:00", emoji: "🌙", title: "ראש חודש היום", body: "ראש חודש שמח! זמן להלל, ברכת החודש ותפילה מיוחדת." },
   { time: "13:20", emoji: "🎂", title: "יום הולדת עברי לדני", body: "היום ט״ו בכסלו — יום ההולדת העברי של דני. זמן לברך ולשמח." },
-  { time: "19:45", emoji: "📚", title: "שיעור חדש של הרב מאיר אליהו", body: "עלה עכשיו שיעור חדש — לחצו להאזין." },
+  { time: "14:30", emoji: "🌤️", title: "תפילת מנחה", body: "עצרי רגע באמצע היום — זמן תפילת מנחה לפני השקיעה." },
+  { time: "19:45", emoji: "📚", title: "שיעור חדש של הרב מאיר אליהו", body: "עלה עכשיו שיעור חדש — לחצו להאזינה." },
 ];
 
 const OUTCOMES_NEUTRAL = [
@@ -98,7 +100,7 @@ const HeroSection = () => {
             {/* מסגרת הטלפון */}
             <div className="relative rounded-[2.5rem] bg-gradient-to-b from-slate-800 to-slate-950 p-2.5 shadow-2xl ring-1 ring-white/10">
               {/* מסך */}
-              <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-b from-slate-900 via-slate-950 to-black min-h-[420px] p-3">
+              <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-b from-slate-900 via-slate-950 to-black min-h-[520px] p-3">
                 {/* notch */}
                 <div className="mx-auto mb-3 h-5 w-24 rounded-b-2xl bg-black" />
 
