@@ -367,7 +367,12 @@ Deno.serve(async (req) => {
         continue;
       }
 
-      const urlForTitle = r.title === "לימוד יומי" ? "/#daily-learning" : "/";
+      const urlForTitle =
+        r.title === "לימוד יומי"
+          ? "/#daily-learning"
+          : r.title === "חיזוק יומי מסיפורי צדיקים"
+          ? "/#daily-strengthening"
+          : "/";
 
       await supabase.from("in_app_notifications").insert({
         user_id: r.user_id,

@@ -301,11 +301,18 @@ export const useBrowserReminders = () => {
           if (firedRef.current.has(key)) continue;
           firedRef.current.add(key);
           persistFired();
+          const urlForTitle =
+            r.title === "לימוד יומי"
+              ? "/#daily-learning"
+              : r.title === "חיזוק יומי מסיפורי צדיקים"
+              ? "/#daily-strengthening"
+              : "/";
           await showNotif(r.title, {
             body: bodyWithSchedule(meta),
             icon: "/favicon.ico",
             tag: key,
-          });
+            data: { url: urlForTitle },
+          } as NotificationOptions);
         }
       }
 
