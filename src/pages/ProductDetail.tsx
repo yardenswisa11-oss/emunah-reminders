@@ -33,6 +33,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { getPublicAppUrl } from "@/lib/share";
 
 const ProductDetail = () => {
   const { handle } = useParams<{ handle: string }>();
@@ -133,7 +134,7 @@ const ProductDetail = () => {
         availability: variant.availableForSale
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
-        url: typeof window !== "undefined" ? window.location.href : "",
+        url: typeof window !== "undefined" ? getPublicAppUrl(window.location.pathname + window.location.search) : "",
       },
     };
   }, [product, variant, images]);
@@ -152,7 +153,7 @@ const ProductDetail = () => {
   };
 
   const handleShare = async () => {
-    const url = window.location.href;
+    const url = getPublicAppUrl(window.location.pathname + window.location.search);
     if (navigator.share) {
       try {
         await navigator.share({ title: product?.title, url });
