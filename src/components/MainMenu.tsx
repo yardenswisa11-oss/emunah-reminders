@@ -32,11 +32,11 @@ import { useAuth } from "@/hooks/useAuth";
 type Item = { id: string; label: string; icon: LucideIcon; route?: string; comingSoon?: boolean; femaleOnly?: boolean; highlight?: boolean };
 
 const ITEMS: Item[] = [
+  { id: "home", label: "דף הבית", icon: Home, route: "/", highlight: true },
   { id: "prayer-times", label: "זמני תפילות", icon: Clock },
   { id: "reminders", label: "תזכורות", icon: Bell },
   { id: "personal-reminders", label: "תזכורות אישיות", icon: BookMarked },
   { id: "hilulot", label: "נר לצדיקים", icon: Flame },
-  { id: "home", label: "דף הבית", icon: Home, route: "/" },
 
   { id: "halacha-chat", label: "שאל את הרב", icon: MessageCircle, comingSoon: true },
   { id: "daily-companion", label: "ליווי יומי", icon: Sun },
