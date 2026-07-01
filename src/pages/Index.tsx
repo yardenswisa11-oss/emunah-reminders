@@ -69,8 +69,7 @@ const Index = () => {
         {/* 2. שערי הקודש — ניווט מהיר */}
         <QuickNav />
 
-        {/* 3. הלב של האפליקציה — באנר תזכורות + הגדרות תזכורות */}
-        <RemindersHighlightBanner />
+        {/* 3. הלב של האפליקציה — הגדרות תזכורות */}
         <section id="reminders" className="scroll-mt-24"><RemindersSection /></section>
         <TodayReminderBanner />
 

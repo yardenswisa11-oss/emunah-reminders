@@ -1,88 +1,176 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useGender } from "@/hooks/useGender";
-import { Sparkles } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
+import { Bell, Check, Sparkles, Users } from "lucide-react";
+
+/**
+ * הירו ממוקד-ערך: מסביר בשנייה הראשונה למה צריך את האפליקציה.
+ * המסר המרכזי: "תזכורות שלא נותנות לשכוח" — עם הדגמה חיה בטלפון.
+ */
+
+const SAMPLE_NOTIFICATIONS = [
+  { time: "07:15", emoji: "☀️", title: "ברכות השחר", body: "בוקר טוב! רגע של הודיה לפני שמתחילים." },
+  { time: "16:42", emoji: "🌤️", title: "תפילת מנחה", body: "עצרי רגע באמצע היום — מנחה עכשיו." },
+  { time: "22:36", emoji: "🌙", title: "קריאת שמע על המיטה", body: "רגע לפני שנרדמים — שמע ישראל." },
+];
+
+const OUTCOMES = [
+  "לא תשכחי יותר תפילה או ברכה",
+  "סגולות היום מגיעות אלייך בזמן",
+  "שבת, ראש חודש ומועדים — מוכנה מראש",
+];
 
 const HeroSection = () => {
   const { user } = useAuth();
   const { g } = useGender();
 
   const scrollToReminders = () => {
-    document.getElementById("reminders")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const el = document.getElementById("reminders");
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.pageYOffset - 90;
+    window.scrollTo({ top, behavior: "smooth" });
   };
 
   return (
     <section
-      className="relative min-h-[90vh] flex items-center justify-center overflow-hidden"
-      style={{ backgroundImage: `url(${heroBg})`, backgroundSize: "cover", backgroundPosition: "center" }}
+      dir="rtl"
+      className="relative overflow-hidden bg-gradient-to-b from-navy-deep via-navy to-background pt-10 pb-14 px-4"
     >
-      {/* Dark overlay — lighter on mobile so the image stays visible behind the text */}
-      <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/50 via-navy/40 to-background/80 md:from-navy-deep/85 md:via-navy/75 md:to-background/95" />
-      <div className="absolute inset-0 bg-black/20 md:bg-black/40" />
-      <div className="absolute inset-0 bg-divine-glow opacity-30 md:opacity-50" />
-      {/* Radial focus behind the text block so the copy stays readable without darkening the whole image */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.65)_0%,rgba(0,0,0,0.25)_55%,transparent_80%)] md:hidden" />
+      {/* קישוטי רקע */}
+      <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-gold/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
 
-      <div className="relative z-10 text-center px-4 animate-fade-in-up max-w-4xl">
-        {/* Decorative top ornament */}
-        <div className="flex items-center justify-center gap-3 mb-6 opacity-90">
-          <div className="h-px w-16 bg-gradient-to-l from-gold to-transparent" />
-          <Sparkles className="w-5 h-5 text-gold-bright" />
-          <div className="h-px w-16 bg-gradient-to-r from-gold to-transparent" />
+      <div className="relative z-10 mx-auto max-w-4xl">
+        {/* תג עליון */}
+        <div className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-black/40 px-4 py-1.5 backdrop-blur">
+          <Sparkles className="h-3.5 w-3.5 text-gold-bright" />
+          <span className="text-[11px] font-semibold tracking-wider text-gold-bright">
+            תזכורות קדושות ישר לטלפון
+          </span>
         </div>
 
-        <p className="font-display italic text-xl md:text-2xl text-gold-bright mb-6 tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-          "וְעָשׂוּ לִי מִשְׁכָּן וְשָׁכַנְתִּי בְּתוֹכָם"
-        </p>
-
-        <h1 className="font-heading font-extrabold text-4xl sm:text-5xl md:text-6xl text-gradient-gold leading-tight mb-5 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
-          המקדש הדיגיטלי שלך
-          <br className="hidden sm:block" />
-          <span className="text-warm-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"> לחיים של אמונה</span>
+        {/* כותרת ערך חדה */}
+        <h1 className="text-center font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight text-warm-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
+          לא תשכחי יותר
+          <br />
+          <span className="text-gradient-gold">אף תפילה, ברכה או סגולה</span>
         </h1>
 
-        <p className="text-lg md:text-2xl text-warm-white font-medium max-w-2xl mx-auto mb-4 leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-          תפילות יומיות, ספירת העומר, ראש חודש, סגולות, פדיון נפש,
-          לוח עברי, זמני הדלקת נרות ופרשת השבוע — הכל במקום אחד.
+        <p className="mx-auto mt-4 max-w-xl text-center text-base sm:text-lg leading-relaxed text-warm-white/90">
+          האפליקציה שולחת לך תזכורת עדינה ישר לנעילת המסך — ברגע הנכון, בלי לחשוב על זה.
         </p>
 
-        <p className="text-sm md:text-base text-gold-bright font-semibold max-w-xl mx-auto mb-10 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-          ✨ מצטרפים לאלפי מתפללים שמקבלים תזכורות קדושות בכל יום
-        </p>
+        {/* מוקאפ טלפון גדול */}
+        <div className="mt-8 flex justify-center">
+          <div className="relative w-full max-w-[320px]">
+            {/* הילת זהב סביב הטלפון */}
+            <div className="absolute -inset-4 rounded-[3rem] bg-gradient-to-b from-gold/30 via-transparent to-primary/20 blur-2xl" />
 
-        {/* Decorative divider */}
-        <div className="flex items-center justify-center gap-4 mb-10">
-          <div className="h-px w-20 bg-gradient-to-l from-gold/60 to-transparent" />
-          <div className="w-2 h-2 rotate-45 bg-gold" />
-          <div className="h-px w-20 bg-gradient-to-r from-gold/60 to-transparent" />
+            {/* מסגרת הטלפון */}
+            <div className="relative rounded-[2.5rem] bg-gradient-to-b from-slate-800 to-slate-950 p-2.5 shadow-2xl ring-1 ring-white/10">
+              {/* מסך */}
+              <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-b from-slate-900 via-slate-950 to-black min-h-[420px] p-3">
+                {/* notch */}
+                <div className="mx-auto mb-3 h-5 w-24 rounded-b-2xl bg-black" />
+
+                {/* שעה וכותרת */}
+                <div className="mb-4 text-center">
+                  <div className="text-4xl font-light text-white">22:36</div>
+                  <div className="mt-1 text-[11px] text-slate-400">יום שלישי, כ״ג בכסלו</div>
+                </div>
+
+                {/* התראות */}
+                <div className="space-y-2">
+                  {SAMPLE_NOTIFICATIONS.map((n, i) => (
+                    <div
+                      key={i}
+                      className="flex items-start gap-2.5 rounded-2xl bg-white/[0.09] p-2.5 backdrop-blur-md ring-1 ring-white/10"
+                      style={{
+                        animation: `heroNotifIn 0.6s ease-out ${0.3 + i * 0.25}s both`,
+                      }}
+                    >
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-gold to-gold-dark text-base shadow-md">
+                        {n.emoji}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="truncate text-[12px] font-bold text-white">
+                            {n.title}
+                          </span>
+                          <span className="shrink-0 text-[10px] text-slate-400">{n.time}</span>
+                        </div>
+                        <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-300">
+                          {n.body}
+                        </p>
+                        <div className="mt-1 text-[9px] font-medium uppercase tracking-wider text-gold-bright">
+                          באמונה שלמה
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* תווית "התראה חיה" */}
+            <div className="absolute -top-2 -right-2 flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-[10px] font-bold text-navy-deep shadow-lg">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-navy-deep opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-navy-deep" />
+              </span>
+              דוגמה חיה
+            </div>
+          </div>
         </div>
 
-        {user ? (
-          <button
-            type="button"
-            onClick={scrollToReminders}
-            className="group relative z-20 inline-flex items-center gap-2 bg-gradient-gold text-navy-deep font-bold px-10 py-4 rounded-lg text-lg shadow-gold-lg hover:shadow-divine transition-all duration-500 hover:scale-105 cursor-pointer"
-          >
-            <span className="pointer-events-none absolute inset-0 rounded-lg bg-gradient-to-r from-transparent via-warm-white/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            <span className="relative z-10 inline-flex items-center gap-2">
-              ✨ {g("בחרי תזכורות קדושות", "בחר תזכורות קדושות")}
-            </span>
-          </button>
-        ) : (
-          <Link
-            to="/auth"
-            className="group relative inline-flex items-center gap-3 bg-gradient-gold text-navy-deep font-bold px-12 py-5 rounded-lg text-xl shadow-gold-lg hover:shadow-divine transition-all duration-500 hover:scale-105"
-          >
-            <Sparkles className="w-5 h-5" />
-            <span>כניסה למקדש</span>
-            <Sparkles className="w-5 h-5" />
-          </Link>
-        )}
+        {/* 3 תוצאות — לא פיצ'רים */}
+        <ul className="mx-auto mt-8 max-w-md space-y-2.5">
+          {OUTCOMES.map((o, i) => (
+            <li
+              key={i}
+              className="flex items-center gap-3 rounded-2xl border border-gold/20 bg-white/[0.04] px-4 py-3 backdrop-blur"
+            >
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold/20 text-gold-bright">
+                <Check className="h-4 w-4" strokeWidth={3} />
+              </div>
+              <span className="text-sm font-medium text-warm-white">{o}</span>
+            </li>
+          ))}
+        </ul>
+
+        {/* CTA יחיד + הוכחה חברתית */}
+        <div className="mx-auto mt-8 flex max-w-md flex-col items-center gap-3">
+          {user ? (
+            <button
+              onClick={scrollToReminders}
+              className="group relative flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-gold px-8 py-4 text-base font-bold text-navy-deep shadow-gold-lg transition-all active:scale-[0.98]"
+            >
+              <Bell className="h-5 w-5" />
+              {g("הגדירי את התזכורת הראשונה שלך", "הגדר את התזכורת הראשונה שלך")}
+            </button>
+          ) : (
+            <Link
+              to="/auth"
+              className="group relative flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-gold px-8 py-4 text-base font-bold text-navy-deep shadow-gold-lg transition-all active:scale-[0.98]"
+            >
+              <Sparkles className="h-5 w-5" />
+              התחילי עכשיו — חינם ב-30 שניות
+            </Link>
+          )}
+
+          <div className="flex items-center gap-2 text-xs text-warm-white/70">
+            <Users className="h-3.5 w-3.5 text-gold-bright" />
+            <span>מצטרפות לאלפי נשים שמקבלות תזכורות יומיות</span>
+          </div>
+        </div>
       </div>
 
-      {/* Bottom gradient fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
+      <style>{`
+        @keyframes heroNotifIn {
+          from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+      `}</style>
     </section>
   );
 };
