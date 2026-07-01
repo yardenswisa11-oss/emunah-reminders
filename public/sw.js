@@ -1,5 +1,17 @@
 // Service Worker for browser notifications + Web Push.
 
+const NOTIFICATION_TARGETS = {
+  "לימוד יומי": "/#daily-learning",
+  "חיזוק יומי מסיפורי צדיקים": "/#daily-strengthening",
+};
+
+const resolveNotificationUrl = (notification) => {
+  const titleTarget = NOTIFICATION_TARGETS[notification?.title];
+  const dataUrl = notification?.data?.url;
+  const path = titleTarget && (!dataUrl || dataUrl === "/") ? titleTarget : dataUrl || titleTarget || "/";
+  return new URL(path, self.location.origin).href;
+};
+
 self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
@@ -33,7 +45,7 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const targetUrl = event.notification?.data?.url || "/";
+  const targetUrl = resolveNotificationUrl(event.notification);
   event.waitUntil((async () => {
     const allClients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     for (const client of allClients) {

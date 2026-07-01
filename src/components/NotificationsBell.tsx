@@ -26,6 +26,17 @@ interface InAppNotification {
   created_at: string;
 }
 
+const NOTIFICATION_TARGETS: Record<string, string> = {
+  "לימוד יומי": "/#daily-learning",
+  "חיזוק יומי מסיפורי צדיקים": "/#daily-strengthening",
+};
+
+const resolveNotificationUrl = (notification: InAppNotification): string | null => {
+  const titleTarget = NOTIFICATION_TARGETS[notification.title];
+  if (titleTarget && (!notification.url || notification.url === "/")) return titleTarget;
+  return notification.url || titleTarget || null;
+};
+
 const timeAgo = (iso: string) => {
   const diff = Date.now() - new Date(iso).getTime();
   const m = Math.floor(diff / 60000);
@@ -104,7 +115,7 @@ const NotificationsBell = () => {
     }
     // Open the guide dialog instead of immediately navigating.
     setOpen(false);
-    setActive({ ...n, is_read: true });
+    setActive({ ...n, is_read: true, url: resolveNotificationUrl(n) });
   };
 
   const goToSection = () => {
@@ -114,7 +125,21 @@ const NotificationsBell = () => {
     if (url.startsWith("/#")) {
       const id = url.slice(2);
       const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
+      if (el) {
+        window.history.replaceState(null, "", `/#${id}`);
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.location.href = `/#${id}`;
+      }
+    } else if (url.startsWith("#")) {
+      const id = url.slice(1);
+      const el = document.getElementById(id);
+      if (el) {
+        window.history.replaceState(null, "", `/#${id}`);
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.location.href = `/#${id}`;
+      }
     } else {
       window.location.href = url;
     }
@@ -123,8 +148,7 @@ const NotificationsBell = () => {
   const hasSectionTarget = (url: string | null): boolean => {
     if (!url) return false;
     if (url.startsWith("/#") || url.startsWith("#")) {
-      const id = url.replace(/^\/?#/, "");
-      return !!document.getElementById(id);
+      return true;
     }
     return url.startsWith("/") || url.startsWith("http");
   };
