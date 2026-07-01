@@ -128,7 +128,7 @@ const HilulotSection = () => {
 
 
   const shareCandle = async (h: Hilula) => {
-    const url = `${window.location.origin}/#hilulot`;
+    const url = getPublicAppUrl("/#hilulot");
     const text = `🕯️ הדלקתי נר וירטואלי לעילוי נשמת ${h.name} (${labelHeb(h)}).\nהצטרפו גם אתם בהדלקת נר באפליקציית "באמונה שלמה" 🤍`;
     await shareNative(text, `נר לעילוי נשמת ${h.name}`, url);
   };
