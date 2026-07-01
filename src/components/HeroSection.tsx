@@ -14,15 +14,43 @@ const SAMPLE_NOTIFICATIONS = [
   { time: "22:36", emoji: "🌙", title: "קריאת שמע על המיטה", body: "רגע לפני שנרדמים — שמע ישראל." },
 ];
 
-const OUTCOMES = [
+const OUTCOMES_NEUTRAL = [
+  "אף תפילה או ברכה לא תישכח",
+  "סגולות היום מגיעות בזמן הנכון",
+  "שבת, ראש חודש ומועדים — מוכנים מראש",
+];
+
+const OUTCOMES_FEMALE = [
   "לא תשכחי יותר תפילה או ברכה",
   "סגולות היום מגיעות אלייך בזמן",
   "שבת, ראש חודש ומועדים — מוכנה מראש",
 ];
 
+const OUTCOMES_MALE = [
+  "לא תשכח יותר תפילה או ברכה",
+  "סגולות היום מגיעות אליך בזמן",
+  "שבת, ראש חודש ומועדים — מוכן מראש",
+];
+
 const HeroSection = () => {
   const { user } = useAuth();
-  const { g } = useGender();
+  const { g, isGuest, isFemale } = useGender();
+
+  const OUTCOMES = isGuest ? OUTCOMES_NEUTRAL : (isFemale ? OUTCOMES_FEMALE : OUTCOMES_MALE);
+  // headline & subtitle text (neutral for guests, gendered after signup)
+  const headlineLine1 = g("לא תשכחי יותר", "לא תשכח יותר", "אף רגע קדוש");
+  const headlineLine2 = g("אף תפילה, ברכה או סגולה", "אף תפילה, ברכה או סגולה", "לא ייעלם מהיומן");
+  const subtitle = g(
+    "האפליקציה שולחת לך תזכורת עדינה ישר לנעילת המסך — ברגע הנכון, בלי לחשוב על זה.",
+    "האפליקציה שולחת לך תזכורת עדינה ישר לנעילת המסך — ברגע הנכון, בלי לחשוב על זה.",
+    "האפליקציה שולחת תזכורת עדינה ישר לנעילת המסך — ברגע הנכון, בלי לחשוב על זה."
+  );
+  const socialProof = g(
+    "מצטרפות לאלפי נשים שמקבלות תזכורות יומיות",
+    "מצטרפים לאלפי משתמשים שמקבלים תזכורות יומיות",
+    "הצטרפו לאלפי משתמשים שמקבלים תזכורות יומיות"
+  );
+  const guestCta = "להתחיל עכשיו — חינם ב-30 שניות";
 
   const scrollToReminders = () => {
     const el = document.getElementById("reminders");
@@ -51,14 +79,15 @@ const HeroSection = () => {
 
         {/* כותרת ערך חדה */}
         <h1 className="text-center font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight text-warm-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
-          לא תשכחי יותר
+          {headlineLine1}
           <br />
-          <span className="text-gradient-gold">אף תפילה, ברכה או סגולה</span>
+          <span className="text-gradient-gold">{headlineLine2}</span>
         </h1>
 
         <p className="mx-auto mt-4 max-w-xl text-center text-base sm:text-lg leading-relaxed text-warm-white/90">
-          האפליקציה שולחת לך תזכורת עדינה ישר לנעילת המסך — ברגע הנכון, בלי לחשוב על זה.
+          {subtitle}
         </p>
+
 
         {/* מוקאפ טלפון גדול */}
         <div className="mt-8 flex justify-center">
@@ -154,13 +183,14 @@ const HeroSection = () => {
               className="group relative flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-gold px-8 py-4 text-base font-bold text-navy-deep shadow-gold-lg transition-all active:scale-[0.98]"
             >
               <Sparkles className="h-5 w-5" />
-              התחילי עכשיו — חינם ב-30 שניות
+              {guestCta}
             </Link>
           )}
 
           <div className="flex items-center gap-2 text-xs text-warm-white/70">
             <Users className="h-3.5 w-3.5 text-gold-bright" />
-            <span>מצטרפות לאלפי נשים שמקבלות תזכורות יומיות</span>
+            <span>{socialProof}</span>
+
           </div>
         </div>
       </div>
