@@ -39,7 +39,7 @@ const HeroSection = () => {
   const OUTCOMES = isGuest ? OUTCOMES_NEUTRAL : (isFemale ? OUTCOMES_FEMALE : OUTCOMES_MALE);
   // headline & subtitle text (neutral for guests, gendered after signup)
   const headlineLine1 = g("לא תשכחי יותר", "לא תשכח יותר", "אף רגע קדוש");
-  const headlineLine2 = g("אף תפילה, ברכה או סגולה", "אף תפילה, ברכה או סגולה", "לא ייעלם מהיומן");
+  const headlineLine2 = g("אף תפילה, ברכה או שיעור", "אף תפילה, ברכה או שיעור", "לא ייעלם מהיומן");
   const subtitle = g(
     "האפליקציה שולחת לך תזכורת עדינה ישר לנעילת המסך — ברגע הנכון, בלי לחשוב על זה.",
     "האפליקציה שולחת לך תזכורת עדינה ישר לנעילת המסך — ברגע הנכון, בלי לחשוב על זה.",
