@@ -53,7 +53,7 @@ const HeroSection = () => {
     "מצטרפים לאלפי משתמשים שמקבלים תזכורות יומיות",
     "הצטרפו לאלפי משתמשים שמקבלים תזכורות יומיות"
   );
-  const guestCta = "להתחיל עכשיו — חינם ב-30 שניות";
+  const guestCta = "הצטרפו חינם";
 
   const scrollToReminders = () => {
     const el = document.getElementById("reminders");
