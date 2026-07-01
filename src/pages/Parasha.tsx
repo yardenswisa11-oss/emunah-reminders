@@ -179,7 +179,7 @@ const ParashaPage = () => {
               {currentParashaName ? `פרשת ${currentParashaName}` : "פרשת השבוע"}
             </h1>
             <p className="mt-3 text-base sm:text-lg text-warm-white/80 max-w-xl mx-auto">
-              צפו בשיעור הפרשה הישיר של הרב מאיר אליהו, והירשמו לרשימת התפוצה השבועית לקבלת שיעורים חדשים ישירות למייל.
+              צפו בשיעור הפרשה הישיר של הרב מאיר אליהו.
             </p>
           </div>
 
