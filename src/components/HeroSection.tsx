@@ -104,8 +104,8 @@ const HeroSection = () => {
 
                 {/* שעה וכותרת */}
                 <div className="mb-4 text-center">
-                  <div className="text-4xl font-light text-white">22:36</div>
-                  <div className="mt-1 text-[11px] text-slate-400">יום שלישי, כ״ג בכסלו</div>
+                  <div className="text-4xl font-light text-white">19:45</div>
+                  <div className="mt-1 text-[11px] text-slate-400">יום שלישי, א׳ בכסלו</div>
                 </div>
 
                 {/* התראות */}
