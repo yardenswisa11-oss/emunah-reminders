@@ -91,10 +91,6 @@ const ParashaPage = () => {
     loading: true,
   });
 
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-  const [subError, setSubError] = useState("");
-  const [subLoading, setSubLoading] = useState(false);
 
   // Load latest video from Rabbi Meir Eliyahu
   useEffect(() => {
