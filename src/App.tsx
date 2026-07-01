@@ -68,6 +68,7 @@ const AppInner = () => {
         <Route path="/order-success" element={<OrderSuccess />} />
         <Route path="/gift-card" element={<GiftCard />} />
         <Route path="/club" element={<Club />} />
+        <Route path="/parasha" element={<Parasha />} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
