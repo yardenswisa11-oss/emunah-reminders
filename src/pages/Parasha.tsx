@@ -157,34 +157,6 @@ const ParashaPage = () => {
     return `${playlist}&${params}`;
   }, [videoState.videoId]);
 
-  const handleSubscribe = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubError("");
-    if (!email.trim() || !email.includes("@")) {
-      setSubError("יש להזין כתובת אימייל תקינה");
-      return;
-    }
-    setSubLoading(true);
-    try {
-      const { error } = await supabase.from("newsletter_subscribers").insert({
-        email: email.trim().toLowerCase(),
-        source: "parasha-weekly",
-      });
-      if (error) {
-        if (error.message?.includes("duplicate") || error.code === "23505") {
-          setSubscribed(true);
-        } else {
-          setSubError("אירעה שגיאה בהרשמה. נסו שוב.");
-        }
-      } else {
-        setSubscribed(true);
-      }
-    } catch {
-      setSubError("אירעה שגיאה בהרשמה. נסו שוב.");
-    } finally {
-      setSubLoading(false);
-    }
-  };
 
   const handlePlayPast = (parasha: ParashaInfo) => {
     // Navigate to YouTube search for this parasha by Rabbi Meir Eliyahu
