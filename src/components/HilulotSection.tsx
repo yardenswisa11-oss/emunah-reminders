@@ -5,7 +5,7 @@ import { toast } from "@/hooks/use-toast";
 import { subscribeUserToPush, isPushSupported } from "@/lib/push";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { shareNative } from "@/lib/share";
+import { shareNative, getPublicAppUrl } from "@/lib/share";
 import {
   Dialog,
   DialogContent,
