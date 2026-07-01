@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Users, MessageSquareWarning, CheckCircle2, Loader2, ArrowRight } from "lucide-react";
+import { Users, MessageSquareWarning, CheckCircle2, Loader2, ArrowRight, Smartphone } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
@@ -12,6 +12,8 @@ interface Stats {
   total_users: number;
   users_last_7_days: number;
   users_last_30_days: number;
+  pwa_installs_total?: number;
+  pwa_installs_last_7_days?: number;
 }
 
 interface FeedbackRow {
@@ -129,7 +131,7 @@ const Admin = () => {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <Card className="p-5 border-gold/30 bg-gradient-parchment">
             <div className="flex items-center gap-3">
               <div className="p-3 rounded-full bg-gradient-gold">
@@ -154,6 +156,22 @@ const Admin = () => {
             <p className="text-3xl font-bold text-foreground">
               {stats?.users_last_30_days ?? 0}
             </p>
+          </Card>
+          <Card className="p-5 border-gold/30 bg-gradient-parchment">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-full bg-gradient-gold">
+                <Smartphone className="h-5 w-5 text-navy-deep" />
+              </div>
+              <div>
+                <p className="text-sm text-muted-foreground">התקנות אפליקציה</p>
+                <p className="text-3xl font-bold text-foreground">
+                  {stats?.pwa_installs_total ?? 0}
+                </p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  +{stats?.pwa_installs_last_7_days ?? 0} בשבוע האחרון
+                </p>
+              </div>
+            </div>
           </Card>
         </div>
 
