@@ -183,10 +183,9 @@ const ParashaPage = () => {
             </p>
           </div>
 
-          {/* Video + Newsletter */}
-          <div className="grid lg:grid-cols-3 gap-6 mb-14">
-            {/* Video player */}
-            <div className="lg:col-span-2">
+          {/* Video */}
+          <div className="mb-14">
+            <div className="max-w-4xl mx-auto">
               <div className="relative w-full overflow-hidden rounded-2xl border border-gold/30 shadow-gold-lg bg-navy-deep/40 aspect-video">
                 {videoState.loading ? (
                   <div className="absolute inset-0 flex items-center justify-center">
