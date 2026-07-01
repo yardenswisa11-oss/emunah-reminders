@@ -212,57 +212,6 @@ const ParashaPage = () => {
               </div>
             </div>
 
-            {/* Newsletter signup */}
-            <div className="lg:col-span-1">
-              <Card className="h-full border border-gold/30 bg-gradient-to-b from-navy-deep to-navy shadow-elegant">
-                <CardContent className="p-5 sm:p-6 flex flex-col justify-center h-full">
-                  <div className="flex items-center gap-2 mb-4">
-                    <div className="h-10 w-10 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold">
-                      <Mail className="h-5 w-5 text-navy-deep" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-heading font-bold text-warm-white">רשימת תפוצה שבועית</h3>
-                      <p className="text-xs text-warm-white/60">שיעור פרשה חדש כל שבוע ישירות למייל</p>
-                    </div>
-                  </div>
-
-                  {subscribed ? (
-                    <div className="flex flex-col items-center gap-3 py-6 text-center">
-                      <CheckCircle className="h-12 w-12 text-emerald-400" />
-                      <p className="text-lg font-bold text-warm-white">נרשמתם בהצלחה!</p>
-                      <p className="text-sm text-warm-white/70">שיעור הפרשה השבועי יגיע למייל שלכם בקרוב.</p>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleSubscribe} className="space-y-3">
-                      <div>
-                        <Input
-                          type="email"
-                          placeholder="האימייל שלך"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          className="border-gold/30 bg-black/40 text-warm-white placeholder:text-warm-white/40 focus-visible:ring-gold"
-                          dir="rtl"
-                        />
-                      </div>
-                      {subError && (
-                        <p className="text-xs text-red-400">{subError}</p>
-                      )}
-                      <Button
-                        type="submit"
-                        disabled={subLoading}
-                        className="w-full gap-2"
-                      >
-                        <Send className="h-4 w-4" />
-                        {subLoading ? "שולח…" : "הירשמו עכשיו"}
-                      </Button>
-                      <p className="text-[10px] text-warm-white/50 text-center leading-relaxed">
-                        בהרשמה אתם מאשרים קבלת דואר אלקטרוני שבועי. ניתן לבטל את ההרשמה בכל עת.
-                      </p>
-                    </form>
-                  )}
-                </CardContent>
-              </Card>
-            </div>
           </div>
 
           {/* Past parashot */}
