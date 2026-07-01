@@ -49,9 +49,12 @@ Deno.serve(async (req) => {
     const { action, payload } = await req.json();
 
     if (action === "dashboard") {
-      const [{ data: usersList }, { data: feedback }] = await Promise.all([
+      const [{ data: usersList }, { data: feedback }, { count: installsTotal }, { count: installs7 }] = await Promise.all([
         supabase.auth.admin.listUsers({ perPage: 1000 }),
         supabase.from("feedback").select("*").order("created_at", { ascending: false }),
+        supabase.from("pwa_installations").select("*", { count: "exact", head: true }),
+        supabase.from("pwa_installations").select("*", { count: "exact", head: true })
+          .gte("created_at", new Date(Date.now() - 7 * 86400000).toISOString()),
       ]);
       const all = usersList?.users ?? [];
       const now = Date.now();
@@ -61,6 +64,8 @@ Deno.serve(async (req) => {
         total_users: all.length,
         users_last_7_days: all.filter((u) => new Date(u.created_at).getTime() >= d7).length,
         users_last_30_days: all.filter((u) => new Date(u.created_at).getTime() >= d30).length,
+        pwa_installs_total: installsTotal ?? 0,
+        pwa_installs_last_7_days: installs7 ?? 0,
       };
       return json({ stats, feedback: feedback ?? [] });
     }
