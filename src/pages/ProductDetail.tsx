@@ -33,6 +33,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { getPublicAppUrl } from "@/lib/share";
 
 const ProductDetail = () => {
   const { handle } = useParams<{ handle: string }>();
