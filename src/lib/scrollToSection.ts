@@ -1,5 +1,5 @@
 const getHeaderOffset = () => {
-  const header = document.querySelector("header");
+  const header = document.getElementById("root")?.querySelector("header");
   const headerHeight = header?.getBoundingClientRect().height ?? 120;
   return headerHeight + 12;
 };
