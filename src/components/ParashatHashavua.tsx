@@ -523,28 +523,41 @@ const ParashatHashavua = () => {
     return null;
   }, [upcomingParashaName]);
 
-  // פתיחה אוטומטית של פרשת השבוע הנוכחית בכניסה לדף
+  // helper: find a parasha by name across all books (supports combined names)
+  const findParashaByName = (name: string) => {
+    for (const book of BOOKS) {
+      const found = (PARSHIOT[book] || []).find(
+        (p) => p.name === name || name.includes(p.name),
+      );
+      if (found) return { book, parasha: found };
+    }
+    return null;
+  };
+
+  // פתיחה אוטומטית: פרשה מפרמטר URL (?parasha=...) או פרשת השבוע הנוכחית
   useEffect(() => {
     if (didAutoOpen.current) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get("parasha");
+    if (requested) {
+      const match =
+        findParashaByName(requested) ??
+        findParashaByName(requested.split("-")[0].trim());
+      if (match) {
+        didAutoOpen.current = true;
+        setSelectedBook(match.book);
+        setSelectedParasha(match.parasha);
+        setDetailTab("summary");
+        return;
+      }
+    }
+
     const currentName = getCurrentParashaName();
     if (!currentName) return;
-
-    // חיפוש הפרשה (תומך גם בפרשות מחוברות כמו "תזריע-מצורע")
-    const findIn = (name: string) => {
-      for (const book of BOOKS) {
-        const found = (PARSHIOT[book] || []).find(
-          (p) => p.name === name || name.includes(p.name),
-        );
-        if (found) return { book, parasha: found };
-      }
-      return null;
-    };
-
     const match =
-      findIn(currentName) ??
-      // עבור פרשות מחוברות: ננסה לחלק לפי "-"
-      findIn(currentName.split("-")[0].trim());
-
+      findParashaByName(currentName) ??
+      findParashaByName(currentName.split("-")[0].trim());
     if (match) {
       didAutoOpen.current = true;
       setSelectedBook(match.book);
