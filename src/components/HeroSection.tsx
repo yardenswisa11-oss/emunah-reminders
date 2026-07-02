@@ -40,6 +40,25 @@ const HeroSection = () => {
   const { user } = useAuth();
   const { g, isGuest, isFemale } = useGender();
 
+  // שעון חי בתוך מסך הטלפון
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000 * 30);
+    return () => clearInterval(id);
+  }, []);
+  const hhmm = now.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit", hour12: false });
+
+  // סיבוב ההתראות — התראה חדשה נכנסת כל כמה שניות, כמו בטלפון אמיתי
+  const [visibleCount, setVisibleCount] = useState(1);
+  const [pulseKey, setPulseKey] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => {
+      setVisibleCount((c) => (c >= SAMPLE_NOTIFICATIONS.length ? 1 : c + 1));
+      setPulseKey((k) => k + 1);
+    }, 2800);
+    return () => clearInterval(id);
+  }, []);
+
   const OUTCOMES = isGuest ? OUTCOMES_NEUTRAL : (isFemale ? OUTCOMES_FEMALE : OUTCOMES_MALE);
   // headline & subtitle text (neutral for guests, gendered after signup)
   const headlineLine1 = g("לא תשכחי יותר", "לא תשכח יותר", "אף רגע קדוש");
