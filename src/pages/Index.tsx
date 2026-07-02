@@ -36,6 +36,7 @@ import RemindersHighlightBanner from "@/components/RemindersHighlightBanner";
 import SevenDayJourney from "@/components/SevenDayJourney";
 
 import { useEffect } from "react";
+import { scrollToSectionAfterLayoutSettles } from "@/lib/scrollToSection";
 
 const Index = () => {
   useEffect(() => {
@@ -43,11 +44,7 @@ const Index = () => {
       if (!window.location.hash) return;
 
       const id = window.location.hash.slice(1);
-      const el = document.getElementById(id);
-      if (!el) return;
-
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 90;
-      window.scrollTo({ top, behavior: "smooth" });
+      scrollToSectionAfterLayoutSettles(id);
     };
 
     window.requestAnimationFrame(() => setTimeout(scrollToHashSection, 80));

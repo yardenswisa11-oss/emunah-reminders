@@ -1,12 +1,27 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BookHeart, Plus, Minus, Sparkles } from "lucide-react";
 import GratitudeJournal from "@/components/GratitudeJournal";
 import MiraclesBook from "@/components/MiraclesBook";
 import PersonalPrayer from "@/components/PersonalPrayer";
 import SevenDayJourney from "@/components/SevenDayJourney";
+import { scrollToSectionAfterLayoutSettles } from "@/lib/scrollToSection";
 
 const JournalsHub = () => {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const openForNestedTarget = () => {
+      const id = window.location.hash.slice(1);
+      if (id !== "journeys" && id !== "gratitude") return;
+
+      setOpen(true);
+      scrollToSectionAfterLayoutSettles(id, [120, 500, 1000]);
+    };
+
+    openForNestedTarget();
+    window.addEventListener("hashchange", openForNestedTarget);
+    return () => window.removeEventListener("hashchange", openForNestedTarget);
+  }, []);
 
   return (
     <section id="journals" className="scroll-mt-24 px-4 py-6">
