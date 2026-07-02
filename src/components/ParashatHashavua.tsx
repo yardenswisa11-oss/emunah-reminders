@@ -523,11 +523,13 @@ const ParashatHashavua = () => {
     return null;
   }, [upcomingParashaName]);
 
-  // helper: find a parasha by name across all books (supports combined names)
+  // helper: find a parasha by name across all books (supports combined names + niqqud)
+  const stripNiqqud = (s: string) => s.replace(/[\u0591-\u05C7]/g, "").trim();
   const findParashaByName = (name: string) => {
+    const clean = stripNiqqud(name);
     for (const book of BOOKS) {
       const found = (PARSHIOT[book] || []).find(
-        (p) => p.name === name || name.includes(p.name),
+        (p) => stripNiqqud(p.name) === clean || clean.includes(stripNiqqud(p.name)),
       );
       if (found) return { book, parasha: found };
     }
@@ -564,21 +566,33 @@ const ParashatHashavua = () => {
       setSelectedParasha(match.parasha);
       setDetailTab("summary");
     }
-  }, []);
+  }, [typeof window !== "undefined" ? window.location.search : ""]);
 
   // גלילה לפרטי הפרשה כשהיא נפתחת אוטומטית
   useEffect(() => {
     if (!selectedParasha) return;
+    let cancelled = false;
     const scrollToDetails = () => {
       const el = detailsRef.current;
-      if (!el) return;
+      if (!el) return false;
+      // If body scroll is locked (e.g. by a modal), skip and retry later
+      if (document.body.style.overflow === "hidden") return false;
       const y = el.getBoundingClientRect().top + window.scrollY - 80;
+      if (Math.abs(window.scrollY - y) < 4) return true;
       window.scrollTo({ top: y, behavior: "smooth" });
+      return true;
     };
-    // wait for layout to settle (images, other sections loading)
-    const t1 = setTimeout(scrollToDetails, 250);
-    const t2 = setTimeout(scrollToDetails, 800);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
+    // Retry for up to ~8 seconds so that modal-dismiss / lazy content don't break scroll
+    const start = Date.now();
+    const tick = () => {
+      if (cancelled) return;
+      const done = scrollToDetails();
+      if (Date.now() - start < 8000) {
+        setTimeout(tick, done ? 600 : 250);
+      }
+    };
+    setTimeout(tick, 200);
+    return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedParasha?.name]);
 
