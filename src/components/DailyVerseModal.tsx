@@ -19,6 +19,8 @@ const DailyVerseModal = () => {
   const verse = getVerseOfDay();
 
   useEffect(() => {
+    // Don't interrupt deep-links (e.g. ?parasha=...) with the daily verse modal
+    if (typeof window !== "undefined" && window.location.search) return;
     const seen = localStorage.getItem(SEEN_KEY);
     if (seen !== todayKey()) {
       // Slight delay so it doesn't block initial paint
