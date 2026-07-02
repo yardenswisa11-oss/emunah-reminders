@@ -46,7 +46,7 @@ const QuickNav = () => {
     }
     const el = document.getElementById(item.id);
     if (el) {
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 90;
+      const top = el.getBoundingClientRect().top + window.pageYOffset - 160;
       window.scrollTo({ top, behavior: "smooth" });
     }
   };
