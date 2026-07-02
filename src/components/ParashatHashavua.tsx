@@ -568,9 +568,17 @@ const ParashatHashavua = () => {
 
   // גלילה לפרטי הפרשה כשהיא נפתחת אוטומטית
   useEffect(() => {
-    if (selectedParasha && detailsRef.current) {
-      detailsRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (!selectedParasha) return;
+    const scrollToDetails = () => {
+      const el = detailsRef.current;
+      if (!el) return;
+      const y = el.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    };
+    // wait for layout to settle (images, other sections loading)
+    const t1 = setTimeout(scrollToDetails, 250);
+    const t2 = setTimeout(scrollToDetails, 800);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedParasha?.name]);
 
