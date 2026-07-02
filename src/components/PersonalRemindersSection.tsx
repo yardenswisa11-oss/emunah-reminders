@@ -332,7 +332,7 @@ const PersonalRemindersSection = () => {
   };
 
   return (
-    <section id="personal-reminders" className="pt-8 pb-12 px-4">
+    <section id="personal-reminders" className="pt-8 pb-12 px-4 scroll-mt-24">
       <div className="container max-w-5xl mx-auto">
         <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
           <div className="flex items-center gap-3">

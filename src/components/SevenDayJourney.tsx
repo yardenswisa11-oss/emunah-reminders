@@ -130,7 +130,7 @@ const SevenDayJourney = () => {
 
   if (!user) {
     return (
-      <section id="journeys" className="mx-auto max-w-2xl px-4 py-8">
+      <section id="journeys" className="mx-auto max-w-2xl px-4 py-8 scroll-mt-24">
         <div className="rounded-2xl border border-indigo-400/30 bg-gradient-to-br from-indigo-950/50 to-navy-deep p-6 text-center">
           <Sparkles className="w-7 h-7 text-indigo-300 mx-auto mb-2" />
           <h3 className="text-lg font-bold text-indigo-100 mb-1">מסעות של 7 ימים</h3>
@@ -144,7 +144,7 @@ const SevenDayJourney = () => {
   const selectedRow = selected ? journeys[selected.key] : null;
 
   return (
-    <section id="journeys" className="mx-auto max-w-2xl px-4 py-8">
+    <section id="journeys" className="mx-auto max-w-2xl px-4 py-8 scroll-mt-24">
       <div className="text-center mb-5">
         <Sparkles className="w-7 h-7 text-indigo-300 mx-auto mb-2" />
         <h2 className="text-2xl font-bold text-indigo-100">מסעות של 7 ימים</h2>
