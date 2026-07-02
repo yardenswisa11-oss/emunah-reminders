@@ -156,9 +156,8 @@ const ParashaPage = () => {
 
 
   const handlePlayPast = (parasha: ParashaInfo) => {
-    // Navigate to YouTube search for this parasha by Rabbi Meir Eliyahu
-    const query = encodeURIComponent(`הרב מאיר אליהו פרשת ${parasha.name}`);
-    window.open(`https://www.youtube.com/results?search_query=${query}`, "_blank", "noopener,noreferrer");
+    // Open detailed view of this parasha on the main page (as in the old design)
+    navigate(`/?parasha=${encodeURIComponent(parasha.name)}#parasha`);
   };
 
   return (
