@@ -28,6 +28,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/useAuth";
+import { scrollToSection, updateHashWithoutNativeScroll } from "@/lib/scrollToSection";
 
 type Item = { id: string; label: string; icon: LucideIcon; route?: string; comingSoon?: boolean; femaleOnly?: boolean; highlight?: boolean };
 
@@ -77,22 +78,13 @@ const MainMenu = () => {
       }
       return;
     }
-    const scrollToSection = () => {
-      const el = document.getElementById(item.id);
-      if (el) {
-        const top = el.getBoundingClientRect().top + window.pageYOffset - 160;
-        window.scrollTo({ top, behavior: "smooth" });
-      }
-    };
+    const scrollToTarget = () => scrollToSection(item.id);
     if (location.pathname !== "/") {
       navigate(`/#${item.id}`);
     } else {
       // assign hash so listeners (e.g. HalachaChat) react to hashchange
-      if (window.location.hash === `#${item.id}`) {
-        window.location.hash = "";
-      }
-      window.location.hash = item.id;
-      setTimeout(scrollToSection, 350);
+      updateHashWithoutNativeScroll(item.id);
+      setTimeout(scrollToTarget, 450);
     }
   };
 
