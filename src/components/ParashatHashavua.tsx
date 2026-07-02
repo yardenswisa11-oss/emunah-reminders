@@ -536,58 +536,49 @@ const ParashatHashavua = () => {
     return null;
   };
 
-  // פתיחה אוטומטית: פרשה מפרמטר URL (?parasha=...) או פרשת השבוע הנוכחית
+  // פתיחה אוטומטית: רק כשמגיעים עם ?parasha=... מה-URL
+  const shouldAutoScroll = useRef(false);
   useEffect(() => {
     if (didAutoOpen.current) return;
 
     const params = new URLSearchParams(window.location.search);
     const requested = params.get("parasha");
-    if (requested) {
-      const match =
-        findParashaByName(requested) ??
-        findParashaByName(requested.split("-")[0].trim());
-      if (match) {
-        didAutoOpen.current = true;
-        setSelectedBook(match.book);
-        setSelectedParasha(match.parasha);
-        setDetailTab("summary");
-        return;
-      }
-    }
+    if (!requested) return;
 
-    const currentName = getCurrentParashaName();
-    if (!currentName) return;
     const match =
-      findParashaByName(currentName) ??
-      findParashaByName(currentName.split("-")[0].trim());
+      findParashaByName(requested) ??
+      findParashaByName(requested.split("-")[0].trim());
     if (match) {
       didAutoOpen.current = true;
+      shouldAutoScroll.current = true;
       setSelectedBook(match.book);
       setSelectedParasha(match.parasha);
       setDetailTab("summary");
     }
   }, [typeof window !== "undefined" ? window.location.search : ""]);
 
-  // גלילה לפרטי הפרשה כשהיא נפתחת אוטומטית
+  // גלילה לפרטי הפרשה כשהיא נפתחת אוטומטית מ-URL
   useEffect(() => {
     if (!selectedParasha) return;
+    if (!shouldAutoScroll.current) return;
     let cancelled = false;
     const scrollToDetails = () => {
       const el = detailsRef.current;
       if (!el) return false;
-      // If body scroll is locked (e.g. by a modal), skip and retry later
       if (document.body.style.overflow === "hidden") return false;
       const y = el.getBoundingClientRect().top + window.scrollY - 80;
-      if (Math.abs(window.scrollY - y) < 4) return true;
+      if (Math.abs(window.scrollY - y) < 4) {
+        shouldAutoScroll.current = false;
+        return true;
+      }
       window.scrollTo({ top: y, behavior: "smooth" });
       return true;
     };
-    // Retry for up to ~8 seconds so that modal-dismiss / lazy content don't break scroll
     const start = Date.now();
     const tick = () => {
       if (cancelled) return;
       const done = scrollToDetails();
-      if (Date.now() - start < 8000) {
+      if (Date.now() - start < 8000 && shouldAutoScroll.current) {
         setTimeout(tick, done ? 600 : 250);
       }
     };
