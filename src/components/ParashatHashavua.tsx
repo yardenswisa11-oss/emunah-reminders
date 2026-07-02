@@ -523,11 +523,13 @@ const ParashatHashavua = () => {
     return null;
   }, [upcomingParashaName]);
 
-  // helper: find a parasha by name across all books (supports combined names)
+  // helper: find a parasha by name across all books (supports combined names + niqqud)
+  const stripNiqqud = (s: string) => s.replace(/[\u0591-\u05C7]/g, "").trim();
   const findParashaByName = (name: string) => {
+    const clean = stripNiqqud(name);
     for (const book of BOOKS) {
       const found = (PARSHIOT[book] || []).find(
-        (p) => p.name === name || name.includes(p.name),
+        (p) => stripNiqqud(p.name) === clean || clean.includes(stripNiqqud(p.name)),
       );
       if (found) return { book, parasha: found };
     }
