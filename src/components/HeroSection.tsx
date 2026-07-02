@@ -261,9 +261,18 @@ const HeroSection = () => {
       </div>
 
       <style>{`
-        @keyframes heroNotifIn {
-          from { opacity: 0; transform: translateY(-8px) scale(0.96); }
-          to { opacity: 1; transform: translateY(0) scale(1); }
+        @keyframes heroNotifSlide {
+          0%   { opacity: 0; transform: translateY(-24px) scale(0.94); filter: blur(4px); }
+          60%  { opacity: 1; transform: translateY(2px) scale(1.01); filter: blur(0); }
+          100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+        @keyframes heroNotifPush {
+          from { transform: translateY(-6px); opacity: 0.6; }
+          to   { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes heroNotifGlow {
+          0%   { opacity: 1; box-shadow: 0 0 0 0 hsl(var(--gold) / 0.6); }
+          100% { opacity: 0; box-shadow: 0 0 0 12px hsl(var(--gold) / 0); }
         }
       `}</style>
     </section>
