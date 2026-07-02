@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useGender } from "@/hooks/useGender";
-import { Bell, Check, Sparkles, Users } from "lucide-react";
+import { Bell, Check, Sparkles, Users, Signal, Wifi, BatteryFull } from "lucide-react";
+import { useEffect, useState } from "react";
 
 /**
  * הירו ממוקד-ערך: מסביר בשנייה הראשונה למה צריך את האפליקציה.
