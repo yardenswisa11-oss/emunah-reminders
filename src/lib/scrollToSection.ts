@@ -26,11 +26,12 @@ export const scrollToSectionAfterLayoutSettles = (id: string, delays = [0, 350, 
 };
 
 export const updateHashWithoutNativeScroll = (id: string) => {
-  const previousHash = window.location.hash;
+  const previousUrl = window.location.href;
   const nextHash = `#${id}`;
 
-  if (previousHash !== nextHash) {
+  if (window.location.hash !== nextHash) {
     window.history.pushState(null, "", nextHash);
-    window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL: previousHash, newURL: nextHash }));
   }
+
+  window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL: previousUrl, newURL: window.location.href }));
 };
