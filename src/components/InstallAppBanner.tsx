@@ -89,7 +89,7 @@ const InstallAppBanner = ({ className }: InstallAppBannerProps = {}) => {
 
             <div className="flex-1 min-w-0 text-right">
               <h3 className="font-heading font-bold text-cream text-[15px] leading-tight">
-                לחצו כאן להתקנה
+                לחצו כאן להתקנת האפליקציה למסך הבית
               </h3>
               <p className="text-[12px] text-cream/70 mt-0.5 leading-snug">
                 {isIOS
