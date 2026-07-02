@@ -19,6 +19,12 @@ export const scrollToSection = (id: string, behavior: ScrollBehavior = "smooth")
   return true;
 };
 
+export const scrollToSectionAfterLayoutSettles = (id: string, delays = [0, 350, 900]) => {
+  delays.forEach((delay) => {
+    window.setTimeout(() => scrollToSection(id), delay);
+  });
+};
+
 export const updateHashWithoutNativeScroll = (id: string) => {
   const previousHash = window.location.hash;
   const nextHash = `#${id}`;

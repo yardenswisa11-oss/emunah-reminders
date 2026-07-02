@@ -2,7 +2,7 @@ import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, Ha
 import { Card } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { scrollToSection, updateHashWithoutNativeScroll } from "@/lib/scrollToSection";
+import { scrollToSectionAfterLayoutSettles, updateHashWithoutNativeScroll } from "@/lib/scrollToSection";
 
 type NavItem = { id: string; label: string; icon: any; route?: string; comingSoon?: boolean; femaleOnly?: boolean };
 
@@ -46,7 +46,7 @@ const QuickNav = () => {
       return;
     }
     updateHashWithoutNativeScroll(item.id);
-    scrollToSection(item.id);
+    scrollToSectionAfterLayoutSettles(item.id);
   };
 
   return (
