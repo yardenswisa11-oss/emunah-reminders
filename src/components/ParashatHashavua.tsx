@@ -564,7 +564,7 @@ const ParashatHashavua = () => {
       setSelectedParasha(match.parasha);
       setDetailTab("summary");
     }
-  }, []);
+  }, [typeof window !== "undefined" ? window.location.search : ""]);
 
   // גלילה לפרטי הפרשה כשהיא נפתחת אוטומטית
   useEffect(() => {
