@@ -44,14 +44,21 @@ const TopNav = () => {
             <NotificationsBell />
             <StreakBadge />
             <button
-              onClick={() =>
-                shareNative(
-                  "באמונה שלמה — אפליקציית תזכורות דתיות וניהול אורח חיים יהודי 🕊️\n\nתפילות יומיות, ברכות, ספירת העומר, פרשת השבוע, ראש חודש, סגולות, הלכות, תזכורות לתפילה ועוד — הכול במקום אחד.\n\n📱 מומלץ לפתוח בדפדפן Chrome (או כל דפדפן אחר) לפני התקנת האפליקציה למסך הבית.",
-                  "באמונה שלמה",
-                  getPublicAppUrl()
-                )
-              }
-              aria-label="שתף את האפליקציה"
+              onClick={() => {
+                const shopShare = {
+                  title: "באמונה שלמה — חנות מטפחות מעוצבות",
+                  text: "באמונה שלמה — חנות מטפחות וכיסויי ראש מעוצבים 👑\n\nקולקציית פרימיום בעבודת יד, בדים נבחרים ועיטורים ייחודיים — לכל אישה שרוצה להרגיש מלכה.\n\n🛍️ היכנסי לגלות את הקולקציה:",
+                  url: getPublicAppUrl("/shop"),
+                };
+                const appShare = {
+                  title: "באמונה שלמה",
+                  text: "באמונה שלמה — אפליקציית תזכורות דתיות וניהול אורח חיים יהודי 🕊️\n\nתפילות יומיות, ברכות, ספירת העומר, פרשת השבוע, ראש חודש, סגולות, הלכות, תזכורות לתפילה ועוד — הכול במקום אחד.\n\n📱 מומלץ לפתוח בדפדפן Chrome (או כל דפדפן אחר) לפני התקנת האפליקציה למסך הבית.",
+                  url: getPublicAppUrl(),
+                };
+                const s = isShop ? shopShare : appShare;
+                shareNative(s.text, s.title, s.url);
+              }}
+              aria-label={isShop ? "שתפי את החנות" : "שתף את האפליקציה"}
               className="relative w-10 h-10 rounded-full flex items-center justify-center text-gold hover:bg-gold/10 transition-colors"
             >
               <Share2 className="w-5 h-5" />
