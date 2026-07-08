@@ -305,7 +305,24 @@ const Checkout = () => {
             </Link>
           </Button>
         </div>
-        <h1 className="font-shop text-3xl font-bold text-warm-white mb-6">קופה</h1>
+        <h1 className="font-shop text-3xl font-bold text-warm-white mb-4">קופה</h1>
+
+        {/* Trust bar */}
+        <div className="mb-6 rounded-xl border border-gold/30 bg-gradient-to-l from-gold/10 via-black/40 to-black/40 p-3 sm:p-4">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 px-2.5 py-1">
+              <Lock className="h-3.5 w-3.5 text-emerald-400" />
+              <span className="text-[11px] font-bold text-emerald-300">חיבור מאובטח SSL 256-bit</span>
+            </div>
+            <span className="text-[11px] text-warm-white/60">https://bemunashlema.co.il</span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-warm-white/80">
+            <div className="flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-gold shrink-0" /><span>הצפנת AES-256</span></div>
+            <div className="flex items-center gap-1.5"><Lock className="h-3.5 w-3.5 text-gold shrink-0" /><span>תואם תקן PCI-DSS</span></div>
+            <div className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-gold shrink-0" /><span>ללא שמירת פרטי אשראי</span></div>
+            <div className="flex items-center gap-1.5"><UserCheck className="h-3.5 w-3.5 text-gold shrink-0" /><span>אחריות מלאה ללקוחה</span></div>
+          </div>
+        </div>
 
         <form onSubmit={submit} className="grid md:grid-cols-3 gap-6">
           <div className="md:col-span-2 space-y-4">
@@ -409,14 +426,26 @@ const Checkout = () => {
               </div>
             </Card>
 
-            <Card className="p-5 border-gold/30 space-y-4">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-gold" />
-                <h2 className="font-shop text-lg font-bold text-gold">פרטי אשראי</h2>
+            <Card className="p-5 border-gold/40 space-y-4 relative overflow-hidden">
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-gold to-emerald-500" />
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2">
+                  <div className="p-2 rounded-lg bg-emerald-500/15 border border-emerald-400/40">
+                    <ShieldCheck className="h-5 w-5 text-emerald-400" />
+                  </div>
+                  <h2 className="font-shop text-lg font-bold text-gold">תשלום מאובטח בכרטיס אשראי</h2>
+                </div>
+                <div className="flex items-center gap-1.5 rounded-full bg-black/50 border border-gold/30 px-2.5 py-1">
+                  <Lock className="h-3 w-3 text-emerald-400" />
+                  <span className="text-[10px] font-bold text-warm-white/90">מוצפן</span>
+                </div>
               </div>
-              <p className="text-xs text-warm-white/70 leading-relaxed">
-                פרטי האשראי לא נשמרים במערכת. הם משמשים לחיוב חד־פעמי במסוף ונמחקים מיד לאחר הסליקה.
-              </p>
+              <div className="rounded-lg border border-emerald-400/20 bg-emerald-500/5 p-3">
+                <p className="text-xs text-warm-white/90 leading-relaxed flex items-start gap-2">
+                  <Lock className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>פרטי האשראי מועברים בערוץ מוצפן (SSL/TLS + AES-256) ואינם נשמרים במערכת או בדאטהבייס. משמשים לחיוב חד־פעמי במסוף מאובטח ונמחקים מיד לאחר הסליקה.</span>
+                </p>
+              </div>
               <div className="grid sm:grid-cols-2 gap-3">
                 <div className="sm:col-span-2">
                   <Label>שם בעל הכרטיס *</Label>
@@ -636,17 +665,32 @@ const Checkout = () => {
                 type="submit"
                 disabled={submitting}
                 size="lg"
-                className="w-full bg-gradient-gold text-black font-bold"
+                className="w-full bg-gradient-gold text-black font-bold shadow-gold-lg"
               >
                 {submitting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
                   <>
-                    <ShieldCheck className="h-4 w-4 ml-2" />
-                    שליחת הזמנה וחיוב
+                    <Lock className="h-4 w-4 ml-2" />
+                    שליחת הזמנה מאובטחת
                   </>
                 )}
               </Button>
+
+              <div className="rounded-lg bg-black/40 border border-gold/20 p-3 space-y-2">
+                <div className="flex items-center gap-2 text-[11px] text-warm-white/90">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                  <span>העסקה מאובטחת בהצפנת SSL 256-bit</span>
+                </div>
+                <div className="flex items-center gap-2 text-[11px] text-warm-white/90">
+                  <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                  <span>החזר כספי מלא תוך 14 יום</span>
+                </div>
+                <div className="flex items-center gap-2 text-[11px] text-warm-white/90">
+                  <UserCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                  <span>שירות לקוחות אישי בטלפון וב־WhatsApp</span>
+                </div>
+              </div>
             </Card>
           </div>
         </form>
