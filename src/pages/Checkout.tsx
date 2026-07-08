@@ -665,17 +665,32 @@ const Checkout = () => {
                 type="submit"
                 disabled={submitting}
                 size="lg"
-                className="w-full bg-gradient-gold text-black font-bold"
+                className="w-full bg-gradient-gold text-black font-bold shadow-gold-lg"
               >
                 {submitting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
                   <>
-                    <ShieldCheck className="h-4 w-4 ml-2" />
-                    שליחת הזמנה וחיוב
+                    <Lock className="h-4 w-4 ml-2" />
+                    שליחת הזמנה מאובטחת
                   </>
                 )}
               </Button>
+
+              <div className="rounded-lg bg-black/40 border border-gold/20 p-3 space-y-2">
+                <div className="flex items-center gap-2 text-[11px] text-warm-white/90">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                  <span>העסקה מאובטחת בהצפנת SSL 256-bit</span>
+                </div>
+                <div className="flex items-center gap-2 text-[11px] text-warm-white/90">
+                  <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                  <span>החזר כספי מלא תוך 14 יום</span>
+                </div>
+                <div className="flex items-center gap-2 text-[11px] text-warm-white/90">
+                  <UserCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                  <span>שירות לקוחות אישי בטלפון וב־WhatsApp</span>
+                </div>
+              </div>
             </Card>
           </div>
         </form>
