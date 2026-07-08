@@ -500,7 +500,7 @@ const Checkout = () => {
               </div>
               <div className="flex items-center gap-2 text-xs text-warm-white/60 bg-black/30 rounded-md p-2">
                 <Lock className="h-3.5 w-3.5 text-gold shrink-0" />
-                <span>החיוב יבוצע ידנית לאחר אישור ההזמנה. פרטי הכרטיס נשלחים ישירות לבעלי החנות בערוץ מאובטח ולא נשמרים בשרת.</span>
+                <span>פרטי הכרטיס מועברים בערוץ מאובטח ואינם נשמרים בשרת.</span>
               </div>
             </Card>
 
