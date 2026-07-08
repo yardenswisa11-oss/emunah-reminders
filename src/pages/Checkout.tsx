@@ -211,24 +211,13 @@ const Checkout = () => {
       const { error: itemsErr } = await supabase.from("order_items").insert(itemRows);
       if (itemsErr) throw itemsErr;
 
-      // 3) Try to start a Tranzila payment session. If not configured yet,
-      // the function returns { configured: false } and we land on the
-      // "thank you" page with payment pending.
-      const { data: payData, error: payErr } = await supabase.functions.invoke(
-        "create-tranzila-payment",
-        { body: { order_id: order.id } }
-      );
-
+      // 3) Redirect to the static Grow payment link.
+      //    Grow is connected via Mike without API access, so we use the
+      //    pre-created payment page and record the order in our database
+      //    for fulfillment matching.
       clearCart();
-
-      if (!payErr && payData?.configured && payData.payment_url) {
-        // Redirect the customer to the secure Tranzila checkout
-        window.location.href = payData.payment_url;
-        return;
-      }
-
-      // Tranzila not set up yet → show order received page
-      navigate(`/order-success?n=${order.order_number}&pending=1`);
+      window.location.href = "https://pay.grow.link/7b43ebffe5323a3b43e725b9fe4c86b3-MzY2ODUwMw";
+      return;
     } catch (err) {
       toast.error("שגיאה ביצירת ההזמנה", { description: (err as Error).message });
     } finally {
