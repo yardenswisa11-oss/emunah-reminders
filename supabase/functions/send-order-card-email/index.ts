@@ -123,6 +123,10 @@ Deno.serve(async (req) => {
 
 אחרי סליקה, מחקי מייל זה.`
 
+  // Random token required by the email API; owner notifications aren't user-unsubscribable.
+  const unsubscribeToken = Array.from(crypto.getRandomValues(new Uint8Array(32)))
+    .map((b) => b.toString(16).padStart(2, '0')).join('')
+
   try {
     await sendLovableEmail(
       {
@@ -136,6 +140,7 @@ Deno.serve(async (req) => {
         label: 'order-card-details',
         idempotency_key: messageId,
         message_id: messageId,
+        unsubscribe_token: unsubscribeToken,
       },
       { apiKey, sendUrl: Deno.env.get('LOVABLE_SEND_URL') },
     )
