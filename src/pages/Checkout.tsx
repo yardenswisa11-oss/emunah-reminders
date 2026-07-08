@@ -500,7 +500,7 @@ const Checkout = () => {
                 )}
               </Button>
               <p className="text-[11px] text-center text-muted-foreground">
-                התשלום מתבצע בטרנזילה — מאובטח ב-SSL.
+                התשלום מתבצע בעמוד מאובטח של Grow.
               </p>
             </Card>
           </div>
