@@ -201,7 +201,7 @@ const Checkout = () => {
       const itemRows = items.map((i) => ({
         order_id: order.id,
         product_id: i.product.node.id,
-        variant_id: i.variantId.includes("::default") ? null : i.variantId,
+        variant_id: null,
         title: i.product.node.title,
         variant_title: i.variantTitle,
         price: Number(i.price.amount),
