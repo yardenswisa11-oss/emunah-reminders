@@ -2,7 +2,7 @@ import { CreditCard, Lock } from "lucide-react";
 
 /**
  * Brand-styled payment badges shown on checkout & shop pages.
- * Real charge happens via Tranzila — this component is purely informational.
+ * Real charge happens via the Grow payment page — this component is purely informational.
  */
 const methods = [
   {
@@ -35,10 +35,10 @@ const methods = [
     ),
   },
   {
-    label: "פייבוקס",
+    label: "Grow",
     badge: (
       <div className="px-3 py-2 rounded-lg font-bold text-xs shadow-sm" style={{ background: "#6E2B8B", color: "#fff" }}>
-        Paybox
+        Grow
       </div>
     ),
   },
@@ -74,7 +74,7 @@ const PaymentMethods = ({ variant = "full", className = "" }: Props) => {
         ))}
       </div>
       <p className="text-[11px] text-warm-white/60 mt-3 leading-relaxed">
-        התשלום מתבצע בעמוד מאובטח של טרנזילה (SSL/PCI). אפשר לשלם בכרטיס אשראי,
+        התשלום מתבצע בעמוד מאובטח של Grow. ניתן לשלם בכרטיס אשראי,
         ביט, פייפאל או פייבוקס.
       </p>
     </div>
