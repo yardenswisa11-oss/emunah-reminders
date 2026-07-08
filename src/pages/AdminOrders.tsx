@@ -19,6 +19,7 @@ type Order = {
   subtotal: number;
   shipping: number;
   total: number;
+  delivery_preference: string | null;
   payment_status: string;
   fulfillment_status: string;
   tranzila_transaction_id: string | null;
@@ -209,6 +210,9 @@ const AdminOrders = () => {
                           <h4 className="font-bold mb-1">כתובת למשלוח</h4>
                           <p>{o.shipping_address?.address}</p>
                           <p>{o.shipping_address?.city} {o.shipping_address?.zip}</p>
+                          <p className="text-xs text-muted-foreground mt-1">
+                            שיטה: {o.delivery_preference === "courier" ? "שליח עד הבית (העדפה לעתיד)" : "דואר רשום"}
+                          </p>
                         </div>
                       </div>
 

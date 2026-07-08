@@ -26,7 +26,8 @@ const Checkout = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
-  const [shipping, setShipping] = useState({ flat_rate: 35, free_shipping_threshold: null as number | null });
+  const [shipping, setShipping] = useState({ flat_rate: 25, free_shipping_threshold: null as number | null });
+  const [deliveryPreference, setDeliveryPreference] = useState<"registered_mail" | "courier">("registered_mail");
   const [codeInput, setCodeInput] = useState("");
   const [validatingCode, setValidatingCode] = useState(false);
   const [discount, setDiscount] = useState<AppliedCode | null>(null);
@@ -236,6 +237,7 @@ const Checkout = () => {
           subtotal: promoSubtotal,
           shipping: shipPrice,
           total,
+          delivery_preference: deliveryPreference,
           discount_code: clubDiscount > 0 ? (discount?.code ?? "CLUB10") : (discount?.code ?? null),
           discount_amount: discountAmount + clubDiscount,
           gift_card_code: giftCard?.code ?? null,
@@ -244,6 +246,7 @@ const Checkout = () => {
             promo.discount > 0 ? `${PROMO_LABEL} — ${promo.pairs} זוג, הנחה ₪${promo.discount.toFixed(2)}` : null,
             clubDiscount > 0 ? `הנחת חברת מועדון 10% — ₪${clubDiscount.toFixed(2)}` : null,
             `תשלומים: ${card.installments}`,
+            deliveryPreference === "courier" ? "הלקוחה סימנה העדפה למשלוח שליח עד הבית (37 ₪) בעתיד" : null,
             form.notes || null,
           ].filter(Boolean).join("\n") || null,
         })
@@ -280,6 +283,7 @@ const Checkout = () => {
           cardHolder: card.holder.trim(),
           cardHolderId: idDigits,
           installments: card.installments,
+          deliveryPreference,
         },
       });
       if (emailErr) {
@@ -437,6 +441,49 @@ const Checkout = () => {
                   <Input value={form.zip} onChange={(e) => setForm({ ...form, zip: e.target.value })} />
                 </div>
               </div>
+
+              <div className="rounded-lg border border-gold/20 bg-black/40 p-3 space-y-3">
+                <p className="text-sm font-bold text-gold">📦 שיטת משלוח</p>
+                <div className="space-y-2">
+                  <label className="flex items-start gap-3 rounded-lg border border-gold/30 bg-black/60 p-3 cursor-pointer hover:border-gold/60 transition-colors">
+                    <input
+                      type="radio"
+                      name="delivery"
+                      value="registered_mail"
+                      checked={deliveryPreference === "registered_mail"}
+                      onChange={() => setDeliveryPreference("registered_mail")}
+                      className="mt-1 accent-gold"
+                    />
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-bold text-warm-white">דואר רשום</span>
+                        <span className="text-sm font-bold text-gold">₪25</span>
+                      </div>
+                      <p className="text-xs text-warm-white/70 mt-0.5">משלוח לכל הארץ · 3-7 ימי עסקים</p>
+                    </div>
+                  </label>
+                  <label className="flex items-start gap-3 rounded-lg border border-gold/30 bg-black/60 p-3 cursor-pointer hover:border-gold/60 transition-colors">
+                    <input
+                      type="radio"
+                      name="delivery"
+                      value="courier"
+                      checked={deliveryPreference === "courier"}
+                      onChange={() => setDeliveryPreference("courier")}
+                      className="mt-1 accent-gold"
+                    />
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-bold text-warm-white">שליח עד הבית</span>
+                        <span className="text-xs text-gold/80">37 ₪ בעתיד</span>
+                      </div>
+                      <p className="text-xs text-warm-white/70 mt-0.5">
+                        אשמח שתוסיפו אפשרות זו בקרוב. בשלב ההרצה ההזמנה תישלח בדואר רשום ולא תחויבו בדמי שליח כעת.
+                      </p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
               <div>
                 <Label>הערות להזמנה</Label>
                 <Textarea
@@ -668,7 +715,7 @@ const Checkout = () => {
                   </div>
                 )}
                 <div className="flex justify-between">
-                  <span>משלוח</span>
+                  <span>משלוח (דואר רשום)</span>
                   <span>{freeShip ? "חינם 🎉" : `₪${shipPrice.toFixed(2)}`}</span>
                 </div>
                 {giftAmount > 0 && (
