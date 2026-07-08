@@ -2,7 +2,7 @@ import { CreditCard, Lock } from "lucide-react";
 
 /**
  * Brand-styled payment badges shown on checkout & shop pages.
- * Real charge happens via the Grow payment page — this component is purely informational.
+ * Informational only — payment is coordinated after the order is placed.
  */
 const methods = [
   {
@@ -34,15 +34,8 @@ const methods = [
       </div>
     ),
   },
-  {
-    label: "Grow",
-    badge: (
-      <div className="px-3 py-2 rounded-lg font-bold text-xs shadow-sm" style={{ background: "#6E2B8B", color: "#fff" }}>
-        Grow
-      </div>
-    ),
-  },
 ];
+
 
 type Props = {
   variant?: "full" | "compact";
@@ -74,9 +67,9 @@ const PaymentMethods = ({ variant = "full", className = "" }: Props) => {
         ))}
       </div>
       <p className="text-[11px] text-warm-white/60 mt-3 leading-relaxed">
-        התשלום מתבצע בעמוד מאובטח של Grow. ניתן לשלם בכרטיס אשראי,
-        ביט, פייפאל או פייבוקס.
+        לאחר שליחת ההזמנה, ניצור איתך קשר לתיאום תשלום ומשלוח.
       </p>
+
     </div>
   );
 };

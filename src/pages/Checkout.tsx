@@ -211,13 +211,12 @@ const Checkout = () => {
       const { error: itemsErr } = await supabase.from("order_items").insert(itemRows);
       if (itemsErr) throw itemsErr;
 
-      // 3) Redirect to the static Grow payment link.
-      //    Grow is connected via Mike without API access, so we use the
-      //    pre-created payment page and record the order in our database
-      //    for fulfillment matching.
+      // 3) Order recorded — no payment provider connected yet.
+      //    We'll contact the customer for payment coordination.
       clearCart();
-      window.location.href = "https://pay.grow.link/7b43ebffe5323a3b43e725b9fe4c86b3-MzY2ODUwMw";
+      navigate(`/order-success?order=${order.order_number}&status=pending`);
       return;
+
     } catch (err) {
       toast.error("שגיאה ביצירת ההזמנה", { description: (err as Error).message });
     } finally {
