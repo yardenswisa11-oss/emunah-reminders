@@ -6,13 +6,14 @@ import { Card } from "@/components/ui/card";
 import { Lock, Unlock, Copy, Check } from "lucide-react";
 import { toast } from "sonner";
 
-function b64urlDecode(s: string): Uint8Array {
+function b64urlDecode(s: string): ArrayBuffer {
   const pad = s.length % 4 === 0 ? "" : "=".repeat(4 - (s.length % 4));
-  const b64 = s.replaceAll("-", "+").replaceAll("_", "/") + pad;
+  const b64 = s.split("-").join("+").split("_").join("/") + pad;
   const bin = atob(b64);
-  const arr = new Uint8Array(bin.length);
+  const buf = new ArrayBuffer(bin.length);
+  const arr = new Uint8Array(buf);
   for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-  return arr;
+  return buf;
 }
 
 async function decryptPayload(token: string, password: string): Promise<string> {
@@ -22,8 +23,10 @@ async function decryptPayload(token: string, password: string): Promise<string> 
   const iv = b64urlDecode(ivP);
   const ct = b64urlDecode(ctP);
   const enc = new TextEncoder();
+  const pwBuf = new ArrayBuffer(password.length * 3);
+  const pwBytes = enc.encodeInto(password, new Uint8Array(pwBuf)).written ?? 0;
   const keyMaterial = await crypto.subtle.importKey(
-    "raw", enc.encode(password), "PBKDF2", false, ["deriveKey"],
+    "raw", pwBuf.slice(0, pwBytes), "PBKDF2", false, ["deriveKey"],
   );
   const key = await crypto.subtle.deriveKey(
     { name: "PBKDF2", salt, iterations: 200000, hash: "SHA-256" },
