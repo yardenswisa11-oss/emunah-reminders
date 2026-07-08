@@ -426,14 +426,26 @@ const Checkout = () => {
               </div>
             </Card>
 
-            <Card className="p-5 border-gold/30 space-y-4">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-gold" />
-                <h2 className="font-shop text-lg font-bold text-gold">פרטי אשראי</h2>
+            <Card className="p-5 border-gold/40 space-y-4 relative overflow-hidden">
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-gold to-emerald-500" />
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2">
+                  <div className="p-2 rounded-lg bg-emerald-500/15 border border-emerald-400/40">
+                    <ShieldCheck className="h-5 w-5 text-emerald-400" />
+                  </div>
+                  <h2 className="font-shop text-lg font-bold text-gold">תשלום מאובטח בכרטיס אשראי</h2>
+                </div>
+                <div className="flex items-center gap-1.5 rounded-full bg-black/50 border border-gold/30 px-2.5 py-1">
+                  <Lock className="h-3 w-3 text-emerald-400" />
+                  <span className="text-[10px] font-bold text-warm-white/90">מוצפן</span>
+                </div>
               </div>
-              <p className="text-xs text-warm-white/70 leading-relaxed">
-                פרטי האשראי לא נשמרים במערכת. הם משמשים לחיוב חד־פעמי במסוף ונמחקים מיד לאחר הסליקה.
-              </p>
+              <div className="rounded-lg border border-emerald-400/20 bg-emerald-500/5 p-3">
+                <p className="text-xs text-warm-white/90 leading-relaxed flex items-start gap-2">
+                  <Lock className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>פרטי האשראי מועברים בערוץ מוצפן (SSL/TLS + AES-256) ואינם נשמרים במערכת או בדאטהבייס. משמשים לחיוב חד־פעמי במסוף מאובטח ונמחקים מיד לאחר הסליקה.</span>
+                </p>
+              </div>
               <div className="grid sm:grid-cols-2 gap-3">
                 <div className="sm:col-span-2">
                   <Label>שם בעל הכרטיס *</Label>
