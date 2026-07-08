@@ -1261,6 +1261,14 @@ export type Database = {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
+      get_club_member_checkout_details: {
+        Args: { _email: string }
+        Returns: {
+          customer_name: string
+          customer_phone: string
+          shipping_address: Json
+        }[]
+      }
       get_user_stats: {
         Args: never
         Returns: {
