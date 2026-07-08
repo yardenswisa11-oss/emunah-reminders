@@ -33,7 +33,7 @@ const OrderSuccess = () => {
             </div>
             <h1 className="font-shop text-3xl font-bold text-warm-white">תודה — קיבלנו את ההזמנה!</h1>
             <p className="text-muted-foreground">
-              ההזמנה {n && <span className="font-bold text-gold">#{n}</span>} נשמרה. ההזמנה תשלח בדואר רשום (25 ₪) לכל הארץ. ניצור איתך קשר לתיאום תשלום ומשלוח.
+              ההזמנה {n && <span className="font-bold text-gold">#{n}</span>} נשמרה. ניצור איתך קשר לתיאום תשלום ומשלוח.
             </p>
           </>
         ) : (

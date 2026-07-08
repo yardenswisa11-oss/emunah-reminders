@@ -15,7 +15,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { calcPromo, PROMO_LABEL } from "@/lib/promo";
 import { Sparkles } from "lucide-react";
 
-const FLAT_SHIPPING = 25;
+const FREE_SHIPPING_THRESHOLD = 350;
 
 export const CartDrawer = () => {
   const navigate = useNavigate();
@@ -120,16 +120,16 @@ export const CartDrawer = () => {
                 </div>
               </div>
               <div className="flex-shrink-0 space-y-3 pt-4 border-t border-gold/30 bg-background">
-                {/* Shipping info */}
+              {/* Shipping info */}
                 <div className="rounded-lg border border-gold/30 bg-black/40 p-3 text-right space-y-2">
                   <div className="flex items-center gap-2 text-xs text-warm-white/90">
                     <Truck className="h-4 w-4 text-gold" />
                     <span>
-                      📦 משלוחים לכל הארץ · דואר רשום <span className="font-bold text-gold">₪{FLAT_SHIPPING}</span>
+                      📦 משלוח חינם בקניה מעל <span className="font-bold text-gold">₪{FREE_SHIPPING_THRESHOLD}</span>
                     </span>
                   </div>
                   <p className="text-[11px] text-warm-white/70 leading-relaxed">
-                    בשלב ההרצה כל ההזמנות נשלחות בדואר רשום. אפשר לסמן העדפה למשלוח שליח עד הבית (37 ₪) בקופה.
+                    משלוחים לכל הארץ. הזמנות שמגיעות לסכום של ₪{FREE_SHIPPING_THRESHOLD} ומעלה זוכות למשלוח חינם.
                   </p>
                 </div>
 
