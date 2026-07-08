@@ -43,6 +43,14 @@ const Checkout = () => {
     zip: "",
     notes: "",
   });
+  const [card, setCard] = useState({
+    number: "",
+    expiry: "",
+    cvv: "",
+    holder: "",
+    holderId: "",
+    installments: "1",
+  });
 
   useEffect(() => {
     document.title = "קופה | באמונה שלמה";
