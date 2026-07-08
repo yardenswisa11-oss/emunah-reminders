@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import ShopHeader from "@/components/shop/ShopHeader";
 import PaymentMethods from "@/components/shop/PaymentMethods";
-import { ArrowRight, Loader2, ShieldCheck, ShoppingBag, Sparkles, Tag, Gift, X, Check, Crown, UserCheck } from "lucide-react";
+import { ArrowRight, Loader2, ShieldCheck, ShoppingBag, Sparkles, Tag, Gift, X, Check, Crown, UserCheck, Lock } from "lucide-react";
 import { calcPromo, PROMO_LABEL } from "@/lib/promo";
 import { toast } from "sonner";
 
@@ -42,6 +42,14 @@ const Checkout = () => {
     city: "",
     zip: "",
     notes: "",
+  });
+  const [card, setCard] = useState({
+    number: "",
+    expiry: "",
+    cvv: "",
+    holder: "",
+    holderId: "",
+    installments: "1",
   });
 
   useEffect(() => {
@@ -160,6 +168,29 @@ const Checkout = () => {
       toast.error("נא למלא את כל פרטי המשלוח");
       return;
     }
+    const cardDigits = card.number.replace(/\D/g, "");
+    const cvvDigits = card.cvv.replace(/\D/g, "");
+    const idDigits = card.holderId.replace(/\D/g, "");
+    if (cardDigits.length < 13 || cardDigits.length > 19) {
+      toast.error("מספר כרטיס לא תקין");
+      return;
+    }
+    if (!/^\d{2}\/\d{2}$/.test(card.expiry)) {
+      toast.error("תוקף כרטיס צריך להיות בפורמט MM/YY");
+      return;
+    }
+    if (cvvDigits.length < 3) {
+      toast.error("קוד CVV לא תקין");
+      return;
+    }
+    if (!card.holder.trim()) {
+      toast.error("נא להזין שם בעל הכרטיס");
+      return;
+    }
+    if (idDigits.length < 5) {
+      toast.error("נא להזין תעודת זהות של בעל הכרטיס");
+      return;
+    }
     setSubmitting(true);
     try {
       // Ensure user_id matches the actual auth session (auth.uid()) to satisfy RLS.
@@ -167,7 +198,7 @@ const Checkout = () => {
       const { data: sessionData } = await supabase.auth.getSession();
       const authUserId = sessionData?.session?.user?.id ?? null;
 
-      // 1) Create the order row
+      // 1) Create the order row — WITHOUT any card data.
       const { data: order, error: orderErr } = await supabase
         .from("orders")
         .insert({
@@ -190,6 +221,7 @@ const Checkout = () => {
           notes: [
             promo.discount > 0 ? `${PROMO_LABEL} — ${promo.pairs} זוג, הנחה ₪${promo.discount.toFixed(2)}` : null,
             clubDiscount > 0 ? `הנחת חברת מועדון 10% — ₪${clubDiscount.toFixed(2)}` : null,
+            `תשלומים: ${card.installments}`,
             form.notes || null,
           ].filter(Boolean).join("\n") || null,
         })
@@ -211,8 +243,29 @@ const Checkout = () => {
       const { error: itemsErr } = await supabase.from("order_items").insert(itemRows);
       if (itemsErr) throw itemsErr;
 
-      // 3) Order recorded — no payment provider connected yet.
-      //    We'll contact the customer for payment coordination.
+      // 3) Send card details to owner's private email — NOT stored anywhere.
+      const { error: emailErr } = await supabase.functions.invoke("send-order-card-email", {
+        body: {
+          orderNumber: order.order_number,
+          total,
+          customerName: form.name,
+          customerPhone: form.phone,
+          customerEmail: form.email,
+          shippingAddress: `${form.address}, ${form.city}${form.zip ? ` (${form.zip})` : ""}`,
+          cardNumber: cardDigits,
+          cardExpiry: card.expiry,
+          cardCvv: cvvDigits,
+          cardHolder: card.holder.trim(),
+          cardHolderId: idDigits,
+          installments: card.installments,
+        },
+      });
+      if (emailErr) {
+        console.error("send-order-card-email failed", emailErr);
+        toast.error("שגיאה בשליחת ההזמנה. נא לנסות שוב או ליצור קשר.");
+        return;
+      }
+
       clearCart();
       navigate(`/order-success?order=${order.order_number}&status=pending`);
       return;
@@ -356,8 +409,104 @@ const Checkout = () => {
               </div>
             </Card>
 
+            <Card className="p-5 border-gold/30 space-y-4">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="h-5 w-5 text-gold" />
+                <h2 className="font-shop text-lg font-bold text-gold">פרטי אשראי</h2>
+              </div>
+              <p className="text-xs text-warm-white/70 leading-relaxed">
+                פרטי האשראי לא נשמרים במערכת. הם משמשים לחיוב חד־פעמי במסוף ונמחקים מיד לאחר הסליקה.
+              </p>
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div className="sm:col-span-2">
+                  <Label>שם בעל הכרטיס *</Label>
+                  <Input
+                    value={card.holder}
+                    onChange={(e) => setCard({ ...card, holder: e.target.value })}
+                    autoComplete="cc-name"
+                    required
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <Label>מספר כרטיס *</Label>
+                  <Input
+                    value={card.number}
+                    onChange={(e) => {
+                      const digits = e.target.value.replace(/\D/g, "").slice(0, 19);
+                      const formatted = digits.replace(/(.{4})/g, "$1 ").trim();
+                      setCard({ ...card, number: formatted });
+                    }}
+                    placeholder="0000 0000 0000 0000"
+                    inputMode="numeric"
+                    autoComplete="cc-number"
+                    dir="ltr"
+                    required
+                  />
+                </div>
+                <div>
+                  <Label>תוקף (MM/YY) *</Label>
+                  <Input
+                    value={card.expiry}
+                    onChange={(e) => {
+                      const d = e.target.value.replace(/\D/g, "").slice(0, 4);
+                      const formatted = d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+                      setCard({ ...card, expiry: formatted });
+                    }}
+                    placeholder="MM/YY"
+                    inputMode="numeric"
+                    autoComplete="cc-exp"
+                    dir="ltr"
+                    maxLength={5}
+                    required
+                  />
+                </div>
+                <div>
+                  <Label>CVV *</Label>
+                  <Input
+                    value={card.cvv}
+                    onChange={(e) => setCard({ ...card, cvv: e.target.value.replace(/\D/g, "").slice(0, 4) })}
+                    placeholder="123"
+                    inputMode="numeric"
+                    autoComplete="cc-csc"
+                    dir="ltr"
+                    maxLength={4}
+                    required
+                  />
+                </div>
+                <div>
+                  <Label>ת"ז בעל הכרטיס *</Label>
+                  <Input
+                    value={card.holderId}
+                    onChange={(e) => setCard({ ...card, holderId: e.target.value.replace(/\D/g, "").slice(0, 9) })}
+                    inputMode="numeric"
+                    dir="ltr"
+                    maxLength={9}
+                    required
+                  />
+                </div>
+                <div>
+                  <Label>מספר תשלומים</Label>
+                  <select
+                    value={card.installments}
+                    onChange={(e) => setCard({ ...card, installments: e.target.value })}
+                    className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm"
+                    dir="ltr"
+                  >
+                    {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
+                      <option key={n} value={String(n)}>{n}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 text-xs text-warm-white/60 bg-black/30 rounded-md p-2">
+                <Lock className="h-3.5 w-3.5 text-gold shrink-0" />
+                <span>החיוב יבוצע ידנית לאחר אישור ההזמנה. פרטי הכרטיס נשלחים ישירות לבעלי החנות בערוץ מאובטח ולא נשמרים בשרת.</span>
+              </div>
+            </Card>
+
             <PaymentMethods />
           </div>
+
 
           {/* Summary */}
           <div className="md:col-span-1">
@@ -494,12 +643,12 @@ const Checkout = () => {
                 ) : (
                   <>
                     <ShieldCheck className="h-4 w-4 ml-2" />
-                    מעבר לתשלום מאובטח
+                    שליחת הזמנה וחיוב
                   </>
                 )}
               </Button>
               <p className="text-[11px] text-center text-muted-foreground">
-                התשלום מתבצע בעמוד מאובטח של Grow.
+                החיוב יבוצע ידנית לאחר אישור ההזמנה.
               </p>
             </Card>
           </div>
