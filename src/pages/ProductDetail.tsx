@@ -412,7 +412,7 @@ const ProductDetail = () => {
                 {/* Trust */}
                 <div className="grid grid-cols-3 gap-2 pt-4">
                   {[
-                    { icon: Truck, label: "משלוח חינם מעל ₪350" },
+                    { icon: Truck, label: "📦 משלוחים לכל הארץ" },
                     { icon: Crown, label: "איכות פרימיום" },
                     { icon: ShieldCheck, label: "תשלום מאובטח" },
                   ].map(({ icon: Icon, label }) => (
@@ -455,7 +455,7 @@ const ProductDetail = () => {
                     משלוח וזמני אספקה
                   </AccordionTrigger>
                   <AccordionContent className="text-warm-white/80 leading-relaxed">
-                    משלוח חינם בהזמנה מעל ₪350. זמני אספקה: 3-7 ימי עסקים. אפשרות לאיסוף עצמי בתיאום מראש.
+📦 משלוחים לכל הארץ. בשלב ההרצה כל ההזמנות נשלחות בדואר רשום בעלות של 25 ₪. זמני אספקה: 3-7 ימי עסקים. אם תרצי משלוח עם שליח עד הבית בעתיד (37 ₪), סמני זאת בקופה ונדע אם יש ביקוש.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>

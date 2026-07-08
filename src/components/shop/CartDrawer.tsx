@@ -14,9 +14,8 @@ import { ShoppingBag, Minus, Plus, Trash2, ArrowLeft, Loader2, Truck } from "luc
 import { useCartStore } from "@/stores/cartStore";
 import { calcPromo, PROMO_LABEL } from "@/lib/promo";
 import { Sparkles } from "lucide-react";
-import { Progress } from "@/components/ui/progress";
 
-const FREE_SHIP_THRESHOLD = 350;
+const FLAT_SHIPPING = 25;
 
 export const CartDrawer = () => {
   const navigate = useNavigate();
@@ -121,27 +120,18 @@ export const CartDrawer = () => {
                 </div>
               </div>
               <div className="flex-shrink-0 space-y-3 pt-4 border-t border-gold/30 bg-background">
-                {/* Free shipping progress */}
-                {(() => {
-                  const total = promo.total;
-                  const remaining = Math.max(0, FREE_SHIP_THRESHOLD - total);
-                  const pct = Math.min(100, (total / FREE_SHIP_THRESHOLD) * 100);
-                  return (
-                    <div className="rounded-lg border border-gold/30 bg-black/40 p-3 text-right space-y-2">
-                      <div className="flex items-center gap-2 text-xs text-warm-white/90">
-                        <Truck className="h-4 w-4 text-gold" />
-                        {remaining > 0 ? (
-                          <span>
-                            עוד <span className="font-bold text-gold">₪{remaining.toFixed(0)}</span> ותקבלי <span className="font-bold text-gold">משלוח חינם</span>
-                          </span>
-                        ) : (
-                          <span className="font-bold text-gold">🎉 זכית במשלוח חינם!</span>
-                        )}
-                      </div>
-                      <Progress value={pct} className="h-2 bg-gold/10" />
-                    </div>
-                  );
-                })()}
+                {/* Shipping info */}
+                <div className="rounded-lg border border-gold/30 bg-black/40 p-3 text-right space-y-2">
+                  <div className="flex items-center gap-2 text-xs text-warm-white/90">
+                    <Truck className="h-4 w-4 text-gold" />
+                    <span>
+                      📦 משלוחים לכל הארץ · דואר רשום <span className="font-bold text-gold">₪{FLAT_SHIPPING}</span>
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-warm-white/70 leading-relaxed">
+                    בשלב ההרצה כל ההזמנות נשלחות בדואר רשום. אפשר לסמן העדפה למשלוח שליח עד הבית (37 ₪) בקופה.
+                  </p>
+                </div>
 
                 {/* Promo callout */}
                 {promo.discount > 0 ? (

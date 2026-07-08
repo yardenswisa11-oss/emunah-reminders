@@ -516,6 +516,7 @@ export type Database = {
           customer_email: string
           customer_name: string
           customer_phone: string | null
+          delivery_preference: string
           discount_amount: number
           discount_code: string | null
           fulfillment_status: Database["public"]["Enums"]["fulfillment_status"]
@@ -539,6 +540,7 @@ export type Database = {
           customer_email: string
           customer_name: string
           customer_phone?: string | null
+          delivery_preference?: string
           discount_amount?: number
           discount_code?: string | null
           fulfillment_status?: Database["public"]["Enums"]["fulfillment_status"]
@@ -562,6 +564,7 @@ export type Database = {
           customer_email?: string
           customer_name?: string
           customer_phone?: string | null
+          delivery_preference?: string
           discount_amount?: number
           discount_code?: string | null
           fulfillment_status?: Database["public"]["Enums"]["fulfillment_status"]

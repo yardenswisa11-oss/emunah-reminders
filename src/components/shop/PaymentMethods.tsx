@@ -50,7 +50,7 @@ const PaymentMethods = ({ variant = "full", className = "" }: Props) => {
         ))}
       </div>
       <p className="text-[11px] text-warm-white/60 mt-3 leading-relaxed">
-        לאחר שליחת ההזמנה, ניצור איתך קשר לתיאום תשלום ומשלוח.
+        📦 משלוחים לכל הארץ בדואר רשום (25 ₪). ניצור איתך קשר לתיאום תשלום ומשלוח לאחר השליחה.
       </p>
 
     </div>
