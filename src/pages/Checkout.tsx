@@ -292,6 +292,31 @@ const Checkout = () => {
         return;
       }
 
+      // 4) Send confirmation email to the customer (non-blocking).
+      supabase.functions.invoke("send-order-confirmation-email", {
+        body: {
+          orderNumber: order.order_number,
+          customerName: form.name,
+          customerEmail: form.email,
+          customerPhone: form.phone,
+          shippingAddress: `${form.address}, ${form.city}${form.zip ? ` (${form.zip})` : ""}`,
+          subtotal: promoSubtotal,
+          shipping: shipPrice,
+          discount: discountAmount + clubDiscount,
+          giftAmount,
+          total,
+          installments: card.installments,
+          deliveryPreference,
+          items: items.map((i) => ({
+            title: i.product.node.title,
+            variantTitle: i.variantTitle,
+            quantity: i.quantity,
+            price: Number(i.price.amount),
+            imageUrl: i.product.node.images.edges[0]?.node.url || null,
+          })),
+        },
+      }).catch((e) => console.error("send-order-confirmation-email failed", e));
+
       clearCart();
       navigate(`/order-success?order=${order.order_number}&status=pending`);
       return;
