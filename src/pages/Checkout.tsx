@@ -107,11 +107,11 @@ const Checkout = () => {
       let filled = false;
       setForm((f) => {
         const next = { ...f };
-        if (!f.name && d.customer_name) { next.name = d.customer_name; filled = true; }
-        if (!f.phone && d.customer_phone) { next.phone = d.customer_phone; filled = true; }
-        if (!f.address && addr.address) { next.address = addr.address; filled = true; }
-        if (!f.city && addr.city) { next.city = addr.city; filled = true; }
-        if (!f.zip && addr.zip) { next.zip = addr.zip; filled = true; }
+        if (!f.name?.trim() && d.customer_name) { next.name = d.customer_name; filled = true; }
+        if (!f.phone?.trim() && d.customer_phone) { next.phone = d.customer_phone; filled = true; }
+        if (!f.address?.trim() && addr.address) { next.address = addr.address; filled = true; }
+        if (!f.city?.trim() && addr.city) { next.city = addr.city; filled = true; }
+        if (!f.zip?.trim() && addr.zip) { next.zip = addr.zip; filled = true; }
         return next;
       });
       if (filled) {
@@ -291,6 +291,31 @@ const Checkout = () => {
         toast.error("שגיאה בשליחת ההזמנה. נא לנסות שוב או ליצור קשר.");
         return;
       }
+
+      // 4) Send confirmation email to the customer (non-blocking).
+      supabase.functions.invoke("send-order-confirmation-email", {
+        body: {
+          orderNumber: order.order_number,
+          customerName: form.name,
+          customerEmail: form.email,
+          customerPhone: form.phone,
+          shippingAddress: `${form.address}, ${form.city}${form.zip ? ` (${form.zip})` : ""}`,
+          subtotal: promoSubtotal,
+          shipping: shipPrice,
+          discount: discountAmount + clubDiscount,
+          giftAmount,
+          total,
+          installments: card.installments,
+          deliveryPreference,
+          items: items.map((i) => ({
+            title: i.product.node.title,
+            variantTitle: i.variantTitle,
+            quantity: i.quantity,
+            price: Number(i.price.amount),
+            imageUrl: i.product.node.images.edges[0]?.node.url || null,
+          })),
+        },
+      }).catch((e) => console.error("send-order-confirmation-email failed", e));
 
       clearCart();
       navigate(`/order-success?order=${order.order_number}&status=pending`);
