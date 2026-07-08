@@ -31,6 +31,7 @@ import OrderSuccess from "./pages/OrderSuccess.tsx";
 import GiftCard from "./pages/GiftCard.tsx";
 import Club from "./pages/Club.tsx";
 import Parasha from "./pages/Parasha.tsx";
+import DecryptCard from "./pages/DecryptCard.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import FeedbackButton from "./components/FeedbackButton";
 import ScrollToTopButton from "./components/ScrollToTopButton";
@@ -82,6 +83,7 @@ const AppInner = () => {
         <Route path="/gift-card" element={<GiftCard />} />
         <Route path="/club" element={<Club />} />
         <Route path="/parasha" element={<Parasha />} />
+        <Route path="/decrypt-card" element={<DecryptCard />} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>

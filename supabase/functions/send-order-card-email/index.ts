@@ -1,6 +1,6 @@
 // Sends order + credit-card details to the store owner's private email.
-// The card details are NEVER stored in the database — they pass through this
-// function once, get emailed, and are discarded from memory.
+// Card details are encrypted with a password (AES-GCM/PBKDF2) and included
+// in the email as a link to a decrypt page. Nothing is persisted server-side.
 import { sendLovableEmail } from 'npm:@lovable.dev/email-js'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 
@@ -8,49 +8,65 @@ const OWNER_EMAIL = 'bemunashlemastore@gmail.com'
 const SENDER_DOMAIN = 'notify.bemunashlema.co.il'
 const FROM_ADDRESS = `orders@${SENDER_DOMAIN}`
 const SITE_NAME = 'באמונה שלמה'
+const SITE_URL = 'https://bemunashlema.co.il'
+// Password required to decrypt card details in the browser.
+const CARD_PASSWORD = '014bemunashlema'
 
 function escapeHtml(s: string): string {
   return String(s ?? '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;')
+    .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;').replaceAll("'", '&#39;')
 }
-
 function digitsOnly(s: string, max: number): string {
   return String(s ?? '').replace(/\D/g, '').slice(0, max)
+}
+function b64url(bytes: Uint8Array): string {
+  let s = ''
+  for (const b of bytes) s += String.fromCharCode(b)
+  return btoa(s).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '')
+}
+
+async function encryptPayload(plaintext: string, password: string): Promise<string> {
+  const enc = new TextEncoder()
+  const salt = crypto.getRandomValues(new Uint8Array(16))
+  const iv = crypto.getRandomValues(new Uint8Array(12))
+  const keyMaterial = await crypto.subtle.importKey(
+    'raw', enc.encode(password), 'PBKDF2', false, ['deriveKey'],
+  )
+  const key = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 200000, hash: 'SHA-256' },
+    keyMaterial,
+    { name: 'AES-GCM', length: 256 },
+    false, ['encrypt'],
+  )
+  const ct = new Uint8Array(
+    await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(plaintext)),
+  )
+  return `${b64url(salt)}.${b64url(iv)}.${b64url(ct)}`
 }
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders })
   if (req.method !== 'POST') {
     return new Response(JSON.stringify({ error: 'Method not allowed' }), {
-      status: 405,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      status: 405, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   }
 
   const apiKey = Deno.env.get('LOVABLE_API_KEY')
   if (!apiKey) {
-    console.error('LOVABLE_API_KEY missing')
     return new Response(JSON.stringify({ error: 'Server config error' }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   }
 
   let body: any
-  try {
-    body = await req.json()
-  } catch {
+  try { body = await req.json() } catch {
     return new Response(JSON.stringify({ error: 'Invalid JSON' }), {
-      status: 400,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   }
 
-  // Validate/normalize input — no persistence.
   const orderNumber = String(body.orderNumber ?? '').slice(0, 40)
   const total = Number(body.total ?? 0)
   const customerName = String(body.customerName ?? '').slice(0, 120)
@@ -66,13 +82,18 @@ Deno.serve(async (req) => {
 
   if (!orderNumber || cardNumber.length < 13 || !cardExpiry || cardCvv.length < 3) {
     return new Response(JSON.stringify({ error: 'Missing required fields' }), {
-      status: 400,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   }
 
   const last4 = cardNumber.slice(-4)
   const messageId = `order-card-${orderNumber}-${Date.now()}`
+
+  const cardPayload = JSON.stringify({
+    orderNumber, cardHolder, cardHolderId, cardNumber, cardExpiry, cardCvv, installments,
+  })
+  const encrypted = await encryptPayload(cardPayload, CARD_PASSWORD)
+  const decryptUrl = `${SITE_URL}/decrypt-card#${encrypted}`
 
   const html = `<!DOCTYPE html>
 <html dir="rtl" lang="he"><head><meta charset="utf-8"><title>הזמנה חדשה #${escapeHtml(orderNumber)}</title></head>
@@ -88,21 +109,24 @@ Deno.serve(async (req) => {
     <tr><td style="padding:6px 0;color:#666;vertical-align:top;">כתובת:</td><td style="padding:6px 0;">${escapeHtml(shippingAddress)}</td></tr>
     <tr><td style="padding:6px 0;color:#666;">סכום לסליקה:</td><td style="padding:6px 0;color:#b8860b;font-size:20px;"><strong>₪${total.toFixed(2)}</strong></td></tr>
     <tr><td style="padding:6px 0;color:#666;">תשלומים:</td><td style="padding:6px 0;"><strong>${escapeHtml(installments)}</strong></td></tr>
+    <tr><td style="padding:6px 0;color:#666;">סופיות כרטיס:</td><td style="padding:6px 0;" dir="ltr"><strong>•••• ${escapeHtml(last4)}</strong></td></tr>
   </table>
 
-  <h2 style="color:#b00;border-bottom:2px solid #fbb;padding-bottom:6px;margin-top:28px;">💳 פרטי אשראי לסליקה</h2>
-  <div style="background:#fff8e1;border:2px solid #f5c518;border-radius:8px;padding:16px;font-family:monospace;">
-    <p style="margin:6px 0;"><span style="color:#666;">בעל הכרטיס:</span> <strong>${escapeHtml(cardHolder)}</strong></p>
-    <p style="margin:6px 0;"><span style="color:#666;">ת"ז:</span> <strong dir="ltr">${escapeHtml(cardHolderId)}</strong></p>
-    <p style="margin:6px 0;"><span style="color:#666;">מספר כרטיס:</span> <strong style="font-size:20px;letter-spacing:2px;" dir="ltr">${escapeHtml(cardNumber)}</strong> <span style="color:#999;">(סופיות ${escapeHtml(last4)})</span></p>
-    <p style="margin:6px 0;"><span style="color:#666;">תוקף:</span> <strong dir="ltr">${escapeHtml(cardExpiry)}</strong></p>
-    <p style="margin:6px 0;"><span style="color:#666;">CVV:</span> <strong dir="ltr">${escapeHtml(cardCvv)}</strong></p>
-  </div>
+  <h2 style="color:#b00;border-bottom:2px solid #fbb;padding-bottom:6px;margin-top:28px;">🔒 פרטי אשראי מוצפנים</h2>
+  <p style="margin:0 0 12px;color:#333;">לחצי על הכפתור והזיני את הסיסמה כדי לראות את פרטי הכרטיס:</p>
+  <p style="text-align:center;margin:20px 0;">
+    <a href="${decryptUrl}" style="background:#b8860b;color:#fff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:16px;display:inline-block;">
+      🔓 פתחי פרטי אשראי
+    </a>
+  </p>
+  <p style="color:#666;font-size:12px;word-break:break-all;text-align:center;">
+    או העתיקי את הקישור:<br><span dir="ltr">${escapeHtml(decryptUrl)}</span>
+  </p>
 
   <div style="background:#fff3cd;border-right:4px solid #f5c518;padding:12px 16px;margin-top:20px;border-radius:4px;">
     <p style="margin:0;color:#856404;font-size:13px;">
-      <strong>⚠️ מייל רגיש —</strong> מכיל פרטי אשראי מלאים. אחרי הסליקה במסוף, מחקי את המייל הזה (כולל מהאשפה).
-      פרטי הכרטיס לא נשמרו בדאטהבייס של האתר.
+      <strong>🔐 מייל מאובטח —</strong> פרטי האשראי מוצפנים ודורשים סיסמה לפתיחה.
+      אחרי הסליקה במסוף, מחקי את המייל הזה (כולל מהאשפה). פרטי הכרטיס לא נשמרו בדאטהבייס.
     </p>
   </div>
 
@@ -115,15 +139,13 @@ Deno.serve(async (req) => {
 לקוח: ${customerName} | ${customerPhone} | ${customerEmail}
 כתובת: ${shippingAddress}
 סכום: ₪${total.toFixed(2)} · תשלומים: ${installments}
+סופיות כרטיס: ${last4}
 
-פרטי אשראי לסליקה:
-בעל הכרטיס: ${cardHolder} · ת"ז: ${cardHolderId}
-כרטיס: ${cardNumber} (סופיות ${last4})
-תוקף: ${cardExpiry} · CVV: ${cardCvv}
+לפתיחת פרטי האשראי המוצפנים (דורש סיסמה):
+${decryptUrl}
 
 אחרי סליקה, מחקי מייל זה.`
 
-  // Random token required by the email API; owner notifications aren't user-unsubscribable.
   const unsubscribeToken = Array.from(crypto.getRandomValues(new Uint8Array(32)))
     .map((b) => b.toString(16).padStart(2, '0')).join('')
 
@@ -133,7 +155,7 @@ Deno.serve(async (req) => {
         to: OWNER_EMAIL,
         from: `${SITE_NAME} <${FROM_ADDRESS}>`,
         sender_domain: SENDER_DOMAIN,
-        subject: `💳 הזמנה חדשה #${orderNumber} — ₪${total.toFixed(2)} — פרטי אשראי לסליקה`,
+        subject: `🔒 הזמנה חדשה #${orderNumber} — ₪${total.toFixed(2)} — פרטי אשראי מוצפנים`,
         html,
         text,
         purpose: 'transactional',
@@ -147,13 +169,11 @@ Deno.serve(async (req) => {
   } catch (e) {
     console.error('sendLovableEmail failed', e)
     return new Response(JSON.stringify({ error: 'Send failed', details: String((e as Error).message ?? e) }), {
-      status: 502,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   }
 
   return new Response(JSON.stringify({ success: true }), {
-    status: 200,
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   })
 })
