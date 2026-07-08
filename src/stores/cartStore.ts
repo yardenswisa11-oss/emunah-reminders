@@ -1,5 +1,5 @@
 // Local cart store — items live in localStorage. Checkout happens on the
-// in-app /checkout page (which later submits to the Tranzila edge function).
+// in-app /checkout page (which later redirects to the Grow payment page).
 
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
