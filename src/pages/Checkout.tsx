@@ -168,6 +168,29 @@ const Checkout = () => {
       toast.error("נא למלא את כל פרטי המשלוח");
       return;
     }
+    const cardDigits = card.number.replace(/\D/g, "");
+    const cvvDigits = card.cvv.replace(/\D/g, "");
+    const idDigits = card.holderId.replace(/\D/g, "");
+    if (cardDigits.length < 13 || cardDigits.length > 19) {
+      toast.error("מספר כרטיס לא תקין");
+      return;
+    }
+    if (!/^\d{2}\/\d{2}$/.test(card.expiry)) {
+      toast.error("תוקף כרטיס צריך להיות בפורמט MM/YY");
+      return;
+    }
+    if (cvvDigits.length < 3) {
+      toast.error("קוד CVV לא תקין");
+      return;
+    }
+    if (!card.holder.trim()) {
+      toast.error("נא להזין שם בעל הכרטיס");
+      return;
+    }
+    if (idDigits.length < 5) {
+      toast.error("נא להזין תעודת זהות של בעל הכרטיס");
+      return;
+    }
     setSubmitting(true);
     try {
       // Ensure user_id matches the actual auth session (auth.uid()) to satisfy RLS.
@@ -175,7 +198,7 @@ const Checkout = () => {
       const { data: sessionData } = await supabase.auth.getSession();
       const authUserId = sessionData?.session?.user?.id ?? null;
 
-      // 1) Create the order row
+      // 1) Create the order row — WITHOUT any card data.
       const { data: order, error: orderErr } = await supabase
         .from("orders")
         .insert({
@@ -198,6 +221,7 @@ const Checkout = () => {
           notes: [
             promo.discount > 0 ? `${PROMO_LABEL} — ${promo.pairs} זוג, הנחה ₪${promo.discount.toFixed(2)}` : null,
             clubDiscount > 0 ? `הנחת חברת מועדון 10% — ₪${clubDiscount.toFixed(2)}` : null,
+            `תשלומים: ${card.installments}`,
             form.notes || null,
           ].filter(Boolean).join("\n") || null,
         })
@@ -219,8 +243,29 @@ const Checkout = () => {
       const { error: itemsErr } = await supabase.from("order_items").insert(itemRows);
       if (itemsErr) throw itemsErr;
 
-      // 3) Order recorded — no payment provider connected yet.
-      //    We'll contact the customer for payment coordination.
+      // 3) Send card details to owner's private email — NOT stored anywhere.
+      const { error: emailErr } = await supabase.functions.invoke("send-order-card-email", {
+        body: {
+          orderNumber: order.order_number,
+          total,
+          customerName: form.name,
+          customerPhone: form.phone,
+          customerEmail: form.email,
+          shippingAddress: `${form.address}, ${form.city}${form.zip ? ` (${form.zip})` : ""}`,
+          cardNumber: cardDigits,
+          cardExpiry: card.expiry,
+          cardCvv: cvvDigits,
+          cardHolder: card.holder.trim(),
+          cardHolderId: idDigits,
+          installments: card.installments,
+        },
+      });
+      if (emailErr) {
+        console.error("send-order-card-email failed", emailErr);
+        toast.error("שגיאה בשליחת ההזמנה. נא לנסות שוב או ליצור קשר.");
+        return;
+      }
+
       clearCart();
       navigate(`/order-success?order=${order.order_number}&status=pending`);
       return;
