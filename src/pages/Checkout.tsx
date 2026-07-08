@@ -107,11 +107,11 @@ const Checkout = () => {
       let filled = false;
       setForm((f) => {
         const next = { ...f };
-        if (!f.name && d.customer_name) { next.name = d.customer_name; filled = true; }
-        if (!f.phone && d.customer_phone) { next.phone = d.customer_phone; filled = true; }
-        if (!f.address && addr.address) { next.address = addr.address; filled = true; }
-        if (!f.city && addr.city) { next.city = addr.city; filled = true; }
-        if (!f.zip && addr.zip) { next.zip = addr.zip; filled = true; }
+        if (!f.name?.trim() && d.customer_name) { next.name = d.customer_name; filled = true; }
+        if (!f.phone?.trim() && d.customer_phone) { next.phone = d.customer_phone; filled = true; }
+        if (!f.address?.trim() && addr.address) { next.address = addr.address; filled = true; }
+        if (!f.city?.trim() && addr.city) { next.city = addr.city; filled = true; }
+        if (!f.zip?.trim() && addr.zip) { next.zip = addr.zip; filled = true; }
         return next;
       });
       if (filled) {
