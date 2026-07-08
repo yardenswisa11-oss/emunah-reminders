@@ -19,6 +19,7 @@ type Order = {
   subtotal: number;
   shipping: number;
   total: number;
+  delivery_preference: string | null;
   payment_status: string;
   fulfillment_status: string;
   tranzila_transaction_id: string | null;
