@@ -17,23 +17,6 @@ const methods = [
       </div>
     ),
   },
-  {
-    label: "ביט",
-    badge: (
-      <div className="px-3 py-2 rounded-lg font-bold text-xs shadow-sm" style={{ background: "#00C853", color: "#fff" }}>
-        <span style={{ fontFamily: "Heebo, sans-serif" }}>bit</span>
-      </div>
-    ),
-  },
-  {
-    label: "פייפאל",
-    badge: (
-      <div className="px-3 py-2 rounded-lg bg-white font-bold text-xs shadow-sm flex items-baseline">
-        <span style={{ color: "#003087", fontStyle: "italic" }}>Pay</span>
-        <span style={{ color: "#009CDE", fontStyle: "italic" }}>Pal</span>
-      </div>
-    ),
-  },
 ];
 
 
