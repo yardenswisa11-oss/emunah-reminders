@@ -643,12 +643,12 @@ const Checkout = () => {
                 ) : (
                   <>
                     <ShieldCheck className="h-4 w-4 ml-2" />
-                    מעבר לתשלום מאובטח
+                    שליחת הזמנה וחיוב
                   </>
                 )}
               </Button>
               <p className="text-[11px] text-center text-muted-foreground">
-                התשלום מתבצע בעמוד מאובטח של Grow.
+                החיוב יבוצע ידנית לאחר אישור ההזמנה.
               </p>
             </Card>
           </div>
