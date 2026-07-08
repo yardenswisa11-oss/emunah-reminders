@@ -83,7 +83,7 @@ const Checkout = () => {
     })();
   }, [user]);
 
-  // Check club membership whenever email changes
+  // Check club membership whenever email changes; auto-fill details if member
   useEffect(() => {
     const email = form.email.trim();
     if (!email || !email.includes("@")) {
@@ -93,7 +93,29 @@ const Checkout = () => {
     let cancelled = false;
     (async () => {
       const { data } = await supabase.rpc("is_club_member", { _email: email });
-      if (!cancelled) setIsClubMember(Boolean(data));
+      if (cancelled) return;
+      const isMember = Boolean(data);
+      setIsClubMember(isMember);
+      if (!isMember) return;
+
+      // Auto-fill from most recent order for this club member
+      const { data: details } = await supabase.rpc("get_club_member_checkout_details", { _email: email });
+      if (cancelled || !details || !details.length) return;
+      const d = details[0] as { customer_name: string | null; customer_phone: string | null; shipping_address: any };
+      const addr = (d.shipping_address || {}) as { address?: string; city?: string; zip?: string };
+      let filled = false;
+      setForm((f) => {
+        const next = { ...f };
+        if (!f.name && d.customer_name) { next.name = d.customer_name; filled = true; }
+        if (!f.phone && d.customer_phone) { next.phone = d.customer_phone; filled = true; }
+        if (!f.address && addr.address) { next.address = addr.address; filled = true; }
+        if (!f.city && addr.city) { next.city = addr.city; filled = true; }
+        if (!f.zip && addr.zip) { next.zip = addr.zip; filled = true; }
+        return next;
+      });
+      if (filled) {
+        toast.success("זיהינו אותך כחברת מועדון ✨", { description: "מילאנו את הפרטים אוטומטית" });
+      }
     })();
     return () => { cancelled = true; };
   }, [form.email]);
