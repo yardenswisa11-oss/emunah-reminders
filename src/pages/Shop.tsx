@@ -208,7 +208,7 @@ const Shop = () => {
         <div className="relative border-t border-gold/15 bg-black/60 backdrop-blur">
           <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 px-4 py-5 text-center">
             {[
-              { icon: Truck, label: "📦 משלוחים לכל הארץ" },
+              { icon: Truck, label: "📦 משלוח חינם מעל 350 ₪" },
               { icon: ShieldCheck, label: "תשלום מאובטח" },
               { icon: Crown, label: "איכות פרימיום" },
             ].map(({ icon: Icon, label }) => (

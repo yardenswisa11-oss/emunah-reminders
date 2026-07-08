@@ -129,7 +129,7 @@ const About = () => {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { icon: Truck, label: "📦 משלוחים לכל הארץ" },
+              { icon: Truck, label: "📦 משלוח חינם מעל 350 ₪" },
               { icon: ShieldCheck, label: "תשלום מאובטח" },
               { icon: Award, label: "איכות מובטחת" },
             ].map(({ icon: Icon, label }) => (

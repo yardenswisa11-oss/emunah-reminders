@@ -26,7 +26,7 @@ const Checkout = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
-  const [shipping, setShipping] = useState({ flat_rate: 25, free_shipping_threshold: null as number | null });
+  const [shipping, setShipping] = useState({ flat_rate: 25, free_shipping_threshold: 350 as number | null });
   const [deliveryPreference, setDeliveryPreference] = useState<"registered_mail" | "courier">("registered_mail");
   const [codeInput, setCodeInput] = useState("");
   const [validatingCode, setValidatingCode] = useState(false);
@@ -459,7 +459,7 @@ const Checkout = () => {
                         <span className="text-sm font-bold text-warm-white">דואר רשום</span>
                         <span className="text-sm font-bold text-gold">₪25</span>
                       </div>
-                      <p className="text-xs text-warm-white/70 mt-0.5">משלוח לכל הארץ · 3-7 ימי עסקים</p>
+                      <p className="text-xs text-warm-white/70 mt-0.5">משלוח לכל הארץ · 3-7 ימי עסקים · חינם מעל 350 ₪</p>
                     </div>
                   </label>
                   <label className="flex items-start gap-3 rounded-lg border border-gold/30 bg-black/60 p-3 cursor-pointer hover:border-gold/60 transition-colors">
@@ -715,7 +715,7 @@ const Checkout = () => {
                   </div>
                 )}
                 <div className="flex justify-between">
-                  <span>משלוח (דואר רשום)</span>
+                  <span>משלוח</span>
                   <span>{freeShip ? "חינם 🎉" : `₪${shipPrice.toFixed(2)}`}</span>
                 </div>
                 {giftAmount > 0 && (
