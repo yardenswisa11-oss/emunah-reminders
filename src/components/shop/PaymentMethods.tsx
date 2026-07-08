@@ -67,9 +67,9 @@ const PaymentMethods = ({ variant = "full", className = "" }: Props) => {
         ))}
       </div>
       <p className="text-[11px] text-warm-white/60 mt-3 leading-relaxed">
-        התשלום מתבצע בעמוד מאובטח של Grow. ניתן לשלם בכרטיס אשראי,
-        ביט, פייפאל או פייבוקס.
+        לאחר שליחת ההזמנה, ניצור איתך קשר לתיאום תשלום ומשלוח.
       </p>
+
     </div>
   );
 };
