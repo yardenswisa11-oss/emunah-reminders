@@ -305,7 +305,24 @@ const Checkout = () => {
             </Link>
           </Button>
         </div>
-        <h1 className="font-shop text-3xl font-bold text-warm-white mb-6">קופה</h1>
+        <h1 className="font-shop text-3xl font-bold text-warm-white mb-4">קופה</h1>
+
+        {/* Trust bar */}
+        <div className="mb-6 rounded-xl border border-gold/30 bg-gradient-to-l from-gold/10 via-black/40 to-black/40 p-3 sm:p-4">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 px-2.5 py-1">
+              <Lock className="h-3.5 w-3.5 text-emerald-400" />
+              <span className="text-[11px] font-bold text-emerald-300">חיבור מאובטח SSL 256-bit</span>
+            </div>
+            <span className="text-[11px] text-warm-white/60">https://bemunashlema.co.il</span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-warm-white/80">
+            <div className="flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-gold shrink-0" /><span>הצפנת AES-256</span></div>
+            <div className="flex items-center gap-1.5"><Lock className="h-3.5 w-3.5 text-gold shrink-0" /><span>תואם תקן PCI-DSS</span></div>
+            <div className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-gold shrink-0" /><span>ללא שמירת פרטי אשראי</span></div>
+            <div className="flex items-center gap-1.5"><UserCheck className="h-3.5 w-3.5 text-gold shrink-0" /><span>אחריות מלאה ללקוחה</span></div>
+          </div>
+        </div>
 
         <form onSubmit={submit} className="grid md:grid-cols-3 gap-6">
           <div className="md:col-span-2 space-y-4">
