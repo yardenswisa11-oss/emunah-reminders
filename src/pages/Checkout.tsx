@@ -647,9 +647,6 @@ const Checkout = () => {
                   </>
                 )}
               </Button>
-              <p className="text-[11px] text-center text-muted-foreground">
-                החיוב יבוצע ידנית לאחר אישור ההזמנה.
-              </p>
             </Card>
           </div>
         </form>
