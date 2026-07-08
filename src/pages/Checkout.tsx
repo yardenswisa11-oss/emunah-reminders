@@ -162,11 +162,16 @@ const Checkout = () => {
     }
     setSubmitting(true);
     try {
+      // Ensure user_id matches the actual auth session (auth.uid()) to satisfy RLS.
+      // If session is missing/expired, insert as guest (user_id null).
+      const { data: sessionData } = await supabase.auth.getSession();
+      const authUserId = sessionData?.session?.user?.id ?? null;
+
       // 1) Create the order row
       const { data: order, error: orderErr } = await supabase
         .from("orders")
         .insert({
-          user_id: user?.id || null,
+          user_id: authUserId,
           customer_name: form.name,
           customer_email: form.email,
           customer_phone: form.phone || null,
