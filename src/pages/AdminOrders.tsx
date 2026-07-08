@@ -210,6 +210,9 @@ const AdminOrders = () => {
                           <h4 className="font-bold mb-1">כתובת למשלוח</h4>
                           <p>{o.shipping_address?.address}</p>
                           <p>{o.shipping_address?.city} {o.shipping_address?.zip}</p>
+                          <p className="text-xs text-muted-foreground mt-1">
+                            שיטה: {o.delivery_preference === "courier" ? "שליח עד הבית (העדפה לעתיד)" : "דואר רשום"}
+                          </p>
                         </div>
                       </div>
 
