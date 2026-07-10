@@ -335,7 +335,7 @@
 .a11y-highlight-links button {
   outline: 2px solid hsl(var(--gold, 40 65% 52%)) !important;
   outline-offset: 2px;
-  background-color: hsl(48 100% 50% / 0.15) !important;
+  background-color: hsl(40 60% 50% / 0.18) !important;
 }
 .a11y-underline-links a {
   text-decoration: underline !important;
