@@ -73,7 +73,7 @@
     --shadow-gold: 0 4px 24px -4px hsl(38 65% 48% / 0.35), 0 2px 8px -2px hsl(35 70% 32% / 0.2);
     --shadow-gold-lg: 0 20px 60px -15px hsl(38 65% 48% / 0.45), 0 8px 24px -8px hsl(35 70% 32% / 0.3);
     --shadow-sapphire: 0 4px 24px -4px hsl(351 60% 30% / 0.45), 0 2px 8px -2px hsl(351 70% 20% / 0.25);
-    --shadow-divine: 0 0 40px hsl(45 90% 60% / 0.3), 0 0 80px hsl(38 65% 48% / 0.15);
+    --shadow-divine: 0 0 40px hsl(40 60% 52% / 0.3), 0 0 80px hsl(38 65% 48% / 0.15);
     --shadow-elegant: 0 10px 40px -12px hsl(225 55% 16% / 0.25);
 
     --sidebar-background: 230 60% 9%;
@@ -106,10 +106,10 @@
   body {
     @apply bg-background text-foreground font-body;
     background-image: 
-      radial-gradient(ellipse at top, hsl(48 100% 62% / 0.10), transparent 60%),
+      radial-gradient(ellipse at top, hsl(40 55% 50% / 0.10), transparent 60%),
       radial-gradient(ellipse 60% 50% at 15% 40%, hsl(var(--sapphire) / 0.14), transparent 70%),
       radial-gradient(ellipse 60% 50% at 85% 70%, hsl(var(--sapphire-glow) / 0.10), transparent 70%),
-      radial-gradient(ellipse at bottom, hsl(48 100% 62% / 0.06), transparent 60%);
+      radial-gradient(ellipse at bottom, hsl(40 55% 50% / 0.06), transparent 60%);
     background-color: hsl(0 0% 3%);
     background-attachment: fixed;
     color-scheme: dark;
@@ -150,7 +150,7 @@
 
   .text-gradient-divine {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(45 90% 70%), hsl(38 65% 55%) 40%, hsl(45 90% 70%));
+    background-image: linear-gradient(135deg, hsl(42 55% 62%), hsl(36 60% 45%) 40%, hsl(42 55% 62%));
   }
 
   .bg-gradient-gold {
@@ -211,7 +211,7 @@
   }
 
   .glow-gold {
-    box-shadow: 0 0 30px hsl(45 90% 60% / 0.3), 0 0 60px hsl(38 65% 48% / 0.15);
+    box-shadow: 0 0 30px hsl(40 60% 52% / 0.3), 0 0 60px hsl(38 65% 48% / 0.15);
   }
 
   /* Decorative gold border with corner ornaments */
@@ -296,8 +296,8 @@
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px hsl(45 90% 60% / 0.3), 0 0 40px hsl(38 65% 48% / 0.15); }
-  50% { box-shadow: 0 0 40px hsl(45 90% 60% / 0.5), 0 0 80px hsl(38 65% 48% / 0.25); }
+  0%, 100% { box-shadow: 0 0 20px hsl(40 60% 52% / 0.3), 0 0 40px hsl(38 65% 48% / 0.15); }
+  50% { box-shadow: 0 0 40px hsl(40 60% 52% / 0.5), 0 0 80px hsl(38 65% 48% / 0.25); }
 }
 
 @keyframes divine-rotate {
@@ -333,7 +333,7 @@
 }
 .a11y-highlight-links a,
 .a11y-highlight-links button {
-  outline: 2px solid hsl(var(--gold, 42 80% 55%)) !important;
+  outline: 2px solid hsl(var(--gold, 40 65% 52%)) !important;
   outline-offset: 2px;
   background-color: hsl(48 100% 50% / 0.15) !important;
 }
