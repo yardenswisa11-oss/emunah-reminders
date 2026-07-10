@@ -60,8 +60,8 @@
     --parchment: 0 0% 9%;
 
     /* Gradients */
-    --gradient-gold: linear-gradient(135deg, hsl(48 95% 70%), hsl(42 80% 55%) 50%, hsl(38 70% 38%));
-    --gradient-gold-soft: linear-gradient(135deg, hsl(45 85% 70%), hsl(42 80% 55%));
+    --gradient-gold: linear-gradient(135deg, hsl(44 60% 62%), hsl(40 65% 50%) 50%, hsl(34 70% 34%));
+    --gradient-gold-soft: linear-gradient(135deg, hsl(42 55% 62%), hsl(38 60% 48%));
     --gradient-night: linear-gradient(180deg, hsl(0 0% 2%), hsl(0 0% 6%) 50%, hsl(0 0% 10%));
     --gradient-royal: linear-gradient(135deg, hsl(0 0% 6%), hsl(351 70% 18%));
     --gradient-sapphire: linear-gradient(135deg, hsl(351 70% 18%), hsl(351 55% 45%));
