@@ -65,8 +65,8 @@
     --gradient-night: linear-gradient(180deg, hsl(0 0% 2%), hsl(0 0% 6%) 50%, hsl(0 0% 10%));
     --gradient-royal: linear-gradient(135deg, hsl(0 0% 6%), hsl(351 70% 18%));
     --gradient-sapphire: linear-gradient(135deg, hsl(351 70% 18%), hsl(351 55% 45%));
-    --gradient-sapphire-gold: linear-gradient(135deg, hsl(351 60% 30%), hsl(48 100% 62%));
-    --gradient-divine: radial-gradient(ellipse at center, hsl(48 95% 65% / 0.25), transparent 70%);
+    --gradient-sapphire-gold: linear-gradient(135deg, hsl(351 60% 30%), hsl(40 65% 55%));
+    --gradient-divine: radial-gradient(ellipse at center, hsl(40 65% 55% / 0.22), transparent 70%);
     --gradient-parchment: linear-gradient(180deg, hsl(0 0% 7%), hsl(0 0% 4%));
 
     /* Sophisticated shadows */
