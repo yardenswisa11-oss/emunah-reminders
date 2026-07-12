@@ -243,8 +243,8 @@ const Checkout = () => {
           gift_card_code: giftCard?.code ?? null,
           gift_card_amount: giftAmount,
           notes: [
-            promo.discount > 0 ? `${PROMO_LABEL} — ${promo.pairs} זוג, הנחה ₪${promo.discount.toFixed(2)}` : null,
-            clubDiscount > 0 ? `הנחת חברת מועדון 10% — ₪${clubDiscount.toFixed(2)}` : null,
+            promo.discount > 0 ? `${PROMO_LABEL} — ${promo.pairs} זוג, הנחה ₪${promo.discount.toFixed(0)}` : null,
+            clubDiscount > 0 ? `הנחת חברת מועדון 10% — ₪${clubDiscount.toFixed(0)}` : null,
             `תשלומים: ${card.installments}`,
             deliveryPreference === "courier" ? "הלקוחה סימנה העדפה למשלוח שליח עד הבית (37 ₪) בעתיד" : null,
             form.notes || null,
@@ -650,14 +650,14 @@ const Checkout = () => {
                     <div className="flex-1 min-w-0">
                       <p className="truncate">{i.product.node.title}</p>
                       <p className="text-xs text-muted-foreground">
-                        {i.quantity} × ₪{parseFloat(i.price.amount).toFixed(2)}
+                        {i.quantity} × ₪{parseFloat(i.price.amount).toFixed(0)}
                       </p>
                     </div>
                   </div>
                 ))}
               </div>
               <div className="border-t border-gold/20 pt-3 text-sm space-y-1">
-                <div className="flex justify-between"><span>סכום ביניים</span><span>₪{originalSubtotal.toFixed(2)}</span></div>
+                <div className="flex justify-between"><span>סכום ביניים</span><span>₪{originalSubtotal.toFixed(0)}</span></div>
                 {promo.discount > 0 && (
                   <div className="rounded-md border border-gold/40 bg-gradient-to-l from-gold/10 to-transparent p-2 my-2">
                     <div className="flex items-center gap-1.5 text-gold font-bold">
@@ -666,7 +666,7 @@ const Checkout = () => {
                     </div>
                     <div className="flex justify-between text-gold mt-1">
                       <span>הנחה ({promo.pairs} זוג)</span>
-                      <span>-₪{promo.discount.toFixed(2)}</span>
+                      <span>-₪{promo.discount.toFixed(0)}</span>
                     </div>
                   </div>
                 )}
@@ -730,28 +730,28 @@ const Checkout = () => {
                 {clubDiscount > 0 && (
                   <div className="flex justify-between text-gold">
                     <span className="flex items-center gap-1"><Crown className="h-3 w-3" /> חברת מועדון (10%)</span>
-                    <span>-₪{clubDiscount.toFixed(2)}</span>
+                    <span>-₪{clubDiscount.toFixed(0)}</span>
                   </div>
                 )}
                 {discountAmount > 0 && (
                   <div className="flex justify-between text-gold">
                     <span>הנחה ({discount?.code})</span>
-                    <span>-₪{discountAmount.toFixed(2)}</span>
+                    <span>-₪{discountAmount.toFixed(0)}</span>
                   </div>
                 )}
                 <div className="flex justify-between">
                   <span>משלוח</span>
-                  <span>{freeShip ? "חינם 🎉" : `₪${shipPrice.toFixed(2)}`}</span>
+                  <span>{freeShip ? "חינם 🎉" : `₪${shipPrice.toFixed(0)}`}</span>
                 </div>
                 {giftAmount > 0 && (
                   <div className="flex justify-between text-gold">
                     <span>גיפטקארד ({giftCard?.code})</span>
-                    <span>-₪{giftAmount.toFixed(2)}</span>
+                    <span>-₪{giftAmount.toFixed(0)}</span>
                   </div>
                 )}
                 <div className="flex justify-between font-bold text-gold pt-2 text-base">
                   <span>סה"כ לתשלום</span>
-                  <span>₪{total.toFixed(2)}</span>
+                  <span>₪{total.toFixed(0)}</span>
                 </div>
               </div>
 

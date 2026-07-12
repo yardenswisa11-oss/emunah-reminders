@@ -311,7 +311,7 @@ const Club = () => {
                 <div className="rounded-lg border border-gold/40 bg-gold/10 p-3">
                   <p className="text-xs text-warm-white/70">{giftResult.code}</p>
                   <p className="font-shop text-2xl font-bold text-gold">
-                    ₪{giftResult.balance.toFixed(2)}
+                    ₪{giftResult.balance.toFixed(0)}
                   </p>
                   <p className="text-[11px] text-warm-white/60 mt-1">
                     {giftResult.message}
@@ -366,7 +366,7 @@ const Club = () => {
                         {o.payment_status === "paid" ? "שולם" : "ממתין"}
                       </Badge>
                       <span className="font-shop font-bold text-gold">
-                        ₪{Number(o.total).toFixed(2)}
+                        ₪{Number(o.total).toFixed(0)}
                       </span>
                     </div>
                   </div>

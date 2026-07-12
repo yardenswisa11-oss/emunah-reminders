@@ -73,6 +73,15 @@ const SELECT_FIELDS = `
   product_variants ( id, title, price, stock, options, position )
 `;
 
+// Every product gets a +15₪ markup applied automatically, then the price is
+// rounded to a whole shekel so the store never shows agorot.
+const PRICE_MARKUP = 15;
+const adjustPrice = (raw: number | string) => {
+  const n = parseFloat(String(raw));
+  if (!isFinite(n)) return 0;
+  return Math.round(n + PRICE_MARKUP);
+};
+
 function toShopifyProduct(p: DbProduct): ShopifyProduct {
   const sortedImages = [...(p.product_images || [])].sort(
     (a, b) => a.position - b.position
@@ -80,15 +89,16 @@ function toShopifyProduct(p: DbProduct): ShopifyProduct {
   const sortedVariants = [...(p.product_variants || [])].sort(
     (a, b) => a.position - b.position
   );
+  const basePrice = adjustPrice(p.price);
   // Make sure there's at least one variant so the cart works for simple products
   const variants =
     sortedVariants.length > 0
-      ? sortedVariants
+      ? sortedVariants.map((v) => ({ ...v, price: adjustPrice(v.price) }))
       : [
           {
             id: `${p.id}::default`,
             title: "Default",
-            price: p.price,
+            price: basePrice,
             stock: 999,
             options: [],
             position: 0,
@@ -97,8 +107,9 @@ function toShopifyProduct(p: DbProduct): ShopifyProduct {
 
   const minPrice = variants.reduce(
     (m, v) => Math.min(m, parseFloat(String(v.price))),
-    parseFloat(String(p.price))
+    basePrice
   );
+
 
   // Build options list from variants
   const optionsMap: Record<string, Set<string>> = {};

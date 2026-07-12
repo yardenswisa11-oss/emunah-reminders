@@ -83,7 +83,7 @@ export const CartDrawer = () => {
                           {item.selectedOptions.map((o) => o.value).join(" • ")}
                         </p>
                         <p className="font-semibold text-gold">
-                          ₪{parseFloat(item.price.amount).toFixed(2)}
+                          ₪{parseFloat(item.price.amount).toFixed(0)}
                         </p>
                       </div>
                       <div className="flex flex-col items-end gap-2 flex-shrink-0">
@@ -142,7 +142,7 @@ export const CartDrawer = () => {
                     </div>
                     <p className="text-xs text-warm-white/80 mt-1">
                       {promo.pairs} זוג{promo.pairs > 1 ? "ות" : ""} במבצע · חסכת{" "}
-                      <span className="font-bold text-gold">₪{promo.discount.toFixed(2)}</span>
+                      <span className="font-bold text-gold">₪{promo.discount.toFixed(0)}</span>
                     </p>
                   </div>
                 ) : promo.nextPairNeeded > 0 ? (
@@ -155,12 +155,12 @@ export const CartDrawer = () => {
 
                 <div className="flex justify-between items-center text-sm text-muted-foreground">
                   <span>סכום ביניים</span>
-                  <span>₪{totalPrice.toFixed(2)}</span>
+                  <span>₪{totalPrice.toFixed(0)}</span>
                 </div>
                 {promo.discount > 0 && (
                   <div className="flex justify-between items-center text-sm text-gold">
                     <span>הנחת מבצע</span>
-                    <span>-₪{promo.discount.toFixed(2)}</span>
+                    <span>-₪{promo.discount.toFixed(0)}</span>
                   </div>
                 )}
                 <div className="flex justify-between items-center text-sm text-muted-foreground">
@@ -169,7 +169,7 @@ export const CartDrawer = () => {
                 </div>
                 <div className="flex justify-between items-center pt-2 border-t border-gold/10">
                   <span className="text-lg font-semibold">סה"כ ביניים</span>
-                  <span className="text-xl font-bold text-gold">₪{promo.total.toFixed(2)}</span>
+                  <span className="text-xl font-bold text-gold">₪{promo.total.toFixed(0)}</span>
                 </div>
                 <Button
                   onClick={handleCheckout}
