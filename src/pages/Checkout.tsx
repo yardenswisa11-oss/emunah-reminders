@@ -27,7 +27,7 @@ const Checkout = () => {
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
   const [shipping, setShipping] = useState({ flat_rate: 25, free_shipping_threshold: 350 as number | null });
-  const [deliveryPreference, setDeliveryPreference] = useState<"registered_mail" | "courier">("registered_mail");
+  const [deliveryPreference, setDeliveryPreference] = useState<"registered_mail" | "courier">("courier");
   const [codeInput, setCodeInput] = useState("");
   const [validatingCode, setValidatingCode] = useState(false);
   const [discount, setDiscount] = useState<AppliedCode | null>(null);
