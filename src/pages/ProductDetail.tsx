@@ -264,7 +264,7 @@ const ProductDetail = () => {
 
                 <div className="flex items-center justify-between gap-3 border-y border-gold/20 py-4">
                   <p className="font-shop text-3xl font-extrabold text-gold">
-                    {variant ? `₪${parseFloat(variant.price.amount).toFixed(2)}` : ""}
+                    {variant ? `₪${parseFloat(variant.price.amount).toFixed(0)}` : ""}
                   </p>
                   <div className="flex items-center gap-2">
                     <button
@@ -505,7 +505,7 @@ const ProductDetail = () => {
           <div className="flex-1 min-w-0">
             <p className="text-[11px] text-warm-white/70 truncate">{product.title}</p>
             <p className="font-shop text-lg font-extrabold text-gold leading-none">
-              ₪{parseFloat(variant.price.amount).toFixed(2)}
+              ₪{parseFloat(variant.price.amount).toFixed(0)}
             </p>
           </div>
           <Button

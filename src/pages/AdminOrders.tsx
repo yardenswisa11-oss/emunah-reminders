@@ -192,7 +192,7 @@ const AdminOrders = () => {
                       <Badge variant={o.fulfillment_status === "shipped" ? "default" : "outline"}>
                         {FULFILL_LABELS[o.fulfillment_status]}
                       </Badge>
-                      <span className="font-bold text-gold">₪{Number(o.total).toFixed(2)}</span>
+                      <span className="font-bold text-gold">₪{Number(o.total).toFixed(0)}</span>
                       {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                     </div>
                   </button>
@@ -230,16 +230,16 @@ const AdminOrders = () => {
                                   <p className="text-xs text-muted-foreground">{it.variant_title}</p>
                                 )}
                               </div>
-                              <p className="text-muted-foreground">{it.quantity} × ₪{Number(it.price).toFixed(2)}</p>
+                              <p className="text-muted-foreground">{it.quantity} × ₪{Number(it.price).toFixed(0)}</p>
                             </div>
                           ))}
                         </div>
                       </div>
 
                       <div className="text-sm space-y-1 border-t border-gold/20 pt-3">
-                        <div className="flex justify-between"><span>סכום ביניים</span><span>₪{Number(o.subtotal).toFixed(2)}</span></div>
-                        <div className="flex justify-between"><span>משלוח</span><span>₪{Number(o.shipping).toFixed(2)}</span></div>
-                        <div className="flex justify-between font-bold text-gold pt-1"><span>סה"כ</span><span>₪{Number(o.total).toFixed(2)}</span></div>
+                        <div className="flex justify-between"><span>סכום ביניים</span><span>₪{Number(o.subtotal).toFixed(0)}</span></div>
+                        <div className="flex justify-between"><span>משלוח</span><span>₪{Number(o.shipping).toFixed(0)}</span></div>
+                        <div className="flex justify-between font-bold text-gold pt-1"><span>סה"כ</span><span>₪{Number(o.total).toFixed(0)}</span></div>
                       </div>
 
                       {o.tranzila_transaction_id && (
