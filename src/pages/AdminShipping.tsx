@@ -99,15 +99,15 @@ const AdminShipping = () => {
         <Card className="p-6 border-gold/30">
           <form onSubmit={save} className="space-y-4">
             <div>
-              <Label>מחיר דואר רשום (₪)</Label>
+              <Label>מחיר משלוח שליח עד הבית (₪)</Label>
               <Input
                 type="number"
-                step="0.01"
+                step="1"
                 value={flat}
                 onChange={(e) => setFlat(e.target.value)}
                 required
               />
-              <p className="text-xs text-muted-foreground mt-1">המחיר שייגבה על כל הזמנה בשלב ההרצה — דואר רשום לכל הארץ.</p>
+              <p className="text-xs text-muted-foreground mt-1">המחיר שייגבה על כל הזמנה — משלוח עד הבית עם שליח לכל הארץ.</p>
             </div>
             <div>
               <Label>משלוח חינם מעל סכום (₪) — אופציונלי</Label>
