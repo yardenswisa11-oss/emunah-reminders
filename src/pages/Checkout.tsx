@@ -467,47 +467,19 @@ const Checkout = () => {
                 </div>
               </div>
 
-              <div className="rounded-lg border border-gold/20 bg-black/40 p-3 space-y-3">
-                <p className="text-sm font-bold text-gold">📦 שיטת משלוח</p>
-                <div className="space-y-2">
-                  <label className="flex items-start gap-3 rounded-lg border border-gold/30 bg-black/60 p-3 cursor-pointer hover:border-gold/60 transition-colors">
-                    <input
-                      type="radio"
-                      name="delivery"
-                      value="registered_mail"
-                      checked={deliveryPreference === "registered_mail"}
-                      onChange={() => setDeliveryPreference("registered_mail")}
-                      className="mt-1 accent-gold"
-                    />
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-bold text-warm-white">דואר רשום</span>
-                        <span className="text-sm font-bold text-gold">₪25</span>
-                      </div>
-                      <p className="text-xs text-warm-white/70 mt-0.5">משלוח לכל הארץ · 3-7 ימי עסקים · חינם מעל 350 ₪</p>
+              <div className="rounded-lg border border-gold/20 bg-black/40 p-3">
+                <div className="flex items-start gap-3 rounded-lg border border-gold/30 bg-black/60 p-3">
+                  <div className="mt-0.5 text-lg">🚚</div>
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-bold text-warm-white">משלוח עד הבית עם שליח</span>
+                      <span className="text-sm font-bold text-gold">₪35</span>
                     </div>
-                  </label>
-                  <label className="flex items-start gap-3 rounded-lg border border-gold/30 bg-black/60 p-3 cursor-pointer hover:border-gold/60 transition-colors">
-                    <input
-                      type="radio"
-                      name="delivery"
-                      value="courier"
-                      checked={deliveryPreference === "courier"}
-                      onChange={() => setDeliveryPreference("courier")}
-                      className="mt-1 accent-gold"
-                    />
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-bold text-warm-white">שליח עד הבית</span>
-                        <span className="text-xs text-gold/80">37 ₪ בעתיד</span>
-                      </div>
-                      <p className="text-xs text-warm-white/70 mt-0.5">
-                        אשמח שתוסיפו אפשרות זו בקרוב. בשלב ההרצה ההזמנה תישלח בדואר רשום ולא תחויבו בדמי שליח כעת.
-                      </p>
-                    </div>
-                  </label>
+                    <p className="text-xs text-warm-white/70 mt-1">משלוח לכל הארץ · 3-5 ימי עסקים · חינם מעל 350 ₪</p>
+                  </div>
                 </div>
               </div>
+
 
               <div>
                 <Label>הערות להזמנה</Label>
