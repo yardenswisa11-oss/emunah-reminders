@@ -246,7 +246,7 @@ const Checkout = () => {
             promo.discount > 0 ? `${PROMO_LABEL} — ${promo.pairs} זוג, הנחה ₪${promo.discount.toFixed(0)}` : null,
             clubDiscount > 0 ? `הנחת חברת מועדון 10% — ₪${clubDiscount.toFixed(0)}` : null,
             `תשלומים: ${card.installments}`,
-            deliveryPreference === "courier" ? "הלקוחה סימנה העדפה למשלוח שליח עד הבית (37 ₪) בעתיד" : null,
+            null,
             form.notes || null,
           ].filter(Boolean).join("\n") || null,
         })
