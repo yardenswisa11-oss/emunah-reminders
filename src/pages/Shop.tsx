@@ -461,7 +461,10 @@ const Shop = () => {
         </section>
       </main>
 
+      <Testimonials />
+
       <ShopFooter />
+
 
       {/* WhatsApp Floating Button */}
       <a
