@@ -455,7 +455,7 @@ const ProductDetail = () => {
                     משלוח וזמני אספקה
                   </AccordionTrigger>
                   <AccordionContent className="text-warm-white/80 leading-relaxed">
-                    📦 משלוחים לכל הארץ. משלוח חינם בקניה מעל 350 ₪. זמני אספקה: 3-7 ימי עסקים. אפשר לסמן העדפה למשלוח שליח עד הבית בקופה.
+                    📦 משלוח עד הבית עם שליח לכל הארץ בעלות 35 ₪ · חינם בקנייה מעל 350 ₪ · זמני אספקה: 3-5 ימי עסקים.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
