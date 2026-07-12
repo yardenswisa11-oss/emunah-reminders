@@ -110,7 +110,7 @@ Deno.serve(async (req) => {
     <tr><td style="padding:6px 0;color:#666;vertical-align:top;">כתובת:</td><td style="padding:6px 0;">${escapeHtml(shippingAddress)}</td></tr>
     <tr><td style="padding:6px 0;color:#666;">סכום לסליקה:</td><td style="padding:6px 0;color:#b8860b;font-size:20px;"><strong>₪${total.toFixed(2)}</strong></td></tr>
     <tr><td style="padding:6px 0;color:#666;">תשלומים:</td><td style="padding:6px 0;"><strong>${escapeHtml(installments)}</strong></td></tr>
-    <tr><td style="padding:6px 0;color:#666;">שיטת משלוח:</td><td style="padding:6px 0;"><strong>${deliveryPreference === 'courier' ? 'שליח עד הבית (העדפה לעתיד)' : 'דואר רשום'}</strong></td></tr>
+    <tr><td style="padding:6px 0;color:#666;">שיטת משלוח:</td><td style="padding:6px 0;"><strong>${'שליח עד הבית'}</strong></td></tr>
     <tr><td style="padding:6px 0;color:#666;">סופיות כרטיס:</td><td style="padding:6px 0;" dir="ltr"><strong>•••• ${escapeHtml(last4)}</strong></td></tr>
   </table>
 
@@ -141,7 +141,7 @@ Deno.serve(async (req) => {
 לקוח: ${customerName} | ${customerPhone} | ${customerEmail}
 כתובת: ${shippingAddress}
 סכום: ₪${total.toFixed(2)} · תשלומים: ${installments}
-שיטת משלוח: ${deliveryPreference === 'courier' ? 'שליח עד הבית (העדפה לעתיד)' : 'דואר רשום'}
+שיטת משלוח: ${'שליח עד הבית'}
 סופיות כרטיס: ${last4}
 
 לפתיחת פרטי האשראי המוצפנים (דורש סיסמה):
