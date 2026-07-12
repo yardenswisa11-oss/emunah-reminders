@@ -211,7 +211,7 @@ const AdminOrders = () => {
                           <p>{o.shipping_address?.address}</p>
                           <p>{o.shipping_address?.city} {o.shipping_address?.zip}</p>
                           <p className="text-xs text-muted-foreground mt-1">
-                            שיטה: {o.delivery_preference === "courier" ? "שליח עד הבית (העדפה לעתיד)" : "דואר רשום"}
+                            שיטה: שליח עד הבית
                           </p>
                         </div>
                       </div>

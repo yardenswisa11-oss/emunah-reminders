@@ -64,8 +64,8 @@ Deno.serve(async (req) => {
   }
 
   const shippingLabel = deliveryPreference === 'courier'
-    ? 'שליח עד הבית (העדפה לעתיד) — כרגע יישלח בדואר רשום'
-    : 'דואר רשום'
+    ? 'שליח עד הבית'
+    : 'שליח עד הבית'
 
   const itemsHtml = items.map((it) => {
     const qty = Number(it.quantity ?? 1)
