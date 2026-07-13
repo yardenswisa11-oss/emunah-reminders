@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import ShopHeader from "@/components/shop/ShopHeader";
+import hfdLogo from "@/assets/hfd-logo.png.asset.json";
 import PaymentMethods from "@/components/shop/PaymentMethods";
 import { ArrowRight, Loader2, ShieldCheck, ShoppingBag, Sparkles, Tag, Gift, X, Check, Crown, UserCheck, Lock } from "lucide-react";
 import { calcPromo, PROMO_LABEL } from "@/lib/promo";
