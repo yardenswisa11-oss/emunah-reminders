@@ -52,7 +52,7 @@ const OrderSuccess = () => {
             <Link to="/shop">המשך לקנות</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link to="/">לעמוד הבית</Link>
+            <Link to="/shop">לעמוד הבית</Link>
           </Button>
         </div>
       </main>
