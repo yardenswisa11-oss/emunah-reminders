@@ -669,7 +669,7 @@ const AdminProducts = () => {
                         {form.images.map((img, i) => (
                           <div
                             key={i}
-                            className="relative group rounded-lg overflow-hidden border border-gold/30"
+                            className={`relative group rounded-lg overflow-hidden border ${i === 0 ? "border-gold shadow-gold" : "border-gold/30"}`}
                           >
                             <button
                               type="button"
@@ -683,16 +683,36 @@ const AdminProducts = () => {
                                 className="w-full aspect-square object-cover"
                               />
                             </button>
-                            <Badge className="absolute top-1 right-1 bg-black/70 text-gold text-[10px]">
-                              {i === 0 ? "ראשית" : i + 1}
+                            <Badge className={`absolute top-1 right-1 text-[10px] ${i === 0 ? "bg-gold text-black" : "bg-black/70 text-gold"}`}>
+                              {i === 0 ? "★ ראשית" : `#${i + 1}`}
                             </Badge>
-                            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-1">
+                            <div className="absolute inset-x-0 bottom-0 bg-black/80 backdrop-blur-sm p-1 flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition">
+                              {i !== 0 && (
+                                <Button
+                                  type="button"
+                                  size="sm"
+                                  variant="ghost"
+                                  className="h-6 px-1.5 text-[10px] text-gold hover:bg-gold hover:text-black"
+                                  onClick={() => {
+                                    setForm((f) => {
+                                      const arr = [...f.images];
+                                      const [moved] = arr.splice(i, 1);
+                                      arr.unshift(moved);
+                                      return { ...f, images: arr.map((im, k) => ({ ...im, position: k })) };
+                                    });
+                                  }}
+                                  title="הגדירי כתמונה ראשית"
+                                >
+                                  ★ ראשית
+                                </Button>
+                              )}
                               <Button
                                 type="button"
                                 size="icon"
                                 variant="ghost"
-                                className="h-7 w-7 text-white"
+                                className="h-6 w-6 text-white"
                                 onClick={() => moveImage(i, -1)}
+                                title="הזז ימינה"
                               >
                                 →
                               </Button>
@@ -700,8 +720,9 @@ const AdminProducts = () => {
                                 type="button"
                                 size="icon"
                                 variant="ghost"
-                                className="h-7 w-7 text-white"
+                                className="h-6 w-6 text-white"
                                 onClick={() => moveImage(i, 1)}
+                                title="הזז שמאלה"
                               >
                                 ←
                               </Button>
@@ -709,19 +730,25 @@ const AdminProducts = () => {
                                 type="button"
                                 size="icon"
                                 variant="ghost"
-                                className="h-7 w-7 text-red-400"
+                                className="h-6 w-6 text-red-400"
                                 onClick={() => removeImage(i)}
+                                title="מחקי"
                               >
-                                <Trash2 className="h-3.5 w-3.5" />
+                                <Trash2 className="h-3 w-3" />
                               </Button>
                             </div>
                           </div>
                         ))}
                       </div>
+                      <p className="text-[11px] text-warm-white/60 mt-2 flex items-center gap-1">
+                        <ImagePlus className="h-3 w-3 text-gold" />
+                        לחצי על תמונה לתצוגה מקדימה · ריחוף מציג פעולות · "★ ראשית" מגדיר תמונה ראשית
+                      </p>
                     </>
                   )}
                 </div>
               </div>
+
 
               {/* VARIANTS */}
               <div>
@@ -747,12 +774,12 @@ const AdminProducts = () => {
                       >
                         <GripVertical className="col-span-1 h-4 w-4 text-muted-foreground mx-auto" />
                         <Input
-                          className="col-span-3"
+                          className="col-span-4"
                           value={v.title}
                           onChange={(e) => updateVariant(i, { title: e.target.value })}
                           placeholder="שם וריאציה (לדוגמה M / שחור)"
                         />
-                        <div className="col-span-2 flex items-center gap-1">
+                        <div className="col-span-3 flex items-center gap-1">
                           <input
                             type="color"
                             value={colorVal || "#000000"}
@@ -768,14 +795,6 @@ const AdminProducts = () => {
                             dir="ltr"
                           />
                         </div>
-                        <Input
-                          type="number"
-                          step="0.01"
-                          className="col-span-2"
-                          value={v.price}
-                          onChange={(e) => updateVariant(i, { price: e.target.value })}
-                          placeholder="מחיר"
-                        />
                         <Input
                           type="number"
                           className="col-span-3"
@@ -799,9 +818,10 @@ const AdminProducts = () => {
                   })}
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">
-                  אם יש למוצר רק גרסה אחת, השאירי וריאציה אחת בשם "ברירת מחדל" עם המלאי הכולל.
+                  המחיר נקבע ברמת המוצר בלבד. וריאציות נבדלות רק בצבע/מידה ובמלאי.
                 </p>
               </div>
+
 
               <div className="flex gap-2 pt-2">
                 <Button type="submit" disabled={saving} className="bg-gradient-gold text-black font-bold">
