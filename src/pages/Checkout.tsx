@@ -376,8 +376,9 @@ const Checkout = () => {
           </div>
         </div>
 
-        <form onSubmit={submit} className="grid md:grid-cols-3 gap-6">
-          <div className="md:col-span-2 space-y-4">
+        <form onSubmit={submit} className="max-w-3xl mx-auto space-y-6">
+          <div className="space-y-4">
+
             {/* Club member status / join banner */}
             {isClubMember ? (
               <Card className="p-4 border-gold bg-gradient-to-l from-gold/15 to-transparent flex items-center gap-3">
