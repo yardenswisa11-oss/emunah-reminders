@@ -647,31 +647,11 @@ const Checkout = () => {
           </div>
 
 
-          {/* Summary */}
-          <div className="md:col-span-1">
-            <Card className="p-5 border-gold/30 sticky top-24 space-y-4">
-              <h2 className="font-shop text-lg font-bold text-gold">סיכום הזמנה</h2>
-              <div className="space-y-3 max-h-64 overflow-y-auto pl-1">
-                {items.map((i) => (
-                  <div key={i.variantId} className="flex gap-3 text-sm">
-                    <div className="w-14 h-14 rounded bg-secondary/20 overflow-hidden flex-shrink-0">
-                      {i.product.node.images.edges[0]?.node && (
-                        <img
-                          src={i.product.node.images.edges[0].node.url}
-                          alt={i.product.node.title}
-                          className="w-full h-full object-cover"
-                        />
-                      )}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="truncate">{i.product.node.title}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {i.quantity} × ₪{parseFloat(i.price.amount).toFixed(0)}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+          {/* Totals + submit — appears at end after payment */}
+          <div>
+            <Card className="p-5 border-gold/30 space-y-4">
+              <h2 className="font-shop text-lg font-bold text-gold">סיכום ותשלום</h2>
+
               <div className="border-t border-gold/20 pt-3 text-sm space-y-1">
                 <div className="flex justify-between"><span>סכום ביניים</span><span>₪{originalSubtotal.toFixed(0)}</span></div>
                 {promo.discount > 0 && (
