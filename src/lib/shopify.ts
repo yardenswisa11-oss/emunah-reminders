@@ -113,6 +113,7 @@ function toShopifyProduct(p: DbProduct): ShopifyProduct {
   const optionsMap: Record<string, Set<string>> = {};
   variants.forEach((v) =>
     (v.options || []).forEach((o) => {
+      if (o.name?.startsWith("_")) return; // internal meta (e.g. _image mapping)
       if (!optionsMap[o.name]) optionsMap[o.name] = new Set();
       optionsMap[o.name].add(o.value);
     })
