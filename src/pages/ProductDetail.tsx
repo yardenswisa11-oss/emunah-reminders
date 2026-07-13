@@ -455,7 +455,7 @@ const ProductDetail = () => {
                     משלוח וזמני אספקה
                   </AccordionTrigger>
                   <AccordionContent className="text-warm-white/80 leading-relaxed">
-                    📦 משלוח עד הבית עם שליח לכל הארץ בעלות 35 ₪ · חינם בקנייה מעל 350 ₪ · זמני אספקה: 3-5 ימי עסקים.
+                    📦 משלוח עד הבית עם שליח HFD — חברת שליחויות מהירה ואמינה — לכל הארץ בעלות 35 ₪ · חינם בקנייה מעל 350 ₪ · זמני אספקה: עד 7 ימי עסקים.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
