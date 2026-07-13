@@ -468,22 +468,26 @@ const Checkout = () => {
                 </div>
               </div>
 
-              <div className="rounded-lg border border-gold/20 bg-black/40 p-3">
-                <div className="flex items-start gap-3 rounded-lg border border-gold/30 bg-black/60 p-3">
-                  <div className="mt-0.5 text-lg">🚚</div>
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-bold text-warm-white">משלוח עד הבית עם שליח</span>
-                      <span className="text-sm font-bold text-gold">₪35</span>
+              <div className="rounded-xl border-2 border-gold/40 bg-gradient-to-l from-gold/10 via-black/40 to-black/40 p-4">
+                <div className="flex items-center gap-4">
+                  <img
+                    src={hfdLogo.url}
+                    alt="HFD - חברת שליחויות"
+                    className="h-24 w-auto bg-white rounded-lg px-3 py-2 shadow-lg shrink-0"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span className="text-base font-extrabold text-warm-white">משלוח עד הבית עם שליח</span>
+                      <span className="text-lg font-extrabold text-gold">₪35</span>
                     </div>
-                    <p className="text-xs text-warm-white/70 mt-1">משלוח לכל הארץ · עד 7 ימי עסקים · חינם מעל 350 ₪</p>
-                    <div className="flex items-center gap-3 mt-3 pt-3 border-t border-gold/10">
-                      <img src={hfdLogo.url} alt="HFD" width={96} height={96} loading="lazy" className="h-14 w-auto bg-white rounded-md px-2 py-1 shadow-sm" />
-                      <span className="text-xs text-warm-white/75 leading-snug">נשלח באמצעות <span className="font-bold text-warm-white">HFD</span> — חברת שליחויות מהירה ואמינה</span>
-                    </div>
+                    <p className="text-sm font-bold text-gold mt-1">
+                      נשלח באמצעות HFD — חברת שליחויות מהירה ואמינה
+                    </p>
+                    <p className="text-xs text-warm-white/75 mt-1">משלוח לכל הארץ · עד 7 ימי עסקים · חינם מעל 350 ₪</p>
                   </div>
                 </div>
               </div>
+
 
 
               <div>
