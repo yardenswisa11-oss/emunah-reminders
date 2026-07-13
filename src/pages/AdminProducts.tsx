@@ -804,11 +804,21 @@ const AdminProducts = () => {
                         </div>
                         <div className="col-span-3 flex items-center gap-2">
                           {form.images.length > 0 && imgIdx !== "" && form.images[parseInt(imgIdx)] && (
-                            <img
-                              src={form.images[parseInt(imgIdx)]._objectUrl || form.images[parseInt(imgIdx)].url}
-                              alt=""
-                              className="h-20 w-20 rounded-md object-cover border-2 border-gold shadow-gold shrink-0"
-                            />
+                            <button
+                              type="button"
+                              onClick={() => setPreviewImgIdx(parseInt(imgIdx))}
+                              className="relative group h-24 w-24 shrink-0 rounded-md overflow-hidden border-2 border-gold shadow-gold"
+                              title="הגדלה"
+                            >
+                              <img
+                                src={form.images[parseInt(imgIdx)]._objectUrl || form.images[parseInt(imgIdx)].url}
+                                alt=""
+                                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-150"
+                              />
+                              <span className="absolute bottom-1 left-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/70 text-gold border border-gold/50 opacity-90 group-hover:opacity-100">
+                                <Search className="h-3.5 w-3.5" />
+                              </span>
+                            </button>
                           )}
                           <select
                             className="h-9 rounded-md border border-gold/30 bg-background text-xs px-1 flex-1 min-w-0"
