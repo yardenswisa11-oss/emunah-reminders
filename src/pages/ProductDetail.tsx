@@ -27,7 +27,7 @@ import {
   ZoomIn,
 } from "lucide-react";
 
-import { storefrontApiRequest, PRODUCT_BY_HANDLE_QUERY, STOREFRONT_PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
+import { storefrontApiRequest, PRODUCT_BY_HANDLE_QUERY, STOREFRONT_PRODUCTS_QUERY, ShopifyProduct, getVariantImageIndex } from "@/lib/shopify";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { useCartStore } from "@/stores/cartStore";
 import { useWishlistStore } from "@/stores/wishlistStore";
@@ -111,6 +111,13 @@ const ProductDetail = () => {
   )?.node;
   const images = product?.images?.edges || [];
   const currentImg = images[activeImg]?.node || images[0]?.node;
+
+  // Sync main image to selected variant (by altText match or positional index)
+  useEffect(() => {
+    if (!product || !selectedVariantId) return;
+    const idx = getVariantImageIndex(product, selectedVariantId);
+    setActiveImg(idx);
+  }, [selectedVariantId, product]);
 
   const nextImg = () => setActiveImg((i) => (i + 1) % Math.max(1, images.length));
   const prevImg = () =>

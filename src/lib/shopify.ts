@@ -216,3 +216,50 @@ export async function storefrontApiRequest(query: string, variables: any = {}) {
 
   return { data: {} };
 }
+
+// ---------------------------------------------------------------------------
+// Variant → image mapping helpers
+// ---------------------------------------------------------------------------
+
+type AnyProductNode = ShopifyProduct["node"] | any;
+
+/**
+ * Find the image index that best matches a given variant.
+ * Strategy:
+ *   1. Match by image altText containing the variant's color value or title.
+ *   2. Fall back to the variant's positional index (image[i] ↔ variant[i]).
+ *   3. Fall back to 0 (first image).
+ */
+export function getVariantImageIndex(product: AnyProductNode, variantId: string | null | undefined): number {
+  if (!product) return 0;
+  const images = product.images?.edges || [];
+  if (images.length === 0 || !variantId) return 0;
+  const variants = product.variants?.edges || [];
+  const variantEdge = variants.find((v: any) => v.node.id === variantId);
+  const variant = variantEdge?.node;
+  if (!variant) return 0;
+
+  const color = variant.selectedOptions?.find((o: any) => o.name === "צבע")?.value?.toLowerCase();
+  const title = (variant.title || "").toLowerCase();
+
+  const matchIdx = images.findIndex((img: any) => {
+    const alt = (img.node.altText || "").toLowerCase();
+    if (!alt) return false;
+    if (color && alt.includes(color)) return true;
+    if (title && title !== "default" && alt.includes(title)) return true;
+    return false;
+  });
+  if (matchIdx >= 0) return matchIdx;
+
+  const posIdx = variants.findIndex((v: any) => v.node.id === variantId);
+  if (posIdx >= 0 && posIdx < images.length) return posIdx;
+  return 0;
+}
+
+export function getVariantImageUrl(product: AnyProductNode, variantId: string | null | undefined): string | undefined {
+  const images = product?.images?.edges || [];
+  if (images.length === 0) return undefined;
+  const idx = getVariantImageIndex(product, variantId);
+  return images[idx]?.node?.url || images[0]?.node?.url;
+}
+

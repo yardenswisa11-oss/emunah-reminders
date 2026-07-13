@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/sheet";
 import { ShoppingBag, Minus, Plus, Trash2, ArrowLeft, Loader2, Truck } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
+import { getVariantImageUrl } from "@/lib/shopify";
 import { calcPromo, PROMO_LABEL } from "@/lib/promo";
 import { Sparkles } from "lucide-react";
 
@@ -69,13 +70,17 @@ export const CartDrawer = () => {
                   {items.map((item) => (
                     <div key={item.variantId} className="flex gap-4 p-2 border-b border-gold/10">
                       <div className="w-16 h-16 bg-secondary/20 rounded-md overflow-hidden flex-shrink-0">
-                        {item.product.node.images?.edges?.[0]?.node && (
-                          <img
-                            src={item.product.node.images.edges[0].node.url}
-                            alt={item.product.node.title}
-                            className="w-full h-full object-cover"
-                          />
-                        )}
+                        {(() => {
+                          const url = getVariantImageUrl(item.product.node, item.variantId)
+                            || item.product.node.images?.edges?.[0]?.node?.url;
+                          return url ? (
+                            <img
+                              src={url}
+                              alt={item.product.node.title}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : null;
+                        })()}
                       </div>
                       <div className="flex-1 min-w-0">
                         <h4 className="font-medium truncate">{item.product.node.title}</h4>
