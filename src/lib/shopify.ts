@@ -113,6 +113,7 @@ function toShopifyProduct(p: DbProduct): ShopifyProduct {
   const optionsMap: Record<string, Set<string>> = {};
   variants.forEach((v) =>
     (v.options || []).forEach((o) => {
+      if (o.name?.startsWith("_")) return; // internal meta (e.g. _image mapping)
       if (!optionsMap[o.name]) optionsMap[o.name] = new Set();
       optionsMap[o.name].add(o.value);
     })
@@ -236,6 +237,13 @@ export function getVariantImageIndex(product: AnyProductNode, variantId: string 
   const variantEdge = variants.find((v: any) => v.node.id === variantId);
   const variant = variantEdge?.node;
   if (!variant) return 0;
+
+  // 1. Explicit admin mapping via a hidden option "_image" holding the image index.
+  const explicit = variant.selectedOptions?.find((o: any) => o.name === "_image")?.value;
+  if (explicit !== undefined && explicit !== "") {
+    const n = parseInt(String(explicit), 10);
+    if (!isNaN(n) && n >= 0 && n < images.length) return n;
+  }
 
   const color = variant.selectedOptions?.find((o: any) => o.name === "צבע")?.value?.toLowerCase();
   const title = (variant.title || "").toLowerCase();
