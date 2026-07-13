@@ -30,10 +30,14 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
   const inWish = useWishlistStore((s) => s.ids.includes(product.node.id));
 
   const node = product.node;
-  const variant = node.variants.edges[0]?.node;
+  const variant =
+    node.variants.edges.find((v) => v.node.availableForSale)?.node ||
+    node.variants.edges[0]?.node;
   const image = node.images.edges[0]?.node;
   const image2 = node.images.edges[1]?.node;
-  const soldOut = !variant?.availableForSale;
+  // Only mark the whole product as sold out when EVERY variant is unavailable.
+  const soldOut = node.variants.edges.length > 0
+    && node.variants.edges.every((v) => !v.node.availableForSale);
   const isNew = node.tags?.includes("new") || node.tags?.includes("חדש");
 
   const handleAdd = async (e: React.MouseEvent) => {
