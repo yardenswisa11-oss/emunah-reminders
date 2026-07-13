@@ -112,6 +112,13 @@ const ProductDetail = () => {
   const images = product?.images?.edges || [];
   const currentImg = images[activeImg]?.node || images[0]?.node;
 
+  // Sync main image to selected variant (by altText match or positional index)
+  useEffect(() => {
+    if (!product || !selectedVariantId) return;
+    const idx = getVariantImageIndex(product, selectedVariantId);
+    setActiveImg(idx);
+  }, [selectedVariantId, product]);
+
   const nextImg = () => setActiveImg((i) => (i + 1) % Math.max(1, images.length));
   const prevImg = () =>
     setActiveImg((i) => (i - 1 + Math.max(1, images.length)) % Math.max(1, images.length));
