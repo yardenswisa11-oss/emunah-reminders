@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/sheet";
 import { ShoppingBag, Minus, Plus, Trash2, ArrowLeft, Loader2, Truck } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
+import { getVariantImageUrl } from "@/lib/shopify";
 import { calcPromo, PROMO_LABEL } from "@/lib/promo";
 import { Sparkles } from "lucide-react";
 
