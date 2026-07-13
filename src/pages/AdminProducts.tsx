@@ -807,11 +807,11 @@ const AdminProducts = () => {
                             <img
                               src={form.images[parseInt(imgIdx)]._objectUrl || form.images[parseInt(imgIdx)].url}
                               alt=""
-                              className="h-9 w-9 rounded object-cover border border-gold/30 shrink-0"
+                              className="h-20 w-20 rounded-md object-cover border-2 border-gold shadow-gold shrink-0"
                             />
                           )}
                           <select
-                            className="h-9 rounded-md border border-gold/30 bg-background text-xs px-1 flex-1"
+                            className="h-9 rounded-md border border-gold/30 bg-background text-xs px-1 flex-1 min-w-0"
                             value={imgIdx}
                             onChange={(e) => setImageIdx(e.target.value)}
                             title="תמונה לוריאציה"
