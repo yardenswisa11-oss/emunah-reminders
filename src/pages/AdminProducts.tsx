@@ -762,9 +762,16 @@ const AdminProducts = () => {
                   {form.variants.map((v, i) => {
                     const colorOpt = v.options.find((o) => o.name === "צבע");
                     const colorVal = colorOpt?.value || "";
+                    const imgOpt = v.options.find((o) => o.name === "_image");
+                    const imgIdx = imgOpt?.value ?? "";
                     const setColor = (val: string) => {
                       const others = v.options.filter((o) => o.name !== "צבע");
                       const next = val ? [...others, { name: "צבע", value: val }] : others;
+                      updateVariant(i, { options: next });
+                    };
+                    const setImageIdx = (val: string) => {
+                      const others = v.options.filter((o) => o.name !== "_image");
+                      const next = val !== "" ? [...others, { name: "_image", value: val }] : others;
                       updateVariant(i, { options: next });
                     };
                     return (
@@ -774,18 +781,18 @@ const AdminProducts = () => {
                       >
                         <GripVertical className="col-span-1 h-4 w-4 text-muted-foreground mx-auto" />
                         <Input
-                          className="col-span-4"
+                          className="col-span-3"
                           value={v.title}
                           onChange={(e) => updateVariant(i, { title: e.target.value })}
-                          placeholder="שם וריאציה (לדוגמה M / שחור)"
+                          placeholder="שם וריאציה (M / שחור)"
                         />
-                        <div className="col-span-3 flex items-center gap-1">
+                        <div className="col-span-2 flex items-center gap-1">
                           <input
                             type="color"
                             value={colorVal || "#000000"}
                             onChange={(e) => setColor(e.target.value)}
                             className="h-9 w-9 rounded border border-gold/30 bg-transparent cursor-pointer shrink-0"
-                            title="בחרי צבע מטפחת"
+                            title="בחרי צבע"
                           />
                           <Input
                             className="h-9 text-xs"
@@ -795,9 +802,29 @@ const AdminProducts = () => {
                             dir="ltr"
                           />
                         </div>
+                        <div className="col-span-3 flex items-center gap-2">
+                          {form.images.length > 0 && imgIdx !== "" && form.images[parseInt(imgIdx)] && (
+                            <img
+                              src={form.images[parseInt(imgIdx)]._objectUrl || form.images[parseInt(imgIdx)].url}
+                              alt=""
+                              className="h-9 w-9 rounded object-cover border border-gold/30 shrink-0"
+                            />
+                          )}
+                          <select
+                            className="h-9 rounded-md border border-gold/30 bg-background text-xs px-1 flex-1"
+                            value={imgIdx}
+                            onChange={(e) => setImageIdx(e.target.value)}
+                            title="תמונה לוריאציה"
+                          >
+                            <option value="">— תמונה —</option>
+                            {form.images.map((_, ii) => (
+                              <option key={ii} value={String(ii)}>תמונה {ii + 1}</option>
+                            ))}
+                          </select>
+                        </div>
                         <Input
                           type="number"
-                          className="col-span-3"
+                          className="col-span-2"
                           value={v.stock}
                           onChange={(e) => updateVariant(i, { stock: e.target.value })}
                           placeholder="מלאי"
