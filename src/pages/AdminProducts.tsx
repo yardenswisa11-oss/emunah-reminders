@@ -669,7 +669,7 @@ const AdminProducts = () => {
                         {form.images.map((img, i) => (
                           <div
                             key={i}
-                            className="relative group rounded-lg overflow-hidden border border-gold/30"
+                            className={`relative group rounded-lg overflow-hidden border ${i === 0 ? "border-gold shadow-gold" : "border-gold/30"}`}
                           >
                             <button
                               type="button"
@@ -683,16 +683,36 @@ const AdminProducts = () => {
                                 className="w-full aspect-square object-cover"
                               />
                             </button>
-                            <Badge className="absolute top-1 right-1 bg-black/70 text-gold text-[10px]">
-                              {i === 0 ? "ראשית" : i + 1}
+                            <Badge className={`absolute top-1 right-1 text-[10px] ${i === 0 ? "bg-gold text-black" : "bg-black/70 text-gold"}`}>
+                              {i === 0 ? "★ ראשית" : `#${i + 1}`}
                             </Badge>
-                            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-1">
+                            <div className="absolute inset-x-0 bottom-0 bg-black/80 backdrop-blur-sm p-1 flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition">
+                              {i !== 0 && (
+                                <Button
+                                  type="button"
+                                  size="sm"
+                                  variant="ghost"
+                                  className="h-6 px-1.5 text-[10px] text-gold hover:bg-gold hover:text-black"
+                                  onClick={() => {
+                                    setForm((f) => {
+                                      const arr = [...f.images];
+                                      const [moved] = arr.splice(i, 1);
+                                      arr.unshift(moved);
+                                      return { ...f, images: arr.map((im, k) => ({ ...im, position: k })) };
+                                    });
+                                  }}
+                                  title="הגדירי כתמונה ראשית"
+                                >
+                                  ★ ראשית
+                                </Button>
+                              )}
                               <Button
                                 type="button"
                                 size="icon"
                                 variant="ghost"
-                                className="h-7 w-7 text-white"
+                                className="h-6 w-6 text-white"
                                 onClick={() => moveImage(i, -1)}
+                                title="הזז ימינה"
                               >
                                 →
                               </Button>
@@ -700,8 +720,9 @@ const AdminProducts = () => {
                                 type="button"
                                 size="icon"
                                 variant="ghost"
-                                className="h-7 w-7 text-white"
+                                className="h-6 w-6 text-white"
                                 onClick={() => moveImage(i, 1)}
+                                title="הזז שמאלה"
                               >
                                 ←
                               </Button>
@@ -709,19 +730,25 @@ const AdminProducts = () => {
                                 type="button"
                                 size="icon"
                                 variant="ghost"
-                                className="h-7 w-7 text-red-400"
+                                className="h-6 w-6 text-red-400"
                                 onClick={() => removeImage(i)}
+                                title="מחקי"
                               >
-                                <Trash2 className="h-3.5 w-3.5" />
+                                <Trash2 className="h-3 w-3" />
                               </Button>
                             </div>
                           </div>
                         ))}
                       </div>
+                      <p className="text-[11px] text-warm-white/60 mt-2 flex items-center gap-1">
+                        <ImagePlus className="h-3 w-3 text-gold" />
+                        לחצי על תמונה לתצוגה מקדימה · ריחוף מציג פעולות · "★ ראשית" מגדיר תמונה ראשית
+                      </p>
                     </>
                   )}
                 </div>
               </div>
+
 
               {/* VARIANTS */}
               <div>
