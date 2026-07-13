@@ -476,7 +476,11 @@ const Checkout = () => {
                       <span className="text-sm font-bold text-warm-white">משלוח עד הבית עם שליח</span>
                       <span className="text-sm font-bold text-gold">₪35</span>
                     </div>
-                    <p className="text-xs text-warm-white/70 mt-1">משלוח לכל הארץ · 3-5 ימי עסקים · חינם מעל 350 ₪</p>
+                    <p className="text-xs text-warm-white/70 mt-1">משלוח לכל הארץ · עד 7 ימי עסקים · חינם מעל 350 ₪</p>
+                    <div className="flex items-center gap-2 mt-2 pt-2 border-t border-gold/10">
+                      <img src={hfdLogo.url} alt="HFD" width={40} height={40} loading="lazy" className="h-6 w-auto bg-white rounded px-1 py-0.5" />
+                      <span className="text-[11px] text-warm-white/60">נשלח באמצעות HFD — חברת שליחויות מהירה ואמינה</span>
+                    </div>
                   </div>
                 </div>
               </div>
