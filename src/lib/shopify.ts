@@ -73,13 +73,11 @@ const SELECT_FIELDS = `
   product_variants ( id, title, price, stock, options, position )
 `;
 
-// Every product gets a +15₪ markup applied automatically, then the price is
-// rounded to a whole shekel so the store never shows agorot.
-const PRICE_MARKUP = 15;
+// Show the exact price entered in the admin dashboard — no markup, no rounding.
 const adjustPrice = (raw: number | string) => {
   const n = parseFloat(String(raw));
   if (!isFinite(n)) return 0;
-  return Math.round(n + PRICE_MARKUP);
+  return n;
 };
 
 function toShopifyProduct(p: DbProduct): ShopifyProduct {
