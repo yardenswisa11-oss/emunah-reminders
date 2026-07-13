@@ -747,12 +747,12 @@ const AdminProducts = () => {
                       >
                         <GripVertical className="col-span-1 h-4 w-4 text-muted-foreground mx-auto" />
                         <Input
-                          className="col-span-3"
+                          className="col-span-4"
                           value={v.title}
                           onChange={(e) => updateVariant(i, { title: e.target.value })}
                           placeholder="שם וריאציה (לדוגמה M / שחור)"
                         />
-                        <div className="col-span-2 flex items-center gap-1">
+                        <div className="col-span-3 flex items-center gap-1">
                           <input
                             type="color"
                             value={colorVal || "#000000"}
@@ -768,14 +768,6 @@ const AdminProducts = () => {
                             dir="ltr"
                           />
                         </div>
-                        <Input
-                          type="number"
-                          step="0.01"
-                          className="col-span-2"
-                          value={v.price}
-                          onChange={(e) => updateVariant(i, { price: e.target.value })}
-                          placeholder="מחיר"
-                        />
                         <Input
                           type="number"
                           className="col-span-3"
@@ -799,9 +791,10 @@ const AdminProducts = () => {
                   })}
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">
-                  אם יש למוצר רק גרסה אחת, השאירי וריאציה אחת בשם "ברירת מחדל" עם המלאי הכולל.
+                  המחיר נקבע ברמת המוצר בלבד. וריאציות נבדלות רק בצבע/מידה ובמלאי.
                 </p>
               </div>
+
 
               <div className="flex gap-2 pt-2">
                 <Button type="submit" disabled={saving} className="bg-gradient-gold text-black font-bold">
