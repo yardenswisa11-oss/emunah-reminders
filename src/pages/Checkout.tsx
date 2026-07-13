@@ -501,8 +501,42 @@ const Checkout = () => {
                 />
               </div>
             </Card>
+          </div>
+
+          {/* Products summary with images — appears right after address */}
+          <Card className="p-5 border-gold/30 space-y-3">
+            <h2 className="font-shop text-lg font-bold text-gold">המוצרים שלך ({items.length})</h2>
+            <div className="grid gap-3">
+              {items.map((i) => (
+                <div key={i.variantId} className="flex gap-3 items-center rounded-lg border border-gold/15 bg-black/30 p-2">
+                  <div className="w-20 h-20 rounded-lg bg-secondary/20 overflow-hidden shrink-0 border border-gold/20">
+                    {i.product.node.images.edges[0]?.node && (
+                      <img
+                        src={i.product.node.images.edges[0].node.url}
+                        alt={i.product.node.title}
+                        className="w-full h-full object-cover"
+                      />
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-shop font-semibold text-warm-white truncate">{i.product.node.title}</p>
+                    {i.variantTitle && i.variantTitle !== "Default" && (
+                      <p className="text-xs text-warm-white/70">{i.variantTitle}</p>
+                    )}
+                    <p className="text-sm text-gold font-bold mt-1">{i.quantity} × ₪{parseFloat(i.price.amount).toFixed(0)}</p>
+                  </div>
+                  <div className="text-gold font-extrabold text-base whitespace-nowrap">
+                    ₪{(i.quantity * parseFloat(i.price.amount)).toFixed(0)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Card>
+
+          <div className="space-y-4">
 
             <Card className="p-5 border-gold/40 space-y-4 relative overflow-hidden">
+
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-gold to-emerald-500" />
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2">
