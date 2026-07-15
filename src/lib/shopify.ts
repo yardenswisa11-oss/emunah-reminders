@@ -88,10 +88,11 @@ function toShopifyProduct(p: DbProduct): ShopifyProduct {
     (a, b) => a.position - b.position
   );
   const basePrice = adjustPrice(p.price);
-  // Make sure there's at least one variant so the cart works for simple products
+  // Product-level price is authoritative — every variant uses the same price
+  // set in the admin dashboard, regardless of what's stored per-variant.
   const variants =
     sortedVariants.length > 0
-      ? sortedVariants.map((v) => ({ ...v, price: adjustPrice(v.price) }))
+      ? sortedVariants.map((v) => ({ ...v, price: basePrice }))
       : [
           {
             id: `${p.id}::default`,
@@ -103,10 +104,8 @@ function toShopifyProduct(p: DbProduct): ShopifyProduct {
           },
         ];
 
-  const minPrice = variants.reduce(
-    (m, v) => Math.min(m, parseFloat(String(v.price))),
-    basePrice
-  );
+  const minPrice = basePrice;
+
 
 
   // Build options list from variants
