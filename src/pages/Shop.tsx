@@ -34,6 +34,7 @@ const Shop = () => {
   const [loading, setLoading] = useState(true);
   const [activeCat, setActiveCat] = useState<string>("all");
   const [sort, setSort] = useState<SortKey>("featured");
+  const [bestsellerIds, setBestsellerIds] = useState<string[]>([]);
   const [categoryOverrides, setCategoryOverrides] = useState<
     Record<string, { image_url?: string | null; label?: string | null; subtitle?: string | null }>
   >({});
@@ -66,6 +67,13 @@ const Shop = () => {
       } finally {
         setLoading(false);
       }
+    })();
+  }, []);
+
+  useEffect(() => {
+    (async () => {
+      const { data, error } = await supabase.rpc("get_bestsellers", { _limit: 12 });
+      if (!error && data) setBestsellerIds((data as any[]).map((r) => r.product_id));
     })();
   }, []);
 
@@ -352,6 +360,40 @@ const Shop = () => {
             })}
             </div>
           </div>
+
+        {/* Bestsellers gallery — populated automatically as stock decreases */}
+        {(() => {
+          const byId = new Map(products.map((p) => [p.node.id, p]));
+          const items = bestsellerIds.map((id) => byId.get(id)).filter(Boolean) as ShopifyProduct[];
+          if (items.length === 0) return null;
+          return (
+            <section className="mb-12">
+              <div className="flex items-end justify-between mb-5">
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <Star className="h-5 w-5 text-gold fill-gold" />
+                    <span className="text-[10px] tracking-[0.35em] text-gold/80 uppercase font-shop">Best Sellers</span>
+                  </div>
+                  <h2 className="font-shop text-2xl md:text-3xl font-bold text-gold">הנמכרות ביותר</h2>
+                  <p className="text-xs md:text-sm text-warm-white/60 font-shop-body mt-1">
+                    הדגמים שהכי אהובים אצל הלקוחות שלנו
+                  </p>
+                </div>
+                <div className="hidden md:block h-px flex-1 mx-6 bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
+              </div>
+              <div className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory md:grid md:grid-cols-4 md:gap-5 md:overflow-visible">
+                {items.map((p, i) => (
+                  <div key={p.node.id} className="min-w-[70%] sm:min-w-[45%] md:min-w-0 snap-start relative">
+                    <span className="absolute -top-2 -right-2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-gold text-black text-xs font-bold shadow-gold border border-black/20">
+                      #{i + 1}
+                    </span>
+                    <ProductCard product={p} />
+                  </div>
+                ))}
+              </div>
+            </section>
+          );
+        })()}
 
         <RemindersAppBanner />
 
