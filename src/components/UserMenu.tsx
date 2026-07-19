@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useGender } from "@/hooks/useGender";
 import { Button } from "@/components/ui/button";
@@ -7,12 +7,17 @@ import { LogIn, LogOut, User } from "lucide-react";
 const UserMenu = () => {
   const { user, profile, signOut, loading } = useAuth();
   const { g } = useGender();
+  const location = useLocation();
 
   if (loading) return null;
 
   if (!user) {
+    const isShop = location.pathname.startsWith("/shop") || location.pathname.startsWith("/product") || location.pathname.startsWith("/checkout") || location.pathname.startsWith("/wishlist");
+    const redirectTo = isShop ? location.pathname + location.search : "/";
+    const authHref = redirectTo === "/" ? "/auth" : `/auth?redirect=${encodeURIComponent(redirectTo)}`;
     return (
-      <Link to="/auth">
+      <Link to={authHref}>
+
         <Button
           size="sm"
           className="gap-1 bg-gradient-gold text-navy-deep font-bold text-xs sm:text-sm px-3 sm:px-4 h-9 shadow-gold hover:shadow-gold-lg hover:scale-105 transition-all duration-300"
