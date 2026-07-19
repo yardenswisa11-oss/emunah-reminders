@@ -90,31 +90,40 @@ const GiftCard = () => {
         <div className="grid lg:grid-cols-2 gap-10">
           {/* Live preview card */}
           <div className="lg:sticky lg:top-28 self-start">
-            <div className="relative aspect-[1.6/1] w-full rounded-3xl overflow-hidden border border-gold/40 shadow-gold-lg bg-gradient-to-br from-black via-zinc-900 to-black">
-              <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-gold/25 blur-3xl" />
+            <div className="relative aspect-[1.6/1] w-full rounded-3xl overflow-hidden border border-gold/50 shadow-gold-lg bg-[linear-gradient(135deg,#0a0a0a_0%,#1a1410_50%,#0a0a0a_100%)]">
+              {/* ambient glows */}
+              <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-gold/30 blur-3xl" />
               <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-gold/15 blur-3xl" />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(212,175,55,0.18),transparent_60%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(212,175,55,0.20),transparent_60%)]" />
+              {/* subtle texture */}
+              <div className="absolute inset-0 opacity-[0.06] mix-blend-overlay" style={{backgroundImage:"repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 8px)"}} />
 
               <div className="relative h-full w-full p-6 md:p-8 flex flex-col justify-between">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <div className="text-[10px] tracking-[0.4em] text-gold/80">BAEMUNAH SHLEMA</div>
-                    <div className="text-xs text-warm-white/60 mt-1">GIFT CARD · גיפטקארד</div>
+                {/* Header with logo */}
+                <div className="flex items-start justify-between gap-4">
+                  <img
+                    src={logoShop}
+                    alt="באמונה שלמה"
+                    className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_2px_8px_rgba(212,175,55,0.5)]"
+                  />
+                  <div className="text-right">
+                    <div className="text-[10px] tracking-[0.4em] text-gold/80">GIFT CARD</div>
+                    <div className="text-[10px] tracking-[0.3em] text-warm-white/50 mt-1">גיפטקארד מתנה</div>
                   </div>
-                  <Gift className="h-7 w-7 text-gold" />
                 </div>
 
                 <div className="text-center">
-                  <div className="text-[10px] tracking-[0.3em] text-gold/70 mb-1">ערך</div>
-                  <div className="font-shop text-5xl md:text-6xl font-extrabold text-gold drop-shadow-[0_2px_12px_rgba(212,175,55,0.4)]">
+                  <div className="text-[10px] tracking-[0.4em] text-gold/70 mb-1">ערך</div>
+                  <div className="font-shop text-6xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-gold drop-shadow-[0_2px_12px_rgba(212,175,55,0.4)]">
                     ₪{finalAmount}
                   </div>
+                  <div className="mx-auto mt-2 h-px w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   {recipientName && (
                     <div className="text-sm">
-                      <span className="text-gold/70">ל: </span>
+                      <span className="text-gold/70">לכבוד: </span>
                       <span className="text-warm-white font-semibold">{recipientName}</span>
                     </div>
                   )}
@@ -122,7 +131,7 @@ const GiftCard = () => {
                     <div className="text-xs text-warm-white/80 line-clamp-2 italic">"{message}"</div>
                   )}
                   {senderName && (
-                    <div className="text-xs text-warm-white/70 text-left">
+                    <div className="text-xs text-warm-white/70">
                       <span className="text-gold/70">מאת: </span>
                       {senderName}
                     </div>
@@ -131,6 +140,8 @@ const GiftCard = () => {
 
                 {/* Gold corner accents */}
                 <div className="pointer-events-none absolute top-2 right-2 h-10 w-10 border-t-2 border-r-2 border-gold/60 rounded-tr-2xl" />
+                <div className="pointer-events-none absolute top-2 left-2 h-10 w-10 border-t-2 border-l-2 border-gold/60 rounded-tl-2xl" />
+                <div className="pointer-events-none absolute bottom-2 right-2 h-10 w-10 border-b-2 border-r-2 border-gold/60 rounded-br-2xl" />
                 <div className="pointer-events-none absolute bottom-2 left-2 h-10 w-10 border-b-2 border-l-2 border-gold/60 rounded-bl-2xl" />
               </div>
             </div>
