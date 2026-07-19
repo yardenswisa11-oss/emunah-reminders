@@ -279,34 +279,8 @@ const Shop = () => {
               const label = ov.label || c.label;
               const subtitle = ov.subtitle || c.subtitle;
               const img = ov.image_url || c.img;
-              if (c.comingSoon) {
-                return (
-                  <div
-                    key={c.key}
-                    className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-gold/20"
-                  >
-                    <img
-                      src={img}
-                      alt={label}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover opacity-60"
-                    />
-                    <div className="absolute inset-0 bg-black/40" />
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="border border-gold/60 bg-black/80 backdrop-blur px-5 py-2 text-center">
-                        <span className="font-shop text-xl md:text-2xl font-bold text-gold tracking-wide">בקרוב</span>
-                      </div>
-                    </div>
-                    <div className="absolute bottom-3 md:bottom-4 left-3 right-3 md:left-4 md:right-4 border border-gold/40 bg-black/70 backdrop-blur px-4 py-3 text-center">
-                      <h3 className="font-shop text-lg md:text-2xl font-bold text-gold/70 tracking-wide leading-tight">
-                        {label}
-                      </h3>
-                      <p className="text-[10px] md:text-xs text-warm-white/60 tracking-[0.2em] uppercase font-shop">
-                        {subtitle}
-                      </p>
-                    </div>
-                  </div>
-                );
+              if (false) {
+                return null;
               }
               return (
                 <button
