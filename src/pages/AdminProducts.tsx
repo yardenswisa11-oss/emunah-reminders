@@ -584,7 +584,7 @@ const AdminProducts = () => {
                   <Label>קטגוריות * (חובה לבחור 'פרימיום', 'ערב ואירועים', 'נפחים' או 'סייל')</Label>
                   <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
                     {CATEGORY_OPTIONS.map((cat) => {
-                      const isRequired = cat === "מטפחות פרימיום" || cat === "מטפחות ערב ואירועים";
+                      const isRequired = cat === "מטפחות פרימיום" || cat === "מטפחות ערב ואירועים" || cat === "נפחים" || cat === "סייל";
                       return (
                         <label
                           key={cat}
