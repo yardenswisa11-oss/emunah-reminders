@@ -28,6 +28,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "@/hooks/use-toast";
+import { sampleDominantColor } from "@/lib/sampleColor";
 
 type Variant = {
   id?: string;
@@ -777,6 +778,15 @@ const AdminProducts = () => {
                       const others = v.options.filter((o) => o.name !== "_image");
                       const next = val !== "" ? [...others, { name: "_image", value: val }] : others;
                       updateVariant(i, { options: next });
+                      if (val !== "") {
+                        const img = form.images[parseInt(val)];
+                        const src = img?._objectUrl || img?.url;
+                        if (src) {
+                          sampleDominantColor(src)
+                            .then((hex) => { if (hex) setColor(hex); })
+                            .catch(() => {});
+                        }
+                      }
                     };
                     return (
                       <div
