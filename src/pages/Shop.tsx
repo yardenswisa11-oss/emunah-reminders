@@ -24,6 +24,7 @@ import catEvening from "@/assets/cat-evening.jpg";
 import catShabbat from "@/assets/cat-shabbat.jpg";
 import giftcardBg from "@/assets/giftcard-bg.jpg.asset.json";
 import loyaltyBg from "@/assets/loyalty-bg.jpg.asset.json";
+import logoShop from "@/assets/logo-shop.png";
 
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "name";
