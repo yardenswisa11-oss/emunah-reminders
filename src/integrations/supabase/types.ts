@@ -783,6 +783,7 @@ export type Database = {
       }
       product_variants: {
         Row: {
+          baseline_stock: number
           created_at: string
           id: string
           options: Json
@@ -794,6 +795,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          baseline_stock?: number
           created_at?: string
           id?: string
           options?: Json
@@ -805,6 +807,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          baseline_stock?: number
           created_at?: string
           id?: string
           options?: Json
@@ -1263,6 +1266,13 @@ export type Database = {
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
+      }
+      get_bestsellers: {
+        Args: { _limit?: number }
+        Returns: {
+          product_id: string
+          sold: number
+        }[]
       }
       get_club_member_checkout_details: {
         Args: { _email: string }
