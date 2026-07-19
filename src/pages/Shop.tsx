@@ -34,6 +34,7 @@ const Shop = () => {
   const [loading, setLoading] = useState(true);
   const [activeCat, setActiveCat] = useState<string>("all");
   const [sort, setSort] = useState<SortKey>("featured");
+  const [bestsellerIds, setBestsellerIds] = useState<string[]>([]);
   const [categoryOverrides, setCategoryOverrides] = useState<
     Record<string, { image_url?: string | null; label?: string | null; subtitle?: string | null }>
   >({});
