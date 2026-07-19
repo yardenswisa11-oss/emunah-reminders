@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Gift, Sparkles, Mail, Calendar, Heart, ArrowLeft, Check, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import logoShop from "@/assets/logo-shop.png";
 
 const PRESET_AMOUNTS = [100, 200, 350, 500, 1000];
 
