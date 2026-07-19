@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -32,6 +32,9 @@ const translateAuthError = (raw: string): string => {
 
 const Auth = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const redirectParam = searchParams.get("redirect");
+  const safeRedirect = redirectParam && redirectParam.startsWith("/") && !redirectParam.startsWith("//") ? redirectParam : "/";
   const { user, loading: authLoading } = useAuth();
   const [loading, setLoading] = useState(false);
 
@@ -68,7 +71,7 @@ const Auth = () => {
   useEffect(() => {
     if (!authLoading && user) {
       setLoading(false);
-      navigate("/", { replace: true });
+      navigate(safeRedirect, { replace: true });
     }
   }, [authLoading, navigate, user]);
 
