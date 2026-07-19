@@ -71,6 +71,13 @@ const Shop = () => {
   }, []);
 
   useEffect(() => {
+    (async () => {
+      const { data, error } = await supabase.rpc("get_bestsellers", { _limit: 12 });
+      if (!error && data) setBestsellerIds((data as any[]).map((r) => r.product_id));
+    })();
+  }, []);
+
+  useEffect(() => {
     if (catParam) setActiveCat(catParam);
   }, [catParam]);
 
