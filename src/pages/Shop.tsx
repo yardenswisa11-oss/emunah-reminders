@@ -273,7 +273,7 @@ const Shop = () => {
               </button>
             )}
           </div>
-          <div className="grid grid-cols-2 gap-5 md:gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
             {staticCategories.map((c) => {
               const ov = categoryOverrides[c.key] || {};
               const label = ov.label || c.label;
@@ -289,7 +289,7 @@ const Shop = () => {
                     setActiveCat(c.key);
                     document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
                   }}
-                  className={`group relative aspect-[3/4] overflow-hidden rounded-2xl border transition-all ${
+                  className={`group relative aspect-square overflow-hidden rounded-xl border transition-all ${
                     activeCat === c.key
                       ? "border-gold shadow-gold-lg ring-2 ring-gold/40"
                       : "border-gold/20 hover:border-gold/60 hover:shadow-gold"
@@ -301,13 +301,15 @@ const Shop = () => {
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <div className="absolute inset-3 md:inset-4 border border-gold/40 rounded-xl pointer-events-none" />
-                  <div className="absolute bottom-3 md:bottom-4 left-3 right-3 md:left-4 md:right-4 border border-gold/60 bg-black/85 backdrop-blur px-4 py-3 text-center">
-                    <h3 className="font-shop text-lg md:text-2xl font-bold text-gold tracking-wide leading-tight">
+                  <div className="absolute inset-2 border border-gold/40 rounded-lg pointer-events-none" />
+                  <div className="absolute bottom-2 left-2 right-2 border border-gold/60 bg-black/85 backdrop-blur px-2 py-1.5 text-center">
+                    <h3 className="font-shop text-sm md:text-base font-bold text-gold tracking-wide leading-tight">
+
                       {label}
                     </h3>
-                    <p className="text-[10px] md:text-xs text-warm-white/80 tracking-[0.2em] uppercase font-shop">
+                    <p className="text-[9px] md:text-[10px] text-warm-white/80 tracking-[0.15em] uppercase font-shop">
                       {subtitle}
+
                     </p>
                   </div>
                 </button>
