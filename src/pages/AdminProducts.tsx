@@ -28,7 +28,6 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "@/hooks/use-toast";
-import { sampleDominantColor } from "@/lib/sampleColor";
 
 type Variant = {
   id?: string;
@@ -778,135 +777,87 @@ const AdminProducts = () => {
                       const others = v.options.filter((o) => o.name !== "_image");
                       const next = val !== "" ? [...others, { name: "_image", value: val }] : others;
                       updateVariant(i, { options: next });
-                      if (val !== "") {
-                        const img = form.images[parseInt(val)];
-                        const src = img?._objectUrl || img?.url;
-                        if (src) {
-                          sampleDominantColor(src)
-                            .then((hex) => { if (hex) setColor(hex); })
-                            .catch(() => {});
-                        }
-                      }
                     };
                     return (
                       <div
                         key={i}
-                        className="flex flex-col sm:flex-row gap-3 p-3 rounded-md border border-gold/20"
+                        className="grid grid-cols-12 gap-2 items-center p-2 rounded-md border border-gold/20"
                       >
-                        {/* Big variant image preview */}
-                        <div className="flex sm:block items-center gap-3">
-                          {form.images.length > 0 && imgIdx !== "" && form.images[parseInt(imgIdx)] ? (
+                        <GripVertical className="col-span-1 h-4 w-4 text-muted-foreground mx-auto" />
+                        <Input
+                          className="col-span-3"
+                          value={v.title}
+                          onChange={(e) => updateVariant(i, { title: e.target.value })}
+                          placeholder="שם וריאציה (M / שחור)"
+                        />
+                        <div className="col-span-2 flex items-center gap-1">
+                          <input
+                            type="color"
+                            value={colorVal || "#000000"}
+                            onChange={(e) => setColor(e.target.value)}
+                            className="h-9 w-9 rounded border border-gold/30 bg-transparent cursor-pointer shrink-0"
+                            title="בחרי צבע"
+                          />
+                          <Input
+                            className="h-9 text-xs"
+                            value={colorVal}
+                            onChange={(e) => setColor(e.target.value)}
+                            placeholder="#צבע"
+                            dir="ltr"
+                          />
+                        </div>
+                        <div className="col-span-3 flex items-center gap-2">
+                          {form.images.length > 0 && imgIdx !== "" && form.images[parseInt(imgIdx)] && (
                             <button
                               type="button"
                               onClick={() => setPreviewImgIdx(parseInt(imgIdx))}
-                              className="relative group h-32 w-32 shrink-0 rounded-lg overflow-hidden border-2 border-gold shadow-gold"
+                              className="relative group h-24 w-24 shrink-0 rounded-md overflow-hidden border-2 border-gold shadow-gold"
                               title="הגדלה"
                             >
                               <img
                                 src={form.images[parseInt(imgIdx)]._objectUrl || form.images[parseInt(imgIdx)].url}
                                 alt=""
-                                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-125"
+                                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-150"
                               />
-                              <span className="absolute bottom-1 left-1 flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-gold border border-gold/50">
-                                <Search className="h-4 w-4" />
+                              <span className="absolute bottom-1 left-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/70 text-gold border border-gold/50 opacity-90 group-hover:opacity-100">
+                                <Search className="h-3.5 w-3.5" />
                               </span>
                             </button>
-                          ) : (
-                            <div className="h-32 w-32 shrink-0 rounded-lg border-2 border-dashed border-gold/30 flex items-center justify-center text-[10px] text-muted-foreground text-center px-2">
-                              בחרי תמונה לוריאציה
-                            </div>
                           )}
-                          {form.variants.length > 1 && (
-                            <Button
-                              type="button"
-                              size="icon"
-                              variant="ghost"
-                              className="sm:hidden h-8 w-8"
-                              onClick={() => removeVariant(i)}
-                            >
-                              <Trash2 className="h-4 w-4 text-red-400" />
-                            </Button>
-                          )}
-                        </div>
-
-                        {/* Controls */}
-                        <div className="flex-1 grid grid-cols-2 gap-2">
-                          <Input
-                            className="col-span-2"
-                            value={v.title}
-                            onChange={(e) => updateVariant(i, { title: e.target.value })}
-                            placeholder="שם וריאציה (M / שחור)"
-                          />
                           <select
-                            className="col-span-2 h-9 rounded-md border border-gold/30 bg-background text-xs px-2"
+                            className="h-9 rounded-md border border-gold/30 bg-background text-xs px-1 flex-1 min-w-0"
                             value={imgIdx}
                             onChange={(e) => setImageIdx(e.target.value)}
                             title="תמונה לוריאציה"
                           >
-                            <option value="">— בחרי תמונה —</option>
+                            <option value="">— תמונה —</option>
                             {form.images.map((_, ii) => (
                               <option key={ii} value={String(ii)}>תמונה {ii + 1}</option>
                             ))}
                           </select>
-                          <div className="col-span-2 flex items-center gap-2">
-                            <input
-                              type="color"
-                              value={colorVal || "#000000"}
-                              onChange={(e) => setColor(e.target.value)}
-                              className="h-9 w-12 rounded border border-gold/30 bg-transparent cursor-pointer shrink-0"
-                              title="צבע הוריאציה"
-                            />
-                            <Input
-                              className="h-9 text-xs flex-1"
-                              value={colorVal}
-                              onChange={(e) => setColor(e.target.value)}
-                              placeholder="#צבע (נדגם מהתמונה)"
-                              dir="ltr"
-                            />
-                            {imgIdx !== "" && form.images[parseInt(imgIdx)] && (
-                              <Button
-                                type="button"
-                                size="sm"
-                                variant="outline"
-                                className="h-9 text-[10px] px-2 shrink-0"
-                                onClick={async () => {
-                                  const img = form.images[parseInt(imgIdx)];
-                                  const src = img?._objectUrl || img?.url;
-                                  if (!src) return;
-                                  const hex = await sampleDominantColor(src);
-                                  if (hex) setColor(hex);
-                                  else toast({ title: "לא ניתן לדגום צבע מהתמונה", variant: "destructive" });
-                                }}
-                                title="דגום צבע מחדש מהתמונה"
-                              >
-                                🎨 דגום
-                              </Button>
-                            )}
-                          </div>
-                          <Input
-                            type="number"
-                            className="col-span-2"
-                            value={v.stock}
-                            onChange={(e) => updateVariant(i, { stock: e.target.value })}
-                            placeholder="מלאי"
-                          />
-                          {form.variants.length > 1 && (
-                            <Button
-                              type="button"
-                              size="sm"
-                              variant="ghost"
-                              className="hidden sm:inline-flex col-span-2 h-8 text-red-400"
-                              onClick={() => removeVariant(i)}
-                            >
-                              <Trash2 className="h-3.5 w-3.5 ml-1" /> מחק וריאציה
-                            </Button>
-                          )}
                         </div>
+                        <Input
+                          type="number"
+                          className="col-span-2"
+                          value={v.stock}
+                          onChange={(e) => updateVariant(i, { stock: e.target.value })}
+                          placeholder="מלאי"
+                        />
+                        {form.variants.length > 1 && (
+                          <Button
+                            type="button"
+                            size="icon"
+                            variant="ghost"
+                            className="col-span-1 h-8 w-8"
+                            onClick={() => removeVariant(i)}
+                          >
+                            <Trash2 className="h-3.5 w-3.5 text-red-400" />
+                          </Button>
+                        )}
                       </div>
                     );
                   })}
                 </div>
-
                 <p className="text-xs text-muted-foreground mt-2">
                   המחיר נקבע ברמת המוצר בלבד. וריאציות נבדלות רק בצבע/מידה ובמלאי.
                 </p>
