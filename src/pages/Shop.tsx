@@ -24,6 +24,7 @@ import catEvening from "@/assets/cat-evening.jpg";
 import catShabbat from "@/assets/cat-shabbat.jpg";
 import giftcardBg from "@/assets/giftcard-bg.jpg.asset.json";
 import loyaltyBg from "@/assets/loyalty-bg.jpg.asset.json";
+import logoShop from "@/assets/logo-shop.png";
 
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "name";
@@ -238,24 +239,58 @@ const Shop = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-l from-black/70 via-black/30 to-transparent" />
           <div className="absolute -top-16 -left-16 h-48 w-48 rounded-full bg-gold/20 blur-3xl" />
-          <div className="relative p-7 md:p-10 flex flex-col items-end text-right gap-3 min-h-[220px] md:min-h-[260px]">
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/60 px-3 py-1 backdrop-blur">
-              <Gift className="h-3.5 w-3.5 text-gold" />
-              <span className="text-[10px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
-                המתנה המושלמת
+          <div className="relative p-7 md:p-10 flex flex-col md:flex-row-reverse items-center md:justify-between gap-6 min-h-[220px] md:min-h-[280px]">
+            <div className="flex flex-col items-center md:items-end text-center md:text-right gap-3 flex-1">
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/60 px-3 py-1 backdrop-blur">
+                <Gift className="h-3.5 w-3.5 text-gold" />
+                <span className="text-[10px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
+                  המתנה המושלמת
+                </span>
+              </div>
+              <h3 className="font-shop text-2xl md:text-4xl font-extrabold text-warm-white leading-tight drop-shadow-lg">
+                גיפט קארד מעוצב
+                <span className="block text-gold mt-1">לכל אישה שאת אוהבת</span>
+              </h3>
+              <p className="text-sm md:text-base text-warm-white/85 leading-relaxed font-shop-body max-w-md">
+                בחרי סכום, הוסיפי ברכה אישית — ושלחי במייל או בהדפסה.
+              </p>
+              <span className="mt-2 inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-2.5 text-sm font-shop font-bold text-black shadow-gold group-hover:shadow-gold-lg group-hover:scale-105 transition-all">
+                <Gift className="h-4 w-4" />
+                רכשי גיפט קארד
               </span>
             </div>
-            <h3 className="font-shop text-2xl md:text-4xl font-extrabold text-warm-white leading-tight drop-shadow-lg">
-              גיפט קארד מעוצב
-              <span className="block text-gold mt-1">לכל אישה שאת אוהבת</span>
-            </h3>
-            <p className="text-sm md:text-base text-warm-white/85 leading-relaxed font-shop-body max-w-md">
-              בחרי סכום, הוסיפי ברכה אישית — ושלחי במייל או בהדפסה.
-            </p>
-            <span className="mt-2 inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-2.5 text-sm font-shop font-bold text-black shadow-gold group-hover:shadow-gold-lg group-hover:scale-105 transition-all">
-              <Gift className="h-4 w-4" />
-              רכשי גיפט קארד
-            </span>
+
+            {/* Mini gift card preview */}
+            <div className="relative w-[240px] md:w-[300px] aspect-[1.6/1] shrink-0 rounded-2xl overflow-hidden border border-gold/60 shadow-gold-lg bg-[linear-gradient(135deg,#0a0a0a_0%,#1a1410_50%,#0a0a0a_100%)] rotate-[-4deg] group-hover:rotate-0 transition-transform duration-500">
+              <div className="absolute -top-16 -right-16 h-40 w-40 rounded-full bg-gold/30 blur-3xl" />
+              <div className="absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-gold/15 blur-3xl" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(212,175,55,0.20),transparent_60%)]" />
+              <div className="relative h-full w-full p-3 md:p-4 flex flex-col justify-between">
+                <div className="flex items-start justify-between gap-2">
+                  <img src={logoShop} alt="באמונה שלמה" className="h-7 md:h-9 w-auto object-contain drop-shadow-[0_2px_6px_rgba(212,175,55,0.5)]" />
+                  <div className="text-right">
+                    <div className="text-[7px] md:text-[8px] tracking-[0.3em] text-gold/80">GIFT CARD</div>
+                    <div className="text-[7px] md:text-[8px] tracking-[0.2em] text-warm-white/50 mt-0.5">גיפטקארד מתנה</div>
+                  </div>
+                </div>
+                <div className="text-center">
+                  <div className="text-[7px] md:text-[8px] tracking-[0.4em] text-gold/70">ערך</div>
+                  <div className="font-shop text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-gold leading-none">
+                    ₪350
+                  </div>
+                  <div className="mx-auto mt-1 h-px w-14 bg-gradient-to-r from-transparent via-gold to-transparent" />
+                </div>
+                <div className="text-[8px] md:text-[9px] text-warm-white/70 text-right">
+                  <span className="text-gold/70">לכבוד: </span>
+                  <span className="text-warm-white">האהובה שלך</span>
+                </div>
+                {/* corners */}
+                <div className="pointer-events-none absolute top-1 right-1 h-4 w-4 border-t border-r border-gold/60 rounded-tr-lg" />
+                <div className="pointer-events-none absolute top-1 left-1 h-4 w-4 border-t border-l border-gold/60 rounded-tl-lg" />
+                <div className="pointer-events-none absolute bottom-1 right-1 h-4 w-4 border-b border-r border-gold/60 rounded-br-lg" />
+                <div className="pointer-events-none absolute bottom-1 left-1 h-4 w-4 border-b border-l border-gold/60 rounded-bl-lg" />
+              </div>
+            </div>
           </div>
         </Link>
 
