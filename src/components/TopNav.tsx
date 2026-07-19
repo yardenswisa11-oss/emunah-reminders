@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
-import { Share2 } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { Share2, ShoppingBag } from "lucide-react";
 import UserMenu from "@/components/UserMenu";
 import NotificationsBell from "@/components/NotificationsBell";
 import MainMenu from "@/components/MainMenu";
@@ -30,6 +30,18 @@ const TopNav = () => {
       style={{ backgroundColor: "#000000" }}
     >
       <div className="h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent" />
+
+      {!isShop && (
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-1.5 flex justify-end">
+          <Link
+            to="/shop"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-navy-deep bg-gradient-gold border border-gold px-3 py-1 rounded-full shadow-gold hover:shadow-gold-lg hover:scale-105 transition-all"
+          >
+            <ShoppingBag className="w-3.5 h-3.5" />
+            חזרה לחנות מטפחות
+          </Link>
+        </div>
+      )}
 
       <div className="relative max-w-7xl mx-auto px-3 sm:px-4 pt-3 pb-2 sm:py-3 flex flex-col items-stretch gap-0 sm:flex-row-reverse sm:items-center sm:justify-between sm:gap-1.5">
         {/* Secondary bar — floats centered on the gold dividing line */}
