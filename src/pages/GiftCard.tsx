@@ -60,8 +60,24 @@ const GiftCard = () => {
       });
       if (error) throw error;
       if (!data?.ok) throw new Error(data?.error || "שגיאה");
+      // Send the branded gift card email (recipient + optional sender copy)
+      try {
+        await supabase.functions.invoke("send-gift-card-email", {
+          body: {
+            code: data.gift_card.code,
+            amount: data.gift_card.amount,
+            senderName: senderName.trim(),
+            senderEmail: senderEmail.trim() || undefined,
+            recipientName: recipientName.trim(),
+            recipientEmail: recipientEmail.trim(),
+            message: message.trim() || undefined,
+          },
+        });
+      } catch (mailErr) {
+        console.error("gift card email error", mailErr);
+      }
       setSuccess({ code: data.gift_card.code, amount: data.gift_card.amount });
-      toast.success("הגיפטקארד נוצר בהצלחה!");
+      toast.success("הגיפטקארד נוצר ונשלח בהצלחה!");
     } catch (err: any) {
       console.error(err);
       toast.error("לא הצלחנו ליצור את הגיפטקארד", { description: err?.message });
