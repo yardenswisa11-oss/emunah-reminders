@@ -347,13 +347,20 @@ const Shop = () => {
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-2 border border-gold/40 rounded-lg pointer-events-none" />
+                  {c.key === "sale" && (
+                    <div className="absolute top-2 right-2 rounded-full bg-gradient-gold px-2.5 py-1 shadow-gold border border-black/20">
+                      <span className="font-shop text-[11px] md:text-xs font-extrabold text-black tracking-wide whitespace-nowrap">
+                        ₪60 לכל מטפחת
+                      </span>
+                    </div>
+                  )}
                   <div className="absolute bottom-2 left-2 right-2 border border-gold/60 bg-black/85 backdrop-blur px-2 py-1.5 text-center">
                     <h3 className="font-shop text-sm md:text-base font-bold text-gold tracking-wide leading-tight">
 
                       {label}
                     </h3>
                     <p className="text-[9px] md:text-[10px] text-warm-white/80 tracking-[0.15em] uppercase font-shop">
-                      {subtitle}
+                      {c.key === "sale" ? "₪60 · מבצע קבוע" : subtitle}
 
                     </p>
                   </div>
