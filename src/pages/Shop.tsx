@@ -9,6 +9,7 @@ import ShopHeader from "@/components/shop/ShopHeader";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
 import VirtualTryOn from "@/components/shop/VirtualTryOn";
 import PromoBanner from "@/components/shop/PromoBanner";
+import SaleBanner from "@/components/shop/SaleBanner";
 import RemindersAppBanner from "@/components/shop/RemindersAppBanner";
 import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, Gift, Heart, Star } from "lucide-react";
 import { Link } from "react-router-dom";
