@@ -9,7 +9,7 @@ import ShopHeader from "@/components/shop/ShopHeader";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
 import VirtualTryOn from "@/components/shop/VirtualTryOn";
 import PromoBanner from "@/components/shop/PromoBanner";
-import SaleBanner from "@/components/shop/SaleBanner";
+
 import RemindersAppBanner from "@/components/shop/RemindersAppBanner";
 import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, Gift, Heart, Star } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -80,7 +80,7 @@ const Shop = () => {
   }, []);
 
   useEffect(() => {
-    if (catParam) setActiveCat(catParam);
+    setActiveCat(catParam || "all");
   }, [catParam]);
 
   const categories = useMemo(() => {
@@ -347,13 +347,20 @@ const Shop = () => {
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-2 border border-gold/40 rounded-lg pointer-events-none" />
+                  {c.key === "sale" && (
+                    <div className="absolute top-2 right-2 rounded-full bg-gradient-gold px-2.5 py-1 shadow-gold border border-black/20">
+                      <span className="font-shop text-[11px] md:text-xs font-extrabold text-black tracking-wide whitespace-nowrap">
+                        ₪60 לכל מטפחת
+                      </span>
+                    </div>
+                  )}
                   <div className="absolute bottom-2 left-2 right-2 border border-gold/60 bg-black/85 backdrop-blur px-2 py-1.5 text-center">
                     <h3 className="font-shop text-sm md:text-base font-bold text-gold tracking-wide leading-tight">
 
                       {label}
                     </h3>
                     <p className="text-[9px] md:text-[10px] text-warm-white/80 tracking-[0.15em] uppercase font-shop">
-                      {subtitle}
+                      {c.key === "sale" ? "₪60 · מבצע קבוע" : subtitle}
 
                     </p>
                   </div>
@@ -398,8 +405,6 @@ const Shop = () => {
         })()}
 
         <RemindersAppBanner />
-
-        <SaleBanner />
 
         {/* Toolbar */}
         <div id="products" className="flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-gold/15 pb-4">
