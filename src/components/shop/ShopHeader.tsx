@@ -15,8 +15,8 @@ const MENU_CATEGORIES = [
   { key: "new", label: "חדש", icon: Sparkles },
   { key: "evening", label: "מטפחות ערב ואירועים", icon: Crown },
   { key: "premium", label: "מטפחות פרימיום", icon: Crown },
-  { key: "volume", label: "נפחים", icon: Layers, comingSoon: true },
-  { key: "sale", label: "סייל", icon: Tag, comingSoon: true },
+  { key: "volume", label: "נפחים", icon: Layers },
+  { key: "sale", label: "סייל", icon: Tag },
 ];
 
 export const ShopHeader = () => {
