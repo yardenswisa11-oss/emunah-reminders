@@ -23,7 +23,7 @@ type AppliedCode = {
 };
 
 const Checkout = () => {
-  const { items, clearCart } = useCartStore();
+  const { items, clearCart, removeItem, updateQuantity } = useCartStore();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
