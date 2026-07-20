@@ -10,7 +10,7 @@ import brideIcon from "@/assets/bride-icon.png";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 
-const MENU_CATEGORIES = [
+const MENU_CATEGORIES: { key: string; label: string; icon: typeof Layers; comingSoon?: boolean }[] = [
   { key: "all", label: "כל המטפחות", icon: Layers },
   { key: "new", label: "חדש", icon: Sparkles },
   { key: "evening", label: "מטפחות ערב ואירועים", icon: Crown },
