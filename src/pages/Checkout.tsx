@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import ShopHeader from "@/components/shop/ShopHeader";
 import hfdLogo from "@/assets/hfd-logo.png.asset.json";
 import PaymentMethods from "@/components/shop/PaymentMethods";
-import { ArrowRight, Loader2, ShieldCheck, ShoppingBag, Sparkles, Tag, Gift, X, Check, Crown, UserCheck, Lock } from "lucide-react";
+import { ArrowRight, Loader2, ShieldCheck, ShoppingBag, Sparkles, Tag, Gift, X, Check, Crown, UserCheck, Lock, Minus, Plus, Trash2 } from "lucide-react";
 import { calcPromo, PROMO_LABEL } from "@/lib/promo";
 import { toast } from "sonner";
 
@@ -23,7 +23,7 @@ type AppliedCode = {
 };
 
 const Checkout = () => {
-  const { items, clearCart } = useCartStore();
+  const { items, clearCart, removeItem, updateQuantity } = useCartStore();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
@@ -519,13 +519,44 @@ const Checkout = () => {
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-shop font-semibold text-warm-white truncate">{i.product.node.title}</p>
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-shop font-semibold text-warm-white truncate">{i.product.node.title}</p>
+                      <button
+                        type="button"
+                        onClick={() => removeItem(i.variantId)}
+                        aria-label="הסירי מהעגלה"
+                        className="text-warm-white/50 hover:text-red-400 transition-colors shrink-0"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
                     {i.variantTitle && i.variantTitle !== "Default" && (
                       <p className="text-xs text-warm-white/70">{i.variantTitle}</p>
                     )}
-                    <p className="text-sm text-gold font-bold mt-1">{i.quantity} × ₪{parseFloat(i.price.amount).toFixed(0)}</p>
+                    <div className="flex items-center justify-between gap-2 mt-1">
+                      <div className="inline-flex items-center gap-1 rounded-md border border-gold/30 bg-black/40">
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(i.variantId, i.quantity - 1)}
+                          className="h-7 w-7 flex items-center justify-center text-gold hover:bg-gold/10"
+                          aria-label="הפחיתי כמות"
+                        >
+                          <Minus className="h-3 w-3" />
+                        </button>
+                        <span className="w-7 text-center text-sm text-warm-white">{i.quantity}</span>
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(i.variantId, i.quantity + 1)}
+                          className="h-7 w-7 flex items-center justify-center text-gold hover:bg-gold/10"
+                          aria-label="הוסיפי כמות"
+                        >
+                          <Plus className="h-3 w-3" />
+                        </button>
+                      </div>
+                      <p className="text-sm text-gold font-bold">₪{parseFloat(i.price.amount).toFixed(0)} ליחידה</p>
+                    </div>
                   </div>
-                  <div className="text-gold font-extrabold text-base whitespace-nowrap">
+                  <div className="text-gold font-extrabold text-base whitespace-nowrap self-center">
                     ₪{(i.quantity * parseFloat(i.price.amount)).toFixed(0)}
                   </div>
                 </div>
