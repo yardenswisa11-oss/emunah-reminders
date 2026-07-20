@@ -347,50 +347,6 @@ const ProductDetail = () => {
 
                 <p className="text-warm-white/80 whitespace-pre-line leading-relaxed">{product.description}</p>
 
-                {/* Color swatches */}
-                {(() => {
-                  const colorOpts: string[] = [];
-                  const seen = new Set<string>();
-                  product.variants.edges.forEach((v: any) => {
-                    v.node.selectedOptions?.forEach((o: any) => {
-                      if (o.name === "צבע" && o.value?.startsWith("#")) {
-                        if (!seen.has(o.value)) {
-                          seen.add(o.value);
-                          colorOpts.push(o.value);
-                        }
-                      }
-                    });
-                  });
-                  if (colorOpts.length === 0) return null;
-                  return (
-                    <div className="space-y-2">
-                      <label className="text-sm font-shop font-semibold text-warm-white">צבע:</label>
-                      <div className="flex flex-wrap gap-2">
-                        {colorOpts.map((c) => (
-                          <button
-                            key={c}
-                            type="button"
-                            onClick={() => {
-                              const target = product.variants.edges.find((v: any) =>
-                                v.node.selectedOptions?.some((o: any) => o.name === "צבע" && o.value === c)
-                              );
-                              if (target) setSelectedVariantId(target.node.id);
-                            }}
-                            className={cn(
-                              "h-8 w-8 rounded-full border-2 transition-all hover:scale-110",
-                              selectedVariantId && product.variants.edges.find((v: any) => v.node.id === selectedVariantId)?.node.selectedOptions?.some((o: any) => o.name === "צבע" && o.value === c)
-                                ? "border-gold shadow-gold scale-110"
-                                : "border-white/20"
-                            )}
-                            style={{ backgroundColor: c }}
-                            title={c}
-                            aria-label={`צבע ${c}`}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })()}
 
                 {product.variants.edges.length > 1 && (
                   <div className="space-y-2">
