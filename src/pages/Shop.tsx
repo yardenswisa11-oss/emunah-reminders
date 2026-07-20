@@ -80,7 +80,7 @@ const Shop = () => {
   }, []);
 
   useEffect(() => {
-    if (catParam) setActiveCat(catParam);
+    setActiveCat(catParam || "all");
   }, [catParam]);
 
   const categories = useMemo(() => {
