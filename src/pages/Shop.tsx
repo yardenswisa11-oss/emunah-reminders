@@ -399,8 +399,6 @@ const Shop = () => {
 
         <RemindersAppBanner />
 
-        <SaleBanner />
-
         {/* Toolbar */}
         <div id="products" className="flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-gold/15 pb-4">
           <p className="text-sm text-warm-white/70 font-shop-body">
