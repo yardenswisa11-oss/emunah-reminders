@@ -240,6 +240,55 @@ const ProductDetail = () => {
                     </div>
                   )}
                 </div>
+                {/* Color swatches — right under the image so the customer notices the image changing */}
+                {(() => {
+                  const colorOpts: string[] = [];
+                  const seen = new Set<string>();
+                  product.variants.edges.forEach((v: any) => {
+                    v.node.selectedOptions?.forEach((o: any) => {
+                      if (o.name === "צבע" && o.value?.startsWith("#")) {
+                        if (!seen.has(o.value)) {
+                          seen.add(o.value);
+                          colorOpts.push(o.value);
+                        }
+                      }
+                    });
+                  });
+                  if (colorOpts.length === 0) return null;
+                  const activeColor = product.variants.edges.find((v: any) => v.node.id === selectedVariantId)
+                    ?.node.selectedOptions?.find((o: any) => o.name === "צבע")?.value;
+                  return (
+                    <div className="rounded-xl border border-gold/30 bg-black/40 px-3 py-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-shop font-semibold text-gold/90 uppercase tracking-wider">
+                          בחרי צבע · התמונה מתחלפת
+                        </span>
+                        <div className="flex flex-wrap gap-1.5 flex-row-reverse">
+                          {colorOpts.map((c) => (
+                            <button
+                              key={c}
+                              type="button"
+                              onClick={() => {
+                                const target = product.variants.edges.find((v: any) =>
+                                  v.node.selectedOptions?.some((o: any) => o.name === "צבע" && o.value === c)
+                                );
+                                if (target) setSelectedVariantId(target.node.id);
+                              }}
+                              className={cn(
+                                "h-7 w-7 rounded-full border-2 transition-all hover:scale-110",
+                                activeColor === c ? "border-gold shadow-gold scale-110" : "border-white/25"
+                              )}
+                              style={{ backgroundColor: c }}
+                              title={c}
+                              aria-label={`צבע ${c}`}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
+
                 {images.length > 1 && (
                   <div className="grid grid-cols-5 gap-2">
                     {images.map((img: any, i: number) => (
