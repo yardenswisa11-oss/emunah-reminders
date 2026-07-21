@@ -558,11 +558,12 @@ const Shop = () => {
             loading="lazy"
             width={1280}
             height={768}
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
+          {/* Mobile: strong full dark overlay for readability. Desktop: right-side gradient */}
+          <div className="absolute inset-0 bg-black/70 md:bg-gradient-to-r md:from-black/70 md:via-black/30 md:to-transparent" />
           <div className="absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-gold/20 blur-3xl" />
-          <div className="relative p-7 md:p-10 flex flex-col items-start text-left gap-3 min-h-[220px] md:min-h-[260px]" dir="rtl">
+          <div className="relative p-6 md:p-10 flex flex-col items-end md:items-start text-right md:text-left gap-3 min-h-[240px] md:min-h-[260px]" dir="rtl">
             <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/60 px-3 py-1 backdrop-blur">
               <Crown className="h-3.5 w-3.5 text-gold" />
               <span className="text-[10px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
