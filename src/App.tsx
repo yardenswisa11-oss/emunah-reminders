@@ -95,7 +95,7 @@ const AppInner = () => {
       <AccessibilityButton />
       <GenderSelectDialog />
       <FloatingCartButton />
-      <SideDockToggle />
+      
     </>
   );
 };
