@@ -325,9 +325,10 @@ const ProductDetail = () => {
                 <div className="flex items-center justify-between gap-3 border-y border-gold/20 py-4">
                   {(() => {
                     if (!variant) return <p />;
-                    const sale = parseFloat(variant.price.amount);
-                    const eligible = isPromoEligible(product.productType);
-                    const original = eligible ? getOriginalPrice(sale) : null;
+                    const admin = parseFloat(variant.price.amount);
+                    const saleItem = isSaleItem(product.productType);
+                    const sale = getEffectivePrice(admin, product.productType);
+                    const original = saleItem ? admin : (isPromoEligible(product.productType) ? getOriginalPrice(admin) : null);
                     return (
                       <div className="flex items-baseline gap-2.5 flex-wrap">
                         <p className="font-shop text-3xl font-extrabold text-gold">
