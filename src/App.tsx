@@ -38,7 +38,7 @@ import ScrollToTopButton from "./components/ScrollToTopButton";
 import AccessibilityButton from "./components/AccessibilityButton";
 import GenderSelectDialog from "./components/GenderSelectDialog";
 import FloatingCartButton from "./components/shop/FloatingCartButton";
-import SideDockToggle from "./components/SideDockToggle";
+
 
 const queryClient = new QueryClient();
 
