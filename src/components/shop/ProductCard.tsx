@@ -4,7 +4,7 @@ import { Loader2, ShoppingBag, Heart, Eye } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { ShopifyProduct } from "@/lib/shopify";
-import { isPromoEligible, getOriginalPrice, PROMO_PERCENT } from "@/lib/promo";
+import { isPromoEligible, getOriginalPrice, getEffectivePrice, isSaleItem, PROMO_PERCENT } from "@/lib/promo";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -44,11 +44,13 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
   const handleAdd = async (e: React.MouseEvent) => {
     e.preventDefault();
     if (!variant) return;
+    const rawPrice = parseFloat(variant.price.amount);
+    const effective = getEffectivePrice(rawPrice, node.productType);
     await addItem({
       product,
       variantId: variant.id,
       variantTitle: variant.title,
-      price: variant.price,
+      price: { ...variant.price, amount: effective.toString() },
       quantity: 1,
       selectedOptions: variant.selectedOptions || [],
     });
@@ -174,9 +176,10 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
         <div className="flex items-center justify-between pt-1">
           <span className="text-[11px] text-muted-foreground font-shop-body">📦 משלוח חינם מעל 350 ₪</span>
           {(() => {
-            const sale = parseFloat(node.priceRange.minVariantPrice.amount);
-            const eligible = isPromoEligible(node.productType);
-            const original = eligible ? getOriginalPrice(sale) : null;
+            const admin = parseFloat(node.priceRange.minVariantPrice.amount);
+            const saleItem = isSaleItem(node.productType);
+            const sale = getEffectivePrice(admin, node.productType);
+            const original = saleItem ? admin : (isPromoEligible(node.productType) ? getOriginalPrice(admin) : null);
             return (
               <div className="flex items-baseline gap-1.5">
                 {original && original > sale && (

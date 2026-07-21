@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 
 import ShopFooter from "@/components/shop/ShopFooter";
 import ShopHeader from "@/components/shop/ShopHeader";
-import { isPromoEligible, getOriginalPrice, PROMO_PERCENT } from "@/lib/promo";
+import { isPromoEligible, getOriginalPrice, getEffectivePrice, isSaleItem, PROMO_PERCENT } from "@/lib/promo";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -149,11 +149,13 @@ const ProductDetail = () => {
 
   const handleAdd = async () => {
     if (!variant || !product) return;
+    const rawPrice = parseFloat(variant.price.amount);
+    const effective = getEffectivePrice(rawPrice, product.productType);
     await addItem({
       product: { node: product },
       variantId: variant.id,
       variantTitle: variant.title,
-      price: variant.price,
+      price: { ...variant.price, amount: effective.toString() },
       quantity: qty,
       selectedOptions: variant.selectedOptions || [],
     });
@@ -323,9 +325,10 @@ const ProductDetail = () => {
                 <div className="flex items-center justify-between gap-3 border-y border-gold/20 py-4">
                   {(() => {
                     if (!variant) return <p />;
-                    const sale = parseFloat(variant.price.amount);
-                    const eligible = isPromoEligible(product.productType);
-                    const original = eligible ? getOriginalPrice(sale) : null;
+                    const admin = parseFloat(variant.price.amount);
+                    const saleItem = isSaleItem(product.productType);
+                    const sale = getEffectivePrice(admin, product.productType);
+                    const original = saleItem ? admin : (isPromoEligible(product.productType) ? getOriginalPrice(admin) : null);
                     return (
                       <div className="flex items-baseline gap-2.5 flex-wrap">
                         <p className="font-shop text-3xl font-extrabold text-gold">
@@ -539,9 +542,10 @@ const ProductDetail = () => {
           <div className="flex-1 min-w-0">
             <p className="text-[11px] text-warm-white/70 truncate">{product.title}</p>
             {(() => {
-              const sale = parseFloat(variant.price.amount);
-              const eligible = isPromoEligible(product.productType);
-              const original = eligible ? getOriginalPrice(sale) : null;
+              const admin = parseFloat(variant.price.amount);
+              const saleItem = isSaleItem(product.productType);
+              const sale = getEffectivePrice(admin, product.productType);
+              const original = saleItem ? admin : (isPromoEligible(product.productType) ? getOriginalPrice(admin) : null);
               return (
                 <div className="flex items-baseline gap-1.5">
                   <p className="font-shop text-lg font-extrabold text-gold leading-none">
