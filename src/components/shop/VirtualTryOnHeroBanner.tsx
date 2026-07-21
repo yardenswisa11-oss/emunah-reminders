@@ -9,12 +9,26 @@ const VirtualTryOnHeroBanner = () => {
   useEffect(() => {
     (async () => {
       try {
-        const data = await storefrontApiRequest(STOREFRONT_PRODUCTS_QUERY, { first: 6 });
+        const data = await storefrontApiRequest(STOREFRONT_PRODUCTS_QUERY, { first: 30 });
         const edges = data?.data?.products?.edges || [];
+        // Prefer a scarf (מטפחת) — skip volume/נפח/tzitzit products
+        const isScarf = (t: string) =>
+          /מטפחת|scarf|כיסוי|tichel/i.test(t) &&
+          !/נפח|volume|תחתונית|ציצית|גרב|בגד/i.test(t);
+        let pick: string | null = null;
         for (const e of edges) {
+          const title = e?.node?.title || "";
           const url = e?.node?.images?.edges?.[0]?.node?.url;
-          if (url) { setModelImg(url); break; }
+          if (url && isScarf(title)) { pick = url; break; }
         }
+        if (!pick) {
+          for (const e of edges) {
+            const title = e?.node?.title || "";
+            const url = e?.node?.images?.edges?.[0]?.node?.url;
+            if (url && !/נפח|volume/i.test(title)) { pick = url; break; }
+          }
+        }
+        if (pick) setModelImg(pick);
       } catch {}
     })();
   }, []);
