@@ -44,11 +44,13 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
   const handleAdd = async (e: React.MouseEvent) => {
     e.preventDefault();
     if (!variant) return;
+    const rawPrice = parseFloat(variant.price.amount);
+    const effective = getEffectivePrice(rawPrice, node.productType);
     await addItem({
       product,
       variantId: variant.id,
       variantTitle: variant.title,
-      price: variant.price,
+      price: { ...variant.price, amount: effective.toString() },
       quantity: 1,
       selectedOptions: variant.selectedOptions || [],
     });
