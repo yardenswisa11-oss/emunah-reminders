@@ -95,13 +95,13 @@ const About = () => {
           <p className="text-warm-white/70 text-sm md:text-base leading-relaxed max-w-2xl mx-auto mb-6">
             טכנולוגיית AI מתקדמת, בלעדית לבאמונה שלמה — כי מגיע לך לבחור בביטחון מלא.
           </p>
-          <button
-            onClick={() => window.dispatchEvent(new CustomEvent("open-virtual-tryon"))}
+          <Link
+            to="/shop"
             className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-3 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all"
           >
             <Sparkles className="h-4 w-4" />
             נסי עכשיו — חינם
-          </button>
+          </Link>
         </div>
       </section>
 
