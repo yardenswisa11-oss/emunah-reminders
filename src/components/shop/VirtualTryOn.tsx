@@ -190,22 +190,23 @@ const VirtualTryOn = () => {
 
   return (
     <>
-      {/* Always-visible premium bottom banner */}
+      {/* Always-visible full-width bottom banner */}
       <div
         dir="rtl"
-        className="fixed bottom-3 right-3 z-30 pointer-events-none flex justify-end pl-16"
+        className="fixed bottom-0 inset-x-0 z-30 pl-14"
       >
         <button
           onClick={() => setOpen(true)}
           aria-label="מדידה וירטואלית AI"
-          className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-gradient-to-l from-gold via-yellow-300 to-gold text-black shadow-xl border border-yellow-200/70 px-3 py-1.5 sm:px-4 sm:py-2 font-shop font-black hover:scale-[1.03] active:scale-[0.98] transition-transform animate-pulse-glow"
+          className="w-full flex items-center justify-center gap-2 bg-gradient-to-l from-gold via-yellow-300 to-gold text-black border-t-2 border-yellow-200/70 shadow-[0_-4px_20px_-4px_hsl(var(--gold)/0.5)] px-4 py-2.5 font-shop font-black hover:brightness-110 active:brightness-95 transition"
         >
-          <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
-          <span className="text-[11px] sm:text-xs leading-tight whitespace-nowrap">
-            ✨ מדידה וירטואלית AI
+          <Sparkles className="h-4 w-4 shrink-0" />
+          <span className="text-xs sm:text-sm leading-tight whitespace-nowrap">
+            ✨ מדידה וירטואלית AI — בלעדי אצלנו
           </span>
         </button>
       </div>
+
 
 
       <Dialog open={open} onOpenChange={setOpen}>
