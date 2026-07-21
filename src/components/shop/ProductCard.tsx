@@ -64,10 +64,11 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
   return (
     <Link
       to={`/product/${node.handle}`}
-      className="group relative block overflow-hidden rounded-2xl border border-gold/15 bg-gradient-to-b from-card to-black/60 transition-all duration-500 hover:border-gold/60 hover:shadow-gold-lg hover:-translate-y-1"
+      style={{ perspective: "1000px" }}
+      className="group relative block overflow-visible rounded-2xl border border-gold/15 bg-gradient-to-b from-card to-black/60 transition-all duration-500 hover:border-gold/60 hover:shadow-gold-lg hover:-translate-y-2 hover:z-20"
     >
       {/* Image */}
-      <div className="relative aspect-[3/4] overflow-hidden bg-secondary/30">
+      <div className="relative aspect-[3/4] overflow-hidden rounded-t-2xl bg-secondary/30">
         {image ? (
           <>
             <img
@@ -75,9 +76,12 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
               alt={image.altText || node.title}
               loading="lazy"
               decoding="async"
+              style={{ transformOrigin: "center center" }}
               className={cn(
-                "absolute inset-0 h-full w-full object-contain transition-all duration-700",
-                image2 ? "group-hover:opacity-0 group-hover:scale-105" : "group-hover:scale-105"
+                "absolute inset-0 h-full w-full object-contain transition-all duration-500 ease-out will-change-transform",
+                image2
+                  ? "group-hover:opacity-0 group-hover:scale-125 group-hover:-translate-y-2 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
+                  : "group-hover:scale-125 group-hover:-translate-y-2 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
               )}
             />
             {image2 && (
@@ -86,7 +90,8 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
                 alt={image2.altText || node.title}
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-contain opacity-0 transition-all duration-700 group-hover:opacity-100 group-hover:scale-105"
+                style={{ transformOrigin: "center center" }}
+                className="absolute inset-0 h-full w-full object-contain opacity-0 transition-all duration-500 ease-out will-change-transform group-hover:opacity-100 group-hover:scale-125 group-hover:-translate-y-2 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
               />
             )}
 
