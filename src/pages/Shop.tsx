@@ -466,7 +466,7 @@ const Shop = () => {
               נסי לשנות את הסינון או החיפוש.
             </p>
           </div>
-        ) : activeCat !== "all" || searchQ ? (
+        ) : (activeCat !== "all" && activeCat !== "new") || searchQ ? (
           // Filtered view — flat horizontal scroll
           <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory md:grid md:grid-cols-3 xl:grid-cols-4 md:gap-6 md:overflow-visible">
             {filtered.map((p) => (
@@ -481,7 +481,10 @@ const Shop = () => {
             {staticCategories.map((c, idx) => {
               const ov = categoryOverrides[c.key] || {};
               const label = ov.label || c.label;
-              const items = products.filter((p) => matchesStaticCat(p, c));
+              const baseItems = products.filter((p) => matchesStaticCat(p, c));
+              const items = activeCat === "new"
+                ? baseItems.filter((p) => p.node.tags?.some((t) => ["new", "חדש"].includes(t)))
+                : baseItems;
               if (items.length === 0) return null;
               return (
                 <details
