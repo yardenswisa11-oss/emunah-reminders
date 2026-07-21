@@ -453,7 +453,7 @@ const Shop = () => {
           </div>
         </div>
 
-        {/* Grid */}
+        {/* Products */}
         {loading ? (
           <div className="flex justify-center py-20">
             <Loader2 className="h-10 w-10 animate-spin text-gold" />
@@ -466,11 +466,81 @@ const Shop = () => {
               נסי לשנות את הסינון או החיפוש.
             </p>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
+        ) : activeCat !== "all" || searchQ ? (
+          // Filtered view — flat horizontal scroll
+          <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory md:grid md:grid-cols-3 xl:grid-cols-4 md:gap-6 md:overflow-visible">
             {filtered.map((p) => (
-              <ProductCard key={p.node.id} product={p} />
+              <div key={p.node.id} className="min-w-[72%] sm:min-w-[45%] md:min-w-0 snap-start">
+                <ProductCard product={p} />
+              </div>
             ))}
+          </div>
+        ) : (
+          // "All" view — accordion per category with horizontal gallery
+          <div className="space-y-3">
+            {staticCategories.map((c, idx) => {
+              const ov = categoryOverrides[c.key] || {};
+              const label = ov.label || c.label;
+              const items = products.filter((p) => matchesStaticCat(p, c));
+              if (items.length === 0) return null;
+              return (
+                <details
+                  key={c.key}
+                  open={idx === 0}
+                  className="group rounded-2xl border border-gold/25 bg-black/40 overflow-hidden transition-all open:border-gold/60 open:shadow-gold"
+                >
+                  <summary className="list-none cursor-pointer select-none flex items-center justify-between gap-3 px-4 md:px-5 py-3.5 hover:bg-gold/5 transition-colors">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-gold text-black text-xs font-black shadow-gold">
+                        {items.length}
+                      </span>
+                      <h3 className="font-shop text-base md:text-xl font-bold text-transparent bg-clip-text bg-gradient-gold truncate">
+                        {label}
+                      </h3>
+                    </div>
+                    <div className="flex items-center gap-2 text-gold shrink-0">
+                      <span className="hidden sm:inline text-[11px] tracking-[0.2em] uppercase text-warm-white/60 group-open:text-gold">
+                        גלי
+                      </span>
+                      <svg
+                        className="h-5 w-5 transition-transform duration-300 group-open:rotate-180"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M5 8l5 5 5-5" />
+                      </svg>
+                    </div>
+                  </summary>
+                  <div className="border-t border-gold/15 px-3 md:px-4 py-4">
+                    <div className="flex gap-3 md:gap-4 overflow-x-auto pb-3 snap-x snap-mandatory">
+                      {items.map((p) => (
+                        <div
+                          key={p.node.id}
+                          className="min-w-[68%] sm:min-w-[40%] md:min-w-[26%] lg:min-w-[22%] snap-start"
+                        >
+                          <ProductCard product={p} />
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-2 text-center">
+                      <button
+                        onClick={() => {
+                          setActiveCat(c.key);
+                          document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }}
+                        className="text-xs md:text-sm text-gold hover:underline font-shop-body"
+                      >
+                        הצג את כל {label} ←
+                      </button>
+                    </div>
+                  </div>
+                </details>
+              );
+            })}
           </div>
         )}
 
