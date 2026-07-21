@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { storefrontApiRequest, STOREFRONT_PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import tryonPreview from "@/assets/kisui-rosh-banner.jpg";
 
 const MAX_BYTES = 4 * 1024 * 1024; // 4MB
 
@@ -205,7 +206,7 @@ const VirtualTryOn = () => {
             ✨ מדידה וירטואלית AI — בלעדי אצלנו
           </span>
           <img
-            src="/src/assets/kisui-rosh-banner.jpg"
+            src={tryonPreview}
             alt=""
             aria-hidden="true"
             className="h-11 w-16 object-cover rounded-l-md ring-1 ring-black/20 shrink-0"
