@@ -358,3 +358,14 @@
 .a11y-big-cursor * {
   cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><path d='M4 2 L4 38 L14 28 L20 44 L26 42 L20 26 L34 26 Z' fill='black' stroke='white' stroke-width='2'/></svg>") 4 2, auto !important;
 }
+
+/* Floating side dock — hide clustered floating buttons until user opens dock */
+body:not(.dock-open) .side-dock-item {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateX(-140%) !important;
+  transition: opacity .25s ease, transform .35s ease !important;
+}
+body.dock-open .side-dock-item {
+  transition: opacity .25s ease, transform .35s ease;
+}

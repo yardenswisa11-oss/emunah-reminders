@@ -188,7 +188,7 @@ const VirtualTryOn = () => {
       <button
         onClick={() => setOpen(true)}
         aria-label="מדידה וירטואלית"
-        className="fixed bottom-24 left-4 z-40 group flex items-center gap-2 rounded-full bg-gradient-gold text-black shadow-gold-lg px-4 py-3 font-shop font-bold text-sm hover:scale-105 transition-transform"
+        className="side-dock-item fixed bottom-24 left-4 z-40 group flex items-center gap-2 rounded-full bg-gradient-gold text-black shadow-gold-lg px-4 py-3 font-shop font-bold text-sm hover:scale-105 transition-transform"
       >
         <Sparkles className="h-5 w-5" />
         <span className="hidden sm:inline">מדידה וירטואלית AI</span>
