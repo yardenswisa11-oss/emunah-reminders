@@ -542,9 +542,10 @@ const ProductDetail = () => {
           <div className="flex-1 min-w-0">
             <p className="text-[11px] text-warm-white/70 truncate">{product.title}</p>
             {(() => {
-              const sale = parseFloat(variant.price.amount);
-              const eligible = isPromoEligible(product.productType);
-              const original = eligible ? getOriginalPrice(sale) : null;
+              const admin = parseFloat(variant.price.amount);
+              const saleItem = isSaleItem(product.productType);
+              const sale = getEffectivePrice(admin, product.productType);
+              const original = saleItem ? admin : (isPromoEligible(product.productType) ? getOriginalPrice(admin) : null);
               return (
                 <div className="flex items-baseline gap-1.5">
                   <p className="font-shop text-lg font-extrabold text-gold leading-none">
