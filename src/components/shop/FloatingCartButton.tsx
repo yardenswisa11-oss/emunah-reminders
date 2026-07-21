@@ -28,7 +28,7 @@ const FloatingCartButton = () => {
   return (
     <div
       dir="rtl"
-      className="side-dock-item fixed left-4 bottom-56 sm:bottom-44 z-40 flex items-center gap-1"
+      className="fixed left-4 bottom-36 sm:bottom-40 z-40 flex items-center gap-1"
     >
       <button
         onClick={() => navigate("/checkout")}

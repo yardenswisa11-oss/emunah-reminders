@@ -18,7 +18,7 @@ const ScrollToTopButton = () => {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="חזרה למעלה"
-      className="side-dock-item fixed bottom-44 left-4 sm:bottom-24 z-40 w-12 h-12 rounded-full bg-gradient-gold text-navy-deep shadow-gold-lg hover:shadow-divine flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 border border-gold/40"
+      className="fixed bottom-20 left-4 sm:bottom-24 z-40 w-12 h-12 rounded-full bg-gradient-gold text-navy-deep shadow-gold-lg hover:shadow-divine flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 border border-gold/40"
     >
       <ArrowUp className="w-5 h-5" strokeWidth={2.5} />
     </button>
