@@ -4,7 +4,7 @@ import { Loader2, ShoppingBag, Heart, Eye } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { ShopifyProduct } from "@/lib/shopify";
-import { isPromoEligible, getOriginalPrice } from "@/lib/promo";
+import { isPromoEligible, getOriginalPrice, PROMO_PERCENT } from "@/lib/promo";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
