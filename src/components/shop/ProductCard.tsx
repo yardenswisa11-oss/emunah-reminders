@@ -73,6 +73,8 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
             <img
               src={image.url}
               alt={image.altText || node.title}
+              loading="lazy"
+              decoding="async"
               className={cn(
                 "absolute inset-0 h-full w-full object-contain transition-all duration-700",
                 image2 ? "group-hover:opacity-0 group-hover:scale-105" : "group-hover:scale-105"
@@ -82,6 +84,8 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
               <img
                 src={image2.url}
                 alt={image2.altText || node.title}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-contain opacity-0 transition-all duration-700 group-hover:opacity-100 group-hover:scale-105"
               />
             )}
