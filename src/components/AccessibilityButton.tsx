@@ -85,7 +85,7 @@ const AccessibilityButton = () => {
         onClick={() => setOpen(true)}
         aria-label="פתיחת תפריט נגישות"
         aria-expanded={open}
-        className="fixed bottom-4 left-4 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-gold text-secondary shadow-elegant ring-2 ring-gold/40 hover:scale-105 transition-transform"
+        className="side-dock-item fixed bottom-20 left-4 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-gold text-secondary shadow-elegant ring-2 ring-gold/40 hover:scale-105 transition-transform"
       >
         <Accessibility className="h-7 w-7" aria-hidden="true" />
       </button>
