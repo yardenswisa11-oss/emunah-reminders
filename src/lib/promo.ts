@@ -21,12 +21,36 @@ export function isPromoEligible(
   return true;
 }
 
+// Detect items in the "סייל" category — they get an EXTRA 20% off on top
+// of the admin-set sale price during the launch promo.
+export function isSaleItem(
+  productType?: string[] | string | null | undefined,
+): boolean {
+  if (!productType) return false;
+  const arr = Array.isArray(productType) ? productType : [productType];
+  return arr.some((t) => typeof t === "string" && t.includes("סייל"));
+}
+
+// Effective price to charge / display. For sale items, apply an extra 20%
+// discount on top of the admin price. Other items already have the promo
+// baked in.
+export function getEffectivePrice(
+  salePrice: number,
+  productType?: string[] | string | null | undefined,
+): number {
+  if (isSaleItem(productType)) {
+    return Math.round(salePrice * PROMO_MULTIPLIER);
+  }
+  return salePrice;
+}
+
 // Round the "before" price to a clean number so it looks natural next to the
 // admin-set sale price.
 export function getOriginalPrice(salePrice: number): number {
   const raw = salePrice / PROMO_MULTIPLIER;
   return Math.round(raw);
 }
+
 
 export interface PromoResult {
   subtotal: number;
