@@ -92,7 +92,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
       )}
     >
       {/* Image */}
-      <div className="relative aspect-[3/5] overflow-hidden rounded-t-2xl bg-secondary/30">
+      <div className="relative aspect-[3/5.6] overflow-hidden rounded-t-2xl bg-secondary/30">
         {image ? (
           <>
             <img
@@ -102,13 +102,13 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
               decoding="async"
               style={{ transformOrigin: "center top" }}
               className={cn(
-                "absolute inset-0 h-full w-full object-contain object-top transition-all duration-500 ease-out will-change-transform",
+                "absolute inset-x-0 top-0 h-[92%] w-full object-contain object-top transition-all duration-500 ease-out will-change-transform pt-2",
                 image2
-                  ? "group-hover:opacity-0 group-hover:scale-110 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
-                  : "group-hover:scale-110 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]",
+                  ? "group-hover:opacity-0 group-hover:scale-105 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
+                  : "group-hover:scale-105 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]",
                 active && (image2
-                  ? "opacity-0 scale-110 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
-                  : "scale-110 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]")
+                  ? "opacity-0 scale-105 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
+                  : "scale-105 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]")
               )}
             />
             {image2 && (
@@ -119,8 +119,8 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
                 decoding="async"
                 style={{ transformOrigin: "center top" }}
                 className={cn(
-                  "absolute inset-0 h-full w-full object-contain object-top opacity-0 transition-all duration-500 ease-out will-change-transform group-hover:opacity-100 group-hover:scale-110 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]",
-                  active && "opacity-100 scale-110 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
+                  "absolute inset-x-0 top-0 h-[92%] w-full object-contain object-top opacity-0 transition-all duration-500 ease-out will-change-transform pt-2 group-hover:opacity-100 group-hover:scale-105 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]",
+                  active && "opacity-100 scale-105 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
                 )}
               />
             )}
