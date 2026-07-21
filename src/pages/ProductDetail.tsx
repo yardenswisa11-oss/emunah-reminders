@@ -149,11 +149,13 @@ const ProductDetail = () => {
 
   const handleAdd = async () => {
     if (!variant || !product) return;
+    const rawPrice = parseFloat(variant.price.amount);
+    const effective = getEffectivePrice(rawPrice, product.productType);
     await addItem({
       product: { node: product },
       variantId: variant.id,
       variantTitle: variant.title,
-      price: variant.price,
+      price: { ...variant.price, amount: effective.toString() },
       quantity: qty,
       selectedOptions: variant.selectedOptions || [],
     });
