@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Loader2, ShoppingBag, Heart, Eye } from "lucide-react";
@@ -63,11 +64,32 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
     toast.success(inWish ? "הוסר מהמועדפים" : "נוסף למועדפים", { position: "top-center" });
   };
 
+  const cardRef = useRef<HTMLAnchorElement>(null);
+  const [active, setActive] = useState(false);
+
+  useEffect(() => {
+    // Enable auto-hover on touch devices when the card is centered in viewport
+    if (typeof window === "undefined") return;
+    const isTouch = window.matchMedia("(hover: none)").matches;
+    if (!isTouch || !cardRef.current) return;
+    const el = cardRef.current;
+    const observer = new IntersectionObserver(
+      ([entry]) => setActive(entry.isIntersecting),
+      { rootMargin: "-40% 0px -40% 0px", threshold: 0 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <Link
+      ref={cardRef}
       to={`/product/${node.handle}`}
       style={{ perspective: "1000px" }}
-      className="group relative block overflow-visible rounded-2xl border border-gold/15 bg-gradient-to-b from-card to-black/60 transition-all duration-500 hover:border-gold/60 hover:shadow-gold-lg hover:-translate-y-2 hover:z-20"
+      className={cn(
+        "group relative block overflow-visible rounded-2xl border border-gold/15 bg-gradient-to-b from-card to-black/60 transition-all duration-500 hover:border-gold/60 hover:shadow-gold-lg hover:-translate-y-2 hover:z-20",
+        active && "border-gold/60 shadow-gold-lg -translate-y-2 z-20"
+      )}
     >
       {/* Image */}
       <div className="relative aspect-[3/4] overflow-hidden rounded-t-2xl bg-secondary/30">
@@ -83,7 +105,10 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
                 "absolute inset-0 h-full w-full object-contain transition-all duration-500 ease-out will-change-transform",
                 image2
                   ? "group-hover:opacity-0 group-hover:scale-125 group-hover:-translate-y-2 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
-                  : "group-hover:scale-125 group-hover:-translate-y-2 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
+                  : "group-hover:scale-125 group-hover:-translate-y-2 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]",
+                active && (image2
+                  ? "opacity-0 scale-125 -translate-y-2 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
+                  : "scale-125 -translate-y-2 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]")
               )}
             />
             {image2 && (
@@ -93,7 +118,10 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
                 loading="lazy"
                 decoding="async"
                 style={{ transformOrigin: "center center" }}
-                className="absolute inset-0 h-full w-full object-contain opacity-0 transition-all duration-500 ease-out will-change-transform group-hover:opacity-100 group-hover:scale-125 group-hover:-translate-y-2 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
+                className={cn(
+                  "absolute inset-0 h-full w-full object-contain opacity-0 transition-all duration-500 ease-out will-change-transform group-hover:opacity-100 group-hover:scale-125 group-hover:-translate-y-2 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]",
+                  active && "opacity-100 scale-125 -translate-y-2 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
+                )}
               />
             )}
 
