@@ -195,7 +195,7 @@ const ProductDetail = () => {
             <div className="grid md:grid-cols-2 gap-10">
               {/* Gallery */}
               <div className="space-y-3">
-                <div className="relative aspect-square overflow-hidden rounded-2xl border border-gold/20 bg-secondary/20 group">
+                <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-gold/20 bg-secondary/20 group">
                   {currentImg ? (
                     <>
                       <button
@@ -207,9 +207,10 @@ const ProductDetail = () => {
                         <img
                           src={currentImg.url}
                           alt={currentImg.altText || product.title}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                         />
                       </button>
+
                       <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-black/60 backdrop-blur px-3 py-1 text-[10px] text-warm-white border border-gold/30 pointer-events-none">
                         <ZoomIn className="h-3 w-3 text-gold" /> לחצי להגדלה
                       </span>
