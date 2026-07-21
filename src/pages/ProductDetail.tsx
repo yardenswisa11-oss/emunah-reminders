@@ -210,7 +210,7 @@ const ProductDetail = () => {
             <div className="grid md:grid-cols-2 gap-10">
               {/* Gallery */}
               <div className="space-y-3">
-                <div className="relative aspect-[3/4.8] overflow-hidden rounded-2xl border border-gold/20 bg-secondary/20 group">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-gold/20 bg-secondary/20 group">
                   {currentImg ? (
                     <>
                       <button
@@ -222,7 +222,7 @@ const ProductDetail = () => {
                         <img
                           src={currentImg.url}
                           alt={currentImg.altText || product.title}
-                          className="h-[94%] w-full object-contain object-top pt-2 transition-transform duration-500 group-hover:scale-[1.02]"
+                          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                         />
                       </button>
 
