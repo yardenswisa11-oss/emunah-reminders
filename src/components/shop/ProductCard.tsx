@@ -176,9 +176,10 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
         <div className="flex items-center justify-between pt-1">
           <span className="text-[11px] text-muted-foreground font-shop-body">📦 משלוח חינם מעל 350 ₪</span>
           {(() => {
-            const sale = parseFloat(node.priceRange.minVariantPrice.amount);
-            const eligible = isPromoEligible(node.productType);
-            const original = eligible ? getOriginalPrice(sale) : null;
+            const admin = parseFloat(node.priceRange.minVariantPrice.amount);
+            const saleItem = isSaleItem(node.productType);
+            const sale = getEffectivePrice(admin, node.productType);
+            const original = saleItem ? admin : (isPromoEligible(node.productType) ? getOriginalPrice(admin) : null);
             return (
               <div className="flex items-baseline gap-1.5">
                 {original && original > sale && (
