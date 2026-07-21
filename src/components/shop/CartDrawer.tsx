@@ -138,25 +138,16 @@ export const CartDrawer = () => {
                   </p>
                 </div>
 
-                {/* Promo callout */}
-                {promo.discount > 0 ? (
-                  <div className="rounded-lg border border-gold/40 bg-gradient-to-l from-gold/10 to-transparent p-3 text-right">
-                    <div className="flex items-center gap-2 text-gold font-shop font-bold text-sm">
-                      <Sparkles className="h-4 w-4" />
-                      {PROMO_LABEL}
-                    </div>
-                    <p className="text-xs text-warm-white/80 mt-1">
-                      {promo.pairs} זוג{promo.pairs > 1 ? "ות" : ""} במבצע · חסכת{" "}
-                      <span className="font-bold text-gold">₪{promo.discount.toFixed(0)}</span>
-                    </p>
+                {/* Launch promo callout */}
+                <div className="rounded-lg border border-gold/40 bg-gradient-to-l from-gold/10 to-transparent p-3 text-right">
+                  <div className="flex items-center gap-2 text-gold font-shop font-bold text-sm">
+                    <Sparkles className="h-4 w-4" />
+                    מבצע השקה: 20% הנחה
                   </div>
-                ) : promo.nextPairNeeded > 0 ? (
-                  <div className="rounded-lg border border-dashed border-gold/40 bg-black/40 p-3 text-right">
-                    <p className="text-xs text-warm-white/85">
-                      ✨ הוסיפי עוד מטפחת אחת וקבלי <span className="text-gold font-bold">2 ב-₪250</span>
-                    </p>
-                  </div>
-                ) : null}
+                  <p className="text-xs text-warm-white/80 mt-1">
+                    כבר מוטמע במחיר · על מטפחות פרימיום ומשולבות
+                  </p>
+                </div>
 
                 <div className="flex justify-between items-center text-sm text-muted-foreground">
                   <span>סכום ביניים</span>

@@ -1,6 +1,7 @@
 import { Sparkles, Tag } from "lucide-react";
+import { PROMO_PERCENT } from "@/lib/promo";
 
-// Launch promo banner — 2 premium/mixed scarves for ₪250
+// Launch promo banner — 20% off premium & combined scarves.
 export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
   return (
     <div
@@ -17,8 +18,10 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
           מבצע השקה
         </span>
         <p className="font-shop text-sm md:text-lg font-bold text-warm-white">
-          <span className="text-gold">2 מטפחות</span> ב-
-          <span className="text-2xl md:text-3xl text-gold font-extrabold mx-1">₪250</span>
+          <span className="text-2xl md:text-3xl text-gold font-extrabold mx-1">
+            {PROMO_PERCENT}%
+          </span>
+          <span className="text-gold">הנחה</span>
         </p>
         <span className="inline-flex items-center gap-1 text-[11px] md:text-xs text-gold/90 font-shop-body">
           <Tag className="h-3 w-3" />
