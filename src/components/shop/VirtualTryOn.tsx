@@ -193,7 +193,7 @@ const VirtualTryOn = () => {
       {/* Always-visible full-width bottom banner */}
       <div
         dir="rtl"
-        className="fixed bottom-0 inset-x-0 z-30 pl-14"
+        className="fixed bottom-0 inset-x-0 z-30"
       >
         <button
           onClick={() => setOpen(true)}
