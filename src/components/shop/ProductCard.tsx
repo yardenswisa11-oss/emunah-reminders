@@ -100,15 +100,15 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
               alt={image.altText || node.title}
               loading="lazy"
               decoding="async"
-              style={{ transformOrigin: "center center" }}
+              style={{ transformOrigin: "center top" }}
               className={cn(
-                "absolute inset-0 h-full w-full object-contain transition-all duration-500 ease-out will-change-transform",
+                "absolute inset-0 h-full w-full object-contain object-top transition-all duration-500 ease-out will-change-transform",
                 image2
-                  ? "group-hover:opacity-0 group-hover:scale-125 group-hover:-translate-y-2 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
-                  : "group-hover:scale-125 group-hover:-translate-y-2 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]",
+                  ? "group-hover:opacity-0 group-hover:scale-110 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
+                  : "group-hover:scale-110 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]",
                 active && (image2
-                  ? "opacity-0 scale-125 -translate-y-2 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
-                  : "scale-125 -translate-y-2 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]")
+                  ? "opacity-0 scale-110 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
+                  : "scale-110 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]")
               )}
             />
             {image2 && (
@@ -117,15 +117,16 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
                 alt={image2.altText || node.title}
                 loading="lazy"
                 decoding="async"
-                style={{ transformOrigin: "center center" }}
+                style={{ transformOrigin: "center top" }}
                 className={cn(
-                  "absolute inset-0 h-full w-full object-contain opacity-0 transition-all duration-500 ease-out will-change-transform group-hover:opacity-100 group-hover:scale-125 group-hover:-translate-y-2 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]",
-                  active && "opacity-100 scale-125 -translate-y-2 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
+                  "absolute inset-0 h-full w-full object-contain object-top opacity-0 transition-all duration-500 ease-out will-change-transform group-hover:opacity-100 group-hover:scale-110 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]",
+                  active && "opacity-100 scale-110 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
                 )}
               />
             )}
 
           </>
+
         ) : (
           <div className="flex h-full w-full items-center justify-center text-muted-foreground">
             <ShoppingBag className="h-12 w-12" />
