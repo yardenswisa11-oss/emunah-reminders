@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 
 import ShopFooter from "@/components/shop/ShopFooter";
 import ShopHeader from "@/components/shop/ShopHeader";
-import { isPromoEligible, getOriginalPrice, PROMO_PERCENT } from "@/lib/promo";
+import { isPromoEligible, getOriginalPrice, getEffectivePrice, isSaleItem, PROMO_PERCENT } from "@/lib/promo";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
