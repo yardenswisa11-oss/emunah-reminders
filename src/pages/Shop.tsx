@@ -481,7 +481,10 @@ const Shop = () => {
             {staticCategories.map((c, idx) => {
               const ov = categoryOverrides[c.key] || {};
               const label = ov.label || c.label;
-              const items = products.filter((p) => matchesStaticCat(p, c));
+              const baseItems = products.filter((p) => matchesStaticCat(p, c));
+              const items = activeCat === "new"
+                ? baseItems.filter((p) => p.node.tags?.some((t) => ["new", "חדש"].includes(t)))
+                : baseItems;
               if (items.length === 0) return null;
               return (
                 <details
