@@ -332,44 +332,35 @@ const Shop = () => {
                     setActiveCat(c.key);
                     document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
                   }}
-                  className={`group relative aspect-[3/4] overflow-hidden rounded-2xl transition-all duration-500 ${
+                  className={`group relative aspect-[3/5] overflow-hidden rounded-2xl transition-all duration-500 bg-black ${
                     isActive
                       ? "ring-2 ring-gold shadow-gold-lg -translate-y-0.5"
-                      : "hover:-translate-y-0.5 hover:shadow-gold"
+                      : "ring-1 ring-gold/30 hover:ring-gold/70 hover:-translate-y-0.5 hover:shadow-gold"
                   }`}
                 >
-                  {/* Gold gradient border frame */}
-                  <div className="absolute inset-0 rounded-2xl p-[1.5px] bg-gradient-to-br from-gold/80 via-gold/30 to-gold/60 pointer-events-none z-10">
-                    <div className="h-full w-full rounded-2xl" />
-                  </div>
-
-                  {/* Image */}
+                  {/* Image - contained to show full picture */}
                   <img
                     src={img}
                     alt={label}
                     loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.12]"
+                    className="absolute inset-0 h-full w-full object-contain transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
                   />
 
-                  {/* Cinematic gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-                  <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-gold/10" />
-
-                  {/* Inner gold hairline */}
-                  <div className="absolute inset-2.5 border border-gold/30 rounded-xl pointer-events-none" />
+                  {/* Subtle bottom-only gradient so label is readable but image stays visible */}
+                  <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black via-black/70 to-transparent pointer-events-none" />
 
                   {/* Corner ornaments */}
-                  <div className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r border-gold/70 rounded-tr" />
-                  <div className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-gold/70 rounded-tl" />
-                  <div className="pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b border-r border-gold/70 rounded-br" />
-                  <div className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l border-gold/70 rounded-bl" />
+                  <div className="pointer-events-none absolute top-2 right-2 h-3 w-3 border-t border-r border-gold/70 rounded-tr" />
+                  <div className="pointer-events-none absolute top-2 left-2 h-3 w-3 border-t border-l border-gold/70 rounded-tl" />
+                  <div className="pointer-events-none absolute bottom-2 right-2 h-3 w-3 border-b border-r border-gold/70 rounded-br" />
+                  <div className="pointer-events-none absolute bottom-2 left-2 h-3 w-3 border-b border-l border-gold/70 rounded-bl" />
 
                   {/* Shine sweep on hover */}
-                  <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-white/15 to-transparent skew-x-12" />
+                  <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12" />
 
                   {/* Sale badge */}
                   {c.key === "sale" && (
-                    <div className="absolute top-3 right-3 z-20 rounded-full bg-gradient-gold px-2.5 py-1 shadow-gold border border-black/30">
+                    <div className="absolute top-2.5 right-2.5 z-20 rounded-full bg-gradient-gold px-2.5 py-1 shadow-gold border border-black/30">
                       <span className="font-shop text-[10px] md:text-xs font-extrabold text-black tracking-wide whitespace-nowrap">
                         ₪60 לכל מטפחת
                       </span>
@@ -377,16 +368,16 @@ const Shop = () => {
                   )}
 
                   {/* Label block */}
-                  <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4 text-center z-20">
-                    <div className="mx-auto mb-1.5 h-px w-10 bg-gradient-to-r from-transparent via-gold to-transparent" />
-                    <h3 className="font-shop text-base md:text-xl font-bold text-transparent bg-clip-text bg-gradient-gold tracking-wide leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                  <div className="absolute bottom-0 left-0 right-0 p-2.5 md:p-3 text-center z-20">
+                    <div className="mx-auto mb-1 h-px w-8 bg-gradient-to-r from-transparent via-gold to-transparent" />
+                    <h3 className="font-shop text-sm md:text-lg font-bold text-transparent bg-clip-text bg-gradient-gold tracking-wide leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
                       {label}
                     </h3>
-                    <p className="mt-1 text-[9px] md:text-[10px] text-warm-white/85 tracking-[0.28em] uppercase font-shop">
+                    <p className="mt-0.5 text-[8px] md:text-[10px] text-warm-white/85 tracking-[0.25em] uppercase font-shop">
                       {c.key === "sale" ? "מבצע קבוע" : subtitle}
                     </p>
-                    <div className={`mx-auto mt-2 h-[2px] w-8 rounded-full bg-gradient-gold transition-all duration-500 ${
-                      isActive ? "w-16 opacity-100" : "opacity-60 group-hover:w-14 group-hover:opacity-100"
+                    <div className={`mx-auto mt-1.5 h-[2px] rounded-full bg-gradient-gold transition-all duration-500 ${
+                      isActive ? "w-14 opacity-100" : "w-6 opacity-60 group-hover:w-12 group-hover:opacity-100"
                     }`} />
                   </div>
                 </button>
