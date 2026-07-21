@@ -66,24 +66,25 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
       className="group relative block overflow-hidden rounded-2xl border border-gold/15 bg-gradient-to-b from-card to-black/60 transition-all duration-500 hover:border-gold/60 hover:shadow-gold-lg hover:-translate-y-1"
     >
       {/* Image */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-secondary/30">
+      <div className="relative aspect-[3/4] overflow-hidden bg-secondary/30">
         {image ? (
           <>
             <img
               src={image.url}
               alt={image.altText || node.title}
               className={cn(
-                "absolute inset-0 h-full w-full object-cover transition-all duration-700",
-                image2 ? "group-hover:opacity-0 group-hover:scale-110" : "group-hover:scale-110"
+                "absolute inset-0 h-full w-full object-contain transition-all duration-700",
+                image2 ? "group-hover:opacity-0 group-hover:scale-105" : "group-hover:scale-105"
               )}
             />
             {image2 && (
               <img
                 src={image2.url}
                 alt={image2.altText || node.title}
-                className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-700 group-hover:opacity-100 group-hover:scale-105"
+                className="absolute inset-0 h-full w-full object-contain opacity-0 transition-all duration-700 group-hover:opacity-100 group-hover:scale-105"
               />
             )}
+
           </>
         ) : (
           <div className="flex h-full w-full items-center justify-center text-muted-foreground">
