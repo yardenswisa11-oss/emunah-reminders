@@ -15,13 +15,10 @@ export const PROMO_SHORT = "20% הנחת השקה";
 const ELIGIBLE_SUBSTRINGS = ["פרימיום", "משולב"];
 
 export function isPromoEligible(
-  productType: string[] | string | null | undefined,
+  _productType?: string[] | string | null | undefined,
 ): boolean {
-  if (!productType) return false;
-  const arr = Array.isArray(productType) ? productType : [productType];
-  return arr.some((t) =>
-    ELIGIBLE_SUBSTRINGS.some((s) => (t || "").includes(s)),
-  );
+  // Launch promo now applies to every product in the shop.
+  return true;
 }
 
 // Round the "before" price to a clean number so it looks natural next to the
