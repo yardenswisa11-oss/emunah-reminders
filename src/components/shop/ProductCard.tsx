@@ -92,7 +92,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
       )}
     >
       {/* Image */}
-      <div className="relative aspect-[3/4] overflow-hidden rounded-t-2xl bg-secondary/30">
+      <div className="relative aspect-[3/5] overflow-hidden rounded-t-2xl bg-secondary/30">
         {image ? (
           <>
             <img
