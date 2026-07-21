@@ -182,19 +182,31 @@ const VirtualTryOn = () => {
     stopCamera();
   };
 
+  useEffect(() => {
+    const handler = () => setOpen(true);
+    window.addEventListener("open-virtual-tryon", handler);
+    return () => window.removeEventListener("open-virtual-tryon", handler);
+  }, []);
+
   return (
     <>
-      {/* Floating button */}
-      <button
-        onClick={() => setOpen(true)}
-        aria-label="מדידה וירטואלית"
-        className="side-dock-item fixed bottom-24 left-4 z-40 group flex items-center gap-2 rounded-full bg-gradient-gold text-black shadow-gold-lg px-4 py-3 font-shop font-bold text-sm hover:scale-105 transition-transform"
+      {/* Always-visible premium bottom banner */}
+      <div
+        dir="rtl"
+        className="fixed bottom-0 inset-x-0 z-30 pointer-events-none px-3 pb-3"
       >
-        <Sparkles className="h-5 w-5" />
-        <span className="hidden sm:inline">מדידה וירטואלית AI</span>
-        <span className="sm:hidden">מדידה AI</span>
-        <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-rose-500 animate-pulse" />
-      </button>
+        <button
+          onClick={() => setOpen(true)}
+          aria-label="מדידה וירטואלית AI"
+          className="pointer-events-auto mx-auto flex w-full max-w-xl items-center justify-center gap-2 sm:gap-3 rounded-2xl bg-gradient-to-l from-gold via-yellow-300 to-gold text-black shadow-2xl border-2 border-yellow-200/70 px-4 py-3 sm:px-6 sm:py-4 font-shop font-black hover:scale-[1.02] active:scale-[0.98] transition-transform animate-pulse-glow"
+        >
+          <Sparkles className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
+          <span className="text-sm sm:text-base leading-tight text-center">
+            <span className="block">✨ מדידה וירטואלית AI — בלעדי אצלנו</span>
+            <span className="block text-[10px] sm:text-xs font-bold opacity-80">ראי איך המטפחת נראית עלייך לפני שקונות</span>
+          </span>
+        </button>
+      </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-background border-gold/30" dir="rtl">
