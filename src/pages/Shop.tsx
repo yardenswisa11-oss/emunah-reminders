@@ -152,7 +152,6 @@ const Shop = () => {
   return (
     <div className="min-h-screen bg-background font-shop-body">
       <ShopHeader />
-      <VirtualTryOnHeroBanner />
       <PromoBanner />
 
 
