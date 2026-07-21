@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Crown, Heart, Sparkles, ShieldCheck, Truck, Award } from "lucide-react";
+import { Crown, Heart, Sparkles, ShieldCheck, Truck, Award, Wand2 } from "lucide-react";
 import ShopHeader from "@/components/shop/ShopHeader";
 import ShopFooter from "@/components/shop/ShopFooter";
 import { useEffect } from "react";
