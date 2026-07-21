@@ -210,7 +210,7 @@ const ProductDetail = () => {
             <div className="grid md:grid-cols-2 gap-10">
               {/* Gallery */}
               <div className="space-y-3">
-                <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-gold/20 bg-secondary/20 group">
+                <div className="relative aspect-[3/4.8] overflow-hidden rounded-2xl border border-gold/20 bg-secondary/20 group">
                   {currentImg ? (
                     <>
                       <button
@@ -222,7 +222,7 @@ const ProductDetail = () => {
                         <img
                           src={currentImg.url}
                           alt={currentImg.altText || product.title}
-                          className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                          className="h-[94%] w-full object-contain object-top pt-2 transition-transform duration-500 group-hover:scale-[1.02]"
                         />
                       </button>
 
@@ -316,7 +316,7 @@ const ProductDetail = () => {
                           activeImg === i ? "border-gold shadow-gold" : "border-gold/20 opacity-70 hover:opacity-100"
                         )}
                       >
-                        <img src={img.node.url} alt="" className="w-full h-full object-cover" />
+                        <img src={img.node.url} alt="" className="w-full h-full object-contain object-top bg-secondary/20" />
                       </button>
                     ))}
                   </div>
