@@ -325,14 +325,7 @@ const ProductDetail = () => {
 
               {/* Info */}
               <div className="space-y-6 text-right">
-                {product.productType && product.productType.length > 0 && (
-                  <p className="text-[11px] uppercase tracking-[0.25em] text-gold/80 font-shop font-semibold">
-                    {product.productType.join(" · ")}
-                  </p>
-                )}
-                <h1 className="font-shop text-3xl md:text-4xl font-bold text-warm-white leading-tight">
-                  {product.title}
-                </h1>
+                {/* Title is shown above the image; keep this block for spacing only */}
 
                 <div className="flex items-center justify-between gap-3 border-y border-gold/20 py-4">
                   {(() => {
