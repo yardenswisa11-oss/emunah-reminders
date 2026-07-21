@@ -486,7 +486,7 @@ const Shop = () => {
               return (
                 <details
                   key={c.key}
-                  open={idx === 0}
+                  open
                   className="group rounded-2xl border border-gold/25 bg-black/40 overflow-hidden transition-all open:border-gold/60 open:shadow-gold"
                 >
                   <summary className="list-none cursor-pointer select-none flex items-center justify-between gap-3 px-4 md:px-5 py-3.5 hover:bg-gold/5 transition-colors">
