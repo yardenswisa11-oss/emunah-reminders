@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { storefrontApiRequest, STOREFRONT_PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import tryonPreview from "@/assets/kisui-rosh-banner.jpg";
+
 
 const MAX_BYTES = 4 * 1024 * 1024; // 4MB
 
