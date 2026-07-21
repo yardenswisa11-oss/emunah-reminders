@@ -36,11 +36,8 @@ export function isSaleItem(
 // baked in.
 export function getEffectivePrice(
   salePrice: number,
-  productType?: string[] | string | null | undefined,
+  _productType?: string[] | string | null | undefined,
 ): number {
-  if (isSaleItem(productType)) {
-    return Math.round(salePrice * PROMO_MULTIPLIER);
-  }
   return salePrice;
 }
 
