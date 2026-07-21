@@ -193,20 +193,20 @@ const VirtualTryOn = () => {
       {/* Always-visible premium bottom banner */}
       <div
         dir="rtl"
-        className="fixed bottom-0 inset-x-0 z-30 pointer-events-none px-3 pb-3"
+        className="fixed bottom-3 inset-x-0 z-30 pointer-events-none px-3 flex justify-end"
       >
         <button
           onClick={() => setOpen(true)}
           aria-label="מדידה וירטואלית AI"
-          className="pointer-events-auto mx-auto flex w-full max-w-xl items-center justify-center gap-2 sm:gap-3 rounded-2xl bg-gradient-to-l from-gold via-yellow-300 to-gold text-black shadow-2xl border-2 border-yellow-200/70 px-4 py-3 sm:px-6 sm:py-4 font-shop font-black hover:scale-[1.02] active:scale-[0.98] transition-transform animate-pulse-glow"
+          className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-gradient-to-l from-gold via-yellow-300 to-gold text-black shadow-xl border border-yellow-200/70 px-3 py-1.5 sm:px-4 sm:py-2 font-shop font-black hover:scale-[1.03] active:scale-[0.98] transition-transform animate-pulse-glow"
         >
-          <Sparkles className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
-          <span className="text-sm sm:text-base leading-tight text-center">
-            <span className="block">✨ מדידה וירטואלית AI — בלעדי אצלנו</span>
-            <span className="block text-[10px] sm:text-xs font-bold opacity-80">ראי איך המטפחת נראית עלייך לפני שקונות</span>
+          <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+          <span className="text-[11px] sm:text-xs leading-tight whitespace-nowrap">
+            ✨ מדידה וירטואלית AI
           </span>
         </button>
       </div>
+
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-background border-gold/30" dir="rtl">
