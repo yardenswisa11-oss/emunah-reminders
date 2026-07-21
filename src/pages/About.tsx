@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Crown, Heart, Sparkles, ShieldCheck, Truck, Award } from "lucide-react";
+import { Crown, Heart, Sparkles, ShieldCheck, Truck, Award, Wand2 } from "lucide-react";
 import ShopHeader from "@/components/shop/ShopHeader";
 import ShopFooter from "@/components/shop/ShopFooter";
 import { useEffect } from "react";
@@ -74,6 +74,37 @@ const About = () => {
           </div>
         </div>
       </section>
+
+      {/* Virtual Try-On */}
+      <section dir="rtl" className="border-y border-gold/20 bg-gradient-to-l from-black via-[#1a1208] to-black py-16 px-4">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/60 px-4 py-1.5 mb-5">
+            <Wand2 className="h-4 w-4 text-gold" />
+            <span className="text-[11px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
+              חדשנות · ראשונים בישראל
+            </span>
+          </div>
+          <h2 className="font-shop text-3xl md:text-4xl font-bold text-warm-white mb-4">
+            מדידה וירטואלית AI — הרעיון שלנו
+          </h2>
+          <p className="text-warm-white/85 text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-4">
+            הבנו שקניית מטפחת אונליין היא הימור — קשה לדעת איך צבע, גוון וסוג הקשירה יראו עלייך באמת.
+            לכן פיתחנו את המדידה הוירטואלית: את מצלמת את עצמך, בוחרת מטפחת מהחנות — ותוך שניות מקבלת
+            תצוגה מדויקת של איך המטפחת נראית עלייך, לפני הרכישה.
+          </p>
+          <p className="text-warm-white/70 text-sm md:text-base leading-relaxed max-w-2xl mx-auto mb-6">
+            טכנולוגיית AI מתקדמת, בלעדית לבאמונה שלמה — כי מגיע לך לבחור בביטחון מלא.
+          </p>
+          <Link
+            to="/shop"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-3 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all"
+          >
+            <Sparkles className="h-4 w-4" />
+            נסי עכשיו — חינם
+          </Link>
+        </div>
+      </section>
+
 
       {/* Values */}
       <section dir="rtl" className="border-y border-gold/20 bg-black/40 py-16 px-4">
