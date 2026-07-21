@@ -237,7 +237,7 @@ const Shop = () => {
       <VirtualTryOnHeroBanner />
 
       <main className="max-w-7xl mx-auto px-4 py-12" dir="rtl">
-        {/* GIFT_CARD_PLACEHOLDER */}
+        
 
 
 
