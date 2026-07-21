@@ -47,7 +47,9 @@ const ScrollToTopOnRouteChange = () => {
 
   useLayoutEffect(() => {
     if (hash) return;
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    // Bypass CSS `scroll-behavior: smooth` — jump instantly on route change
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
   }, [pathname, hash]);
 
   return null;
