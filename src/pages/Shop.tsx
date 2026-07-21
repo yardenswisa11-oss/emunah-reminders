@@ -8,6 +8,7 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
 import VirtualTryOn from "@/components/shop/VirtualTryOn";
+import VirtualTryOnHeroBanner from "@/components/shop/VirtualTryOnHeroBanner";
 import PromoBanner from "@/components/shop/PromoBanner";
 
 import RemindersAppBanner from "@/components/shop/RemindersAppBanner";
@@ -151,6 +152,7 @@ const Shop = () => {
   return (
     <div className="min-h-screen bg-background font-shop-body">
       <ShopHeader />
+      <VirtualTryOnHeroBanner />
       <PromoBanner />
 
 
