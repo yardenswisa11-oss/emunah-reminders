@@ -10,6 +10,7 @@ import NewsletterPopup from "@/components/shop/NewsletterPopup";
 import VirtualTryOn from "@/components/shop/VirtualTryOn";
 import VirtualTryOnHeroBanner from "@/components/shop/VirtualTryOnHeroBanner";
 import PromoBanner from "@/components/shop/PromoBanner";
+import CarouselRow from "@/components/shop/CarouselRow";
 
 import RemindersAppBanner from "@/components/shop/RemindersAppBanner";
 import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, Gift, Heart, Star } from "lucide-react";
@@ -519,7 +520,7 @@ const Shop = () => {
                     </div>
                   </summary>
                   <div className="border-t border-gold/15 px-3 md:px-4 py-4">
-                    <div className="flex gap-3 md:gap-4 overflow-x-auto pb-3 snap-x snap-mandatory">
+                    <CarouselRow>
                       {items.map((p) => (
                         <div
                           key={p.node.id}
@@ -528,7 +529,7 @@ const Shop = () => {
                           <ProductCard product={p} />
                         </div>
                       ))}
-                    </div>
+                    </CarouselRow>
                     <div className="mt-2 text-center">
                       <button
                         onClick={() => {
