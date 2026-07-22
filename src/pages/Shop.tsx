@@ -10,6 +10,7 @@ import NewsletterPopup from "@/components/shop/NewsletterPopup";
 import VirtualTryOn from "@/components/shop/VirtualTryOn";
 import VirtualTryOnHeroBanner from "@/components/shop/VirtualTryOnHeroBanner";
 import PromoBanner from "@/components/shop/PromoBanner";
+import CarouselRow from "@/components/shop/CarouselRow";
 
 import RemindersAppBanner from "@/components/shop/RemindersAppBanner";
 import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, Gift, Heart, Star } from "lucide-react";
