@@ -151,7 +151,7 @@ const ProductDetail = () => {
     if (!variant || !product) return;
     const rawPrice = parseFloat(variant.price.amount);
     const effective = getEffectivePrice(rawPrice, product.productType);
-    await addItem({
+    const ok = await addItem({
       product: { node: product },
       variantId: variant.id,
       variantTitle: variant.title,
@@ -159,7 +159,7 @@ const ProductDetail = () => {
       quantity: qty,
       selectedOptions: variant.selectedOptions || [],
     });
-    toast.success("נוסף לעגלה", { position: "top-center" });
+    if (ok) toast.success("נוסף לעגלה", { position: "top-center" });
   };
 
   const handleShare = async () => {

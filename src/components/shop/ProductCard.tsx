@@ -47,7 +47,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
     if (!variant) return;
     const rawPrice = parseFloat(variant.price.amount);
     const effective = getEffectivePrice(rawPrice, node.productType);
-    await addItem({
+    const ok = await addItem({
       product,
       variantId: variant.id,
       variantTitle: variant.title,
@@ -55,7 +55,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
       quantity: 1,
       selectedOptions: variant.selectedOptions || [],
     });
-    toast.success("נוסף לעגלה", { description: node.title, position: "top-center" });
+    if (ok) toast.success("נוסף לעגלה", { description: node.title, position: "top-center" });
   };
 
   const handleWish = (e: React.MouseEvent) => {
