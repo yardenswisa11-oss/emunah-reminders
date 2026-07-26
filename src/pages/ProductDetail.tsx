@@ -213,18 +213,19 @@ const ProductDetail = () => {
                 <div className="flex gap-3">
                   {/* Vertical thumbnails on desktop (right side in RTL) */}
                   {images.length > 1 && (
-                    <div className="hidden md:flex flex-col gap-2 w-20 shrink-0 max-h-[600px] overflow-y-auto pl-1">
+                    <div className="hidden md:flex flex-col gap-2 w-28 lg:w-32 shrink-0 max-h-[600px] overflow-y-auto pl-1">
                       {images.map((img: any, i: number) => (
                         <button
                           key={img.node.url}
                           onClick={() => setActiveImg(i)}
                           className={cn(
-                            "aspect-square w-full rounded-lg overflow-hidden border-2 transition-all shrink-0",
+                            "aspect-[3/4] w-full rounded-lg overflow-hidden border-2 transition-all shrink-0",
                             activeImg === i ? "border-gold shadow-gold" : "border-gold/20 opacity-70 hover:opacity-100"
                           )}
                         >
-                          <img src={img.node.url} alt="" className="w-full h-full object-contain object-top bg-secondary/20" />
+                          <img src={img.node.url} alt="" className="w-full h-full object-cover object-top bg-secondary/20" />
                         </button>
+
                       ))}
                     </div>
                   )}
