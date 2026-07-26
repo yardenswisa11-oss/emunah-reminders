@@ -49,7 +49,8 @@ type Image = {
 
 const CATEGORY_OPTIONS = [
   "מטפחות פרימיום",
-  "מטפחות ערב ואירועים",
+  "מטפחות משולבות",
+  "מטפחות בעיצוב מיוחד",
   "מטפחות שבת",
   "מטפחות יומיומיות",
   "נפחים",
@@ -317,13 +318,14 @@ const AdminProducts = () => {
     }
     const hasMainCategory =
       form.product_type.includes("מטפחות פרימיום") ||
-      form.product_type.includes("מטפחות ערב ואירועים") ||
+      form.product_type.includes("מטפחות משולבות") ||
+      form.product_type.includes("מטפחות בעיצוב מיוחד") ||
       form.product_type.includes("נפחים") ||
       form.product_type.includes("סייל");
     if (!hasMainCategory) {
       toast({
         title: "חובה לבחור קטגוריה ראשית",
-        description: "יש לסמן 'מטפחות פרימיום', 'מטפחות ערב ואירועים', 'נפחים' או 'סייל'.",
+        description: "יש לסמן 'מטפחות פרימיום', 'מטפחות משולבות', 'מטפחות בעיצוב מיוחד', 'נפחים' או 'סייל'.",
         variant: "destructive",
       });
       return;
@@ -581,10 +583,10 @@ const AdminProducts = () => {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <Label>קטגוריות * (חובה לבחור 'פרימיום', 'ערב ואירועים', 'נפחים' או 'סייל')</Label>
+                  <Label>קטגוריות * (חובה לבחור 'פרימיום', 'משולבות', 'עיצוב מיוחד', 'נפחים' או 'סייל')</Label>
                   <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
                     {CATEGORY_OPTIONS.map((cat) => {
-                      const isRequired = cat === "מטפחות פרימיום" || cat === "מטפחות ערב ואירועים" || cat === "נפחים" || cat === "סייל";
+                      const isRequired = cat === "מטפחות פרימיום" || cat === "מטפחות משולבות" || cat === "מטפחות בעיצוב מיוחד" || cat === "נפחים" || cat === "סייל";
                       return (
                         <label
                           key={cat}
