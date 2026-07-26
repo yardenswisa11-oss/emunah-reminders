@@ -12,12 +12,14 @@ import catLace from "@/assets/cat-lace.jpg";
 import catSequins from "@/assets/cat-sequins.jpg";
 import catEvening from "@/assets/cat-evening.jpg";
 import catShabbat from "@/assets/cat-shabbat.jpg";
+import catSpecialDesignAsset from "@/assets/cat-special-design.jpeg.asset.json";
 
 const ADMIN_EMAIL = "tslil157@gmail.com";
 const SIGNED_URL_EXPIRY = 60 * 60 * 24 * 365 * 50;
 
 const CATEGORIES = [
-  { key: "evening", defaultLabel: "מטפחות ערב ואירועים", defaultSubtitle: "אלגנטיות", defaultImg: catEvening },
+  { key: "evening", defaultLabel: "מטפחות משולבות", defaultSubtitle: "אלגנטיות", defaultImg: catEvening },
+  { key: "special", defaultLabel: "מטפחות בעיצוב מיוחד", defaultSubtitle: "ייחודיות", defaultImg: catSpecialDesignAsset.url },
   { key: "premium", defaultLabel: "מטפחות פרימיום", defaultSubtitle: "יוקרה", defaultImg: catLace },
   { key: "sale", defaultLabel: "סייל", defaultSubtitle: "מבצעים", defaultImg: catSequins },
   { key: "volume", defaultLabel: "נפחים", defaultSubtitle: "וליום", defaultImg: catShabbat },
