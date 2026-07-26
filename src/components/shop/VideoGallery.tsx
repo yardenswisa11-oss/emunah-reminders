@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import v1 from "@/assets/hero-gallery-1.mp4";
-import v2 from "@/assets/hero-gallery-2.mp4";
-import v3 from "@/assets/hero-gallery-3.mp4";
-import v4 from "@/assets/hero-gallery-4.mp4";
+import v1 from "@/assets/hero-gallery-1-clean.mp4";
+import v2 from "@/assets/hero-gallery-2-clean.mp4";
+import v3 from "@/assets/hero-gallery-3-clean.mp4";
+import v4 from "@/assets/hero-gallery-4-clean.mp4";
 
 const videos = [v1, v2, v3, v4];
 
