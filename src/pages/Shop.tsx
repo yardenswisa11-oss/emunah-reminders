@@ -162,8 +162,21 @@ const Shop = () => {
 
       {/* HERO */}
       <section dir="rtl" className="relative overflow-hidden border-b border-gold/20 bg-black">
+        {/* Desktop: blurred full-width background of the same video to eliminate black bars */}
+        <video
+          src={heroVideo.url}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="hidden md:block absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-40 pointer-events-none"
+        />
+        <div className="hidden md:block absolute inset-0 bg-black/50 pointer-events-none" />
+
         {/* Container at the video's visible-content aspect ratio (1080x1662 after trimming baked-in black bars) */}
-        <div className="relative w-full overflow-hidden md:max-w-lg md:mx-auto" style={{ aspectRatio: "1080 / 1662" }}>
+        <div className="relative w-full overflow-hidden md:max-w-lg md:mx-auto md:rounded-2xl md:shadow-gold-lg md:ring-1 md:ring-gold/30 md:my-6" style={{ aspectRatio: "1080 / 1662" }}>
           <video
             src={heroVideo.url}
             autoPlay
@@ -182,22 +195,22 @@ const Shop = () => {
           <div className="absolute inset-x-0 bottom-0">
             <div className="relative max-w-7xl mx-auto px-4 pb-6 md:pb-10 pt-10">
               <div className="max-w-2xl text-right">
-                <h1 className="font-shop text-4xl md:text-6xl font-extrabold text-warm-white leading-tight tracking-tight">
+                <h1 className="font-shop text-4xl md:text-5xl font-extrabold text-warm-white leading-tight tracking-tight">
                   מטפחות מעוצבות
                 </h1>
-                <p className="mt-2 md:mt-3 text-lg md:text-2xl text-gold font-shop font-semibold tracking-wide">
+                <p className="mt-2 md:mt-3 text-lg md:text-xl text-gold font-shop font-semibold tracking-wide">
                   כי המטפחת שלך היא הכתר שלך
                 </p>
-                <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mt-4 md:mt-6 mb-4 md:mb-6 backdrop-blur">
+                <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mt-4 md:mt-5 mb-4 md:mb-5 backdrop-blur">
                   <Crown className="h-3.5 w-3.5 text-gold" />
                   <span className="text-[11px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
                     קולקציה חדשה
                   </span>
                 </div>
-                <p className="mt-2 md:mt-3 text-sm md:text-lg text-warm-white/90 max-w-xl leading-relaxed">
+                <p className="mt-2 md:mt-3 text-sm md:text-base text-warm-white/90 max-w-xl leading-relaxed">
                   קולקציית פרימיום חדשה — תחרה, פייטים ועיטורי זהב בעבודת יד. אלגנטיות שמכתירה אותך.
                 </p>
-                <div className="mt-6 md:mt-8 flex items-center gap-3 flex-wrap">
+                <div className="mt-6 md:mt-7 flex items-center gap-3 flex-wrap">
                   <a
                     href="#products"
                     className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-7 py-3 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all"
@@ -216,6 +229,7 @@ const Shop = () => {
             </div>
           </div>
         </div>
+
 
         {/* Trust strip */}
 
