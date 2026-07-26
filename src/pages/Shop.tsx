@@ -26,6 +26,7 @@ import catLace from "@/assets/cat-lace.jpg";
 import catSequins from "@/assets/cat-sequins.jpg";
 import catEvening from "@/assets/cat-evening.jpg";
 import catShabbat from "@/assets/cat-shabbat.jpg";
+import catSpecialDesignAsset from "@/assets/cat-special-design.jpeg.asset.json";
 import giftcardBg from "@/assets/giftcard-bg.jpg.asset.json";
 import loyaltyBg from "@/assets/loyalty-bg.jpg.asset.json";
 import logoShop from "@/assets/logo-shop.png";
