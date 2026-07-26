@@ -110,7 +110,7 @@ const AdminProducts = () => {
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
   const [quickEdit, setQuickEdit] = useState(false);
-  const [quickDraft, setQuickDraft] = useState<Record<string, { price: string; active: boolean; description: string; variants: Record<string, string> }>>({});
+  const [quickDraft, setQuickDraft] = useState<Record<string, { price: string; active: boolean; description: string; variants: Record<string, string>; product_type: string[] }>>({});
   const [quickSavingId, setQuickSavingId] = useState<string | null>(null);
   const [previewImgIdx, setPreviewImgIdx] = useState<number | null>(null);
 
@@ -121,6 +121,7 @@ const AdminProducts = () => {
         active: !!p.active,
         description: String(p.description ?? ""),
         variants: Object.fromEntries((p.product_variants || []).map((v: any) => [v.id, String(v.stock ?? 0)])),
+        product_type: Array.isArray(p.product_type) ? [...p.product_type] : [],
       }
     );
   };
@@ -128,11 +129,11 @@ const AdminProducts = () => {
   const updateDraft = (
     pid: string,
     p: any,
-    patch: Partial<{ price: string; active: boolean; description: string; variants: Record<string, string> }>
+    patch: Partial<{ price: string; active: boolean; description: string; variants: Record<string, string>; product_type: string[] }>
   ) => {
     setQuickDraft((d) => {
       const cur = d[pid] || getDraft(p);
-      return { ...d, [pid]: { ...cur, ...patch, variants: patch.variants ?? cur.variants } };
+      return { ...d, [pid]: { ...cur, ...patch, variants: patch.variants ?? cur.variants, product_type: patch.product_type ?? cur.product_type } };
     });
   };
 
