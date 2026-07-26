@@ -95,7 +95,8 @@ const Shop = () => {
   // קטגוריות קבועות - יוצגו תמיד גם ללא מוצרים משוייכים
   const staticCategories = useMemo(
     () => [
-      { key: "evening", label: "מטפחות ערב ואירועים", subtitle: "אלגנטיות", img: catEvening, match: ["מטפחות ערב ואירועים"] },
+      { key: "evening", label: "מטפחות משולבות", subtitle: "אלגנטיות", img: catEvening, match: ["מטפחות משולבות", "מטפחות ערב ואירועים"] },
+      { key: "special", label: "מטפחות בעיצוב מיוחד", subtitle: "ייחודיות", img: catSpecialDesignAsset.url, match: ["מטפחות בעיצוב מיוחד"] },
       { key: "premium", label: "מטפחות פרימיום", subtitle: "יוקרה", img: catLace, match: ["מטפחות פרימיום"] },
       { key: "sale", label: "סייל", subtitle: "מבצעים", img: catSequins, match: ["סייל"] },
       { key: "volume", label: "נפחים", subtitle: "וליום", img: catShabbat, match: ["נפחים"] },
