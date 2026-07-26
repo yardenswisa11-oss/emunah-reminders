@@ -110,7 +110,7 @@ const AdminProducts = () => {
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
   const [quickEdit, setQuickEdit] = useState(false);
-  const [quickDraft, setQuickDraft] = useState<Record<string, { price: string; active: boolean; description: string; variants: Record<string, string> }>>({});
+  const [quickDraft, setQuickDraft] = useState<Record<string, { price: string; active: boolean; description: string; variants: Record<string, string>; product_type: string[] }>>({});
   const [quickSavingId, setQuickSavingId] = useState<string | null>(null);
   const [previewImgIdx, setPreviewImgIdx] = useState<number | null>(null);
 
@@ -121,6 +121,7 @@ const AdminProducts = () => {
         active: !!p.active,
         description: String(p.description ?? ""),
         variants: Object.fromEntries((p.product_variants || []).map((v: any) => [v.id, String(v.stock ?? 0)])),
+        product_type: Array.isArray(p.product_type) ? [...p.product_type] : [],
       }
     );
   };
@@ -128,11 +129,11 @@ const AdminProducts = () => {
   const updateDraft = (
     pid: string,
     p: any,
-    patch: Partial<{ price: string; active: boolean; description: string; variants: Record<string, string> }>
+    patch: Partial<{ price: string; active: boolean; description: string; variants: Record<string, string>; product_type: string[] }>
   ) => {
     setQuickDraft((d) => {
       const cur = d[pid] || getDraft(p);
-      return { ...d, [pid]: { ...cur, ...patch, variants: patch.variants ?? cur.variants } };
+      return { ...d, [pid]: { ...cur, ...patch, variants: patch.variants ?? cur.variants, product_type: patch.product_type ?? cur.product_type } };
     });
   };
 
@@ -142,9 +143,11 @@ const AdminProducts = () => {
     try {
       const price = Number(draft.price);
       if (!Number.isFinite(price) || price < 0) throw new Error("מחיר לא תקין");
+      const hasMain = draft.product_type.some((c) => ["מטפחות פרימיום", "מטפחות משולבות", "מטפחות בעיצוב מיוחד", "נפחים", "סייל"].includes(c));
+      if (!hasMain) throw new Error("יש לבחור לפחות קטגוריה ראשית אחת (פרימיום/משולבות/עיצוב מיוחד/נפחים/סייל)");
       const { error: pErr } = await supabase
         .from("products")
-        .update({ price, active: draft.active, description: draft.description || null })
+        .update({ price, active: draft.active, description: draft.description || null, product_type: draft.product_type })
         .eq("id", p.id);
       if (pErr) throw pErr;
       for (const [vid, val] of Object.entries(draft.variants)) {
@@ -1059,6 +1062,35 @@ const AdminProducts = () => {
                         onChange={(e) => updateDraft(p.id, p, { description: e.target.value })}
                         placeholder="תיאור המוצר..."
                       />
+                    </div>
+                    <div className="mt-2 w-full">
+                      <Label className="text-xs text-muted-foreground">קטגוריות</Label>
+                      <div className="mt-1 flex flex-wrap gap-1.5">
+                        {CATEGORY_OPTIONS.map((cat) => {
+                          const checked = draft.product_type.includes(cat);
+                          const isMain = ["מטפחות פרימיום", "מטפחות משולבות", "מטפחות בעיצוב מיוחד", "נפחים", "סייל"].includes(cat);
+                          return (
+                            <button
+                              key={cat}
+                              type="button"
+                              onClick={() =>
+                                updateDraft(p.id, p, {
+                                  product_type: checked
+                                    ? draft.product_type.filter((c) => c !== cat)
+                                    : [...draft.product_type, cat],
+                                })
+                              }
+                              className={`text-[11px] px-2 py-1 rounded-md border transition ${
+                                checked
+                                  ? "bg-gold/20 border-gold text-foreground"
+                                  : "bg-transparent border-gold/25 text-muted-foreground hover:border-gold/60"
+                              } ${isMain ? "font-semibold" : ""}`}
+                            >
+                              {isMain && !checked ? "★ " : ""}{cat}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
                   </Card>
                 );
