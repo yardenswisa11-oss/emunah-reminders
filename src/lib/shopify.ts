@@ -144,6 +144,7 @@ function toShopifyProduct(p: DbProduct): ShopifyProduct {
             title: v.title || "Default",
             price: { amount: String(v.price), currencyCode: CURRENCY_CODE },
             availableForSale: (v.stock ?? 0) > 0,
+            quantityAvailable: v.stock ?? 0,
             selectedOptions: v.options || [],
           },
         })),
