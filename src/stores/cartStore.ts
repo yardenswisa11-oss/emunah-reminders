@@ -63,7 +63,7 @@ export const useCartStore = create<CartStore>()(
 
         if (stock <= 0) {
           toast.error("המוצר אזל מהמלאי", { position: "top-center" });
-          return;
+          return false;
         }
         if (desired > stock) {
           const canAdd = Math.max(0, stock - currentQty);
@@ -71,7 +71,7 @@ export const useCartStore = create<CartStore>()(
             toast.error(`נותרו ${stock} יחידות במלאי — כבר בעגלה`, {
               position: "top-center",
             });
-            return;
+            return false;
           }
           toast.warning(`נותרו רק ${stock} יחידות במלאי`, {
             position: "top-center",
@@ -85,7 +85,7 @@ export const useCartStore = create<CartStore>()(
           } else {
             set({ items: [...items, { ...item, quantity: stock, lineId: null }] });
           }
-          return;
+          return false;
         }
 
         if (existing) {
@@ -99,6 +99,7 @@ export const useCartStore = create<CartStore>()(
         } else {
           set({ items: [...items, { ...item, lineId: null }] });
         }
+        return true;
       },
 
       updateQuantity: async (variantId, quantity) => {
