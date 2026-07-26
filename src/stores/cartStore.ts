@@ -3,6 +3,7 @@
 
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import { toast } from "sonner";
 import { ShopifyProduct } from "@/lib/shopify";
 
 export interface CartItem {
@@ -29,6 +30,21 @@ interface CartStore {
   getCheckoutUrl: () => string | null;
 }
 
+// Read the current stock for a variant from the product snapshot stored on
+// the cart item. Falls back to Infinity when the info is missing so old
+// persisted items don't get blocked.
+const getVariantStock = (
+  product: ShopifyProduct,
+  variantId: string
+): number => {
+  const v = product?.node?.variants?.edges?.find(
+    (e: any) => e.node.id === variantId
+  )?.node as any;
+  if (!v) return Infinity;
+  if (typeof v.quantityAvailable === "number") return v.quantityAvailable;
+  return v.availableForSale ? Infinity : 0;
+};
+
 export const useCartStore = create<CartStore>()(
   persist(
     (set, get) => ({
@@ -40,12 +56,43 @@ export const useCartStore = create<CartStore>()(
 
       addItem: async (item) => {
         const { items } = get();
+        const stock = getVariantStock(item.product, item.variantId);
         const existing = items.find((i) => i.variantId === item.variantId);
+        const currentQty = existing?.quantity ?? 0;
+        const desired = currentQty + item.quantity;
+
+        if (stock <= 0) {
+          toast.error("המוצר אזל מהמלאי", { position: "top-center" });
+          return;
+        }
+        if (desired > stock) {
+          const canAdd = Math.max(0, stock - currentQty);
+          if (canAdd === 0) {
+            toast.error(`נותרו ${stock} יחידות במלאי — כבר בעגלה`, {
+              position: "top-center",
+            });
+            return;
+          }
+          toast.warning(`נותרו רק ${stock} יחידות במלאי`, {
+            position: "top-center",
+          });
+          if (existing) {
+            set({
+              items: items.map((i) =>
+                i.variantId === item.variantId ? { ...i, quantity: stock } : i
+              ),
+            });
+          } else {
+            set({ items: [...items, { ...item, quantity: stock, lineId: null }] });
+          }
+          return;
+        }
+
         if (existing) {
           set({
             items: items.map((i) =>
               i.variantId === item.variantId
-                ? { ...i, quantity: i.quantity + item.quantity }
+                ? { ...i, quantity: desired }
                 : i
             ),
           });
@@ -58,6 +105,20 @@ export const useCartStore = create<CartStore>()(
         if (quantity <= 0) {
           await get().removeItem(variantId);
           return;
+        }
+        const item = get().items.find((i) => i.variantId === variantId);
+        if (item) {
+          const stock = getVariantStock(item.product, variantId);
+          if (quantity > stock) {
+            toast.warning(`נותרו רק ${stock} יחידות במלאי`, {
+              position: "top-center",
+            });
+            quantity = stock;
+            if (quantity <= 0) {
+              await get().removeItem(variantId);
+              return;
+            }
+          }
         }
         set({
           items: get().items.map((i) =>
@@ -84,3 +145,4 @@ export const useCartStore = create<CartStore>()(
     }
   )
 );
+
