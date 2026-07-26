@@ -1,0 +1,1 @@
+UPDATE public.products SET product_type = array_remove(product_type, 'מטפחות ערב ואירועים') WHERE 'מטפחות ערב ואירועים' = ANY(product_type);
