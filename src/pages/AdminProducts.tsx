@@ -1063,6 +1063,35 @@ const AdminProducts = () => {
                         placeholder="תיאור המוצר..."
                       />
                     </div>
+                    <div className="mt-2 w-full">
+                      <Label className="text-xs text-muted-foreground">קטגוריות</Label>
+                      <div className="mt-1 flex flex-wrap gap-1.5">
+                        {CATEGORY_OPTIONS.map((cat) => {
+                          const checked = draft.product_type.includes(cat);
+                          const isMain = ["מטפחות פרימיום", "מטפחות משולבות", "מטפחות בעיצוב מיוחד", "נפחים", "סייל"].includes(cat);
+                          return (
+                            <button
+                              key={cat}
+                              type="button"
+                              onClick={() =>
+                                updateDraft(p.id, p, {
+                                  product_type: checked
+                                    ? draft.product_type.filter((c) => c !== cat)
+                                    : [...draft.product_type, cat],
+                                })
+                              }
+                              className={`text-[11px] px-2 py-1 rounded-md border transition ${
+                                checked
+                                  ? "bg-gold/20 border-gold text-foreground"
+                                  : "bg-transparent border-gold/25 text-muted-foreground hover:border-gold/60"
+                              } ${isMain ? "font-semibold" : ""}`}
+                            >
+                              {isMain && !checked ? "★ " : ""}{cat}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   </Card>
                 );
               }
