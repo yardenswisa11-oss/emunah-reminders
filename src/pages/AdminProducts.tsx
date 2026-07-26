@@ -318,13 +318,14 @@ const AdminProducts = () => {
     }
     const hasMainCategory =
       form.product_type.includes("מטפחות פרימיום") ||
-      form.product_type.includes("מטפחות ערב ואירועים") ||
+      form.product_type.includes("מטפחות משולבות") ||
+      form.product_type.includes("מטפחות בעיצוב מיוחד") ||
       form.product_type.includes("נפחים") ||
       form.product_type.includes("סייל");
     if (!hasMainCategory) {
       toast({
         title: "חובה לבחור קטגוריה ראשית",
-        description: "יש לסמן 'מטפחות פרימיום', 'מטפחות ערב ואירועים', 'נפחים' או 'סייל'.",
+        description: "יש לסמן 'מטפחות פרימיום', 'מטפחות משולבות', 'מטפחות בעיצוב מיוחד', 'נפחים' או 'סייל'.",
         variant: "destructive",
       });
       return;
