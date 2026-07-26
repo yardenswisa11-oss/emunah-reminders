@@ -162,7 +162,7 @@ const Shop = () => {
 
       {/* HERO */}
       <section dir="rtl" className="relative overflow-hidden border-b border-gold/20 bg-black">
-        {/* Desktop: blurred full-width background of the same video to eliminate black bars */}
+        {/* Blurred full-bleed background using the same video (desktop only) */}
         <video
           src={heroVideo.url}
           autoPlay
@@ -171,12 +171,12 @@ const Shop = () => {
           playsInline
           preload="auto"
           aria-hidden="true"
-          className="hidden md:block absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-40 pointer-events-none"
+          className="hidden md:block absolute inset-0 w-full h-full object-cover scale-110 blur-3xl opacity-30 pointer-events-none"
         />
-        <div className="hidden md:block absolute inset-0 bg-black/50 pointer-events-none" />
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-l from-black/85 via-black/60 to-black/85 pointer-events-none" />
 
-        {/* Container at the video's visible-content aspect ratio (1080x1662 after trimming baked-in black bars) */}
-        <div className="relative w-full overflow-hidden md:max-w-lg md:mx-auto md:rounded-2xl md:shadow-gold-lg md:ring-1 md:ring-gold/30 md:my-6" style={{ aspectRatio: "1080 / 1662" }}>
+        {/* ============ MOBILE HERO (portrait video + overlay text) ============ */}
+        <div className="md:hidden relative w-full overflow-hidden" style={{ aspectRatio: "1080 / 1662" }}>
           <video
             src={heroVideo.url}
             autoPlay
@@ -187,41 +187,32 @@ const Shop = () => {
             className="absolute left-0 w-full"
             style={{ height: `${(1920 / 1662) * 100}%`, top: `${-(206 / 1662) * 100}%` }}
           />
-          {/* Overlay for text readability — only on the bottom portion */}
           <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/70 to-transparent pointer-events-none" />
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
-
-          {/* Text overlay pinned to bottom of the video */}
           <div className="absolute inset-x-0 bottom-0">
-            <div className="relative max-w-7xl mx-auto px-4 pb-6 md:pb-10 pt-10">
+            <div className="relative px-4 pb-6 pt-10">
               <div className="max-w-2xl text-right">
-                <h1 className="font-shop text-4xl md:text-5xl font-extrabold text-warm-white leading-tight tracking-tight">
+                <h1 className="font-shop text-4xl font-extrabold text-warm-white leading-tight tracking-tight">
                   מטפחות מעוצבות
                 </h1>
-                <p className="mt-2 md:mt-3 text-lg md:text-xl text-gold font-shop font-semibold tracking-wide">
+                <p className="mt-2 text-lg text-gold font-shop font-semibold tracking-wide">
                   כי המטפחת שלך היא הכתר שלך
                 </p>
-                <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mt-4 md:mt-5 mb-4 md:mb-5 backdrop-blur">
+                <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mt-4 mb-4 backdrop-blur">
                   <Crown className="h-3.5 w-3.5 text-gold" />
                   <span className="text-[11px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
                     קולקציה חדשה
                   </span>
                 </div>
-                <p className="mt-2 md:mt-3 text-sm md:text-base text-warm-white/90 max-w-xl leading-relaxed">
+                <p className="mt-2 text-sm text-warm-white/90 max-w-xl leading-relaxed">
                   קולקציית פרימיום חדשה — תחרה, פייטים ועיטורי זהב בעבודת יד. אלגנטיות שמכתירה אותך.
                 </p>
-                <div className="mt-6 md:mt-7 flex items-center gap-3 flex-wrap">
-                  <a
-                    href="#products"
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-7 py-3 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all"
-                  >
+                <div className="mt-6 flex items-center gap-3 flex-wrap">
+                  <a href="#products" className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-7 py-3 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all">
                     <Sparkles className="h-4 w-4" />
                     גלי את הקולקציה
                   </a>
-                  <a
-                    href="#categories"
-                    className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/50 backdrop-blur px-7 py-3 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all"
-                  >
+                  <a href="#categories" className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/50 backdrop-blur px-7 py-3 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all">
                     קטגוריות
                   </a>
                 </div>
@@ -229,6 +220,64 @@ const Shop = () => {
             </div>
           </div>
         </div>
+
+        {/* ============ DESKTOP HERO (editorial split: text | portrait video) ============ */}
+        <div className="hidden md:block relative max-w-7xl mx-auto px-8 py-14 lg:py-20">
+          <div className="grid grid-cols-12 gap-10 items-center">
+            {/* Text column (left in RTL visual = order-2) */}
+            <div className="col-span-7 order-2 text-right">
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/40 px-4 py-1.5 backdrop-blur">
+                <Crown className="h-3.5 w-3.5 text-gold" />
+                <span className="text-[11px] tracking-[0.3em] uppercase text-gold font-shop font-semibold">
+                  קולקציה חדשה
+                </span>
+              </div>
+              <h1 className="font-shop mt-6 text-6xl lg:text-7xl font-extrabold text-warm-white leading-[1.05] tracking-tight">
+                מטפחות
+                <span className="block bg-gradient-gold bg-clip-text text-transparent">מעוצבות</span>
+              </h1>
+              <div className="mt-5 h-px w-24 bg-gradient-to-l from-gold to-transparent mr-0 ml-auto" />
+              <p className="mt-5 text-2xl text-gold font-shop font-semibold tracking-wide">
+                כי המטפחת שלך היא הכתר שלך
+              </p>
+              <p className="mt-4 text-base lg:text-lg text-warm-white/85 max-w-xl leading-relaxed mr-0 ml-auto">
+                קולקציית פרימיום חדשה — תחרה, פייטים ועיטורי זהב בעבודת יד. אלגנטיות שמכתירה אותך.
+              </p>
+              <div className="mt-8 flex items-center gap-3 flex-wrap justify-end">
+                <a href="#products" className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-8 py-3.5 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all">
+                  <Sparkles className="h-4 w-4" />
+                  גלי את הקולקציה
+                </a>
+                <a href="#categories" className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/40 backdrop-blur px-8 py-3.5 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all">
+                  קטגוריות
+                </a>
+              </div>
+            </div>
+
+            {/* Video column (right in RTL = order-1) */}
+            <div className="col-span-5 order-1">
+              <div className="relative mx-auto w-full max-w-sm">
+                {/* Decorative gold glow */}
+                <div className="absolute -inset-4 rounded-[2rem] bg-gradient-gold opacity-30 blur-2xl" />
+                <div className="relative overflow-hidden rounded-[1.5rem] ring-1 ring-gold/40 shadow-gold-lg" style={{ aspectRatio: "1080 / 1662" }}>
+                  <video
+                    src={heroVideo.url}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    className="absolute left-0 w-full"
+                    style={{ height: `${(1920 / 1662) * 100}%`, top: `${-(206 / 1662) * 100}%` }}
+                  />
+                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
 
 
         {/* Trust strip */}
