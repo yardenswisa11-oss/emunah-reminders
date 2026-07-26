@@ -213,7 +213,7 @@ const ProductDetail = () => {
                 <div className="flex gap-3">
                   {/* Vertical thumbnails on desktop (right side in RTL) */}
                   {images.length > 1 && (
-                    <div className="hidden md:flex flex-col gap-2 w-20 shrink-0 max-h-[600px] overflow-y-auto pl-1">
+                    <div className="hidden md:flex flex-col gap-2 w-28 lg:w-32 shrink-0 max-h-[600px] overflow-y-auto pl-1">
                       {images.map((img: any, i: number) => (
                         <button
                           key={img.node.url}
