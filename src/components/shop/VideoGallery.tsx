@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import v1 from "@/assets/VID-20260604-WA0009.mp4.asset.json";
-import v2 from "@/assets/VID-20260604-WA0010.mp4.asset.json";
-import v3 from "@/assets/VID-20260604-WA0011.mp4.asset.json";
-import v4 from "@/assets/VID-20260604-WA0014.mp4.asset.json";
+import v1 from "@/assets/hero-gallery-1.mp4";
+import v2 from "@/assets/hero-gallery-2.mp4";
+import v3 from "@/assets/hero-gallery-3.mp4";
+import v4 from "@/assets/hero-gallery-4.mp4";
 
-const videos = [v1, v2, v3, v4].map((v) => v.url);
+const videos = [v1, v2, v3, v4];
+
 
 const LazyVideo = ({ src }: { src: string }) => {
   const ref = useRef<HTMLDivElement>(null);
