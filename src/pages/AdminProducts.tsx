@@ -143,9 +143,11 @@ const AdminProducts = () => {
     try {
       const price = Number(draft.price);
       if (!Number.isFinite(price) || price < 0) throw new Error("מחיר לא תקין");
+      const hasMain = draft.product_type.some((c) => ["מטפחות פרימיום", "מטפחות משולבות", "מטפחות בעיצוב מיוחד", "נפחים", "סייל"].includes(c));
+      if (!hasMain) throw new Error("יש לבחור לפחות קטגוריה ראשית אחת (פרימיום/משולבות/עיצוב מיוחד/נפחים/סייל)");
       const { error: pErr } = await supabase
         .from("products")
-        .update({ price, active: draft.active, description: draft.description || null })
+        .update({ price, active: draft.active, description: draft.description || null, product_type: draft.product_type })
         .eq("id", p.id);
       if (pErr) throw pErr;
       for (const [vid, val] of Object.entries(draft.variants)) {
