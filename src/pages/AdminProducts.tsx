@@ -583,10 +583,10 @@ const AdminProducts = () => {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <Label>קטגוריות * (חובה לבחור 'פרימיום', 'ערב ואירועים', 'נפחים' או 'סייל')</Label>
+                  <Label>קטגוריות * (חובה לבחור 'פרימיום', 'משולבות', 'עיצוב מיוחד', 'נפחים' או 'סייל')</Label>
                   <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
                     {CATEGORY_OPTIONS.map((cat) => {
-                      const isRequired = cat === "מטפחות פרימיום" || cat === "מטפחות ערב ואירועים" || cat === "נפחים" || cat === "סייל";
+                      const isRequired = cat === "מטפחות פרימיום" || cat === "מטפחות משולבות" || cat === "מטפחות בעיצוב מיוחד" || cat === "נפחים" || cat === "סייל";
                       return (
                         <label
                           key={cat}
