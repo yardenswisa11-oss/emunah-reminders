@@ -743,6 +743,95 @@ const AdminProducts = () => {
                           )}
                         </DialogContent>
                       </Dialog>
+                      {/* Color eyedropper dialog — enlarge chosen variant image and sample color */}
+                      <Dialog open={colorPick !== null} onOpenChange={(open) => !open && setColorPick(null)}>
+                        <DialogContent className="max-w-4xl p-0 bg-black border-gold/40">
+                          <DialogHeader className="p-3 pb-2">
+                            <DialogTitle className="text-gold text-sm">
+                              דגימת צבע מהתמונה · לחצי על נקודה בתמונה
+                            </DialogTitle>
+                            <DialogDescription className="sr-only">Color picker</DialogDescription>
+                          </DialogHeader>
+                          {colorPick !== null && form.images[colorPick.imgIdx] && (
+                            <div className="px-3 pb-3 space-y-3">
+                              <div className="relative bg-black rounded-md overflow-hidden">
+                                {/* Hidden loader image → paints into canvas so click samples work cross-origin */}
+                                <img
+                                  ref={colorImgRef}
+                                  src={form.images[colorPick.imgIdx]._objectUrl || form.images[colorPick.imgIdx].url}
+                                  alt=""
+                                  crossOrigin="anonymous"
+                                  className="hidden"
+                                  onLoad={(e) => {
+                                    const img = e.currentTarget;
+                                    const canvas = colorCanvasRef.current;
+                                    if (!canvas) return;
+                                    const maxW = 1000;
+                                    const scale = Math.min(1, maxW / img.naturalWidth);
+                                    canvas.width = Math.round(img.naturalWidth * scale);
+                                    canvas.height = Math.round(img.naturalHeight * scale);
+                                    const ctx = canvas.getContext("2d");
+                                    if (!ctx) return;
+                                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                                  }}
+                                />
+                                <canvas
+                                  ref={colorCanvasRef}
+                                  className="block w-full h-auto max-h-[75vh] cursor-crosshair mx-auto"
+                                  style={{ imageRendering: "auto" }}
+                                  onClick={(e) => {
+                                    const canvas = colorCanvasRef.current;
+                                    if (!canvas || colorPick === null) return;
+                                    const rect = canvas.getBoundingClientRect();
+                                    const x = Math.round(((e.clientX - rect.left) / rect.width) * canvas.width);
+                                    const y = Math.round(((e.clientY - rect.top) / rect.height) * canvas.height);
+                                    const ctx = canvas.getContext("2d");
+                                    if (!ctx) return;
+                                    try {
+                                      const d = ctx.getImageData(x, y, 1, 1).data;
+                                      const hex = "#" + [d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, "0")).join("");
+                                      setPickedColor(hex);
+                                    } catch {
+                                      toast({ title: "לא ניתן לדגום צבע מתמונה חיצונית" });
+                                    }
+                                  }}
+                                />
+                              </div>
+                              <div className="flex items-center gap-3 flex-wrap">
+                                <div
+                                  className="h-12 w-12 rounded-md border border-gold/40 shadow-gold"
+                                  style={{ background: pickedColor || "transparent" }}
+                                />
+                                <Input
+                                  className="h-10 max-w-[180px]"
+                                  value={pickedColor}
+                                  onChange={(e) => setPickedColor(e.target.value)}
+                                  placeholder="#hex"
+                                  dir="ltr"
+                                />
+                                <div className="flex-1" />
+                                <Button variant="outline" onClick={() => setColorPick(null)}>ביטול</Button>
+                                <Button
+                                  className="bg-gradient-gold text-black font-bold"
+                                  disabled={!pickedColor}
+                                  onClick={() => {
+                                    if (colorPick === null) return;
+                                    const v = form.variants[colorPick.variantIdx];
+                                    if (!v) return;
+                                    const others = v.options.filter((o) => o.name !== "צבע");
+                                    updateVariant(colorPick.variantIdx, {
+                                      options: [...others, { name: "צבע", value: pickedColor }],
+                                    });
+                                    setColorPick(null);
+                                  }}
+                                >
+                                  שמרי צבע
+                                </Button>
+                              </div>
+                            </div>
+                          )}
+                        </DialogContent>
+                      </Dialog>
                       <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-3">
                         {form.images.map((img, i) => (
                           <div
