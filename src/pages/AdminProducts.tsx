@@ -1258,7 +1258,7 @@ const AdminProducts = () => {
                       <Button size="sm" variant="outline" onClick={() => startEdit(p.id)}>
                         <Pencil className="h-3 w-3 ml-1" /> ערכי
                       </Button>
-                      <Button size="sm" variant="destructive" onClick={() => remove(p.id)}>
+                      <Button size="sm" variant="destructive" onClick={() => setToDeleteId(p.id)}>
                         <Trash2 className="h-3 w-3 ml-1" /> מחקי
                       </Button>
                     </div>
