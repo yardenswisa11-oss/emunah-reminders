@@ -515,14 +515,18 @@ const AdminProducts = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const remove = async (id: string) => {
-    if (!confirm("למחוק את המוצר?")) return;
-    const { error } = await supabase.from("products").delete().eq("id", id);
+  const confirmDelete = async () => {
+    if (!toDeleteId) return;
+    const { error } = await supabase
+      .from("products")
+      .update({ deleted_at: new Date().toISOString() })
+      .eq("id", toDeleteId);
     if (error) {
       toast({ title: "שגיאה במחיקה", description: error.message, variant: "destructive" });
       return;
     }
-    toast({ title: "המוצר נמחק" });
+    toast({ title: "המוצר הועבר לסל המחזור", description: "ניתן לשחזר אותו מהסל" });
+    setToDeleteId(null);
     await refresh();
   };
 
