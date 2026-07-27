@@ -124,6 +124,10 @@ const AdminProducts = () => {
   const [quickDraft, setQuickDraft] = useState<Record<string, { price: string; active: boolean; description: string; variants: Record<string, string>; product_type: string[] }>>({});
   const [quickSavingId, setQuickSavingId] = useState<string | null>(null);
   const [previewImgIdx, setPreviewImgIdx] = useState<number | null>(null);
+  const [colorPick, setColorPick] = useState<{ variantIdx: number; imgIdx: number } | null>(null);
+  const colorCanvasRef = useRef<HTMLCanvasElement>(null);
+  const colorImgRef = useRef<HTMLImageElement>(null);
+  const [pickedColor, setPickedColor] = useState<string>("");
   const [toDeleteId, setToDeleteId] = useState<string | null>(null);
   const [trashOpen, setTrashOpen] = useState(false);
   const [trashed, setTrashed] = useState<any[]>([]);
