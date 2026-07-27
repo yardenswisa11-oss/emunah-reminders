@@ -206,7 +206,8 @@ export async function storefrontApiRequest(query: string, variables: any = {}) {
     const { data, error } = await supabase
       .from("products")
       .select(SELECT_FIELDS)
-      .in("id", ids);
+      .in("id", ids)
+      .is("deleted_at", null);
     if (error) throw error;
     return {
       data: {
