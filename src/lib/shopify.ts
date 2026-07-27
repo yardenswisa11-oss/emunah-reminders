@@ -171,6 +171,7 @@ export async function storefrontApiRequest(query: string, variables: any = {}) {
       .from("products")
       .select(SELECT_FIELDS)
       .eq("active", true)
+      .is("deleted_at", null)
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false })
       .limit(variables?.first ?? 50);
@@ -189,6 +190,7 @@ export async function storefrontApiRequest(query: string, variables: any = {}) {
       .from("products")
       .select(SELECT_FIELDS)
       .eq("slug", variables.handle)
+      .is("deleted_at", null)
       .maybeSingle();
     if (error) throw error;
     return {
@@ -204,7 +206,8 @@ export async function storefrontApiRequest(query: string, variables: any = {}) {
     const { data, error } = await supabase
       .from("products")
       .select(SELECT_FIELDS)
-      .in("id", ids);
+      .in("id", ids)
+      .is("deleted_at", null);
     if (error) throw error;
     return {
       data: {

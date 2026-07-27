@@ -26,7 +26,18 @@ import {
   Search,
 } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { Trash, RotateCcw } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
 type Variant = {
@@ -113,6 +124,11 @@ const AdminProducts = () => {
   const [quickDraft, setQuickDraft] = useState<Record<string, { price: string; active: boolean; description: string; variants: Record<string, string>; product_type: string[] }>>({});
   const [quickSavingId, setQuickSavingId] = useState<string | null>(null);
   const [previewImgIdx, setPreviewImgIdx] = useState<number | null>(null);
+  const [toDeleteId, setToDeleteId] = useState<string | null>(null);
+  const [trashOpen, setTrashOpen] = useState(false);
+  const [trashed, setTrashed] = useState<any[]>([]);
+  const [trashLoading, setTrashLoading] = useState(false);
+  const [toPurgeId, setToPurgeId] = useState<string | null>(null);
 
   const getDraft = (p: any) => {
     return (
@@ -213,6 +229,7 @@ const AdminProducts = () => {
     const { data, error } = await supabase
       .from("products")
       .select("id, slug, title, description, price, active, product_type, updated_at, product_images(url, position), product_variants(id, title, stock, options, position)")
+      .is("deleted_at", null)
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false });
     if (error) {
@@ -220,6 +237,47 @@ const AdminProducts = () => {
       return;
     }
     setProducts(data || []);
+  };
+
+  const loadTrash = async () => {
+    setTrashLoading(true);
+    const { data, error } = await supabase
+      .from("products")
+      .select("id, title, price, deleted_at, product_images(url, position)")
+      .not("deleted_at", "is", null)
+      .order("deleted_at", { ascending: false });
+    setTrashLoading(false);
+    if (error) {
+      toast({ title: "שגיאה בטעינת סל המחזור", description: error.message, variant: "destructive" });
+      return;
+    }
+    setTrashed(data || []);
+  };
+
+  const openTrash = async () => {
+    setTrashOpen(true);
+    await loadTrash();
+  };
+
+  const restoreProduct = async (id: string) => {
+    const { error } = await supabase.from("products").update({ deleted_at: null }).eq("id", id);
+    if (error) {
+      toast({ title: "שגיאה בשחזור", description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: "המוצר שוחזר ✨" });
+    await Promise.all([refresh(), loadTrash()]);
+  };
+
+  const purgeProduct = async (id: string) => {
+    const { error } = await supabase.from("products").delete().eq("id", id);
+    if (error) {
+      toast({ title: "שגיאה במחיקה", description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: "המוצר נמחק לצמיתות" });
+    setToPurgeId(null);
+    await loadTrash();
   };
 
   useEffect(() => {
@@ -457,14 +515,18 @@ const AdminProducts = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const remove = async (id: string) => {
-    if (!confirm("למחוק את המוצר?")) return;
-    const { error } = await supabase.from("products").delete().eq("id", id);
+  const confirmDelete = async () => {
+    if (!toDeleteId) return;
+    const { error } = await supabase
+      .from("products")
+      .update({ deleted_at: new Date().toISOString() })
+      .eq("id", toDeleteId);
     if (error) {
       toast({ title: "שגיאה במחיקה", description: error.message, variant: "destructive" });
       return;
     }
-    toast({ title: "המוצר נמחק" });
+    toast({ title: "המוצר הועבר לסל המחזור", description: "ניתן לשחזר אותו מהסל" });
+    setToDeleteId(null);
     await refresh();
   };
 
@@ -506,6 +568,9 @@ const AdminProducts = () => {
               <Link to="/admin/shipping">
                 <Truck className="h-4 w-4 ml-1" /> משלוחים
               </Link>
+            </Button>
+            <Button variant="outline" size="sm" onClick={openTrash}>
+              <Trash className="h-4 w-4 ml-1" /> סל מחזור
             </Button>
             <Button variant="outline" size="sm" onClick={() => navigate("/admin")}>
               דשבורד
@@ -1193,7 +1258,7 @@ const AdminProducts = () => {
                       <Button size="sm" variant="outline" onClick={() => startEdit(p.id)}>
                         <Pencil className="h-3 w-3 ml-1" /> ערכי
                       </Button>
-                      <Button size="sm" variant="destructive" onClick={() => remove(p.id)}>
+                      <Button size="sm" variant="destructive" onClick={() => setToDeleteId(p.id)}>
                         <Trash2 className="h-3 w-3 ml-1" /> מחקי
                       </Button>
                     </div>
@@ -1204,6 +1269,89 @@ const AdminProducts = () => {
           </div>
         )}
       </div>
+
+      <AlertDialog open={!!toDeleteId} onOpenChange={(o) => !o && setToDeleteId(null)}>
+        <AlertDialogContent dir="rtl">
+          <AlertDialogHeader>
+            <AlertDialogTitle>למחוק את המוצר?</AlertDialogTitle>
+            <AlertDialogDescription>
+              המוצר יועבר לסל המחזור וניתן יהיה לשחזר אותו משם. הוא לא יופיע יותר בחנות.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>ביטול</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDelete} className="bg-destructive hover:bg-destructive/90">
+              מחקי
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={!!toPurgeId} onOpenChange={(o) => !o && setToPurgeId(null)}>
+        <AlertDialogContent dir="rtl">
+          <AlertDialogHeader>
+            <AlertDialogTitle>למחוק לצמיתות?</AlertDialogTitle>
+            <AlertDialogDescription>
+              פעולה זו תמחק את המוצר לצמיתות ולא ניתן יהיה לשחזרו.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>ביטול</AlertDialogCancel>
+            <AlertDialogAction onClick={() => toPurgeId && purgeProduct(toPurgeId)} className="bg-destructive hover:bg-destructive/90">
+              מחקי לצמיתות
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <Dialog open={trashOpen} onOpenChange={setTrashOpen}>
+        <DialogContent dir="rtl" className="max-w-2xl max-h-[85vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Trash className="h-5 w-5 text-gold" /> סל מחזור
+            </DialogTitle>
+            <DialogDescription>
+              מוצרים שנמחקו. ניתן לשחזר אותם או למחוק לצמיתות.
+            </DialogDescription>
+          </DialogHeader>
+          {trashLoading ? (
+            <div className="py-8 flex justify-center">
+              <Loader2 className="h-6 w-6 animate-spin text-gold" />
+            </div>
+          ) : trashed.length === 0 ? (
+            <div className="py-8 text-center text-muted-foreground">סל המחזור ריק</div>
+          ) : (
+            <div className="space-y-2">
+              {trashed.map((p) => {
+                const img = (p.product_images || []).sort((a: any, b: any) => a.position - b.position)[0]?.url;
+                return (
+                  <Card key={p.id} className="p-3 flex items-center gap-3">
+                    {img ? (
+                      <img src={img} alt={p.title} className="w-14 h-14 rounded object-cover" />
+                    ) : (
+                      <div className="w-14 h-14 rounded bg-muted flex items-center justify-center">
+                        <Package className="h-5 w-5 text-muted-foreground" />
+                      </div>
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <div className="font-medium truncate">{p.title}</div>
+                      <div className="text-xs text-muted-foreground">
+                        נמחק ב־{formatDate(p.deleted_at)}
+                      </div>
+                    </div>
+                    <Button size="sm" variant="outline" onClick={() => restoreProduct(p.id)}>
+                      <RotateCcw className="h-3 w-3 ml-1" /> שחזרי
+                    </Button>
+                    <Button size="sm" variant="destructive" onClick={() => setToPurgeId(p.id)}>
+                      <Trash2 className="h-3 w-3" />
+                    </Button>
+                  </Card>
+                );
+              })}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
