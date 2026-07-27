@@ -569,6 +569,9 @@ const AdminProducts = () => {
                 <Truck className="h-4 w-4 ml-1" /> משלוחים
               </Link>
             </Button>
+            <Button variant="outline" size="sm" onClick={openTrash}>
+              <Trash className="h-4 w-4 ml-1" /> סל מחזור
+            </Button>
             <Button variant="outline" size="sm" onClick={() => navigate("/admin")}>
               דשבורד
             </Button>
