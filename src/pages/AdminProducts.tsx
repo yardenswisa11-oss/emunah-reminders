@@ -229,6 +229,7 @@ const AdminProducts = () => {
     const { data, error } = await supabase
       .from("products")
       .select("id, slug, title, description, price, active, product_type, updated_at, product_images(url, position), product_variants(id, title, stock, options, position)")
+      .is("deleted_at", null)
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false });
     if (error) {
@@ -236,6 +237,47 @@ const AdminProducts = () => {
       return;
     }
     setProducts(data || []);
+  };
+
+  const loadTrash = async () => {
+    setTrashLoading(true);
+    const { data, error } = await supabase
+      .from("products")
+      .select("id, title, price, deleted_at, product_images(url, position)")
+      .not("deleted_at", "is", null)
+      .order("deleted_at", { ascending: false });
+    setTrashLoading(false);
+    if (error) {
+      toast({ title: "שגיאה בטעינת סל המחזור", description: error.message, variant: "destructive" });
+      return;
+    }
+    setTrashed(data || []);
+  };
+
+  const openTrash = async () => {
+    setTrashOpen(true);
+    await loadTrash();
+  };
+
+  const restoreProduct = async (id: string) => {
+    const { error } = await supabase.from("products").update({ deleted_at: null }).eq("id", id);
+    if (error) {
+      toast({ title: "שגיאה בשחזור", description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: "המוצר שוחזר ✨" });
+    await Promise.all([refresh(), loadTrash()]);
+  };
+
+  const purgeProduct = async (id: string) => {
+    const { error } = await supabase.from("products").delete().eq("id", id);
+    if (error) {
+      toast({ title: "שגיאה במחיקה", description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: "המוצר נמחק לצמיתות" });
+    setToPurgeId(null);
+    await loadTrash();
   };
 
   useEffect(() => {
