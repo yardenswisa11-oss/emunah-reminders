@@ -1102,6 +1102,17 @@ const AdminProducts = () => {
                             />
                           </div>
                         ))}
+                        {(() => {
+                          const sum = Object.values(draft.variants).reduce(
+                            (s: number, val) => s + (parseInt(String(val), 10) || 0),
+                            0
+                          );
+                          return (
+                            <span className="inline-flex items-center gap-1 rounded-md border border-gold/40 bg-gold/10 px-2 py-1 text-xs font-semibold text-gold">
+                              <Package className="h-3 w-3" /> סה״כ: {sum}
+                            </span>
+                          );
+                        })()}
                       </div>
                       <Button
                         size="sm"
