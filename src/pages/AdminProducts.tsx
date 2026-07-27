@@ -124,6 +124,11 @@ const AdminProducts = () => {
   const [quickDraft, setQuickDraft] = useState<Record<string, { price: string; active: boolean; description: string; variants: Record<string, string>; product_type: string[] }>>({});
   const [quickSavingId, setQuickSavingId] = useState<string | null>(null);
   const [previewImgIdx, setPreviewImgIdx] = useState<number | null>(null);
+  const [toDeleteId, setToDeleteId] = useState<string | null>(null);
+  const [trashOpen, setTrashOpen] = useState(false);
+  const [trashed, setTrashed] = useState<any[]>([]);
+  const [trashLoading, setTrashLoading] = useState(false);
+  const [toPurgeId, setToPurgeId] = useState<string | null>(null);
 
   const getDraft = (p: any) => {
     return (
