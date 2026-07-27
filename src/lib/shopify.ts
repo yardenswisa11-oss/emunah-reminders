@@ -190,6 +190,7 @@ export async function storefrontApiRequest(query: string, variables: any = {}) {
       .from("products")
       .select(SELECT_FIELDS)
       .eq("slug", variables.handle)
+      .is("deleted_at", null)
       .maybeSingle();
     if (error) throw error;
     return {
