@@ -884,9 +884,12 @@ const AdminProducts = () => {
                           {form.images.length > 0 && imgIdx !== "" && form.images[parseInt(imgIdx)] && (
                             <button
                               type="button"
-                              onClick={() => setPreviewImgIdx(parseInt(imgIdx))}
+                              onClick={() => {
+                                setPickedColor(colorVal || "");
+                                setColorPick({ variantIdx: i, imgIdx: parseInt(imgIdx) });
+                              }}
                               className="relative group h-24 w-24 shrink-0 rounded-md overflow-hidden border-2 border-gold shadow-gold"
-                              title="הגדלה"
+                              title="לחצי לדגימת צבע מהתמונה"
                             >
                               <img
                                 src={form.images[parseInt(imgIdx)]._objectUrl || form.images[parseInt(imgIdx)].url}
