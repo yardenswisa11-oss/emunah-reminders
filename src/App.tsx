@@ -31,6 +31,7 @@ import OrderSuccess from "./pages/OrderSuccess.tsx";
 import GiftCard from "./pages/GiftCard.tsx";
 import Club from "./pages/Club.tsx";
 import Parasha from "./pages/Parasha.tsx";
+import Giveaway from "./pages/Giveaway.tsx";
 import DecryptCard from "./pages/DecryptCard.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import FeedbackButton from "./components/FeedbackButton";
