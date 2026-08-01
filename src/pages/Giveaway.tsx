@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Sparkles, Loader2, Check, Instagram, Music2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import modelAsset from "@/assets/giveaway-model.jpg.asset.json";
+import modelImg from "@/assets/giveaway-model-clean.jpg";
 import logoShop from "@/assets/logo-shop.png";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
