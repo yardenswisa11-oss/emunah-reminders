@@ -60,7 +60,7 @@ const Giveaway = () => {
   };
 
   const inputClass =
-    "w-full h-11 rounded-xl border border-gold/30 bg-black/50 px-4 text-sm text-warm-white placeholder:text-warm-white/35 font-shop-body focus:outline-none focus:border-gold transition-colors";
+    "w-full h-12 rounded-xl border border-gold/30 bg-black/50 px-4 text-base text-warm-white placeholder:text-warm-white/35 font-shop-body focus:outline-none focus:border-gold transition-colors";
 
   return (
     <div dir="rtl" className="min-h-[100dvh] bg-black text-warm-white flex flex-col">
@@ -213,8 +213,8 @@ const Giveaway = () => {
 
       <section className="relative px-4 pb-3">
         <div className="mx-auto max-w-2xl rounded-2xl border border-gold/25 bg-gold/[0.06] px-4 py-3 text-center">
-          <p className="font-shop text-sm text-gold">החנות המלאה תיפתח בדצמבר ✨</p>
-          <p className="font-shop-body text-[11px] text-warm-white/60 mt-1">
+          <p className="font-shop text-lg text-gold">החנות המלאה תיפתח בדצמבר ✨</p>
+          <p className="font-shop-body text-sm text-warm-white/70 mt-1">
             עד אז תוכלי להשתתף בהגרלות ולעקוב אחרינו להצצות לקולקציה.
           </p>
         </div>
@@ -223,7 +223,7 @@ const Giveaway = () => {
 
 
       <footer className="relative border-t border-gold/15 py-2.5 px-4">
-        <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] font-shop-body">
+        <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-shop-body">
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">
             אינסטגרם
           </a>
