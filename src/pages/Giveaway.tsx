@@ -166,11 +166,14 @@ const Giveaway = () => {
                   disabled={loading}
                   className="w-full h-12 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                 >
-                  {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "הצטרפי להגרלה"}
+                  {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "🎁 אני רוצה לזכות במטפחת"}
                 </button>
-                <p className="text-center md:text-right text-[10px] text-warm-white/40 font-shop-body">
-                  ההשתתפות ללא עלות · ההרשמה נסגרת בסוף החודש
-                </p>
+                <ul className="space-y-1 text-right font-shop-body text-[11px] text-warm-white/60">
+                  <li>✔ ההשתתפות ללא עלות</li>
+                  <li>✔ זוכה חדשה בכל חודש</li>
+                  <li>✔ ההכרזה על הזוכה באינסטגרם ובמייל</li>
+                </ul>
+
               </form>
             )}
           </div>
