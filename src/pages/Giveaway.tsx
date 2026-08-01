@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Sparkles, Loader2, Check, Instagram } from "lucide-react";
+import { Sparkles, Loader2, Check, Instagram, Music2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import modelAsset from "@/assets/giveaway-model.jpg.asset.json";
@@ -93,9 +93,49 @@ const Giveaway = () => {
             <h1 className="font-shop text-2xl md:text-4xl leading-tight text-cream mb-1.5">
               חיפשת מטפחת מעוצבת?
             </h1>
-            <p className="font-shop text-base md:text-xl text-gold mb-4">
-              רגע לפני שאת קונה... אולי תזכי במתנה.
+            <p className="font-shop text-base md:text-xl text-gold mb-2">
+              רגע לפני שאת קונה... אולי תזכי במתנה 🎁
             </p>
+            <p className="font-shop-body text-xs md:text-sm text-warm-white/65 mb-4 leading-relaxed">
+              בכל חודש אנחנו מגרילות מטפחת מעוצבת מבית "באמונה שלמה". ההשתתפות ללא עלות.
+            </p>
+
+            {!done && (
+              <div className="mb-4 rounded-2xl border border-gold/25 bg-white/[0.03] p-4 text-right max-w-md mx-auto md:mx-0">
+                <h2 className="font-shop text-sm md:text-base text-gold mb-2.5">איך משתתפים?</h2>
+                <ol className="space-y-2.5 font-shop-body text-[11px] md:text-xs text-warm-white/70 leading-relaxed">
+                  <li>
+                    <span className="text-gold">שלב 1:</span> 💛 עקבי אחרי "באמונה שלמה" באינסטגרם ובטיקטוק כדי לראות את
+                    ההכרזה על הזוכה, טיפים והצצות לקולקציה.
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <a
+                        href={INSTAGRAM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-[11px]"
+                      >
+                        <Instagram className="h-3.5 w-3.5" /> מעבר לאינסטגרם
+                      </a>
+                      <a
+                        href={TIKTOK_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-[11px]"
+                      >
+                        <Music2 className="h-3.5 w-3.5" /> מעבר לטיקטוק
+                      </a>
+                    </div>
+                  </li>
+                  <li>
+                    <span className="text-gold">שלב 2:</span> מלאי את הפרטים שלך.
+                  </li>
+                  <li>
+                    <span className="text-gold">שלב 3:</span> המתיני להכרזת הזוכה בסוף החודש.
+                  </li>
+                </ol>
+              </div>
+            )}
+
 
             {done ? (
               <div className="rounded-2xl border border-gold/30 bg-white/[0.04] p-6">
@@ -162,16 +202,30 @@ const Giveaway = () => {
                   disabled={loading}
                   className="w-full h-12 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                 >
-                  {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "הצטרפי להגרלה"}
+                  {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "🎁 אני רוצה לזכות במטפחת"}
                 </button>
-                <p className="text-center md:text-right text-[10px] text-warm-white/40 font-shop-body">
-                  ההשתתפות ללא עלות · ההרשמה נסגרת בסוף החודש
-                </p>
+                <ul className="space-y-1 text-right font-shop-body text-[11px] text-warm-white/60">
+                  <li>✔ ההשתתפות ללא עלות</li>
+                  <li>✔ זוכה חדשה בכל חודש</li>
+                  <li>✔ ההכרזה על הזוכה באינסטגרם ובמייל</li>
+                </ul>
+
               </form>
             )}
           </div>
         </div>
       </main>
+
+      <section className="relative px-4 pb-3">
+        <div className="mx-auto max-w-2xl rounded-2xl border border-gold/25 bg-gold/[0.06] px-4 py-3 text-center">
+          <p className="font-shop text-sm text-gold">החנות המלאה תיפתח בדצמבר ✨</p>
+          <p className="font-shop-body text-[11px] text-warm-white/60 mt-1">
+            עד אז תוכלי להשתתף בהגרלות ולעקוב אחרינו להצצות לקולקציה.
+          </p>
+        </div>
+      </section>
+
+
 
       <footer className="relative border-t border-gold/15 py-2.5 px-4">
         <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] font-shop-body">
