@@ -133,86 +133,82 @@ const Giveaway = () => {
               </ol>
             </div>
           )}
-
-
-
-            {done ? (
-              <div className="rounded-2xl border border-gold/30 bg-white/[0.04] p-6">
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-gold/10">
-                  <Check className="h-6 w-6 text-gold" />
-                </div>
-                <h2 className="font-shop text-xl text-gold mb-1">את בפנים 💛</h2>
-                <p className="font-shop-body text-sm text-warm-white/70">
-                  נרשמת להגרלת {monthName}. עקבי אחרינו כדי לראות את הכרזת הזוכה.
-                </p>
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-2 h-10 px-6 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-sm"
-                >
-                  <Instagram className="h-4 w-4" /> לעקוב באינסטגרם
-                </a>
+          {done ? (
+            <div className="rounded-2xl border border-gold/30 bg-white/[0.04] p-6 max-w-xl mx-auto">
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-gold/10">
+                <Check className="h-6 w-6 text-gold" />
               </div>
-            ) : (
-              <form onSubmit={submit} className="space-y-2.5 max-w-md mx-auto md:mx-0">
-                <div className="grid grid-cols-2 gap-2.5">
-                  <input
-                    className={inputClass}
-                    placeholder="שם מלא"
-                    value={form.name}
-                    maxLength={100}
-                    required
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  />
-                  <input
-                    className={inputClass}
-                    type="tel"
-                    inputMode="tel"
-                    placeholder="טלפון"
-                    value={form.phone}
-                    maxLength={20}
-                    required
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  />
-                </div>
+              <h2 className="font-shop text-2xl text-gold mb-1">את בפנים 💛</h2>
+              <p className="font-shop-body text-base text-warm-white/75">
+                נרשמת להגרלת {monthName}. עקבי אחרינו כדי לראות את הכרזת הזוכה.
+              </p>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 h-11 px-6 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-base"
+              >
+                <Instagram className="h-4 w-4" /> לעקוב באינסטגרם
+              </a>
+            </div>
+          ) : (
+            <form onSubmit={submit} className="space-y-3 max-w-xl mx-auto">
+              <div className="grid grid-cols-2 gap-3">
                 <input
                   className={inputClass}
-                  type="email"
-                  placeholder="אימייל"
-                  value={form.email}
-                  maxLength={255}
+                  placeholder="שם מלא"
+                  value={form.name}
+                  maxLength={100}
                   required
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
                 />
-                <label className="flex items-start gap-2 text-right cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={form.consent}
-                    onChange={(e) => setForm({ ...form, consent: e.target.checked })}
-                    className="mt-0.5 h-3.5 w-3.5 accent-[hsl(var(--gold))]"
-                  />
-                  <span className="font-shop-body text-[10px] text-warm-white/55 leading-snug">
-                    אני מאשרת קבלת עדכונים על הגרלות וקולקציות חדשות.
-                  </span>
-                </label>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full h-12 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg transition-all disabled:opacity-60 flex items-center justify-center gap-2"
-                >
-                  {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "🎁 אני רוצה לזכות במטפחת"}
-                </button>
-                <ul className="space-y-1 text-right font-shop-body text-[11px] text-warm-white/60">
-                  <li>✔ ההשתתפות ללא עלות</li>
-                  <li>✔ זוכה חדשה בכל חודש</li>
-                  <li>✔ ההכרזה על הזוכה באינסטגרם ובמייל</li>
-                </ul>
-
-              </form>
-            )}
-          </div>
+                <input
+                  className={inputClass}
+                  type="tel"
+                  inputMode="tel"
+                  placeholder="טלפון"
+                  value={form.phone}
+                  maxLength={20}
+                  required
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                />
+              </div>
+              <input
+                className={inputClass}
+                type="email"
+                placeholder="אימייל"
+                value={form.email}
+                maxLength={255}
+                required
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+              />
+              <label className="flex items-start gap-2 text-right cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={form.consent}
+                  onChange={(e) => setForm({ ...form, consent: e.target.checked })}
+                  className="mt-1 h-4 w-4 accent-[hsl(var(--gold))]"
+                />
+                <span className="font-shop-body text-sm text-warm-white/65 leading-snug">
+                  אני מאשרת קבלת עדכונים על הגרלות וקולקציות חדשות.
+                </span>
+              </label>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full h-14 rounded-full bg-gradient-gold text-black font-shop font-bold text-lg shadow-gold hover:shadow-gold-lg transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+              >
+                {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "🎁 אני רוצה לזכות במטפחת"}
+              </button>
+              <ul className="space-y-1 text-right font-shop-body text-sm text-warm-white/70">
+                <li>✔ ההשתתפות ללא עלות</li>
+                <li>✔ זוכה חדשה בכל חודש</li>
+                <li>✔ ההכרזה על הזוכה באינסטגרם ובמייל</li>
+              </ul>
+            </form>
+          )}
         </div>
+
       </main>
 
       <section className="relative px-4 pb-3">
