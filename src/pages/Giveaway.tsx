@@ -100,6 +100,42 @@ const Giveaway = () => {
               בכל חודש אנחנו מגרילות מטפחת מעוצבת מבית "באמונה שלמה". ההשתתפות ללא עלות.
             </p>
 
+            {!done && (
+              <div className="mb-4 rounded-2xl border border-gold/25 bg-white/[0.03] p-4 text-right max-w-md mx-auto md:mx-0">
+                <h2 className="font-shop text-sm md:text-base text-gold mb-2.5">איך משתתפים?</h2>
+                <ol className="space-y-2.5 font-shop-body text-[11px] md:text-xs text-warm-white/70 leading-relaxed">
+                  <li>
+                    <span className="text-gold">שלב 1:</span> 💛 עקבי אחרי "באמונה שלמה" באינסטגרם ובטיקטוק כדי לראות את
+                    ההכרזה על הזוכה, טיפים והצצות לקולקציה.
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <a
+                        href={INSTAGRAM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-[11px]"
+                      >
+                        <Instagram className="h-3.5 w-3.5" /> מעבר לאינסטגרם
+                      </a>
+                      <a
+                        href={TIKTOK_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-[11px]"
+                      >
+                        <Music2 className="h-3.5 w-3.5" /> מעבר לטיקטוק
+                      </a>
+                    </div>
+                  </li>
+                  <li>
+                    <span className="text-gold">שלב 2:</span> מלאי את הפרטים שלך.
+                  </li>
+                  <li>
+                    <span className="text-gold">שלב 3:</span> המתיני להכרזת הזוכה בסוף החודש.
+                  </li>
+                </ol>
+              </div>
+            )}
+
 
             {done ? (
               <div className="rounded-2xl border border-gold/30 bg-white/[0.04] p-6">
