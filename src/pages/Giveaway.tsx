@@ -93,9 +93,13 @@ const Giveaway = () => {
             <h1 className="font-shop text-2xl md:text-4xl leading-tight text-cream mb-1.5">
               חיפשת מטפחת מעוצבת?
             </h1>
-            <p className="font-shop text-base md:text-xl text-gold mb-4">
-              רגע לפני שאת קונה... אולי תזכי במתנה.
+            <p className="font-shop text-base md:text-xl text-gold mb-2">
+              רגע לפני שאת קונה... אולי תזכי במתנה 🎁
             </p>
+            <p className="font-shop-body text-xs md:text-sm text-warm-white/65 mb-4 leading-relaxed">
+              בכל חודש אנחנו מגרילות מטפחת מעוצבת מבית "באמונה שלמה". ההשתתפות ללא עלות.
+            </p>
+
 
             {done ? (
               <div className="rounded-2xl border border-gold/30 bg-white/[0.04] p-6">
