@@ -63,78 +63,77 @@ const Giveaway = () => {
     "w-full h-11 rounded-xl border border-gold/30 bg-black/50 px-4 text-sm text-warm-white placeholder:text-warm-white/35 font-shop-body focus:outline-none focus:border-gold transition-colors";
 
   return (
-    <div dir="rtl" className="min-h-[100dvh] bg-black text-warm-white flex flex-col overflow-hidden">
+    <div dir="rtl" className="min-h-[100dvh] bg-black text-warm-white flex flex-col">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--gold)/0.14),transparent_65%)]" />
 
-      <main className="relative flex-1 container max-w-6xl mx-auto px-4 py-4 md:py-6 flex items-center">
-        <div className="grid md:grid-cols-2 gap-5 md:gap-10 items-center w-full">
-          {/* Image */}
-          <div className="relative mx-auto w-40 sm:w-52 md:w-full md:max-w-md">
-            <div className="absolute -inset-2 rounded-[2rem] bg-gradient-to-br from-gold/25 via-transparent to-gold/10 blur-xl" />
-            <div className="relative rounded-[1.5rem] overflow-hidden border border-gold/25">
-              <img
-                src={modelAsset.url}
-                alt="מטפחת מעוצבת יוקרתית בגוון ורוד עדין עם שזירת זהב"
-                fetchPriority="high"
-                className="w-full h-auto object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-            </div>
+      {/* Logo */}
+      <header className="relative pt-6 pb-4 flex justify-center">
+        <img src={logoShop} alt="באמונה שלמה" className="h-16 md:h-20 w-auto" />
+      </header>
+
+      {/* Full-width image */}
+      <div className="relative w-full">
+        <img
+          src={modelImg}
+          alt="מטפחת מעוצבת יוקרתית בגוון ורוד עדין עם שזירת זהב"
+          fetchPriority="high"
+          className="w-full h-[42vh] md:h-[56vh] object-cover object-top"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />
+      </div>
+
+      <main className="relative flex-1 container max-w-3xl mx-auto px-5 pb-6 -mt-10">
+        <div className="text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 text-gold text-xs md:text-sm tracking-[0.25em] mb-4">
+            <Sparkles className="h-4 w-4" /> הגרלת {monthName}
           </div>
 
-          {/* Content + form */}
-          <div className="text-center md:text-right">
-            <img src={logoShop} alt="באמונה שלמה" className="h-10 md:h-14 w-auto mx-auto md:mx-0 mb-3" />
+          <h1 className="font-shop text-3xl md:text-5xl leading-tight text-cream mb-2">
+            חיפשת מטפחת מעוצבת?
+          </h1>
+          <p className="font-shop text-xl md:text-2xl text-gold mb-3">
+            רגע לפני שאת קונה... אולי תזכי במתנה 🎁
+          </p>
+          <p className="font-shop-body text-base md:text-lg text-warm-white/75 mb-6 leading-relaxed">
+            בכל חודש אנחנו מגרילות מטפחת מעוצבת מבית "באמונה שלמה". ההשתתפות ללא עלות.
+          </p>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/40 bg-gold/10 text-gold text-[10px] tracking-[0.25em] mb-3">
-              <Sparkles className="h-3 w-3" /> הגרלת {monthName}
+          {!done && (
+            <div className="mb-6 rounded-2xl border border-gold/25 bg-white/[0.03] p-5 text-right max-w-xl mx-auto">
+              <h2 className="font-shop text-lg md:text-xl text-gold mb-3">איך משתתפים?</h2>
+              <ol className="space-y-4 font-shop-body text-sm md:text-base text-warm-white/80 leading-relaxed">
+                <li>
+                  <span className="text-gold">שלב 1:</span> 💛 עקבי אחרי "באמונה שלמה" באינסטגרם ובטיקטוק כדי לראות את
+                  ההכרזה על הזוכה, טיפים והצצות לקולקציה.
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <a
+                      href={INSTAGRAM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-sm"
+                    >
+                      <Instagram className="h-4 w-4" /> מעבר לאינסטגרם
+                    </a>
+                    <a
+                      href={TIKTOK_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-sm"
+                    >
+                      <Music2 className="h-4 w-4" /> מעבר לטיקטוק
+                    </a>
+                  </div>
+                </li>
+                <li>
+                  <span className="text-gold">שלב 2:</span> מלאי את הפרטים שלך.
+                </li>
+                <li>
+                  <span className="text-gold">שלב 3:</span> המתיני להכרזת הזוכה בסוף החודש.
+                </li>
+              </ol>
             </div>
+          )}
 
-            <h1 className="font-shop text-2xl md:text-4xl leading-tight text-cream mb-1.5">
-              חיפשת מטפחת מעוצבת?
-            </h1>
-            <p className="font-shop text-base md:text-xl text-gold mb-2">
-              רגע לפני שאת קונה... אולי תזכי במתנה 🎁
-            </p>
-            <p className="font-shop-body text-xs md:text-sm text-warm-white/65 mb-4 leading-relaxed">
-              בכל חודש אנחנו מגרילות מטפחת מעוצבת מבית "באמונה שלמה". ההשתתפות ללא עלות.
-            </p>
-
-            {!done && (
-              <div className="mb-4 rounded-2xl border border-gold/25 bg-white/[0.03] p-4 text-right max-w-md mx-auto md:mx-0">
-                <h2 className="font-shop text-sm md:text-base text-gold mb-2.5">איך משתתפים?</h2>
-                <ol className="space-y-2.5 font-shop-body text-[11px] md:text-xs text-warm-white/70 leading-relaxed">
-                  <li>
-                    <span className="text-gold">שלב 1:</span> 💛 עקבי אחרי "באמונה שלמה" באינסטגרם ובטיקטוק כדי לראות את
-                    ההכרזה על הזוכה, טיפים והצצות לקולקציה.
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      <a
-                        href={INSTAGRAM_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-[11px]"
-                      >
-                        <Instagram className="h-3.5 w-3.5" /> מעבר לאינסטגרם
-                      </a>
-                      <a
-                        href={TIKTOK_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-[11px]"
-                      >
-                        <Music2 className="h-3.5 w-3.5" /> מעבר לטיקטוק
-                      </a>
-                    </div>
-                  </li>
-                  <li>
-                    <span className="text-gold">שלב 2:</span> מלאי את הפרטים שלך.
-                  </li>
-                  <li>
-                    <span className="text-gold">שלב 3:</span> המתיני להכרזת הזוכה בסוף החודש.
-                  </li>
-                </ol>
-              </div>
-            )}
 
 
             {done ? (
