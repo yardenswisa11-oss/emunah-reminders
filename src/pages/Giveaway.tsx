@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Sparkles, Loader2, Check, Instagram, Music2 } from "lucide-react";
+import { Sparkles, Loader2, Check, Instagram, Music2, Gift } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import modelImg from "@/assets/giveaway-model-clean.jpg";
