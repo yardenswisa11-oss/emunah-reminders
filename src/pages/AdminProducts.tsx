@@ -126,7 +126,7 @@ const AdminProducts = () => {
   const [previewImgIdx, setPreviewImgIdx] = useState<number | null>(null);
   const [colorPick, setColorPick] = useState<{ variantIdx: number; imgIdx: number } | null>(null);
   const colorCanvasRef = useRef<HTMLCanvasElement>(null);
-  const colorImgRef = useRef<HTMLImageElement>(null);
+  const colorImgRef = useRef<HTMLImageElement | null>(null);
   const [pickedColor, setPickedColor] = useState<string>("");
   const [loupe, setLoupe] = useState<{ x: number; y: number; color: string } | null>(null);
   const colorSrc =
