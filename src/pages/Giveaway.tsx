@@ -11,6 +11,12 @@ const TIKTOK_URL = "https://www.tiktok.com/@b.emuna.shlema";
 
 const monthName = new Intl.DateTimeFormat("he-IL", { month: "long" }).format(new Date());
 
+const now = new Date();
+const daysLeft = Math.max(
+  1,
+  Math.ceil((new Date(now.getFullYear(), now.getMonth() + 1, 0).getTime() - now.getTime()) / 86400000)
+);
+
 const Giveaway = () => {
   const [form, setForm] = useState({ name: "", phone: "", email: "", consent: true });
   const [loading, setLoading] = useState(false);
