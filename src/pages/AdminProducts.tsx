@@ -128,6 +128,75 @@ const AdminProducts = () => {
   const colorCanvasRef = useRef<HTMLCanvasElement>(null);
   const colorImgRef = useRef<HTMLImageElement>(null);
   const [pickedColor, setPickedColor] = useState<string>("");
+  const [loupe, setLoupe] = useState<{ x: number; y: number; color: string } | null>(null);
+  const colorSrc =
+    colorPick !== null && form.images[colorPick.imgIdx]
+      ? form.images[colorPick.imgIdx]._objectUrl || form.images[colorPick.imgIdx].url
+      : "";
+
+  // Paint the selected image into the canvas whenever the picker opens (works for cached images too)
+  useEffect(() => {
+    if (!colorSrc) return;
+    let cancelled = false;
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      if (cancelled) return;
+      const canvas = colorCanvasRef.current;
+      if (!canvas) return;
+      const maxW = 1200;
+      const scale = Math.min(1, maxW / img.naturalWidth);
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      colorImgRef.current = img;
+    };
+    img.src = colorSrc;
+    // retry paint on next frame in case canvas mounts after image decode
+    const t = setTimeout(() => {
+      if (!cancelled && img.complete && img.naturalWidth) img.onload?.(new Event("load") as any);
+    }, 60);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
+  }, [colorSrc]);
+
+  // Average a small square of pixels around the click for an accurate sample
+  const sampleAt = (clientX: number, clientY: number) => {
+    const canvas = colorCanvasRef.current;
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    const x = Math.round(((clientX - rect.left) / rect.width) * canvas.width);
+    const y = Math.round(((clientY - rect.top) / rect.height) * canvas.height);
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return null;
+    const r = 2;
+    const sx = Math.max(0, Math.min(canvas.width - 1, x - r));
+    const sy = Math.max(0, Math.min(canvas.height - 1, y - r));
+    const sw = Math.min(canvas.width - sx, r * 2 + 1);
+    const sh = Math.min(canvas.height - sy, r * 2 + 1);
+    try {
+      const d = ctx.getImageData(sx, sy, sw, sh).data;
+      let R = 0, G = 0, B = 0, n = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 200) continue;
+        R += d[i]; G += d[i + 1]; B += d[i + 2]; n++;
+      }
+      if (!n) return null;
+      const hex =
+        "#" +
+        [R / n, G / n, B / n]
+          .map((v) => Math.round(v).toString(16).padStart(2, "0"))
+          .join("");
+      return { hex, px: clientX - rect.left, py: clientY - rect.top };
+    } catch {
+      return null;
+    }
+  };
   const [toDeleteId, setToDeleteId] = useState<string | null>(null);
   const [trashOpen, setTrashOpen] = useState(false);
   const [trashed, setTrashed] = useState<any[]>([]);
