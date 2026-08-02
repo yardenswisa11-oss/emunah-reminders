@@ -99,57 +99,52 @@ const Giveaway = () => {
           </p>
 
           {!done && (
-            <div className="mb-6 rounded-2xl border border-gold/25 bg-white/[0.03] p-5 text-right max-w-xl mx-auto">
-              <h2 className="font-shop text-lg md:text-xl text-gold mb-3">איך משתתפים?</h2>
-              <ol className="space-y-4 font-shop-body text-sm md:text-base text-warm-white/80 leading-relaxed">
-                <li>
-                  <span className="text-gold">שלב 1:</span> 💛 עקבי אחרי "באמונה שלמה" באינסטגרם ובטיקטוק כדי לראות את
-                  ההכרזה על הזוכה, טיפים והצצות לקולקציה.
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <a
-                      href={INSTAGRAM_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-sm"
-                    >
-                      <Instagram className="h-4 w-4" /> מעבר לאינסטגרם
-                    </a>
-                    <a
-                      href={TIKTOK_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-sm"
-                    >
-                      <Music2 className="h-4 w-4" /> מעבר לטיקטוק
-                    </a>
-                  </div>
-                </li>
-                <li>
-                  <span className="text-gold">שלב 2:</span> מלאי את הפרטים שלך.
-                </li>
-                <li>
-                  <span className="text-gold">שלב 3:</span> המתיני להכרזת הזוכה בסוף החודש.
-                </li>
-              </ol>
+            <div className="mb-5 flex flex-wrap items-center justify-center gap-2">
+              <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white/[0.04] px-4 py-1.5 font-shop-body text-sm text-warm-white/80">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold/70" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
+                </span>
+                ההרשמה פתוחה עכשיו
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white/[0.04] px-4 py-1.5 font-shop-body text-sm text-warm-white/80">
+                <Gift className="h-4 w-4 text-gold" /> נותרו {daysLeft} ימים להגרלה
+              </span>
             </div>
           )}
           {done ? (
-            <div className="rounded-2xl border border-gold/30 bg-white/[0.04] p-6 max-w-xl mx-auto">
+            <div className="rounded-2xl border border-gold/30 bg-white/[0.04] p-6 max-w-xl mx-auto animate-fade-in">
               <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-gold/10">
                 <Check className="h-6 w-6 text-gold" />
               </div>
-              <h2 className="font-shop text-2xl text-gold mb-1">את בפנים 💛</h2>
-              <p className="font-shop-body text-base text-warm-white/75">
-                נרשמת להגרלת {monthName}. עקבי אחרינו כדי לראות את הכרזת הזוכה.
+              <h2 className="font-shop text-2xl md:text-3xl text-gold mb-1">את בפנים 💛</h2>
+              <p className="font-shop-body text-base md:text-lg text-warm-white/75">
+                נרשמת להגרלת {monthName}. נשאר רק שלב אחרון:
               </p>
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 h-11 px-6 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-base"
-              >
-                <Instagram className="h-4 w-4" /> לעקוב באינסטגרם
-              </a>
+              <div className="mt-4 rounded-xl border border-gold/25 bg-black/40 p-4 text-right">
+                <p className="font-shop text-lg text-gold mb-1">שלב אחרון — עקבי אחרינו 💛</p>
+                <p className="font-shop-body text-sm md:text-base text-warm-white/75 leading-relaxed">
+                  ההכרזה על הזוכה מתפרסמת באינסטגרם ובטיקטוק. עקבי כדי לא לפספס.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2 justify-center">
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-gradient-gold text-black font-shop text-base shadow-gold"
+                  >
+                    <Instagram className="h-4 w-4" /> לעקוב באינסטגרם
+                  </a>
+                  <a
+                    href={TIKTOK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-base"
+                  >
+                    <Music2 className="h-4 w-4" /> לעקוב בטיקטוק
+                  </a>
+                </div>
+              </div>
             </div>
           ) : (
             <form onSubmit={submit} className="space-y-3 max-w-xl mx-auto">
