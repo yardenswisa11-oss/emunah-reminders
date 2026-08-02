@@ -824,48 +824,50 @@ const AdminProducts = () => {
                           {colorPick !== null && form.images[colorPick.imgIdx] && (
                             <div className="px-3 pb-3 space-y-3">
                               <div className="relative bg-black rounded-md overflow-hidden">
-                                {/* Hidden loader image → paints into canvas so click samples work cross-origin */}
-                                <img
-                                  ref={colorImgRef}
-                                  src={form.images[colorPick.imgIdx]._objectUrl || form.images[colorPick.imgIdx].url}
-                                  alt=""
-                                  crossOrigin="anonymous"
-                                  className="hidden"
-                                  onLoad={(e) => {
-                                    const img = e.currentTarget;
-                                    const canvas = colorCanvasRef.current;
-                                    if (!canvas) return;
-                                    const maxW = 1000;
-                                    const scale = Math.min(1, maxW / img.naturalWidth);
-                                    canvas.width = Math.round(img.naturalWidth * scale);
-                                    canvas.height = Math.round(img.naturalHeight * scale);
-                                    const ctx = canvas.getContext("2d");
-                                    if (!ctx) return;
-                                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                                  }}
-                                />
                                 <canvas
                                   ref={colorCanvasRef}
-                                  className="block w-full h-auto max-h-[75vh] cursor-crosshair mx-auto"
-                                  style={{ imageRendering: "auto" }}
+                                  className="block w-full h-auto max-h-[75vh] cursor-crosshair mx-auto touch-none"
+                                  onMouseMove={(e) => {
+                                    const s = sampleAt(e.clientX, e.clientY);
+                                    if (s) setLoupe({ x: s.px, y: s.py, color: s.hex });
+                                  }}
+                                  onMouseLeave={() => setLoupe(null)}
                                   onClick={(e) => {
-                                    const canvas = colorCanvasRef.current;
-                                    if (!canvas || colorPick === null) return;
-                                    const rect = canvas.getBoundingClientRect();
-                                    const x = Math.round(((e.clientX - rect.left) / rect.width) * canvas.width);
-                                    const y = Math.round(((e.clientY - rect.top) / rect.height) * canvas.height);
-                                    const ctx = canvas.getContext("2d");
-                                    if (!ctx) return;
-                                    try {
-                                      const d = ctx.getImageData(x, y, 1, 1).data;
-                                      const hex = "#" + [d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, "0")).join("");
-                                      setPickedColor(hex);
-                                    } catch {
-                                      toast({ title: "לא ניתן לדגום צבע מתמונה חיצונית" });
+                                    const s = sampleAt(e.clientX, e.clientY);
+                                    if (s) setPickedColor(s.hex);
+                                    else toast({ title: "לא ניתן לדגום צבע מתמונה זו" });
+                                  }}
+                                  onTouchMove={(e) => {
+                                    const t = e.touches[0];
+                                    if (!t) return;
+                                    const s = sampleAt(t.clientX, t.clientY);
+                                    if (s) {
+                                      setLoupe({ x: s.px, y: s.py, color: s.hex });
+                                      setPickedColor(s.hex);
                                     }
                                   }}
+                                  onTouchEnd={() => setLoupe(null)}
                                 />
+                                {loupe && (
+                                  <div
+                                    className="pointer-events-none absolute z-10 rounded-full border-2 border-white shadow-lg"
+                                    style={{
+                                      width: 56,
+                                      height: 56,
+                                      left: loupe.x - 28,
+                                      top: loupe.y - 70,
+                                      background: loupe.color,
+                                    }}
+                                  />
+                                )}
+                                {loupe && (
+                                  <div
+                                    className="pointer-events-none absolute z-10 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white mix-blend-difference"
+                                    style={{ left: loupe.x, top: loupe.y }}
+                                  />
+                                )}
                               </div>
+
                               <div className="flex items-center gap-3 flex-wrap">
                                 <div
                                   className="h-12 w-12 rounded-md border border-gold/40 shadow-gold"
