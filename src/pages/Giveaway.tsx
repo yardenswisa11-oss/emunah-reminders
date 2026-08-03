@@ -228,11 +228,12 @@ const Giveaway = () => {
 
           {/* How it works */}
           {!done && (
-            <div className="mt-8 grid gap-3 sm:grid-cols-3 text-right">
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-right">
               {[
                 { n: "1", t: "משאירה פרטים", d: "טופס קצר של 20 שניות — ללא עלות." },
-                { n: "2", t: "נכנסת להגרלה", d: `ההגרלה נערכת בסוף ${monthName}.` },
-                { n: "3", t: "מקבלת מטפחת", d: "הזוכה מקבלת מטפחת מעוצבת עד הבית." },
+                { n: "2", t: "עוקבת ברשתות", d: "עקבי באינסטגרם ובטיקטוק — ההכרזה על הזוכה מתפרסמת שם.", social: true },
+                { n: "3", t: "נכנסת להגרלה", d: `ההגרלה נערכת בסוף ${monthName}.` },
+                { n: "4", t: "מקבלת מטפחת", d: "הזוכה מקבלת מטפחת מעוצבת עד הבית." },
               ].map((s) => (
                 <div key={s.n} className="rounded-2xl border border-gold/20 bg-white/[0.03] p-4">
                   <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-gold text-black font-shop font-bold">
@@ -240,8 +241,29 @@ const Giveaway = () => {
                   </div>
                   <p className="font-shop text-base text-gold mb-0.5">{s.t}</p>
                   <p className="font-shop-body text-sm text-warm-white/70 leading-snug">{s.d}</p>
+                  {s.social && (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <a
+                        href={INSTAGRAM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop-body text-sm"
+                      >
+                        <Instagram className="h-4 w-4" /> אינסטגרם
+                      </a>
+                      <a
+                        href={TIKTOK_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop-body text-sm"
+                      >
+                        <Music2 className="h-4 w-4" /> טיקטוק
+                      </a>
+                    </div>
+                  )}
                 </div>
               ))}
+
             </div>
           )}
 
