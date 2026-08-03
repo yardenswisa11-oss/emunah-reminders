@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Sparkles, Loader2, Check, Instagram, Music2, Gift } from "lucide-react";
+import { Sparkles, Loader2, Check, Instagram, Music2, Gift, ShieldCheck, Clock, Users } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import modelImg from "@/assets/giveaway-model-clean.jpg";
@@ -21,6 +21,7 @@ const Giveaway = () => {
   const [form, setForm] = useState({ name: "", phone: "", email: "", consent: true });
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+  const formRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.title = "מטפחת מעוצבת במתנה | הגרלה חודשית — באמונה שלמה";
@@ -34,6 +35,10 @@ const Giveaway = () => {
     }
     meta.setAttribute("content", desc);
   }, []);
+
+  const scrollToForm = () => {
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,6 +62,7 @@ const Giveaway = () => {
       if (error) throw error;
       setDone(true);
       toast.success("נרשמת להגרלה בהצלחה 💛");
+      setTimeout(() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
     } catch (err) {
       console.error(err);
       toast.error("ההרשמה נכשלה, נסי שוב");
@@ -66,42 +72,43 @@ const Giveaway = () => {
   };
 
   const inputClass =
-    "w-full h-12 rounded-xl border border-gold/30 bg-black/50 px-4 text-base text-warm-white placeholder:text-warm-white/35 font-shop-body focus:outline-none focus:border-gold transition-colors";
+    "w-full h-14 rounded-xl border border-gold/30 bg-black/50 px-4 text-base text-warm-white placeholder:text-warm-white/40 font-shop-body focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all";
 
   return (
     <div dir="rtl" className="min-h-[100dvh] bg-black text-warm-white flex flex-col">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--gold)/0.14),transparent_65%)]" />
 
       {/* Logo */}
-      <header className="relative pt-6 pb-4 flex justify-center">
-        <img src={logoShop} alt="באמונה שלמה" className="h-16 md:h-20 w-auto" />
+      <header className="relative pt-5 pb-3 flex justify-center">
+        <img src={logoShop} alt="באמונה שלמה" className="h-14 md:h-20 w-auto" />
       </header>
 
-      {/* Full-width image */}
+      {/* Hero image */}
       <div className="relative w-full">
         <img
           src={modelImg}
           alt="מטפחת מעוצבת יוקרתית בגוון ורוד עדין עם שזירת זהב"
           fetchPriority="high"
-          className="w-full h-[42vh] md:h-[56vh] object-cover object-top"
+          className="w-full h-[38vh] md:h-[52vh] object-cover object-top"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />
-      </div>
-
-      <main className="relative flex-1 container max-w-3xl mx-auto px-5 pb-6 -mt-10">
-        <div className="text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 text-gold text-xs md:text-sm tracking-[0.25em] mb-4">
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+        <div className="absolute bottom-3 right-4 left-4 flex justify-center">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-black/60 backdrop-blur text-gold text-xs md:text-sm tracking-[0.2em]">
             <Sparkles className="h-4 w-4" /> הגרלת {monthName}
           </div>
+        </div>
+      </div>
 
-          <h1 className="font-shop text-3xl md:text-5xl leading-tight text-cream mb-2">
-            חיפשת מטפחת מעוצבת?
+      <main className="relative flex-1 container max-w-3xl mx-auto px-5 pb-28 md:pb-10 -mt-2">
+        <div className="text-center">
+          <h1 className="font-shop text-[28px] leading-tight md:text-5xl text-cream mt-4 mb-2">
+            מטפחת מעוצבת אחת — במתנה. כל חודש.
           </h1>
-          <p className="font-shop text-xl md:text-2xl text-gold mb-3">
-            רגע לפני שאת קונה... אולי תזכי במתנה 🎁
+          <p className="font-shop text-lg md:text-2xl text-gold mb-3">
+            רגע לפני שאת קונה... אולי תזכי 🎁
           </p>
-          <p className="font-shop-body text-base md:text-lg text-warm-white/75 mb-6 leading-relaxed">
-            בכל חודש אנחנו מגרילות מטפחת מעוצבת מבית "באמונה שלמה". ההשתתפות ללא עלות.
+          <p className="font-shop-body text-base md:text-lg text-warm-white/75 mb-5 leading-relaxed max-w-xl mx-auto">
+            ההשתתפות ללא עלות ולוקחת 20 שניות. משאירה פרטים — ונכנסת אוטומטית להגרלה של החודש.
           </p>
 
           {!done && (
@@ -114,10 +121,15 @@ const Giveaway = () => {
                 ההרשמה פתוחה עכשיו
               </span>
               <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white/[0.04] px-4 py-1.5 font-shop-body text-sm text-warm-white/80">
-                <Gift className="h-4 w-4 text-gold" /> נותרו {daysLeft} ימים להגרלה
+                <Clock className="h-4 w-4 text-gold" /> נותרו {daysLeft} ימים
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white/[0.04] px-4 py-1.5 font-shop-body text-sm text-warm-white/80">
+                <Users className="h-4 w-4 text-gold" /> זוכה חדשה בכל חודש
               </span>
             </div>
           )}
+
+          <div ref={formRef} className="scroll-mt-24">
           {done ? (
             <div className="rounded-2xl border border-gold/30 bg-white/[0.04] p-6 max-w-xl mx-auto animate-fade-in">
               <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-gold/10">
@@ -153,7 +165,13 @@ const Giveaway = () => {
               </div>
             </div>
           ) : (
-            <form onSubmit={submit} className="space-y-3 max-w-xl mx-auto">
+            <form
+              onSubmit={submit}
+              className="space-y-3 max-w-xl mx-auto rounded-2xl border border-gold/25 bg-white/[0.03] p-4 md:p-6"
+            >
+              <p className="font-shop text-lg md:text-xl text-cream text-center mb-1">
+                מלאי פרטים והשתתפי בהגרלה
+              </p>
               <div className="grid grid-cols-2 gap-3">
                 <input
                   className={inputClass}
@@ -197,19 +215,42 @@ const Giveaway = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-14 rounded-full bg-gradient-gold text-black font-shop font-bold text-lg shadow-gold hover:shadow-gold-lg transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+                className="w-full h-14 rounded-full bg-gradient-gold text-black font-shop font-bold text-lg shadow-gold hover:shadow-gold-lg hover:scale-[1.02] active:scale-[0.99] transition-all disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "🎁 אני רוצה לזכות במטפחת"}
               </button>
-              <ul className="space-y-1 text-right font-shop-body text-sm text-warm-white/70">
-                <li>✔ ההשתתפות ללא עלות</li>
-                <li>✔ זוכה חדשה בכל חודש</li>
-                <li>✔ ההכרזה על הזוכה באינסטגרם ובמייל</li>
-              </ul>
+              <p className="flex items-center justify-center gap-1.5 font-shop-body text-xs text-warm-white/55">
+                <ShieldCheck className="h-3.5 w-3.5 text-gold" /> הפרטים נשמרים בבטחה. ללא ספאם, אפשר להסיר בכל רגע.
+              </p>
             </form>
           )}
-        </div>
+          </div>
 
+          {/* How it works */}
+          {!done && (
+            <div className="mt-8 grid gap-3 sm:grid-cols-3 text-right">
+              {[
+                { n: "1", t: "משאירה פרטים", d: "טופס קצר של 20 שניות — ללא עלות." },
+                { n: "2", t: "נכנסת להגרלה", d: `ההגרלה נערכת בסוף ${monthName}.` },
+                { n: "3", t: "מקבלת מטפחת", d: "הזוכה מקבלת מטפחת מעוצבת עד הבית." },
+              ].map((s) => (
+                <div key={s.n} className="rounded-2xl border border-gold/20 bg-white/[0.03] p-4">
+                  <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-gold text-black font-shop font-bold">
+                    {s.n}
+                  </div>
+                  <p className="font-shop text-base text-gold mb-0.5">{s.t}</p>
+                  <p className="font-shop-body text-sm text-warm-white/70 leading-snug">{s.d}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 font-shop-body text-sm text-warm-white/70">
+            <li className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-gold" /> ההשתתפות ללא עלות</li>
+            <li className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-gold" /> זוכה חדשה בכל חודש</li>
+            <li className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-gold" /> ההכרזה באינסטגרם ובמייל</li>
+          </ul>
+        </div>
       </main>
 
       <section className="relative px-4 pb-3">
@@ -221,9 +262,19 @@ const Giveaway = () => {
         </div>
       </section>
 
+      {/* Sticky mobile CTA */}
+      {!done && (
+        <div className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-gold/20 bg-black/85 backdrop-blur px-4 py-3">
+          <button
+            onClick={scrollToForm}
+            className="w-full h-13 py-3 rounded-full bg-gradient-gold text-black font-shop font-bold text-base shadow-gold flex items-center justify-center gap-2"
+          >
+            <Gift className="h-4 w-4" /> אני רוצה להשתתף בהגרלה
+          </button>
+        </div>
+      )}
 
-
-      <footer className="relative border-t border-gold/15 py-2.5 px-4">
+      <footer className="relative border-t border-gold/15 py-2.5 px-4 pb-20 md:pb-2.5">
         <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-shop-body">
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">
             אינסטגרם
