@@ -84,20 +84,29 @@ const Giveaway = () => {
       </header>
 
       {/* Hero image */}
-      <div className="relative w-full">
+      <div className="relative w-full bg-black">
         <img
           src={modelImg}
           alt="מטפחת מעוצבת יוקרתית בגוון ורוד עדין עם שזירת זהב"
           fetchPriority="high"
-          className="w-full h-[38vh] md:h-[52vh] object-cover object-top"
+          className="w-full h-auto max-h-[62vh] object-contain mx-auto"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-        <div className="absolute bottom-3 right-4 left-4 flex justify-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-black/60 backdrop-blur text-gold text-xs md:text-sm tracking-[0.2em]">
+        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black via-black/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-3 flex flex-col items-center gap-2 px-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-black/70 backdrop-blur text-gold text-xs md:text-sm tracking-[0.2em]">
             <Sparkles className="h-4 w-4" /> הגרלת {monthName}
+          </div>
+          <div className="max-w-md w-full rounded-2xl border border-gold/30 bg-black/70 backdrop-blur px-4 py-3 text-center">
+            <p className="font-shop text-lg md:text-2xl text-cream leading-snug">
+              מטפחת מעוצבת אחת — במתנה. כל חודש.
+            </p>
+            <p className="font-shop-body text-sm md:text-base text-warm-white/85 mt-1">
+              ההשתתפות חינם ולוקחת 20 שניות ✨
+            </p>
           </div>
         </div>
       </div>
+
 
       <main className="relative flex-1 container max-w-3xl mx-auto px-5 pb-28 md:pb-10 -mt-2">
         <div className="text-center">
