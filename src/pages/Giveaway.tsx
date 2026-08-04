@@ -112,7 +112,7 @@ const Giveaway = () => {
           {/* Main CTA */}
           <div className="max-w-xl mx-auto rounded-2xl border border-gold/25 bg-white/[0.03] p-5 md:p-6 space-y-3">
             <p className="font-shop text-lg md:text-xl text-cream">
-              ככה משתתפות — 3 צעדים קטנים
+              ככה משתתפות בטיקטוק — 4 צעדים
             </p>
             <a
               href={TIKTOK_VIDEO_URL}
@@ -130,14 +130,6 @@ const Giveaway = () => {
             </button>
             <div className="flex flex-wrap gap-2 justify-center pt-1">
               <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-base"
-              >
-                <Instagram className="h-4 w-4" /> לעקוב באינסטגרם
-              </a>
-              <a
                 href={TIKTOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -149,11 +141,12 @@ const Giveaway = () => {
           </div>
 
           {/* Steps */}
-          <div className="mt-8 grid gap-3 sm:grid-cols-3 text-right">
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-right">
             {[
-              { n: "1", t: "צופה בסרטון", d: "פתחי את הסרטון שלנו בטיקטוק." },
-              { n: "2", t: "משתפת", d: "שתפי את הסרטון — זו ההשתתפות בהגרלה." },
-              { n: "3", t: "עוקבת", d: "עקבי באינסטגרם ובטיקטוק — שם מוכרזת הזוכה." },
+              { n: "1", t: "לשתף", d: "שתפי את הסרטון שלנו בטיקטוק." },
+              { n: "2", t: "להגיב", d: "כתבי תגובה לסרטון בטיקטוק." },
+              { n: "3", t: "לתייג חברה", d: "תייגי חברה אחת בתגובות." },
+              { n: "4", t: "לעקוב", d: "עקבי אחרינו בטיקטוק — שם מוכרזת הזוכה." },
             ].map((s) => (
               <div key={s.n} className="rounded-2xl border border-gold/20 bg-white/[0.03] p-4">
                 <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-gold text-black font-shop font-bold">
