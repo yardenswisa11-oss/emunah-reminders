@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Sparkles, Instagram, Music2, Share2, Clock, Users, Check } from "lucide-react";
+import { Sparkles, Music2, Share2, Clock, Users, Check } from "lucide-react";
 import modelImg from "@/assets/giveaway-model-clean.jpg";
 import logoShop from "@/assets/logo-shop.png";
 
