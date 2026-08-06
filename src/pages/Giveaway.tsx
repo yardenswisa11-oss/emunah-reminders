@@ -1,18 +1,19 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Music2, Share2 } from "lucide-react";
+import { Music2, Share2, Instagram } from "lucide-react";
 import modelImg from "@/assets/giveaway-model-clean.jpg";
 import logoShop from "@/assets/logo-shop.png";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 const TIKTOK_URL = "https://www.tiktok.com/@b.emuna.shlema";
 const TIKTOK_VIDEO_URL = "https://vt.tiktok.com/ZS4Q1Ak1k/";
+const INSTAGRAM_VIDEO_URL = "https://www.instagram.com/reel/DbsH2bPMYvv/";
 
 const STEPS = [
-  { n: "1", t: "לשתף", d: "שתפי את הסרטון שלנו בטיקטוק" },
+  { n: "1", t: "לשתף", d: "שתפי את הסרטון שלנו — בטיקטוק או באינסטגרם" },
   { n: "2", t: "להגיב", d: "כתבי תגובה לסרטון" },
   { n: "3", t: "לתייג חברה", d: "תייגי חברה אחת בתגובות" },
-  { n: "4", t: "לעקוב", d: "עקבי אחרינו בטיקטוק" },
+  { n: "4", t: "לעקוב", d: "עקבי אחרינו באותה רשת" },
 ];
 
 const Giveaway = () => {
