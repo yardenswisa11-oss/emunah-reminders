@@ -11,7 +11,7 @@ const INSTAGRAM_VIDEO_URL = "https://www.instagram.com/reel/DbsH2bPMYvv/";
 
 const STEPS = [
   { n: "1", t: "לשתף", d: "שתפי את הסרטון שלנו — בטיקטוק או באינסטגרם" },
-  { n: "2", t: "להגיב", d: "כתבי תגובה לסרטון" },
+  { n: "2", t: "להגיב", d: 'כתבי בתגובה לסרטון: "אני"' },
   { n: "3", t: "לתייג חברה", d: "תייגי חברה אחת בתגובות" },
   { n: "4", t: "לעקוב", d: "עקבי אחרינו באותה רשת" },
 ];
@@ -29,25 +29,14 @@ const Giveaway = () => {
     meta.setAttribute("content", desc);
   }, []);
 
-  const share = async (url: string) => {
-    const data = {
-      title: "הגרלת מטפחת מעוצבת — באמונה שלמה",
-      text: "כל חודש מגרילות מטפחת מעוצבת במתנה 🎁 השתתפי גם את!",
-      url,
-    };
-    if (navigator.share) {
-      try {
-        await navigator.share(data);
-        return;
-      } catch {
-        /* בוטל */
-      }
+  const share = (url: string) => {
+    // פותח את הסרטון עצמו — משם משתפים ישירות באפליקציה (אינסטגרם / טיקטוק)
+    try {
+      navigator.clipboard?.writeText(url);
+    } catch {
+      /* ignore */
     }
-    window.open(
-      `https://wa.me/?text=${encodeURIComponent(`${data.text} ${data.url}`)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
