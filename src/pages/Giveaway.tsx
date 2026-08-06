@@ -1,18 +1,19 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Music2, Share2 } from "lucide-react";
+import { Music2, Share2, Instagram } from "lucide-react";
 import modelImg from "@/assets/giveaway-model-clean.jpg";
 import logoShop from "@/assets/logo-shop.png";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 const TIKTOK_URL = "https://www.tiktok.com/@b.emuna.shlema";
 const TIKTOK_VIDEO_URL = "https://vt.tiktok.com/ZS4Q1Ak1k/";
+const INSTAGRAM_VIDEO_URL = "https://www.instagram.com/reel/DbsH2bPMYvv/";
 
 const STEPS = [
-  { n: "1", t: "לשתף", d: "שתפי את הסרטון שלנו בטיקטוק" },
+  { n: "1", t: "לשתף", d: "שתפי את הסרטון שלנו — בטיקטוק או באינסטגרם" },
   { n: "2", t: "להגיב", d: "כתבי תגובה לסרטון" },
   { n: "3", t: "לתייג חברה", d: "תייגי חברה אחת בתגובות" },
-  { n: "4", t: "לעקוב", d: "עקבי אחרינו בטיקטוק" },
+  { n: "4", t: "לעקוב", d: "עקבי אחרינו באותה רשת" },
 ];
 
 const Giveaway = () => {
@@ -28,11 +29,11 @@ const Giveaway = () => {
     meta.setAttribute("content", desc);
   }, []);
 
-  const share = async () => {
+  const share = async (url: string) => {
     const data = {
       title: "הגרלת מטפחת מעוצבת — באמונה שלמה",
       text: "כל חודש מגרילות מטפחת מעוצבת במתנה 🎁 השתתפי גם את!",
-      url: TIKTOK_VIDEO_URL,
+      url,
     };
     if (navigator.share) {
       try {
@@ -70,7 +71,7 @@ const Giveaway = () => {
           מטפחת מעוצבת במתנה — כל חודש
         </h1>
         <p className="font-shop-body text-base md:text-lg text-warm-white/75 mt-2">
-          ההשתתפות חינם. הכל קורה בטיקטוק 🎁
+          ההשתתפות חינם — בטיקטוק או באינסטגרם 🎁
         </p>
 
         <ol className="mt-6 space-y-2 text-right">
@@ -90,31 +91,58 @@ const Giveaway = () => {
           ))}
         </ol>
 
-        <div className="mt-6 space-y-3">
-          <a
-            href={TIKTOK_VIDEO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full h-14 rounded-full bg-gradient-gold text-black font-shop font-bold text-lg shadow-gold hover:scale-[1.02] transition-transform flex items-center justify-center gap-2"
-          >
-            <Music2 className="h-5 w-5" /> לצפייה בסרטון בטיקטוק
-          </a>
-          <button
-            onClick={share}
-            className="w-full h-14 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop font-bold text-lg flex items-center justify-center gap-2"
-          >
-            <Share2 className="h-5 w-5" /> לשתף ולהשתתף
-          </button>
+        <p className="mt-6 font-shop text-base text-cream">בחרי איפה נוח לך להשתתף:</p>
+
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl border border-gold/25 bg-white/[0.03] p-4 space-y-2">
+            <a
+              href={TIKTOK_VIDEO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full h-12 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:scale-[1.02] transition-transform flex items-center justify-center gap-2"
+            >
+              <Music2 className="h-5 w-5" /> הסרטון בטיקטוק
+            </a>
+            <button
+              onClick={() => share(TIKTOK_VIDEO_URL)}
+              className="w-full h-12 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop font-bold flex items-center justify-center gap-2"
+            >
+              <Share2 className="h-4 w-4" /> לשתף בטיקטוק
+            </button>
+          </div>
+
+          <div className="rounded-2xl border border-gold/25 bg-white/[0.03] p-4 space-y-2">
+            <a
+              href={INSTAGRAM_VIDEO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full h-12 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:scale-[1.02] transition-transform flex items-center justify-center gap-2"
+            >
+              <Instagram className="h-5 w-5" /> הסרטון באינסטגרם
+            </a>
+            <button
+              onClick={() => share(INSTAGRAM_VIDEO_URL)}
+              className="w-full h-12 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop font-bold flex items-center justify-center gap-2"
+            >
+              <Share2 className="h-4 w-4" /> לשתף באינסטגרם
+            </button>
+          </div>
         </div>
       </main>
 
       {/* Sticky mobile CTA */}
-      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-gold/20 bg-black/85 backdrop-blur px-4 py-3">
+      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-gold/20 bg-black/85 backdrop-blur px-4 py-3 grid grid-cols-2 gap-2">
         <button
-          onClick={share}
-          className="w-full py-3 rounded-full bg-gradient-gold text-black font-shop font-bold text-base shadow-gold flex items-center justify-center gap-2"
+          onClick={() => share(TIKTOK_VIDEO_URL)}
+          className="py-3 rounded-full bg-gradient-gold text-black font-shop font-bold text-sm shadow-gold flex items-center justify-center gap-1.5"
         >
-          <Share2 className="h-4 w-4" /> לשתף ולהשתתף
+          <Music2 className="h-4 w-4" /> טיקטוק
+        </button>
+        <button
+          onClick={() => share(INSTAGRAM_VIDEO_URL)}
+          className="py-3 rounded-full bg-gradient-gold text-black font-shop font-bold text-sm shadow-gold flex items-center justify-center gap-1.5"
+        >
+          <Instagram className="h-4 w-4" /> אינסטגרם
         </button>
       </div>
 
