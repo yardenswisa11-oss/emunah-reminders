@@ -6,8 +6,7 @@ import logoShop from "@/assets/logo-shop.png";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 const TIKTOK_URL = "https://www.tiktok.com/@b.emuna.shlema";
-// TODO: להחליף בקישור לסרטון ההגרלה בטיקטוק
-const TIKTOK_VIDEO_URL = TIKTOK_URL;
+const TIKTOK_VIDEO_URL = "https://vt.tiktok.com/ZS4Q1Ak1k/";
 
 const monthName = new Intl.DateTimeFormat("he-IL", { month: "long" }).format(new Date());
 
