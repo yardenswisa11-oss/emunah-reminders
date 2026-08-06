@@ -29,11 +29,11 @@ const Giveaway = () => {
     meta.setAttribute("content", desc);
   }, []);
 
-  const share = async () => {
+  const share = async (url: string) => {
     const data = {
       title: "הגרלת מטפחת מעוצבת — באמונה שלמה",
       text: "כל חודש מגרילות מטפחת מעוצבת במתנה 🎁 השתתפי גם את!",
-      url: TIKTOK_VIDEO_URL,
+      url,
     };
     if (navigator.share) {
       try {
