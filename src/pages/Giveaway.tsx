@@ -71,7 +71,7 @@ const Giveaway = () => {
           מטפחת מעוצבת במתנה — כל חודש
         </h1>
         <p className="font-shop-body text-base md:text-lg text-warm-white/75 mt-2">
-          ההשתתפות חינם. הכל קורה בטיקטוק 🎁
+          ההשתתפות חינם — בטיקטוק או באינסטגרם 🎁
         </p>
 
         <ol className="mt-6 space-y-2 text-right">
