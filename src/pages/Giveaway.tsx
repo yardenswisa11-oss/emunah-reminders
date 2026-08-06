@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Sparkles, Music2, Share2, Clock, Users, Check } from "lucide-react";
+import { Music2, Share2 } from "lucide-react";
 import modelImg from "@/assets/giveaway-model-clean.jpg";
 import logoShop from "@/assets/logo-shop.png";
 
@@ -8,19 +8,17 @@ const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 const TIKTOK_URL = "https://www.tiktok.com/@b.emuna.shlema";
 const TIKTOK_VIDEO_URL = "https://vt.tiktok.com/ZS4Q1Ak1k/";
 
-const monthName = new Intl.DateTimeFormat("he-IL", { month: "long" }).format(new Date());
-
-const now = new Date();
-const daysLeft = Math.max(
-  1,
-  Math.ceil((new Date(now.getFullYear(), now.getMonth() + 1, 0).getTime() - now.getTime()) / 86400000)
-);
+const STEPS = [
+  { n: "1", t: "לשתף", d: "שתפי את הסרטון שלנו בטיקטוק" },
+  { n: "2", t: "להגיב", d: "כתבי תגובה לסרטון" },
+  { n: "3", t: "לתייג חברה", d: "תייגי חברה אחת בתגובות" },
+  { n: "4", t: "לעקוב", d: "עקבי אחרינו בטיקטוק" },
+];
 
 const Giveaway = () => {
   useEffect(() => {
     document.title = "מטפחת מעוצבת במתנה | הגרלה חודשית — באמונה שלמה";
-    const desc =
-      "כל חודש מגרילות מטפחת מעוצבת. משתפות את הסרטון בטיקטוק, עוקבות — ונכנסות להגרלה.";
+    const desc = "כל חודש מגרילות מטפחת מעוצבת. משתפות את הסרטון בטיקטוק — ונכנסות להגרלה.";
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) {
       meta = document.createElement("meta");
@@ -53,126 +51,62 @@ const Giveaway = () => {
 
   return (
     <div dir="rtl" className="min-h-[100dvh] bg-black text-warm-white flex flex-col">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--gold)/0.14),transparent_65%)]" />
-
-      <header className="relative pt-5 pb-3 flex justify-center">
+      <header className="pt-5 pb-3 flex justify-center">
         <img src={logoShop} alt="באמונה שלמה" className="h-14 md:h-20 w-auto" />
       </header>
 
-      {/* Hero image */}
-      <div className="relative w-full bg-black">
+      <div className="relative w-full">
         <img
           src={modelImg}
-          alt="מטפחת מעוצבת יוקרתית בגוון ורוד עדין עם שזירת זהב"
+          alt="מטפחת מעוצבת יוקרתית בגוון ורוד עדין"
           fetchPriority="high"
-          className="w-full h-auto max-h-[62vh] object-contain mx-auto"
+          className="w-full h-auto max-h-[55vh] object-contain mx-auto"
         />
-        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black via-black/70 to-transparent" />
-        <div className="absolute inset-x-0 bottom-3 flex flex-col items-center gap-2 px-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-black/70 backdrop-blur text-gold text-xs md:text-sm tracking-[0.2em]">
-            <Sparkles className="h-4 w-4" /> הגרלת {monthName}
-          </div>
-          <div className="max-w-md w-full rounded-2xl border border-gold/30 bg-black/70 backdrop-blur px-4 py-3 text-center">
-            <p className="font-shop text-lg md:text-2xl text-cream leading-snug">
-              מטפחת מעוצבת אחת — במתנה. כל חודש.
-            </p>
-            <p className="font-shop-body text-sm md:text-base text-warm-white/85 mt-1">
-              ההשתתפות חינם — פשוט משתפות 💛
-            </p>
-          </div>
-        </div>
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black to-transparent" />
       </div>
 
-      <main className="relative flex-1 container max-w-3xl mx-auto px-5 pb-28 md:pb-10 -mt-2">
-        <div className="text-center">
-          <h1 className="font-shop text-[28px] leading-tight md:text-5xl text-cream mt-4 mb-2">
-            רוצה לזכות במטפחת מעוצבת?
-          </h1>
-          <p className="font-shop text-lg md:text-2xl text-gold mb-3">
-            שתפי את הסרטון שלנו בטיקטוק — וזהו 🎁
-          </p>
+      <main className="flex-1 container max-w-xl mx-auto px-5 pb-24 md:pb-10 -mt-6 text-center">
+        <h1 className="font-shop text-2xl md:text-4xl text-cream leading-tight">
+          מטפחת מעוצבת במתנה — כל חודש
+        </h1>
+        <p className="font-shop-body text-base md:text-lg text-warm-white/75 mt-2">
+          ההשתתפות חינם. הכל קורה בטיקטוק 🎁
+        </p>
 
-          <div className="mb-6 flex flex-wrap items-center justify-center gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white/[0.04] px-4 py-1.5 font-shop-body text-sm text-warm-white/80">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold/70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
+        <ol className="mt-6 space-y-2 text-right">
+          {STEPS.map((s) => (
+            <li
+              key={s.n}
+              className="flex items-center gap-3 rounded-2xl border border-gold/20 bg-white/[0.03] px-4 py-3"
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-gold text-black font-shop font-bold">
+                {s.n}
               </span>
-              ההגרלה פתוחה עכשיו
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white/[0.04] px-4 py-1.5 font-shop-body text-sm text-warm-white/80">
-              <Clock className="h-4 w-4 text-gold" /> נותרו {daysLeft} ימים
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white/[0.04] px-4 py-1.5 font-shop-body text-sm text-warm-white/80">
-              <Users className="h-4 w-4 text-gold" /> זוכה חדשה בכל חודש
-            </span>
-          </div>
+              <span>
+                <span className="font-shop text-base text-gold">{s.t}</span>
+                <span className="font-shop-body text-sm text-warm-white/70"> — {s.d}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
 
-          {/* Main CTA */}
-          <div className="max-w-xl mx-auto rounded-2xl border border-gold/25 bg-white/[0.03] p-5 md:p-6 space-y-3">
-            <p className="font-shop text-lg md:text-xl text-cream">
-              ככה משתתפות בטיקטוק — 4 צעדים
-            </p>
-            <a
-              href={TIKTOK_VIDEO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full h-14 rounded-full bg-gradient-gold text-black font-shop font-bold text-lg shadow-gold hover:shadow-gold-lg hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
-            >
-              <Music2 className="h-5 w-5" /> לצפייה בסרטון בטיקטוק
-            </a>
-            <button
-              onClick={share}
-              className="w-full h-14 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop font-bold text-lg flex items-center justify-center gap-2"
-            >
-              <Share2 className="h-5 w-5" /> 🎁 לשתף ולהשתתף בהגרלה
-            </button>
-            <div className="flex flex-wrap gap-2 justify-center pt-1">
-              <a
-                href={TIKTOK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop text-base"
-              >
-                <Music2 className="h-4 w-4" /> לעקוב בטיקטוק
-              </a>
-            </div>
-          </div>
-
-          {/* Steps */}
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-right">
-            {[
-              { n: "1", t: "לשתף", d: "שתפי את הסרטון שלנו בטיקטוק." },
-              { n: "2", t: "להגיב", d: "כתבי תגובה לסרטון בטיקטוק." },
-              { n: "3", t: "לתייג חברה", d: "תייגי חברה אחת בתגובות." },
-              { n: "4", t: "לעקוב", d: "עקבי אחרינו בטיקטוק — שם מוכרזת הזוכה." },
-            ].map((s) => (
-              <div key={s.n} className="rounded-2xl border border-gold/20 bg-white/[0.03] p-4">
-                <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-gold text-black font-shop font-bold">
-                  {s.n}
-                </div>
-                <p className="font-shop text-base text-gold mb-0.5">{s.t}</p>
-                <p className="font-shop-body text-sm text-warm-white/70 leading-snug">{s.d}</p>
-              </div>
-            ))}
-          </div>
-
-          <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 font-shop-body text-sm text-warm-white/70">
-            <li className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-gold" /> ההשתתפות ללא עלות</li>
-            <li className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-gold" /> ללא טפסים ופרטים</li>
-            <li className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-gold" /> זוכה חדשה בכל חודש</li>
-          </ul>
+        <div className="mt-6 space-y-3">
+          <a
+            href={TIKTOK_VIDEO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full h-14 rounded-full bg-gradient-gold text-black font-shop font-bold text-lg shadow-gold hover:scale-[1.02] transition-transform flex items-center justify-center gap-2"
+          >
+            <Music2 className="h-5 w-5" /> לצפייה בסרטון בטיקטוק
+          </a>
+          <button
+            onClick={share}
+            className="w-full h-14 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-shop font-bold text-lg flex items-center justify-center gap-2"
+          >
+            <Share2 className="h-5 w-5" /> לשתף ולהשתתף
+          </button>
         </div>
       </main>
-
-      <section className="relative px-4 pb-3">
-        <div className="mx-auto max-w-2xl rounded-2xl border border-gold/25 bg-gold/[0.06] px-4 py-3 text-center">
-          <p className="font-shop text-lg text-gold">החנות המלאה תיפתח בדצמבר ✨</p>
-          <p className="font-shop-body text-sm text-warm-white/70 mt-1">
-            עד אז תוכלי להשתתף בהגרלות ולעקוב אחרינו להצצות לקולקציה.
-          </p>
-        </div>
-      </section>
 
       {/* Sticky mobile CTA */}
       <div className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-gold/20 bg-black/85 backdrop-blur px-4 py-3">
@@ -180,11 +114,11 @@ const Giveaway = () => {
           onClick={share}
           className="w-full py-3 rounded-full bg-gradient-gold text-black font-shop font-bold text-base shadow-gold flex items-center justify-center gap-2"
         >
-          <Share2 className="h-4 w-4" /> לשתף ולהשתתף בהגרלה
+          <Share2 className="h-4 w-4" /> לשתף ולהשתתף
         </button>
       </div>
 
-      <footer className="relative border-t border-gold/15 py-2.5 px-4 pb-20 md:pb-2.5">
+      <footer className="border-t border-gold/15 py-2.5 px-4 pb-20 md:pb-2.5">
         <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-shop-body">
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">
             אינסטגרם
@@ -194,9 +128,6 @@ const Giveaway = () => {
           </a>
           <Link to="/terms" className="text-gold hover:underline">
             תקנון ההגרלה
-          </Link>
-          <Link to="/privacy" className="text-gold hover:underline">
-            מדיניות פרטיות
           </Link>
           <span className="text-warm-white/40">© {new Date().getFullYear()} באמונה שלמה</span>
         </nav>
