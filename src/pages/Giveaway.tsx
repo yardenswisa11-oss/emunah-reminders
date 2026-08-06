@@ -29,25 +29,14 @@ const Giveaway = () => {
     meta.setAttribute("content", desc);
   }, []);
 
-  const share = async (url: string) => {
-    const data = {
-      title: "הגרלת מטפחת מעוצבת — באמונה שלמה",
-      text: "כל חודש מגרילות מטפחת מעוצבת במתנה 🎁 השתתפי גם את!",
-      url,
-    };
-    if (navigator.share) {
-      try {
-        await navigator.share(data);
-        return;
-      } catch {
-        /* בוטל */
-      }
+  const share = (url: string) => {
+    // פותח את הסרטון עצמו — משם משתפים ישירות באפליקציה (אינסטגרם / טיקטוק)
+    try {
+      navigator.clipboard?.writeText(url);
+    } catch {
+      /* ignore */
     }
-    window.open(
-      `https://wa.me/?text=${encodeURIComponent(`${data.text} ${data.url}`)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
