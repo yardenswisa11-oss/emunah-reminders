@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Music2, Share2, Instagram } from "lucide-react";
 import modelImg from "@/assets/giveaway-model-clean.jpg";
+import heroVideo from "@/assets/hero-video.mp4";
 import logoShop from "@/assets/logo-shop.png";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
@@ -47,13 +48,17 @@ const Giveaway = () => {
       </header>
 
       <div className="relative w-full">
-        <img
-          src={modelImg}
-          alt="מטפחת מעוצבת יוקרתית בגוון ורוד עדין"
-          fetchPriority="high"
+        <video
+          src={heroVideo}
+          poster={modelImg}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
           className="w-full h-auto max-h-[55vh] object-contain mx-auto"
         />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black to-transparent pointer-events-none" />
       </div>
 
       <main className="flex-1 container max-w-xl mx-auto px-5 pb-24 md:pb-10 -mt-6 text-center">
