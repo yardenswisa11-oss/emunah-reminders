@@ -1,8 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Music2, Share2, Instagram } from "lucide-react";
-import modelImg from "@/assets/giveaway-model-clean.jpg";
-import heroVideoAsset from "@/assets/hero-video.mp4.asset.json";
 import logoShop from "@/assets/logo-shop.png";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
@@ -47,22 +45,18 @@ const Giveaway = () => {
         <img src={logoShop} alt="באמונה שלמה" className="h-14 md:h-20 w-auto" />
       </header>
 
-      <div className="relative w-full">
-        <video
-          src={heroVideoAsset.url}
-          poster={modelImg}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="w-full h-auto max-h-[55vh] object-contain mx-auto"
-        />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black to-transparent pointer-events-none" />
-      </div>
+      <main className="flex-1 container max-w-xl mx-auto px-5 pb-24 md:pb-10 text-center">
+        {/* סרטון ההגרלה מטיקטוק */}
+        <div className="mx-auto w-full max-w-[325px] overflow-hidden rounded-2xl border border-gold/25">
+          <iframe
+            src={`https://www.tiktok.com/embed/v2/${TIKTOK_VIDEO_ID}`}
+            title="סרטון ההגרלה בטיקטוק"
+            allow="encrypted-media; autoplay; fullscreen"
+            className="w-full h-[580px] border-0 bg-black"
+          />
+        </div>
 
-      <main className="flex-1 container max-w-xl mx-auto px-5 pb-24 md:pb-10 -mt-6 text-center">
-        <span className="inline-block rounded-full border border-gold/40 bg-gold/10 px-4 py-1 font-shop-body text-sm text-gold">
+        <span className="inline-block mt-5 rounded-full border border-gold/40 bg-gold/10 px-4 py-1 font-shop-body text-sm text-gold">
           הגרלה חודשית 🎁
         </span>
         <h1 className="font-shop text-2xl md:text-4xl text-cream leading-tight mt-3">
@@ -72,19 +66,7 @@ const Giveaway = () => {
           ההשתתפות חינם: משתפות את הסרטון בטיקטוק או באינסטגרם ונכנסות להגרלה על מטפחת מתנה
         </p>
 
-        {/* סרטון ההגרלה מטיקטוק */}
-        <div className="mt-6 rounded-2xl border border-gold/25 bg-white/[0.03] p-3">
-          <p className="font-shop text-base text-gold mb-2">הסרטון של ההגרלה</p>
-          <div className="mx-auto w-full max-w-[325px] overflow-hidden rounded-xl">
-            <iframe
-              src={`https://www.tiktok.com/embed/v2/${TIKTOK_VIDEO_ID}`}
-              title="סרטון ההגרלה בטיקטוק"
-              loading="lazy"
-              allow="encrypted-media; autoplay; fullscreen"
-              className="w-full h-[580px] border-0 bg-black"
-            />
-          </div>
-        </div>
+
 
 
         <ol className="mt-6 space-y-2 text-right">
