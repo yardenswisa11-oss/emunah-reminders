@@ -48,7 +48,17 @@ const Giveaway = () => {
       </header>
 
       <main className="flex-1 container max-w-xl mx-auto px-5 pb-24 md:pb-10 text-center">
-        <span className="inline-block rounded-full border border-gold/40 bg-gold/10 px-4 py-1 font-shop-body text-sm text-gold">
+        {/* סרטון ההגרלה מטיקטוק */}
+        <div className="mx-auto w-full max-w-[325px] overflow-hidden rounded-2xl border border-gold/25">
+          <iframe
+            src={`https://www.tiktok.com/embed/v2/${TIKTOK_VIDEO_ID}`}
+            title="סרטון ההגרלה בטיקטוק"
+            allow="encrypted-media; autoplay; fullscreen"
+            className="w-full h-[580px] border-0 bg-black"
+          />
+        </div>
+
+        <span className="inline-block mt-5 rounded-full border border-gold/40 bg-gold/10 px-4 py-1 font-shop-body text-sm text-gold">
           הגרלה חודשית 🎁
         </span>
         <h1 className="font-shop text-2xl md:text-4xl text-cream leading-tight mt-3">
@@ -58,19 +68,7 @@ const Giveaway = () => {
           ההשתתפות חינם: משתפות את הסרטון בטיקטוק או באינסטגרם ונכנסות להגרלה על מטפחת מתנה
         </p>
 
-        {/* סרטון ההגרלה מטיקטוק */}
-        <div className="mt-6 rounded-2xl border border-gold/25 bg-white/[0.03] p-3">
-          <p className="font-shop text-base text-gold mb-2">הסרטון של ההגרלה</p>
-          <div className="mx-auto w-full max-w-[325px] overflow-hidden rounded-xl">
-            <iframe
-              src={`https://www.tiktok.com/embed/v2/${TIKTOK_VIDEO_ID}`}
-              title="סרטון ההגרלה בטיקטוק"
-              loading="lazy"
-              allow="encrypted-media; autoplay; fullscreen"
-              className="w-full h-[580px] border-0 bg-black"
-            />
-          </div>
-        </div>
+
 
 
         <ol className="mt-6 space-y-2 text-right">
