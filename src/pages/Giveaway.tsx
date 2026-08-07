@@ -52,7 +52,7 @@ const Giveaway = () => {
             src={`https://www.tiktok.com/embed/v2/${TIKTOK_VIDEO_ID}`}
             title="סרטון ההגרלה בטיקטוק"
             allow="encrypted-media; autoplay; fullscreen"
-            className="w-full h-[580px] border-0 bg-black"
+            className="w-full h-[380px] md:h-[440px] border-0 bg-black"
           />
         </div>
 
@@ -60,7 +60,7 @@ const Giveaway = () => {
           הגרלה חודשית 🎁
         </span>
         <h1 className="font-shop text-2xl md:text-4xl text-cream leading-tight mt-3">
-          מגרילות מטפחת מעוצבת במתנה — כל חודש
+          אנחנו מחלקים מטפחת במתנה — כל חודש
         </h1>
         <p className="font-shop-body text-base md:text-lg text-warm-white/75 mt-2">
           ההשתתפות חינם: משתפות את הסרטון בטיקטוק או באינסטגרם ונכנסות להגרלה על מטפחת מתנה
