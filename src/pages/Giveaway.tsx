@@ -47,21 +47,7 @@ const Giveaway = () => {
         <img src={logoShop} alt="באמונה שלמה" className="h-14 md:h-20 w-auto" />
       </header>
 
-      <div className="relative w-full">
-        <video
-          src={heroVideoAsset.url}
-          poster={modelImg}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="w-full h-auto max-h-[55vh] object-contain mx-auto"
-        />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black to-transparent pointer-events-none" />
-      </div>
-
-      <main className="flex-1 container max-w-xl mx-auto px-5 pb-24 md:pb-10 -mt-6 text-center">
+      <main className="flex-1 container max-w-xl mx-auto px-5 pb-24 md:pb-10 text-center">
         <span className="inline-block rounded-full border border-gold/40 bg-gold/10 px-4 py-1 font-shop-body text-sm text-gold">
           הגרלה חודשית 🎁
         </span>
