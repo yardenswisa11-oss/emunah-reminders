@@ -6,6 +6,7 @@ import logoShop from "@/assets/logo-shop.png";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 const TIKTOK_URL = "https://www.tiktok.com/@b.emuna.shlema";
+const TIKTOK_VIDEO_ID = "7670810284415536404";
 const TIKTOK_VIDEO_URL = "https://vt.tiktok.com/ZS4Q1Ak1k/";
 const INSTAGRAM_VIDEO_URL = "https://www.instagram.com/reel/DbsH2bPMYvv/";
 
@@ -56,12 +57,30 @@ const Giveaway = () => {
       </div>
 
       <main className="flex-1 container max-w-xl mx-auto px-5 pb-24 md:pb-10 -mt-6 text-center">
-        <h1 className="font-shop text-2xl md:text-4xl text-cream leading-tight">
-          מטפחת מעוצבת במתנה — כל חודש
+        <span className="inline-block rounded-full border border-gold/40 bg-gold/10 px-4 py-1 font-shop-body text-sm text-gold">
+          הגרלה חודשית 🎁
+        </span>
+        <h1 className="font-shop text-2xl md:text-4xl text-cream leading-tight mt-3">
+          מגרילות מטפחת מעוצבת במתנה — כל חודש
         </h1>
         <p className="font-shop-body text-base md:text-lg text-warm-white/75 mt-2">
-          ההשתתפות חינם — בטיקטוק או באינסטגרם 🎁
+          ההשתתפות חינם: משתפות את הסרטון בטיקטוק או באינסטגרם ונכנסות להגרלה על מטפחת מתנה
         </p>
+
+        {/* סרטון ההגרלה מטיקטוק */}
+        <div className="mt-6 rounded-2xl border border-gold/25 bg-white/[0.03] p-3">
+          <p className="font-shop text-base text-gold mb-2">הסרטון של ההגרלה</p>
+          <div className="mx-auto w-full max-w-[325px] overflow-hidden rounded-xl">
+            <iframe
+              src={`https://www.tiktok.com/embed/v2/${TIKTOK_VIDEO_ID}`}
+              title="סרטון ההגרלה בטיקטוק"
+              loading="lazy"
+              allow="encrypted-media; autoplay; fullscreen"
+              className="w-full h-[580px] border-0 bg-black"
+            />
+          </div>
+        </div>
+
 
         <ol className="mt-6 space-y-2 text-right">
           {STEPS.map((s) => (
