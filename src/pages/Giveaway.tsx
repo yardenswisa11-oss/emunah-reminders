@@ -49,7 +49,7 @@ const Giveaway = () => {
 
       <div className="relative w-full">
         <video
-          src={heroVideo}
+          src={heroVideoAsset.url}
           poster={modelImg}
           autoPlay
           muted
