@@ -42,8 +42,11 @@ const Giveaway = () => {
 
   return (
     <div dir="rtl" className="min-h-[100dvh] bg-black text-warm-white flex flex-col">
-      <header className="pt-5 pb-3 flex justify-center">
+      <header className="pt-5 pb-3 flex flex-col items-center gap-1.5">
         <img src={logoShop} alt="באמונה שלמה" className="h-14 md:h-20 w-auto" />
+        <p className="font-shop-body text-sm md:text-base tracking-wide text-warm-white">
+          מטפחות מעוצבות
+        </p>
       </header>
 
       <main className="flex-1 container max-w-xl md:max-w-4xl mx-auto px-5 pb-24 md:pb-10 text-center">
