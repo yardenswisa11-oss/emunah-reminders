@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Music2, Share2, Instagram } from "lucide-react";
 import logoShop from "@/assets/logo-shop.png";
+import heroVideo from "@/assets/hero-video.mp4.asset.json";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 const TIKTOK_URL = "https://www.tiktok.com/@b.emuna.shlema";
@@ -46,15 +47,19 @@ const Giveaway = () => {
       </header>
 
       <main className="flex-1 container max-w-xl mx-auto px-5 pb-24 md:pb-10 text-center">
-        {/* סרטון ההגרלה מטיקטוק */}
-        <div className="mx-auto w-full max-w-[325px] overflow-hidden rounded-2xl border border-gold/25">
-          <iframe
-            src={`https://www.tiktok.com/embed/v2/${TIKTOK_VIDEO_ID}`}
-            title="סרטון ההגרלה בטיקטוק"
-            allow="encrypted-media; autoplay; fullscreen"
-            className="w-full h-[380px] md:h-[440px] border-0 bg-black"
+        {/* סרטון ההגרלה */}
+        <div className="mx-auto w-full max-w-[325px] overflow-hidden rounded-2xl border border-gold/25 bg-black">
+          <video
+            src={heroVideo.url}
+            className="w-full h-[380px] md:h-[440px] object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
           />
         </div>
+
 
         <span className="inline-block mt-5 rounded-full border border-gold/40 bg-gold/10 px-4 py-1 font-shop-body text-sm text-gold">
           הגרלה חודשית 🎁
