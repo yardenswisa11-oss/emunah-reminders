@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Music2, Share2, Instagram } from "lucide-react";
 import logoShop from "@/assets/logo-shop.png";
+import heroVideo from "@/assets/hero-video.mp4.asset.json";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 const TIKTOK_URL = "https://www.tiktok.com/@b.emuna.shlema";
