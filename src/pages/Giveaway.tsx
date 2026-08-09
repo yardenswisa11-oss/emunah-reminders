@@ -72,7 +72,10 @@ const Giveaway = () => {
               אנחנו מחלקים מטפחת במתנה
             </h1>
             <p className="font-shop-body text-base md:text-lg text-warm-white/75 mt-2">
-              ההשתתפות חינם: משתפות את הסרטון בטיקטוק או באינסטגרם ונכנסות להגרלה על מטפחת מתנה
+              ההשתתפות חינם ולוקחת ממש כמה דקות: משתפות את הסרטון בטיקטוק או באינסטגרם ונכנסות להגרלה על מטפחת מתנה
+            </p>
+            <p className="font-shop-body text-sm md:text-base text-gold mt-1.5">
+              ⏱️ כל התהליך לוקח ממש כמה דקות
             </p>
           </div>
         </div>
