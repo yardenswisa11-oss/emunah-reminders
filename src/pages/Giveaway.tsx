@@ -52,7 +52,7 @@ const Giveaway = () => {
       <main className="flex-1 container max-w-xl md:max-w-4xl mx-auto px-5 pb-24 md:pb-10 text-center">
         <div className="md:grid md:grid-cols-2 md:items-center md:gap-10 md:text-right">
           {/* סרטון ההגרלה */}
-          <div className="mx-auto w-full max-w-[325px] md:max-w-[360px] overflow-hidden rounded-2xl border border-gold/25 bg-black">
+          <div className="relative mx-auto w-full max-w-[325px] md:max-w-[360px] overflow-hidden rounded-2xl border border-gold/25 bg-black">
             <video
               src={heroVideo.url}
               className="w-full aspect-[9/16] object-cover"
@@ -62,7 +62,13 @@ const Giveaway = () => {
               playsInline
               preload="metadata"
             />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-4 pt-10 pb-5 text-center">
+              <span className="font-shop text-xl md:text-2xl text-gold drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
+                קבלי מטפחת במתנה 🎁
+              </span>
+            </div>
           </div>
+
 
           <div className="md:pb-2">
             <span className="inline-block mt-5 md:mt-0 rounded-full border border-gold/40 bg-gold/10 px-4 py-1 font-shop-body text-sm text-gold">
