@@ -173,9 +173,10 @@ const Giveaway = () => {
           <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">
             טיקטוק
           </a>
-          <Link to="/terms" className="text-gold hover:underline">
+          <Link to="/terms#giveaway" className="text-gold hover:underline">
             תקנון ההגרלה
           </Link>
+
           <span className="text-warm-white/40">© {new Date().getFullYear()} באמונה שלמה</span>
         </nav>
       </footer>
