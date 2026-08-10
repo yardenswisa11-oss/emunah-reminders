@@ -58,41 +58,41 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-foreground mb-2">6. התראות</h2>
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">5. התראות</h2>
             <p>
               ההתראות מבוססות על הרשאות הדפדפן/המכשיר. המשתמש יכול לכבותן בכל עת דרך
-              הגדרות הדפדפן או דרך כפתור "כבי את כל התזכורות" באפליקציה.
+              הגדרות הדפדפן או דרך ההגדרות באפליקציה.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-heading font-bold text-foreground mb-2">
-              7. הגבלת אחריות
+              6. הגבלת אחריות
             </h2>
             <p>
-              השירות ניתן כמות שהוא ("AS IS"). איננו אחראים לדיוק זמני התפילה, ללוח השנה
-              או לכל תוכן אחר. באחריות המשתמש לאמת מידע קריטי מול גורם מוסמך.
+              השירות ניתן כמות שהוא ("AS IS"). איננו אחראים לזמינות מלאה של השירות או לדיוק
+              מלא של התכנים המוצגים.
             </p>
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-foreground mb-2">8. שינויים</h2>
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">7. שינויים</h2>
             <p>
               אנו רשאים לעדכן את התקנון מעת לעת. שימוש מתמשך לאחר עדכון מהווה הסכמה לשינויים.
             </p>
           </section>
 
           <section>
-            <h2 className="text-xl font-heading font-bold text-foreground mb-2">9. יצירת קשר</h2>
+            <h2 className="text-xl font-heading font-bold text-foreground mb-2">8. יצירת קשר</h2>
             <p>
               לכל שאלה, בקשה או פנייה בנושא התקנון או זכויות יוצרים — ניתן לפנות אלינו דרך
-              עמוד הראשי של האפליקציה.
+              עמוד הראשי של האתר.
             </p>
           </section>
 
           <section id="giveaway" className="scroll-mt-24">
             <h2 className="text-xl font-heading font-bold text-foreground mb-2">
-              10. תקנון ההגרלה — הגרלת חודש אוגוסט
+              9. תקנון ההגרלה — הגרלת חודש אוגוסט
             </h2>
             <ul className="list-disc pr-5 space-y-1">
               <li>עורכת ההגרלה: "באמונה שלמה" — מטפחות מעוצבות.</li>
