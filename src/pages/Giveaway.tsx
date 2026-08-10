@@ -19,8 +19,8 @@ const STEPS = [
 
 const Giveaway = () => {
   useEffect(() => {
-    document.title = "מטפחת מעוצבת במתנה | ההגרלה שלנו — באמונה שלמה";
-    const desc = "מחלקים מטפחת מעוצבת במתנה. משתפות את הסרטון בטיקטוק או באינסטגרם — ונכנסות להגרלה.";
+    document.title = "מטפחת מעוצבת במתנה | הגרלת אוגוסט — באמונה שלמה";
+    const desc = "הגרלת חודש אוגוסט: מחלקים מטפחת מעוצבת במתנה. ההשתתפות עד 31.8.2026 — משתפות את הסרטון בטיקטוק או באינסטגרם.";
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) {
       meta = document.createElement("meta");
@@ -72,7 +72,7 @@ const Giveaway = () => {
 
           <div className="md:pb-2">
             <span className="inline-block mt-5 md:mt-0 rounded-full border border-gold/40 bg-gold/10 px-4 py-1 font-shop-body text-sm text-gold">
-              ההגרלה שלנו 🎁
+              הגרלת חודש אוגוסט 🎁
             </span>
             <h1 className="font-shop text-2xl md:text-4xl text-cream leading-tight mt-3">
               אנחנו מחלקים מטפחת במתנה
@@ -82,6 +82,9 @@ const Giveaway = () => {
             </p>
             <p className="font-shop-body text-sm md:text-base text-gold mt-1.5">
               ⏱️ כל התהליך לוקח ממש כמה דקות
+            </p>
+            <p className="font-shop-body text-sm md:text-base text-cream mt-1.5">
+              📅 ההשתתפות פתוחה עד 31.8.2026
             </p>
           </div>
         </div>
