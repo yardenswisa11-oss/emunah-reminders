@@ -1,16 +1,21 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 const Terms = () => {
+  const location = useLocation();
+  const fromGiveaway =
+    location.hash === "#giveaway" ||
+    (typeof document !== "undefined" && /\/(giveaway|win)/.test(document.referrer));
+
   return (
     <div className="min-h-screen bg-background">
       <div className="container max-w-3xl mx-auto px-4 py-10" dir="rtl">
         <Link
-          to="/"
+          to={fromGiveaway ? "/giveaway" : "/"}
           className="inline-flex items-center gap-1 text-sm text-primary hover:underline mb-6"
         >
           <ArrowRight className="w-4 h-4" />
-          חזרה לעמוד הראשי
+          {fromGiveaway ? "חזרה לדף ההגרלה" : "חזרה לעמוד הראשי"}
         </Link>
 
         <h1 className="text-3xl sm:text-4xl font-heading font-bold text-gradient-gold mb-2">
