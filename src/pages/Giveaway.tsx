@@ -5,9 +5,9 @@ import logoShop from "@/assets/logo-shop.png";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
-const TIKTOK_URL = "https://www.tiktok.com/@b.emuna.shlema";
+const TIKTOK_URL = "https://www.tiktok.com/@bemunashlema.store";
 const TIKTOK_VIDEO_ID = "7670810284415536404";
-const TIKTOK_VIDEO_URL = "https://vt.tiktok.com/ZS4Q1Ak1k/";
+const TIKTOK_VIDEO_URL = "https://www.tiktok.com/@bemunashlema.store/video/7670810284415536404";
 const INSTAGRAM_VIDEO_URL = "https://www.instagram.com/reel/DbsH2bPMYvv/";
 
 const STEPS = [
