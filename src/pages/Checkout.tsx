@@ -497,7 +497,9 @@ const Checkout = () => {
                     <p className="text-sm font-bold text-gold mt-1">
                       נשלח באמצעות HFD — חברת שליחויות מהירה ואמינה
                     </p>
-                    <p className="text-xs text-warm-white/75 mt-1">משלוח לכל הארץ · עד 7 ימי עסקים · חינם מעל 350 ₪</p>
+                    <p className="text-xs text-warm-white/75 mt-1">
+                      משלוח לכל הארץ · עד 7 ימי עסקים · חינם מעל 350 ₪ (לא במקביל להנחת מבצע)
+                    </p>
                   </div>
                 </div>
               </div>
