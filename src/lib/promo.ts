@@ -53,13 +53,24 @@ export interface PromoResult {
   nextPairNeeded: number;
 }
 
+export function isSaleCartItem(item: CartItem): boolean {
+  const node: any = item.product?.node ?? {};
+  return isSaleItem(node.productType) || isSaleItem(node.tags);
+}
+
 export function calcPromo(items: CartItem[]): PromoResult {
   const subtotal = items.reduce(
     (s, it) => s + parseFloat(it.price.amount) * it.quantity,
     0,
   );
-  const quantity = items.reduce((s, it) => s + it.quantity, 0);
-  const discount = Math.min(getTierDiscount(quantity), subtotal);
+  // Sale scarves (₪60) are excluded from the tiered launch promo.
+  const eligible = items.filter((it) => !isSaleCartItem(it));
+  const quantity = eligible.reduce((s, it) => s + it.quantity, 0);
+  const eligibleSubtotal = eligible.reduce(
+    (s, it) => s + parseFloat(it.price.amount) * it.quantity,
+    0,
+  );
+  const discount = Math.min(getTierDiscount(quantity), eligibleSubtotal);
   return {
     subtotal,
     discount,
