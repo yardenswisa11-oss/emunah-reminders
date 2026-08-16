@@ -34,11 +34,14 @@ export function isSaleItem(
   return arr.some((t) => typeof t === "string" && t.includes("סייל"));
 }
 
-// Admin price is the final base price.
+export const SALE_PRICE = 60;
+
+// Admin price is the final base price, except sale kerchiefs which are fixed.
 export function getEffectivePrice(
   salePrice: number,
-  _productType?: string[] | string | null | undefined,
+  productType?: string[] | string | null | undefined,
 ): number {
+  if (isSaleItem(productType)) return SALE_PRICE;
   return salePrice;
 }
 
