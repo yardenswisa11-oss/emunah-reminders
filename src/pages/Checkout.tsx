@@ -697,6 +697,9 @@ const Checkout = () => {
                     </div>
                   </div>
                 )}
+                {promo.nudge && (
+                  <p className="text-xs text-gold font-bold text-right">{promo.nudge}</p>
+                )}
                 {/* Promo / Gift card input */}
                 <div className="border-t border-gold/20 pt-3 space-y-2">
                   {!discount && !giftCard && (
