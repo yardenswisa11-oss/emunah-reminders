@@ -394,7 +394,7 @@ const Checkout = () => {
                 <Crown className="h-6 w-6 text-gold shrink-0" />
                 <div className="flex-1">
                   <p className="font-bold text-gold text-sm">חברת מועדון מזוהה ✨</p>
-                  <p className="text-xs text-warm-white/80">קיבלת 10% הנחה אוטומטית על ההזמנה</p>
+                  <p className="text-xs text-warm-white/80">מוחלת עבורך ההנחה המשתלמת ביותר — ללא כפל הנחות</p>
                 </div>
               </Card>
             ) : (
