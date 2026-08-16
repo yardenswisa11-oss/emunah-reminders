@@ -27,7 +27,7 @@ const Checkout = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
-  const [shipping, setShipping] = useState({ flat_rate: 25, free_shipping_threshold: 350 as number | null });
+  const [shipping, setShipping] = useState({ flat_rate: 25, free_shipping_threshold: 450 as number | null });
   const [deliveryPreference, setDeliveryPreference] = useState<"registered_mail" | "courier">("courier");
   const [codeInput, setCodeInput] = useState("");
   const [validatingCode, setValidatingCode] = useState(false);
@@ -134,13 +134,11 @@ const Checkout = () => {
   const promoSubtotal = Math.max(0, originalSubtotal - promoDiscount);
   const discountAmount = discount?.amount ?? 0;
   const subtotalAfterDiscount = Math.max(0, promoSubtotal - clubDiscount - discountAmount);
-  // Free shipping threshold is evaluated after all discounts (incl. gift card),
-  // but launch-promo discounts are never combined with free shipping.
+  // Free shipping threshold is evaluated after all discounts (incl. gift card).
   const giftCandidate = giftCard?.amount ?? 0;
   const netAfterAllDiscounts = Math.max(0, subtotalAfterDiscount - giftCandidate);
   const freeShip =
     shipping.free_shipping_threshold &&
-    promoDiscount === 0 &&
     netAfterAllDiscounts >= shipping.free_shipping_threshold;
   const shipPrice = freeShip ? 0 : shipping.flat_rate;
   const totalBeforeGift = subtotalAfterDiscount + shipPrice;
@@ -498,7 +496,7 @@ const Checkout = () => {
                       נשלח באמצעות HFD — חברת שליחויות מהירה ואמינה
                     </p>
                     <p className="text-xs text-warm-white/75 mt-1">
-                      משלוח לכל הארץ · עד 7 ימי עסקים · חינם מעל 350 ₪ (לא במקביל להנחת מבצע)
+                      משלוח לכל הארץ · עד 7 ימי עסקים · חינם מעל 450 ₪
                     </p>
                   </div>
                 </div>
@@ -788,11 +786,6 @@ const Checkout = () => {
                   <span>משלוח</span>
                   <span>{freeShip ? "חינם 🎉" : `₪${shipPrice.toFixed(0)}`}</span>
                 </div>
-                {promoDiscount > 0 && (
-                  <p className="text-[11px] text-warm-white/70 text-right">
-                    משלוח חינם אינו חל בעת קבלת הנחת מבצע ההשקה
-                  </p>
-                )}
                 {giftAmount > 0 && (
                   <div className="flex justify-between text-gold">
                     <span>גיפטקארד ({giftCard?.code})</span>
