@@ -788,6 +788,11 @@ const Checkout = () => {
                   <span>משלוח</span>
                   <span>{freeShip ? "חינם 🎉" : `₪${shipPrice.toFixed(0)}`}</span>
                 </div>
+                {promoDiscount > 0 && (
+                  <p className="text-[11px] text-warm-white/70 text-right">
+                    משלוח חינם אינו חל בעת קבלת הנחת מבצע ההשקה
+                  </p>
+                )}
                 {giftAmount > 0 && (
                   <div className="flex justify-between text-gold">
                     <span>גיפטקארד ({giftCard?.code})</span>
