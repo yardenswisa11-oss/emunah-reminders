@@ -134,10 +134,14 @@ const Checkout = () => {
   const promoSubtotal = Math.max(0, originalSubtotal - promoDiscount);
   const discountAmount = discount?.amount ?? 0;
   const subtotalAfterDiscount = Math.max(0, promoSubtotal - clubDiscount - discountAmount);
-  // Free shipping threshold is evaluated after all discounts (incl. gift card).
+  // Free shipping threshold is evaluated after all discounts (incl. gift card),
+  // but launch-promo discounts are never combined with free shipping.
   const giftCandidate = giftCard?.amount ?? 0;
   const netAfterAllDiscounts = Math.max(0, subtotalAfterDiscount - giftCandidate);
-  const freeShip = shipping.free_shipping_threshold && netAfterAllDiscounts >= shipping.free_shipping_threshold;
+  const freeShip =
+    shipping.free_shipping_threshold &&
+    promoDiscount === 0 &&
+    netAfterAllDiscounts >= shipping.free_shipping_threshold;
   const shipPrice = freeShip ? 0 : shipping.flat_rate;
   const totalBeforeGift = subtotalAfterDiscount + shipPrice;
   const giftAmount = Math.min(giftCandidate, totalBeforeGift);
