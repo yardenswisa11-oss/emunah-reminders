@@ -698,6 +698,38 @@ const Checkout = () => {
 
               <div className="border-t border-gold/20 pt-3 text-sm space-y-1">
                 <div className="flex justify-between"><span>סכום ביניים</span><span>₪{originalSubtotal.toFixed(0)}</span></div>
+
+                {/* Why this discount? — explain best-of logic to the customer */}
+                {(clubCandidate > 0 || promoCandidate > 0) && (
+                  <div className="rounded-md border border-gold/30 bg-black/30 p-2.5 my-2 text-[11px] leading-relaxed text-warm-white/85 space-y-1">
+                    <div className="flex items-center gap-1.5 text-gold font-bold text-xs">
+                      <Sparkles className="h-3.5 w-3.5" />
+                      בחרנו עבורך את ההנחה המשתלמת ביותר
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="flex items-center gap-1">
+                        <Crown className="h-3 w-3" /> הנחת מועדון 10%
+                      </span>
+                      <span className={useClub ? "text-gold font-bold" : "line-through opacity-60"}>
+                        -₪{clubCandidate.toFixed(0)}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>מבצע השקה ({promo.quantity} מטפחות)</span>
+                      <span className={!useClub && promoCandidate > 0 ? "text-gold font-bold" : "line-through opacity-60"}>
+                        -₪{promoCandidate.toFixed(0)}
+                      </span>
+                    </div>
+                    <p className="text-warm-white/70">
+                      {useClub
+                        ? `אין כפל הנחות — הנחת המועדון (₪${clubCandidate.toFixed(0)}) גבוהה יותר ממבצע ההשקה (₪${promoCandidate.toFixed(0)}), לכן היא זו שהוחלה.`
+                        : clubCandidate > 0
+                          ? `אין כפל הנחות — מבצע ההשקה (₪${promoCandidate.toFixed(0)}) גבוה יותר מהנחת המועדון (₪${clubCandidate.toFixed(0)}), לכן הוא זה שהוחל.`
+                          : "מבצע ההשקה הוחל על ההזמנה שלך."}
+                    </p>
+                  </div>
+                )}
+
                 {promoDiscount > 0 && (
                   <div className="rounded-md border border-gold/40 bg-gradient-to-l from-gold/10 to-transparent p-2 my-2">
                     <div className="flex items-center gap-1.5 text-gold font-bold">
@@ -713,6 +745,7 @@ const Checkout = () => {
                 {!useClub && promo.nudge && (
                   <p className="text-xs text-gold font-bold text-right">{promo.nudge}</p>
                 )}
+
                 {/* Promo / Gift card input */}
                 <div className="border-t border-gold/20 pt-3 space-y-2">
                   {!discount && !giftCard && (
