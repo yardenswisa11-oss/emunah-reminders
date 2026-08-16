@@ -150,7 +150,11 @@ export const CartDrawer = () => {
                   {promo.nudge && (
                     <p className="text-xs text-gold mt-1.5 font-bold">{promo.nudge}</p>
                   )}
+                  <p className="text-[11px] text-warm-white/70 mt-1.5">
+                    חברות מועדון: בקופה נחיל אוטומטית את ההנחה המשתלמת יותר — הנחת מועדון 10% או מבצע ההשקה (אין כפל הנחות).
+                  </p>
                 </div>
+
 
                 <div className="flex justify-between items-center text-sm text-muted-foreground">
                   <span>סכום ביניים</span>
