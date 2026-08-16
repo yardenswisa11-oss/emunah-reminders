@@ -20,6 +20,7 @@ import {
   storefrontApiRequest,
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
+import { SALE_PRICE } from "@/lib/promo";
 import heroBanner from "@/assets/hero-collection-banner.jpg";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import catLace from "@/assets/cat-lace.jpg";
