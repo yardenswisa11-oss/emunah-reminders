@@ -134,7 +134,7 @@ export const CartDrawer = () => {
                     </span>
                   </div>
                   <p className="text-[11px] text-warm-white/70 leading-relaxed">
-                    משלוחים לכל הארץ. הזמנות שמגיעות לסכום של ₪{FREE_SHIPPING_THRESHOLD} ומעלה זוכות למשלוח חינם.
+                    משלוחים לכל הארץ. הזמנות שמגיעות לסכום של ₪{FREE_SHIPPING_THRESHOLD} ומעלה זוכות למשלוח חינם, למעט כאשר מוחלת הנחת מבצע ההשקה.
                   </p>
                 </div>
 
