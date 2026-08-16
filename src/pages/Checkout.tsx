@@ -123,15 +123,24 @@ const Checkout = () => {
   }, [form.email]);
 
   const promo = calcPromo(items);
-  const promoSubtotal = promo.total; // after bundle promo
   const originalSubtotal = promo.subtotal;
-  const clubDiscount = isClubMember ? Math.round(promoSubtotal * 0.10 * 100) / 100 : 0;
+  // No stacking: apply whichever is better for the customer —
+  // club 10% discount OR the tiered launch promo.
+  const clubCandidate = isClubMember ? Math.round(originalSubtotal * 0.10 * 100) / 100 : 0;
+  const promoCandidate = promo.discount;
+  const useClub = clubCandidate > promoCandidate;
+  const clubDiscount = useClub ? clubCandidate : 0;
+  const promoDiscount = useClub ? 0 : promoCandidate;
+  const promoSubtotal = Math.max(0, originalSubtotal - promoDiscount);
   const discountAmount = discount?.amount ?? 0;
   const subtotalAfterDiscount = Math.max(0, promoSubtotal - clubDiscount - discountAmount);
-  const freeShip = shipping.free_shipping_threshold && subtotalAfterDiscount >= shipping.free_shipping_threshold;
+  // Free shipping threshold is evaluated after all discounts (incl. gift card).
+  const giftCandidate = giftCard?.amount ?? 0;
+  const netAfterAllDiscounts = Math.max(0, subtotalAfterDiscount - giftCandidate);
+  const freeShip = shipping.free_shipping_threshold && netAfterAllDiscounts >= shipping.free_shipping_threshold;
   const shipPrice = freeShip ? 0 : shipping.flat_rate;
   const totalBeforeGift = subtotalAfterDiscount + shipPrice;
-  const giftAmount = Math.min(giftCard?.amount ?? 0, totalBeforeGift);
+  const giftAmount = Math.min(giftCandidate, totalBeforeGift);
   const total = Math.max(0, totalBeforeGift - giftAmount);
 
   const handleJoinClub = async () => {
