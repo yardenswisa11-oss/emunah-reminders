@@ -123,15 +123,24 @@ const Checkout = () => {
   }, [form.email]);
 
   const promo = calcPromo(items);
-  const promoSubtotal = promo.total; // after bundle promo
   const originalSubtotal = promo.subtotal;
-  const clubDiscount = isClubMember ? Math.round(promoSubtotal * 0.10 * 100) / 100 : 0;
+  // No stacking: apply whichever is better for the customer —
+  // club 10% discount OR the tiered launch promo.
+  const clubCandidate = isClubMember ? Math.round(originalSubtotal * 0.10 * 100) / 100 : 0;
+  const promoCandidate = promo.discount;
+  const useClub = clubCandidate > promoCandidate;
+  const clubDiscount = useClub ? clubCandidate : 0;
+  const promoDiscount = useClub ? 0 : promoCandidate;
+  const promoSubtotal = Math.max(0, originalSubtotal - promoDiscount);
   const discountAmount = discount?.amount ?? 0;
   const subtotalAfterDiscount = Math.max(0, promoSubtotal - clubDiscount - discountAmount);
-  const freeShip = shipping.free_shipping_threshold && subtotalAfterDiscount >= shipping.free_shipping_threshold;
+  // Free shipping threshold is evaluated after all discounts (incl. gift card).
+  const giftCandidate = giftCard?.amount ?? 0;
+  const netAfterAllDiscounts = Math.max(0, subtotalAfterDiscount - giftCandidate);
+  const freeShip = shipping.free_shipping_threshold && netAfterAllDiscounts >= shipping.free_shipping_threshold;
   const shipPrice = freeShip ? 0 : shipping.flat_rate;
   const totalBeforeGift = subtotalAfterDiscount + shipPrice;
-  const giftAmount = Math.min(giftCard?.amount ?? 0, totalBeforeGift);
+  const giftAmount = Math.min(giftCandidate, totalBeforeGift);
   const total = Math.max(0, totalBeforeGift - giftAmount);
 
   const handleJoinClub = async () => {
@@ -244,7 +253,7 @@ const Checkout = () => {
           gift_card_code: giftCard?.code ?? null,
           gift_card_amount: giftAmount,
           notes: [
-            promo.discount > 0 ? `${PROMO_LABEL} — ${promo.quantity} פריטים, הנחה ₪${promo.discount.toFixed(0)}` : null,
+            promoDiscount > 0 ? `${PROMO_LABEL} — ${promo.quantity} פריטים, הנחה ₪${promoDiscount.toFixed(0)}` : null,
             clubDiscount > 0 ? `הנחת חברת מועדון 10% — ₪${clubDiscount.toFixed(0)}` : null,
             `תשלומים: ${card.installments}`,
             null,
@@ -385,7 +394,7 @@ const Checkout = () => {
                 <Crown className="h-6 w-6 text-gold shrink-0" />
                 <div className="flex-1">
                   <p className="font-bold text-gold text-sm">חברת מועדון מזוהה ✨</p>
-                  <p className="text-xs text-warm-white/80">קיבלת 10% הנחה אוטומטית על ההזמנה</p>
+                  <p className="text-xs text-warm-white/80">מוחלת עבורך ההנחה המשתלמת ביותר — ללא כפל הנחות</p>
                 </div>
               </Card>
             ) : (
@@ -685,7 +694,7 @@ const Checkout = () => {
 
               <div className="border-t border-gold/20 pt-3 text-sm space-y-1">
                 <div className="flex justify-between"><span>סכום ביניים</span><span>₪{originalSubtotal.toFixed(0)}</span></div>
-                {promo.discount > 0 && (
+                {promoDiscount > 0 && (
                   <div className="rounded-md border border-gold/40 bg-gradient-to-l from-gold/10 to-transparent p-2 my-2">
                     <div className="flex items-center gap-1.5 text-gold font-bold">
                       <Sparkles className="h-3.5 w-3.5" />
@@ -693,11 +702,11 @@ const Checkout = () => {
                     </div>
                     <div className="flex justify-between text-gold mt-1">
                       <span>הנחת מבצע השקה ({promo.quantity} פריטים)</span>
-                      <span>-₪{promo.discount.toFixed(0)}</span>
+                      <span>-₪{promoDiscount.toFixed(0)}</span>
                     </div>
                   </div>
                 )}
-                {promo.nudge && (
+                {!useClub && promo.nudge && (
                   <p className="text-xs text-gold font-bold text-right">{promo.nudge}</p>
                 )}
                 {/* Promo / Gift card input */}
