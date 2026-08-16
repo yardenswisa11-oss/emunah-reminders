@@ -559,19 +559,12 @@ const ProductDetail = () => {
             <p className="text-[11px] text-warm-white/70 truncate">{product.title}</p>
             {(() => {
               const admin = parseFloat(variant.price.amount);
-              const saleItem = isSaleItem(product.productType);
               const sale = getEffectivePrice(admin, product.productType);
-              const original = saleItem ? admin : (isPromoEligible(product.productType) ? getOriginalPrice(admin) : null);
               return (
                 <div className="flex items-baseline gap-1.5">
                   <p className="font-shop text-lg font-extrabold text-gold leading-none">
                     ₪{sale.toFixed(0)}
                   </p>
-                  {original && original > sale && (
-                    <span className="text-xs text-warm-white/50 line-through">
-                      ₪{original}
-                    </span>
-                  )}
                 </div>
               );
             })()}
