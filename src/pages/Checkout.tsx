@@ -253,7 +253,7 @@ const Checkout = () => {
           gift_card_code: giftCard?.code ?? null,
           gift_card_amount: giftAmount,
           notes: [
-            promo.discount > 0 ? `${PROMO_LABEL} — ${promo.quantity} פריטים, הנחה ₪${promo.discount.toFixed(0)}` : null,
+            promoDiscount > 0 ? `${PROMO_LABEL} — ${promo.quantity} פריטים, הנחה ₪${promoDiscount.toFixed(0)}` : null,
             clubDiscount > 0 ? `הנחת חברת מועדון 10% — ₪${clubDiscount.toFixed(0)}` : null,
             `תשלומים: ${card.installments}`,
             null,
@@ -694,7 +694,7 @@ const Checkout = () => {
 
               <div className="border-t border-gold/20 pt-3 text-sm space-y-1">
                 <div className="flex justify-between"><span>סכום ביניים</span><span>₪{originalSubtotal.toFixed(0)}</span></div>
-                {promo.discount > 0 && (
+                {promoDiscount > 0 && (
                   <div className="rounded-md border border-gold/40 bg-gradient-to-l from-gold/10 to-transparent p-2 my-2">
                     <div className="flex items-center gap-1.5 text-gold font-bold">
                       <Sparkles className="h-3.5 w-3.5" />
@@ -702,11 +702,11 @@ const Checkout = () => {
                     </div>
                     <div className="flex justify-between text-gold mt-1">
                       <span>הנחת מבצע השקה ({promo.quantity} פריטים)</span>
-                      <span>-₪{promo.discount.toFixed(0)}</span>
+                      <span>-₪{promoDiscount.toFixed(0)}</span>
                     </div>
                   </div>
                 )}
-                {promo.nudge && (
+                {!useClub && promo.nudge && (
                   <p className="text-xs text-gold font-bold text-right">{promo.nudge}</p>
                 )}
                 {/* Promo / Gift card input */}
