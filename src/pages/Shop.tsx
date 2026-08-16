@@ -365,7 +365,7 @@ const Shop = () => {
                   {c.key === "sale" && (
                     <div className="absolute top-2.5 right-2.5 z-20 rounded-full bg-gradient-gold px-2.5 py-1 shadow-gold border border-black/30">
                       <span className="font-shop text-[10px] md:text-xs font-extrabold text-black tracking-wide whitespace-nowrap">
-                        ₪60 לכל מטפחת
+                        ₪{SALE_PRICE} לכל מטפחת
                       </span>
                     </div>
                   )}
