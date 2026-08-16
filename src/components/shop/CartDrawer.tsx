@@ -16,7 +16,7 @@ import { getVariantImageUrl } from "@/lib/shopify";
 import { calcPromo, PROMO_TIERS } from "@/lib/promo";
 import { Sparkles } from "lucide-react";
 
-const FREE_SHIPPING_THRESHOLD = 350;
+const FREE_SHIPPING_THRESHOLD = 450;
 
 export const CartDrawer = () => {
   const navigate = useNavigate();
@@ -134,7 +134,7 @@ export const CartDrawer = () => {
                     </span>
                   </div>
                   <p className="text-[11px] text-warm-white/70 leading-relaxed">
-                    משלוחים לכל הארץ. הזמנות שמגיעות לסכום של ₪{FREE_SHIPPING_THRESHOLD} ומעלה זוכות למשלוח חינם, למעט כאשר מוחלת הנחת מבצע ההשקה.
+                    משלוחים לכל הארץ. הזמנות שמגיעות לסכום של ₪{FREE_SHIPPING_THRESHOLD} ומעלה זוכות למשלוח חינם.
                   </p>
                 </div>
 
