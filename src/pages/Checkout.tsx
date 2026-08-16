@@ -244,7 +244,7 @@ const Checkout = () => {
           gift_card_code: giftCard?.code ?? null,
           gift_card_amount: giftAmount,
           notes: [
-            promo.discount > 0 ? `${PROMO_LABEL} — ${promo.pairs} זוג, הנחה ₪${promo.discount.toFixed(0)}` : null,
+            promo.discount > 0 ? `${PROMO_LABEL} — ${promo.quantity} פריטים, הנחה ₪${promo.discount.toFixed(0)}` : null,
             clubDiscount > 0 ? `הנחת חברת מועדון 10% — ₪${clubDiscount.toFixed(0)}` : null,
             `תשלומים: ${card.installments}`,
             null,
@@ -692,7 +692,7 @@ const Checkout = () => {
                       <span className="text-xs">{PROMO_LABEL}</span>
                     </div>
                     <div className="flex justify-between text-gold mt-1">
-                      <span>הנחה ({promo.pairs} זוג)</span>
+                      <span>הנחת מבצע השקה ({promo.quantity} פריטים)</span>
                       <span>-₪{promo.discount.toFixed(0)}</span>
                     </div>
                   </div>

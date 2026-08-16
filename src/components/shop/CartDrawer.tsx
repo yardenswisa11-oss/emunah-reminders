@@ -13,7 +13,7 @@ import {
 import { ShoppingBag, Minus, Plus, Trash2, ArrowLeft, Loader2, Truck } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { getVariantImageUrl } from "@/lib/shopify";
-import { calcPromo, PROMO_LABEL } from "@/lib/promo";
+import { calcPromo, PROMO_TIERS } from "@/lib/promo";
 import { Sparkles } from "lucide-react";
 
 const FREE_SHIPPING_THRESHOLD = 350;
@@ -142,11 +142,14 @@ export const CartDrawer = () => {
                 <div className="rounded-lg border border-gold/40 bg-gradient-to-l from-gold/10 to-transparent p-3 text-right">
                   <div className="flex items-center gap-2 text-gold font-shop font-bold text-sm">
                     <Sparkles className="h-4 w-4" />
-                    מבצע השקה: 20% הנחה
+                    מבצע השקה — ככל שקונים יותר, חוסכים יותר
                   </div>
                   <p className="text-xs text-warm-white/80 mt-1">
-                    כבר מוטמע במחיר · על מטפחות פרימיום ומשולבות
+                    {PROMO_TIERS.map((t) => `${t.qty}${t.qty === 3 ? "+" : ""} → ₪${t.discount}`).join(" · ")}
                   </p>
+                  {promo.nudge && (
+                    <p className="text-xs text-gold mt-1.5 font-bold">{promo.nudge}</p>
+                  )}
                 </div>
 
                 <div className="flex justify-between items-center text-sm text-muted-foreground">
@@ -155,7 +158,7 @@ export const CartDrawer = () => {
                 </div>
                 {promo.discount > 0 && (
                   <div className="flex justify-between items-center text-sm text-gold">
-                    <span>הנחת מבצע</span>
+                    <span>הנחת מבצע השקה</span>
                     <span>-₪{promo.discount.toFixed(0)}</span>
                   </div>
                 )}
