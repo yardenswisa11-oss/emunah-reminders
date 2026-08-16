@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 
 import ShopFooter from "@/components/shop/ShopFooter";
 import ShopHeader from "@/components/shop/ShopHeader";
-import { isPromoEligible, getOriginalPrice, getEffectivePrice, isSaleItem, PROMO_PERCENT } from "@/lib/promo";
+import { getEffectivePrice } from "@/lib/promo";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -354,27 +354,15 @@ const ProductDetail = () => {
                   {(() => {
                     if (!variant) return <p />;
                     const admin = parseFloat(variant.price.amount);
-                    const saleItem = isSaleItem(product.productType);
-                    const sale = getEffectivePrice(admin, product.productType);
-                    const original = saleItem ? admin : (isPromoEligible(product.productType) ? getOriginalPrice(admin) : null);
-                    return (
-                      <div className="flex items-baseline gap-2.5 flex-wrap">
-                        <p className="font-shop text-3xl font-extrabold text-gold">
-                          ₪{sale.toFixed(0)}
-                        </p>
-                        {original && original > sale && (
-                          <>
-                            <span className="text-lg text-warm-white/50 line-through font-shop">
-                              ₪{original}
-                            </span>
-                            <span className="rounded-full bg-gradient-gold px-2 py-0.5 text-[10px] md:text-xs font-shop font-extrabold text-black shadow-gold">
-                              -{PROMO_PERCENT}% השקה
-                            </span>
-                          </>
-                        )}
-                      </div>
-                    );
-                  })()}
+              const sale = getEffectivePrice(admin, product.productType);
+              return (
+                <div className="flex items-baseline gap-1.5">
+                  <p className="font-shop text-lg font-extrabold text-gold leading-none">
+                    ₪{sale.toFixed(0)}
+                  </p>
+                </div>
+              );
+            })()}
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => toggleWish(product.id)}
