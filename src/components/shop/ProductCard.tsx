@@ -5,7 +5,7 @@ import { Loader2, ShoppingBag, Heart, Eye } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { ShopifyProduct } from "@/lib/shopify";
-import { isPromoEligible, getOriginalPrice, getEffectivePrice, isSaleItem, PROMO_PERCENT } from "@/lib/promo";
+import { getEffectivePrice } from "@/lib/promo";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -206,21 +206,9 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
           <span className="text-[11px] text-muted-foreground font-shop-body">📦 משלוח חינם מעל 350 ₪</span>
           {(() => {
             const admin = parseFloat(node.priceRange.minVariantPrice.amount);
-            const saleItem = isSaleItem(node.productType);
             const sale = getEffectivePrice(admin, node.productType);
-            const original = saleItem ? admin : (isPromoEligible(node.productType) ? getOriginalPrice(admin) : null);
             return (
               <div className="flex items-baseline gap-1.5">
-                {original && original > sale && (
-                  <>
-                    <span className="rounded-md bg-gold/15 px-1.5 py-0.5 text-[10px] font-bold text-gold border border-gold/40">
-                      -{PROMO_PERCENT}%
-                    </span>
-                    <span className="text-xs text-warm-white/50 line-through font-shop-body">
-                      ₪{original}
-                    </span>
-                  </>
-                )}
                 <p className="text-lg font-shop font-bold text-gold">
                   ₪{sale.toFixed(0)}
                 </p>
