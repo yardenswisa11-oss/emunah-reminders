@@ -276,8 +276,28 @@ const VirtualTryOn = () => {
               צלמי או העלי תמונה, בחרי מטפחת וסוג קשירה — וקבלי תצוגה איך זה ייראה עלייך
             </p>
             <p className="text-xs text-rose-300/90 mt-1">
-              ⓘ יש להתחבר לחשבון (הרשמה חינם) — ומוגבל למדידה אחת ביום למשתמשת.
+              ⓘ המדידה הוירטואלית זמינה לחברות מועדון בלבד (הצטרפות חינם), ומוגבלת למדידה אחת ביום.
             </p>
+            {isMember === false && (
+              <div className="mt-3 rounded-xl border border-gold/40 bg-black/40 p-3 text-right">
+                <p className="text-sm text-warm-white font-shop-body">
+                  {userEmail
+                    ? "עדיין לא הצטרפת למועדון? ההצטרפות חינם ופותחת לך את המדידה הוירטואלית."
+                    : "יש להתחבר לחשבון ולהצטרף למועדון (חינם) כדי להשתמש במדידה הוירטואלית."}
+                </p>
+                {userEmail && (
+                  <Button
+                    onClick={joinClub}
+                    disabled={joining}
+                    size="sm"
+                    className="mt-2 bg-gradient-gold text-black font-shop font-bold"
+                  >
+                    {joining ? "מצטרפת..." : "הצטרפי למועדון בחינם"}
+                  </Button>
+                )}
+              </div>
+            )}
+
 
           </DialogHeader>
 
