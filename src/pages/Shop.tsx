@@ -64,7 +64,6 @@ const Shop = () => {
   }, []);
 
   useEffect(() => {
-    document.title = "חנות מטפחות יוקרה | באמונה שלמה";
     (async () => {
       try {
         const data = await storefrontApiRequest(STOREFRONT_PRODUCTS_QUERY, { first: 50 });
