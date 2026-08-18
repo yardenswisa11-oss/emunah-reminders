@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Instagram, Search, Heart, X, Menu, Crown, Sparkles, Tag, Layers, Home, Info, Heart as HeartIcon, Smartphone } from "lucide-react";
 import { CartDrawer } from "./CartDrawer";
+import { ShopShareButton } from "./ShopShareButton";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
@@ -86,6 +87,7 @@ export const ShopHeader = () => {
         </nav>
 
         <div className="flex items-center gap-1">
+          <ShopShareButton scrolled={scrolled} />
           <Sheet>
             <SheetTrigger asChild>
               <button
