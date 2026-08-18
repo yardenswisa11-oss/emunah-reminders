@@ -24,12 +24,12 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
         </div>
 
         <div className="flex items-center justify-center gap-2 md:gap-3 flex-wrap">
-          {PROMO_TIERS.map((t) => (
+          {PROMO_TIERS.map((t, i) => (
             <span
               key={t.qty}
               className="rounded-full border border-gold/40 bg-black/50 px-2.5 py-1 text-[11px] md:text-sm font-shop-body text-warm-white"
             >
-              {t.qty === 3 ? "3 מטפחות ומעלה" : "2 מטפחות"}
+              {i === PROMO_TIERS.length - 1 ? `${t.qty} מטפחות ומעלה` : `${t.qty} מטפחות`}
               <span className="text-gold font-bold mx-1">← ₪{t.discount} הנחה</span>
             </span>
           ))}
@@ -37,7 +37,7 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
 
         <p className="inline-flex items-center gap-1 text-[11px] md:text-xs text-gold/90 font-shop-body">
           <Sparkles className="h-3 w-3" />
-          הנחה מ־2 מטפחות ומעלה — עד ₪100 ✨ (לא כולל מטפחות סייל)
+          הנחה מ־2 מטפחות — עד ₪100 ✨ (לא כולל מטפחות סייל)
         </p>
       </div>
 
