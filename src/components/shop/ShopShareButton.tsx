@@ -52,13 +52,13 @@ export const ShopShareButton = ({ scrolled, className = "" }: Props) => {
       onClick={handleShare}
       aria-label="שיתוף החנות"
       title="שיתוף החנות"
-      className={`inline-flex items-center justify-center h-10 w-10 rounded-full border transition-colors ${
+      className={`inline-flex items-center justify-center h-9 w-9 md:h-10 md:w-10 rounded-full border transition-colors ${
         scrolled
           ? "border-gold/40 text-gold hover:bg-gold/10"
           : "border-gold/30 text-gold hover:bg-gold/10"
       } ${className}`}
     >
-      <Share2 className="h-5 w-5" />
+      <Share2 className="h-[18px] w-[18px] md:h-5 md:w-5" />
     </button>
   );
 };
