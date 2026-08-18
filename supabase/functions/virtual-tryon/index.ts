@@ -1,14 +1,15 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
+import { z } from 'npm:zod@3.23.8';
 
-interface Body {
-  userImage: string;
-  scarfImage: string;
-  productTitle?: string;
-  productCategories?: string[];
-  tyingStyle?: string;
-  tyingInstructions?: string;
-}
+const BodySchema = z.object({
+  userImage: z.string().min(1).max(8_000_000),
+  scarfImage: z.string().url().max(4_000),
+  productTitle: z.string().max(300).optional(),
+  productCategories: z.array(z.string().max(100)).max(20).optional(),
+  tyingStyle: z.string().max(100).optional(),
+  tyingInstructions: z.string().max(2_000).optional(),
+});
 
 const DAILY_LIMIT = 3;
 
@@ -31,9 +32,14 @@ Deno.serve(async (req) => {
       });
     }
 
-    const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
-    const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
-    const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
+    const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY');
+    const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !SUPABASE_SERVICE_ROLE_KEY) {
+      return new Response(JSON.stringify({ error: 'שירות המדידה אינו זמין כרגע' }), {
+        status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     const userClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       global: { headers: { Authorization: authHeader } },
@@ -46,12 +52,13 @@ Deno.serve(async (req) => {
     }
     const userId = userData.user.id;
 
-    const { userImage, scarfImage, productTitle, productCategories, tyingStyle, tyingInstructions } = (await req.json()) as Body;
-    if (!userImage || !scarfImage) {
-      return new Response(JSON.stringify({ error: 'userImage ו-scarfImage נדרשים' }), {
+    const parsedBody = BodySchema.safeParse(await req.json());
+    if (!parsedBody.success) {
+      return new Response(JSON.stringify({ error: 'פרטי המדידה אינם תקינים. נסי להעלות תמונה אחרת.' }), {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
+    const { userImage, scarfImage, productTitle, productCategories, tyingStyle, tyingInstructions } = parsedBody.data;
 
     // Club membership requirement
     const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
@@ -83,8 +90,9 @@ Deno.serve(async (req) => {
     if (currentCount >= DAILY_LIMIT) {
       return new Response(JSON.stringify({
         error: `הגעת למקסימום ${DAILY_LIMIT} מדידות להיום. נסי שוב מחר 🌙`,
+        limitReached: true,
       }), {
-        status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
@@ -95,8 +103,9 @@ Deno.serve(async (req) => {
         { onConflict: 'user_id,usage_date' },
       );
 
+    const isFallingEnds = tyingStyle === 'זנבות נופלים';
     const tyingBlock = tyingInstructions
-      ? `\n\nTYING STYLE — REQUIRED: "${tyingStyle ?? 'classic'}".\n${tyingInstructions}\nThe final wrap must clearly match this tying style.`
+      ? `\n\nTYING STYLE — REQUIRED: "${tyingStyle ?? 'classic'}".\n${tyingInstructions}\nThe final wrap must clearly match this tying style.${isFallingEnds ? '\nFINAL GEOMETRY CHECK BEFORE OUTPUT: count one woman, one head, one face, one scarf, one nape knot, and exactly two separate downward fabric ends. If any count differs, correct the image before returning it. The two ends are fabric attached to the same scarf—not hair, arms, faces, or duplicated body parts.' : ''}`
       : '';
 
     const prompt = `You are a virtual try-on engine for headscarves (mitpachat / tichel).

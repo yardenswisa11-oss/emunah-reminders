@@ -26,7 +26,7 @@ const TYING_PROMPTS: Record<TyingKey, string> = {
   turban: "Wrap the scarf as an elegant turban: tightly twisted around the head, crossed at the front, with the ends tucked in so no fabric hangs down.",
   bow: "Tie the scarf with a decorative bow on the side (or top) of the head — the bow should be neat, symmetrical and clearly visible, while the rest of the hair is fully covered.",
   volume: "Wrap the scarf with high volume / puff on the top-back of the head (popular Israeli 'nefach' style), creating a tall rounded silhouette, ends tied at the nape.",
-  tails: "Wrap the scarf smoothly over the head so the hair is fully covered, tie a single small knot at the nape of the neck, and let exactly TWO long fabric ends hang straight down: one over each shoulder, falling naturally along the sides of the body. The two tails must be separate, hanging downward with gravity, of similar length, and clearly behind/below the ears — never wrapped around the face, never crossing the cheeks or chin, and never forming extra loops, wings or a second head shape.",
+  tails: "Create a simple Israeli falling-ends wrap. Cover the hair with ONE scarf layer and make ONE small knot centered at the nape. From that single knot, show EXACTLY TWO narrow fabric ends only: one end falls vertically over the viewer's left shoulder and one end falls vertically over the viewer's right shoulder. Both ends begin behind the ears, remain below the jaw, and hang down with gravity to chest level. The face, cheeks, chin and neck front stay completely clear. Do not wrap either end around the face or neck. Do not add bows, loops, side knots, turban folds, floating fabric, wide wings, extra tails, duplicated fabric, a second scarf, a second head, or a second face.",
   "side-knot": "Tie the scarf with a romantic knot on one side of the head, ends slightly visible, hair fully covered, soft draping around the face.",
 };
 
@@ -194,7 +194,11 @@ const VirtualTryOn = () => {
     setResultImage(null);
     setRecommendation("");
     try {
-      const styleObj = TYING_STYLES.find((s) => s.key === tyingStyle)!;
+      const styleObj = TYING_STYLES.find((s) => s.key === tyingStyle);
+      if (!styleObj) {
+        toast.error("יש לבחור סוג קשירה");
+        return;
+      }
       const { data, error } = await supabase.functions.invoke("virtual-tryon", {
         body: {
           userImage,
@@ -280,7 +284,7 @@ const VirtualTryOn = () => {
               צלמי או העלי תמונה, בחרי מטפחת וסוג קשירה — וקבלי תצוגה איך זה ייראה עלייך
             </p>
             <p className="text-xs text-rose-300/90 mt-1">
-              ⓘ המדידה הוירטואלית זמינה לחברות מועדון בלבד (הצטרפות חינם), ומוגבלת למדידה אחת ביום.
+              ⓘ המדידה הוירטואלית זמינה לחברות מועדון בלבד (הצטרפות חינם), ומוגבלת ל־3 מדידות ביום.
             </p>
             {isMember === false && (
               <div className="mt-3 rounded-xl border border-gold/40 bg-black/40 p-3 text-right">
