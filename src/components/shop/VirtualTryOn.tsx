@@ -180,6 +180,11 @@ const VirtualTryOn = () => {
       toast.error("יש להתחבר כדי להשתמש במדידה הוירטואלית");
       return;
     }
+    if (isMember === false) {
+      toast.error("המדידה הוירטואלית זמינה לחברות מועדון בלבד — ההצטרפות חינם 💛");
+      return;
+    }
+
     const scarfImage = selected.node.images.edges[0]?.node.url;
     if (!scarfImage) {
       toast.error("למטפחת אין תמונה");
