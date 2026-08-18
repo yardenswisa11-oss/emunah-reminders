@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link, useParams } from "react-router-dom";
 
 import ShopFooter from "@/components/shop/ShopFooter";
@@ -64,17 +65,6 @@ const ProductDetail = () => {
         const p = data?.data?.product;
         setProduct(p);
         if (p?.variants?.edges?.[0]) setSelectedVariantId(p.variants.edges[0].node.id);
-        if (p) {
-          document.title = `${p.title} | באמונה שלמה`;
-          const desc = (p.description || "").slice(0, 155);
-          let meta = document.querySelector('meta[name="description"]');
-          if (!meta) {
-            meta = document.createElement("meta");
-            meta.setAttribute("name", "description");
-            document.head.appendChild(meta);
-          }
-          meta.setAttribute("content", desc);
-        }
       } finally {
         setLoading(false);
       }
@@ -174,8 +164,26 @@ const ProductDetail = () => {
     }
   };
 
+  const productUrl = `https://www.bemunashlema.co.il/product/${handle}`;
+  const productImage = currentImg?.url || (images[0]?.node?.url as string | undefined);
+  const productDesc = (product?.description || "").slice(0, 155);
+
   return (
     <div className="min-h-screen bg-background font-shop-body">
+      <Helmet>
+        <title>{product ? `${product.title} | באמונה שלמה` : "מוצר | באמונה שלמה"}</title>
+        <meta name="description" content={productDesc || "מטפחת יוקרה מבית באמונה שלמה — עבודת יד, בדים נבחרים ועיטורים ייחודיים."} />
+        <meta property="og:title" content={product ? `${product.title} | באמונה שלמה` : "מוצר | באמונה שלמה"} />
+        <meta property="og:description" content={productDesc || "מטפחת יוקרה מבית באמונה שלמה — עבודת יד, בדים נבחרים ועיטורים ייחודיים."} />
+        <meta property="og:type" content="product" />
+        <meta property="og:url" content={productUrl} />
+        {productImage && <meta property="og:image" content={productImage} />}
+        <meta property="og:locale" content="he_IL" />
+        <meta name="twitter:title" content={product ? `${product.title} | באמונה שלמה` : "מוצר | באמונה שלמה"} />
+        <meta name="twitter:description" content={productDesc || "מטפחת יוקרה מבית באמונה שלמה — עבודת יד, בדים נבחרים ועיטורים ייחודיים."} />
+        {productImage && <meta name="twitter:image" content={productImage} />}
+        <link rel="canonical" href={productUrl} />
+      </Helmet>
       <ShopHeader />
       <main className="max-w-6xl mx-auto px-4 py-8 pb-28 md:pb-8" dir="rtl">
         <div className="flex items-center justify-start mb-6">
