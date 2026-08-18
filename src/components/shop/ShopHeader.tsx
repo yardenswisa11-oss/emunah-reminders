@@ -46,7 +46,7 @@ export const ShopHeader = () => {
   return (
     <header
       dir="rtl"
-      className={`sticky top-0 z-40 w-full border-b transition-all duration-500 ${
+      className={`sticky top-0 z-40 w-full overflow-x-clip border-b transition-all duration-500 ${
         scrolled
           ? "bg-white border-gold/40 shadow-md backdrop-blur-md"
           : "bg-black border-gold/20"
@@ -57,7 +57,7 @@ export const ShopHeader = () => {
         📦 משלוח חינם בקניה מעל 450 ₪ לכל הארץ
       </div>
 
-      <div className={`max-w-7xl mx-auto px-4 flex items-center justify-between gap-4 transition-all duration-500 ${scrolled ? "h-16 md:h-20" : "h-20 md:h-24"}`}>
+      <div className={`max-w-7xl mx-auto px-2 md:px-4 flex items-center justify-between gap-1 md:gap-4 transition-all duration-500 ${scrolled ? "h-16 md:h-20" : "h-20 md:h-24"}`}>
         <Link to="/shop" className="flex items-center shrink-0">
           <img
             src={logoShop}
@@ -86,15 +86,15 @@ export const ShopHeader = () => {
           </span>
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5 md:gap-1 shrink-0">
           <ShopShareButton scrolled={scrolled} />
           <Sheet>
             <SheetTrigger asChild>
               <button
                 aria-label="תפריט קטגוריות"
-                className="inline-flex items-center justify-center h-10 w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
+                className="inline-flex items-center justify-center h-9 w-9 md:h-10 md:w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
               >
-                <Menu className="h-5 w-5" />
+                <Menu className="h-[18px] w-[18px] md:h-5 md:w-5" />
               </button>
             </SheetTrigger>
             <SheetContent side="right" dir="rtl" className="bg-black border-gold/30 text-warm-white w-[300px] sm:w-[360px]">
@@ -176,16 +176,16 @@ export const ShopHeader = () => {
           <button
             onClick={() => setSearchOpen((v) => !v)}
             aria-label="חיפוש"
-            className="inline-flex items-center justify-center h-10 w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
+            className="inline-flex items-center justify-center h-9 w-9 md:h-10 md:w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
           >
-            {searchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
+            {searchOpen ? <X className="h-[18px] w-[18px] md:h-5 md:w-5" /> : <Search className="h-[18px] w-[18px] md:h-5 md:w-5" />}
           </button>
           <Link
             to="/wishlist"
             aria-label="מועדפים"
-            className="relative inline-flex items-center justify-center h-10 w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
+            className="relative inline-flex items-center justify-center h-9 w-9 md:h-10 md:w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
           >
-            <Heart className="h-5 w-5" />
+            <Heart className="h-[18px] w-[18px] md:h-5 md:w-5" />
             {wishCount > 0 && (
               <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-[10px] bg-gold text-black border border-black">
                 {wishCount}
@@ -197,9 +197,9 @@ export const ShopHeader = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="עקבי אחרינו באינסטגרם"
-            className="inline-flex items-center justify-center h-10 w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
+            className="inline-flex items-center justify-center h-9 w-9 md:h-10 md:w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
           >
-            <Instagram className="h-5 w-5" />
+            <Instagram className="h-[18px] w-[18px] md:h-5 md:w-5" />
           </a>
           <CartDrawer />
         </div>

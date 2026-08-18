@@ -37,10 +37,10 @@ export const CartDrawer = () => {
         <Button
           variant="outline"
           size="icon"
-          className="relative border-gold/40 hover:border-gold"
+          className="relative h-9 w-9 md:h-10 md:w-10 shrink-0 border-gold/40 hover:border-gold"
           aria-label="עגלת קניות"
         >
-          <ShoppingBag className="h-5 w-5 text-gold" />
+          <ShoppingBag className="h-[18px] w-[18px] md:h-5 md:w-5 text-gold" />
           {totalItems > 0 && (
             <Badge className="absolute -top-2 -right-2 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs bg-gold text-navy-deep">
               {totalItems}
