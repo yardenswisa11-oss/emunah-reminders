@@ -1,0 +1,1 @@
+UPDATE public.virtual_tryon_usage SET count = 0, updated_at = now() WHERE usage_date = CURRENT_DATE;
