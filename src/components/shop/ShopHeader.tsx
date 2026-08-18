@@ -101,7 +101,7 @@ export const ShopHeader = () => {
               <SheetHeader>
                 <SheetTitle className="text-gold font-shop text-xl text-right">תפריט</SheetTitle>
               </SheetHeader>
-              <div className="mt-6 space-y-6">
+              <div className="mt-6 space-y-6 pb-16">
                 <div>
                   <p className="text-[11px] uppercase tracking-[0.25em] text-gold/70 font-shop font-semibold mb-3">קטגוריות</p>
                   <nav className="flex flex-col gap-1">
