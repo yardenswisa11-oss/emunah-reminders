@@ -97,7 +97,7 @@ export const ShopHeader = () => {
                 <Menu className="h-[18px] w-[18px] md:h-5 md:w-5" />
               </button>
             </SheetTrigger>
-            <SheetContent side="right" dir="rtl" className="bg-black border-gold/30 text-warm-white w-[300px] sm:w-[360px]">
+            <SheetContent side="right" dir="rtl" className="bg-black border-gold/30 text-warm-white w-[300px] sm:w-[360px] overflow-y-auto max-h-screen overscroll-contain">
               <SheetHeader>
                 <SheetTitle className="text-gold font-shop text-xl text-right">תפריט</SheetTitle>
               </SheetHeader>
