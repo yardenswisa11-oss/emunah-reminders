@@ -145,7 +145,7 @@ export const CartDrawer = () => {
                     מבצע השקה — ככל שקונים יותר, חוסכים יותר
                   </div>
                   <p className="text-xs text-warm-white/80 mt-1">
-                    {PROMO_TIERS.map((t) => `${t.qty}${t.qty === 3 ? "+" : ""} → ₪${t.discount}`).join(" · ")} · לא כולל מטפחות סייל
+                    {PROMO_TIERS.map((t, i) => `${t.qty}${i === PROMO_TIERS.length - 1 ? "+" : ""} → ₪${t.discount}`).join(" · ")} · לא כולל מטפחות סייל
                   </p>
                   {promo.nudge && (
                     <p className="text-xs text-gold mt-1.5 font-bold">{promo.nudge}</p>
