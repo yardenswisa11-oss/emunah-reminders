@@ -50,6 +50,43 @@ const VirtualTryOn = () => {
   const [recommendation, setRecommendation] = useState<string>("");
   const fileRef = useRef<HTMLInputElement>(null);
 
+  // Club membership gate
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [isMember, setIsMember] = useState<boolean | null>(null);
+  const [joining, setJoining] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    (async () => {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const email = sessionData.session?.user?.email ?? null;
+      setUserEmail(email);
+      if (!email) {
+        setIsMember(false);
+        return;
+      }
+      const { data } = await supabase.rpc("is_club_member", { _email: email });
+      setIsMember(!!data);
+    })();
+  }, [open]);
+
+  const joinClub = async () => {
+    if (!userEmail) {
+      toast.error("יש להתחבר לחשבון כדי להצטרף למועדון");
+      return;
+    }
+    setJoining(true);
+    const { error } = await supabase.rpc("join_club", { _email: userEmail, _source: "virtual-tryon" });
+    setJoining(false);
+    if (error) {
+      toast.error("ההצטרפות למועדון נכשלה, נסי שוב");
+      return;
+    }
+    setIsMember(true);
+    toast.success("הצטרפת למועדון 💛 אפשר להתחיל למדוד");
+  };
+
+
   // Camera capture state
   const [cameraOn, setCameraOn] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
