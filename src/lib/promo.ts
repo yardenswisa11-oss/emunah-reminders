@@ -9,11 +9,11 @@ export const PROMO_SHORT = "הנחה מ־2 מטפחות";
 
 export const PROMO_TIERS = [
   { qty: 2, discount: 50 },
-  { qty: 3, discount: 100 },
+  { qty: 4, discount: 100 },
 ];
 
 export function getTierDiscount(qty: number): number {
-  if (qty >= 3) return 100;
+  if (qty >= 4) return 100;
   if (qty === 2) return 50;
   return 0;
 }
@@ -21,8 +21,9 @@ export function getTierDiscount(qty: number): number {
 // Message encouraging the customer to add one more scarf.
 export function getPromoNudge(qty: number): string | null {
   if (qty === 1) return "👑 הוסיפי עוד מטפחת ותקבלי 50 ₪ הנחה!";
-  if (qty === 2) return "🔥 הוסיפי עוד מטפחת אחת והחיסכון שלך יקפוץ ל־100 ₪!";
-  if (qty >= 3) return "🎉 מעולה! קיבלת 100 ₪ הנחה במסגרת מבצע ההשקה";
+  if (qty === 2) return "🔥 הוסיפי עוד 2 מטפחות והחיסכון שלך יקפוץ ל־100 ₪!";
+  if (qty === 3) return "✨ הוסיפי עוד מטפחת אחת ותקבלי 100 ₪ הנחה!";
+  if (qty >= 4) return "🎉 מעולה! קיבלת 100 ₪ הנחה במסגרת מבצע ההשקה";
   return null;
 }
 
