@@ -53,8 +53,21 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Daily limit check
+    // Club membership requirement
     const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const userEmail = userData.user.email ?? '';
+    const { data: isMember } = await adminClient.rpc('is_club_member', { _email: userEmail });
+    if (!isMember) {
+      return new Response(JSON.stringify({
+        error: 'המדידה הוירטואלית זמינה לחברות מועדון בלבד — הצטרפי למועדון (בחינם) ותוכלי להשתמש בה 💛',
+        requiresClub: true,
+      }), {
+        status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Daily limit check
+
     const today = new Date(
       new Date().toLocaleString('en-US', { timeZone: 'Asia/Jerusalem' }),
     ).toISOString().slice(0, 10);

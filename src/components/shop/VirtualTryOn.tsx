@@ -50,6 +50,43 @@ const VirtualTryOn = () => {
   const [recommendation, setRecommendation] = useState<string>("");
   const fileRef = useRef<HTMLInputElement>(null);
 
+  // Club membership gate
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [isMember, setIsMember] = useState<boolean | null>(null);
+  const [joining, setJoining] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    (async () => {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const email = sessionData.session?.user?.email ?? null;
+      setUserEmail(email);
+      if (!email) {
+        setIsMember(false);
+        return;
+      }
+      const { data } = await supabase.rpc("is_club_member", { _email: email });
+      setIsMember(!!data);
+    })();
+  }, [open]);
+
+  const joinClub = async () => {
+    if (!userEmail) {
+      toast.error("יש להתחבר לחשבון כדי להצטרף למועדון");
+      return;
+    }
+    setJoining(true);
+    const { error } = await supabase.rpc("join_club", { _email: userEmail, _source: "virtual-tryon" });
+    setJoining(false);
+    if (error) {
+      toast.error("ההצטרפות למועדון נכשלה, נסי שוב");
+      return;
+    }
+    setIsMember(true);
+    toast.success("הצטרפת למועדון 💛 אפשר להתחיל למדוד");
+  };
+
+
   // Camera capture state
   const [cameraOn, setCameraOn] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
@@ -143,6 +180,11 @@ const VirtualTryOn = () => {
       toast.error("יש להתחבר כדי להשתמש במדידה הוירטואלית");
       return;
     }
+    if (isMember === false) {
+      toast.error("המדידה הוירטואלית זמינה לחברות מועדון בלבד — ההצטרפות חינם 💛");
+      return;
+    }
+
     const scarfImage = selected.node.images.edges[0]?.node.url;
     if (!scarfImage) {
       toast.error("למטפחת אין תמונה");
@@ -239,8 +281,28 @@ const VirtualTryOn = () => {
               צלמי או העלי תמונה, בחרי מטפחת וסוג קשירה — וקבלי תצוגה איך זה ייראה עלייך
             </p>
             <p className="text-xs text-rose-300/90 mt-1">
-              ⓘ יש להתחבר לחשבון (הרשמה חינם) — ומוגבל למדידה אחת ביום למשתמשת.
+              ⓘ המדידה הוירטואלית זמינה לחברות מועדון בלבד (הצטרפות חינם), ומוגבלת למדידה אחת ביום.
             </p>
+            {isMember === false && (
+              <div className="mt-3 rounded-xl border border-gold/40 bg-black/40 p-3 text-right">
+                <p className="text-sm text-warm-white font-shop-body">
+                  {userEmail
+                    ? "עדיין לא הצטרפת למועדון? ההצטרפות חינם ופותחת לך את המדידה הוירטואלית."
+                    : "יש להתחבר לחשבון ולהצטרף למועדון (חינם) כדי להשתמש במדידה הוירטואלית."}
+                </p>
+                {userEmail && (
+                  <Button
+                    onClick={joinClub}
+                    disabled={joining}
+                    size="sm"
+                    className="mt-2 bg-gradient-gold text-black font-shop font-bold"
+                  >
+                    {joining ? "מצטרפת..." : "הצטרפי למועדון בחינם"}
+                  </Button>
+                )}
+              </div>
+            )}
+
 
           </DialogHeader>
 
