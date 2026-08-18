@@ -97,11 +97,11 @@ export const ShopHeader = () => {
                 <Menu className="h-[18px] w-[18px] md:h-5 md:w-5" />
               </button>
             </SheetTrigger>
-            <SheetContent side="right" dir="rtl" className="bg-black border-gold/30 text-warm-white w-[300px] sm:w-[360px]">
+            <SheetContent side="right" dir="rtl" className="bg-black border-gold/30 text-warm-white w-[300px] sm:w-[360px] overflow-y-auto max-h-screen overscroll-contain">
               <SheetHeader>
                 <SheetTitle className="text-gold font-shop text-xl text-right">תפריט</SheetTitle>
               </SheetHeader>
-              <div className="mt-6 space-y-6">
+              <div className="mt-6 space-y-6 pb-16">
                 <div>
                   <p className="text-[11px] uppercase tracking-[0.25em] text-gold/70 font-shop font-semibold mb-3">קטגוריות</p>
                   <nav className="flex flex-col gap-1">
