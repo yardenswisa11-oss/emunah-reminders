@@ -11,6 +11,7 @@ import { toast } from "sonner";
 const MAX_BYTES = 4 * 1024 * 1024; // 4MB
 
 const TYING_STYLES = [
+  { key: "model", label: "כמו הדוגמנית", desc: "בדיוק אותה קשירה כמו בתמונת המוצר" },
   { key: "classic", label: "קלאסי", desc: "כיסוי מסורתי וצנוע, קשירה אחורית נקייה" },
   { key: "turban", label: "טורבן", desc: "ליפוף הדוק בסגנון טורבן אלגנטי" },
   { key: "bow", label: "פפיון", desc: "קשר פפיון מעוצב בצד או למעלה" },
@@ -22,6 +23,7 @@ const TYING_STYLES = [
 type TyingKey = (typeof TYING_STYLES)[number]["key"];
 
 const TYING_PROMPTS: Record<TyingKey, string> = {
+  model: "Replicate EXACTLY the same tying/wrapping style shown on the model in the product reference photo: identical folds, identical knot position, identical volume, identical placement of the ends and identical way the fabric frames the face. Copy the wrap geometry precisely, only adapt it to the person's head shape and photo angle. Keep exactly one head and one face, and cover all the hair.",
   classic: "Tie the scarf in a classic modest Jewish style: smoothly wrapped around the head, fully covering the hair, with a clean knot at the back of the head and the ends tucked in neatly.",
   turban: "Wrap the scarf as an elegant turban: tightly twisted around the head, crossed at the front, with the ends tucked in so no fabric hangs down.",
   bow: "Tie the scarf with a decorative bow on the side (or top) of the head — the bow should be neat, symmetrical and clearly visible, while the rest of the hair is fully covered.",
