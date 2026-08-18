@@ -65,17 +65,6 @@ const ProductDetail = () => {
         const p = data?.data?.product;
         setProduct(p);
         if (p?.variants?.edges?.[0]) setSelectedVariantId(p.variants.edges[0].node.id);
-        if (p) {
-          document.title = `${p.title} | באמונה שלמה`;
-          const desc = (p.description || "").slice(0, 155);
-          let meta = document.querySelector('meta[name="description"]');
-          if (!meta) {
-            meta = document.createElement("meta");
-            meta.setAttribute("name", "description");
-            document.head.appendChild(meta);
-          }
-          meta.setAttribute("content", desc);
-        }
       } finally {
         setLoading(false);
       }
