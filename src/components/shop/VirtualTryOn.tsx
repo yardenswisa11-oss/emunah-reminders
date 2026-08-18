@@ -223,7 +223,6 @@ const VirtualTryOn = () => {
       setResultImage((data as any).image);
       setRecommendation((data as any).recommendation || "");
     } catch (e: any) {
-      console.error(e);
       const raw = e?.message || "";
       const msg = /non-2xx|Failed to send|FunctionsHttpError|fetch/i.test(raw)
         ? "שגיאה ביצירת המדידה, נסי שוב בעוד רגע"

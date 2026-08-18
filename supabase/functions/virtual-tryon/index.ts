@@ -10,7 +10,7 @@ interface Body {
   tyingInstructions?: string;
 }
 
-const DAILY_LIMIT = 1;
+const DAILY_LIMIT = 3;
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
