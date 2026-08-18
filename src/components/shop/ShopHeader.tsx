@@ -153,7 +153,7 @@ export const ShopHeader = () => {
                     </SheetClose>
                     <SheetClose asChild>
                       <Link to="/" className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors">
-                        <Smartphone className="h-4 w-4 text-gold" /> הורידי את האפליקציה
+                        <Smartphone className="h-4 w-4 text-gold" /> הורד את אפליקציית התזכורות של באמונה שלמה
                       </Link>
                     </SheetClose>
                     <span className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-gold/80">
