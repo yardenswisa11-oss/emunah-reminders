@@ -11,6 +11,7 @@ import { toast } from "sonner";
 const MAX_BYTES = 4 * 1024 * 1024; // 4MB
 
 const TYING_STYLES = [
+  { key: "model", label: "כמו הדוגמנית", desc: "בדיוק אותה קשירה כמו בתמונת המוצר" },
   { key: "classic", label: "קלאסי", desc: "כיסוי מסורתי וצנוע, קשירה אחורית נקייה" },
   { key: "turban", label: "טורבן", desc: "ליפוף הדוק בסגנון טורבן אלגנטי" },
   { key: "bow", label: "פפיון", desc: "קשר פפיון מעוצב בצד או למעלה" },
