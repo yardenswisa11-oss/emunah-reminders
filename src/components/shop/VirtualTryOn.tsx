@@ -163,16 +163,34 @@ const VirtualTryOn = () => {
           tyingInstructions: TYING_PROMPTS[tyingStyle],
         },
       });
-      if (error) throw error;
+      if (error) {
+        // Supabase throws a generic English error on non-2xx — read the Hebrew message from the body
+        let msg = "";
+        try {
+          const res = (error as any)?.context;
+          if (res && typeof res.json === "function") {
+            const body = await res.json();
+            msg = body?.error || "";
+          }
+        } catch {
+          /* ignore */
+        }
+        throw new Error(msg || "שגיאה ביצירת המדידה, נסי שוב בעוד רגע");
+      }
       if ((data as any)?.error) throw new Error((data as any).error);
       setResultImage((data as any).image);
       setRecommendation((data as any).recommendation || "");
     } catch (e: any) {
       console.error(e);
-      toast.error(e?.message || "שגיאה ביצירת המדידה");
+      const raw = e?.message || "";
+      const msg = /non-2xx|Failed to send|FunctionsHttpError|fetch/i.test(raw)
+        ? "שגיאה ביצירת המדידה, נסי שוב בעוד רגע"
+        : raw || "שגיאה ביצירת המדידה";
+      toast.error(msg);
     } finally {
       setLoadingGen(false);
     }
+
   };
 
   const reset = () => {
@@ -221,8 +239,9 @@ const VirtualTryOn = () => {
               צלמי או העלי תמונה, בחרי מטפחת וסוג קשירה — וקבלי תצוגה איך זה ייראה עלייך
             </p>
             <p className="text-xs text-rose-300/90 mt-1">
-              ⓘ מוגבל למדידה אחת ביום למשתמשת.
+              ⓘ יש להתחבר לחשבון (הרשמה חינם) — ומוגבל למדידה אחת ביום למשתמשת.
             </p>
+
           </DialogHeader>
 
           <div className="space-y-6 mt-4">
