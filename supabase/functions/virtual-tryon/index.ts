@@ -113,7 +113,9 @@ ABSOLUTE RULES — do not deviate:
    - Same overall STYLE and visible decorations (fringes, ties, volume, layers).
    Do NOT invent a different scarf. Do NOT change the color. Do NOT swap the pattern. Do NOT generate a generic scarf. If unsure, copy IMAGE 2 literally.
 2. Keep the woman from IMAGE 1 fully intact: same face, same facial features, same skin tone, same expression, same earrings, same neckline/shoulders, same background and lighting. Change ONLY the hair/head covering area — wrap the scarf from IMAGE 2 on her head in a natural, modest, well-tied way (Jewish religious style) with realistic folds, shadows and lighting that match IMAGE 1.
-3. Photorealistic result. No cartoon, no illustration, no watermark, no text overlay.${tyingBlock}
+3. Photorealistic result. No cartoon, no illustration, no watermark, no text overlay.
+4. EXACTLY ONE person, ONE head and ONE face in the output. Never duplicate, mirror, clone or repeat the face, head, hair or scarf. No second head, no reflected/mirrored copy of any body part, no extra limbs. Keep the original photo orientation and framing exactly as in IMAGE 1.
+5. The scarf must be anatomically correct: it sits on the head only, follows the real shape of the skull, and never covers the eyes, nose, mouth or chin. Fabric that hangs must fall downward naturally with gravity — no floating fabric, no symmetric "wings", no fabric shapes that look like another head.${tyingBlock}
 
 Then, in addition to the image, write a short, warm styling recommendation in HEBREW (3-5 sentences): whether this specific scarf flatters her${tyingStyle ? ` in the "${tyingStyle}" tying style` : ''}, suitable occasions, and matching jewelry/clothing. Refer to the actual colors and pattern of the scarf in IMAGE 2.
 

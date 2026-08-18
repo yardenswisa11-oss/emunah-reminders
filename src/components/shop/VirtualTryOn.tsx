@@ -26,7 +26,7 @@ const TYING_PROMPTS: Record<TyingKey, string> = {
   turban: "Wrap the scarf as an elegant turban: tightly twisted around the head, crossed at the front, with the ends tucked in so no fabric hangs down.",
   bow: "Tie the scarf with a decorative bow on the side (or top) of the head — the bow should be neat, symmetrical and clearly visible, while the rest of the hair is fully covered.",
   volume: "Wrap the scarf with high volume / puff on the top-back of the head (popular Israeli 'nefach' style), creating a tall rounded silhouette, ends tied at the nape.",
-  tails: "Tie the scarf so two long fabric tails fall softly over the shoulders / down the back, while the crown of the head is fully and modestly covered.",
+  tails: "Wrap the scarf smoothly over the head so the hair is fully covered, tie a single small knot at the nape of the neck, and let exactly TWO long fabric ends hang straight down: one over each shoulder, falling naturally along the sides of the body. The two tails must be separate, hanging downward with gravity, of similar length, and clearly behind/below the ears — never wrapped around the face, never crossing the cheeks or chin, and never forming extra loops, wings or a second head shape.",
   "side-knot": "Tie the scarf with a romantic knot on one side of the head, ends slightly visible, hair fully covered, soft draping around the face.",
 };
 
