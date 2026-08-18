@@ -37,8 +37,9 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
 
         <p className="inline-flex items-center gap-1 text-[11px] md:text-xs text-gold/90 font-shop-body">
           <Sparkles className="h-3 w-3" />
-          2 מטפחות → ₪35 · 3 מטפחות → ₪70 · 4+ מטפחות → ₪105 ✨ (לא כולל מטפחות סייל)
+          לא כולל מטפחות סייל
         </p>
+
       </div>
 
       <style>{`
