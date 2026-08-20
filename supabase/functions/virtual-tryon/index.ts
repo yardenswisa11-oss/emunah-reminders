@@ -11,7 +11,7 @@ const BodySchema = z.object({
   tyingInstructions: z.string().max(2_000).optional(),
 });
 
-const DAILY_LIMIT = 3;
+const DAILY_LIMIT = 1;
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
