@@ -138,7 +138,7 @@ export default function DecryptCard() {
                     <div className="text-xs text-muted-foreground font-sans">{label}</div>
                     <div dir="ltr" className="text-base font-bold">{val}</div>
                   </div>
-                  <Button size="sm" variant="ghost" onClick={() => copy(label, val)}>
+                  <Button size="sm" variant="ghost" aria-label={`העתק ${label}`} onClick={() => copy(label, val)}>
                     {copied === label ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                   </Button>
                 </div>

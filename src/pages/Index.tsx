@@ -1,3 +1,4 @@
+import { SeoHelmet } from "@/components/SeoHelmet";
 import HeroSection from "@/components/HeroSection";
 import TodayReminderBanner from "@/components/TodayReminderBanner";
 import InstallAppBanner from "@/components/InstallAppBanner";
@@ -55,6 +56,11 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SeoHelmet
+        title="באמונה שלמה — אפליקציית תזכורות דתיות וניהול אורח חיים יהודי"
+        description="אפליקציית תזכורות דתיות עם תפילות יומיות, ברכות, ספירת העומר, פרשת השבוע, ראש חודש, סגולות, הלכות, תזכורות לתפילה ועוד. ניהול אורח חיים יהודי במקום אחד."
+        path="/"
+      />
       <TopNav />
       
       <InstallAppBanner />

@@ -2,25 +2,16 @@ import { Link } from "react-router-dom";
 import { Crown, Heart, Sparkles, ShieldCheck, Truck, Award, Wand2 } from "lucide-react";
 import ShopHeader from "@/components/shop/ShopHeader";
 import ShopFooter from "@/components/shop/ShopFooter";
-import { useEffect } from "react";
+import { SeoHelmet } from "@/components/SeoHelmet";
 
 const About = () => {
-  useEffect(() => {
-    document.title = "אודות | באמונה שלמה - מטפחות מעוצבות";
-    const meta = document.querySelector('meta[name="description"]');
-    const content =
-      "סיפור המותג באמונה שלמה - מטפחות וכיסויי ראש מעוצבים בעבודת יד, באיכות פרימיום ובאהבה לאישה היהודייה.";
-    if (meta) meta.setAttribute("content", content);
-    else {
-      const m = document.createElement("meta");
-      m.name = "description";
-      m.content = content;
-      document.head.appendChild(m);
-    }
-  }, []);
-
   return (
     <div className="min-h-screen bg-background font-shop-body">
+      <SeoHelmet
+        title="אודות | באמונה שלמה - מטפחות מעוצבות"
+        description="סיפור המותג באמונה שלמה - מטפחות וכיסויי ראש מעוצבים בעבודת יד, באיכות פרימיום ובאהבה לאישה היהודייה."
+        path="/about"
+      />
       <ShopHeader />
 
       {/* Hero */}

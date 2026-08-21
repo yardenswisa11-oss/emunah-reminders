@@ -303,6 +303,7 @@ const HalachaChat = () => {
                 />
                 <button
                   type="submit"
+                  aria-label="שלחי שאלה"
                   disabled={loading || !input.trim()}
                   className="bg-gradient-gold text-foreground font-bold px-4 py-2 rounded-lg shadow-gold hover:shadow-gold-lg transition disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center"
                 >

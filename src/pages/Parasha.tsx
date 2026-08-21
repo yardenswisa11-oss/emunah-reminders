@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Play, Youtube, BookOpen, CalendarDays, BookMarked } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { SeoHelmet } from "@/components/SeoHelmet";
 import { getParashaDatesForYear } from "@/lib/parashaDates";
 import { HebrewCalendar, ParshaEvent, Locale, HDate } from "@hebcal/core";
 import TopNav from "@/components/TopNav";
@@ -114,19 +115,6 @@ const ParashaPage = () => {
     return () => { cancelled = true; };
   }, []);
 
-  // SEO
-  useEffect(() => {
-    document.title = "פרשת השבוע | באמונה שלמה";
-    const meta = document.querySelector('meta[name="description"]');
-    const content = "שיעור פרשת השבוע עם הרב מאיר אליהו — צפייה ישירה ורשימת תפוצה";
-    if (meta) meta.setAttribute("content", content);
-    else {
-      const m = document.createElement("meta");
-      m.name = "description";
-      m.content = content;
-      document.head.appendChild(m);
-    }
-  }, []);
 
   const pastParashot: ParashaInfo[] = useMemo(() => {
     const todayIso = new Date().toISOString().slice(0, 10);
@@ -162,6 +150,11 @@ const ParashaPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SeoHelmet
+        title="פרשת השבוע | באמונה שלמה"
+        description="שיעור פרשת השבוע עם הרב מאיר אליהו — צפייה ישירה ורשימת תפוצה."
+        path="/parasha"
+      />
       <TopNav />
 
       <main dir="rtl" className="pt-6 pb-16 px-4">

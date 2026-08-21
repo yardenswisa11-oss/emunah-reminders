@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { SeoHelmet } from "@/components/SeoHelmet";
 import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import ShopFooter from "@/components/shop/ShopFooter";
@@ -155,20 +155,12 @@ const Shop = () => {
 
   return (
     <div className="min-h-screen bg-background font-shop-body">
-      <Helmet>
-        <title>חנות מטפחות יוקרה | באמונה שלמה</title>
-        <meta name="description" content="קולקציית מטפחות פרימיום בעבודת יד — תחרה, פייטים, נפחים ומטפחות משולבות. משלוח חינם מעל 450 ₪. כי המטפחת שלך היא הכתר שלך." />
-        <meta property="og:title" content="חנות מטפחות יוקרה | באמונה שלמה" />
-        <meta property="og:description" content="קולקציית מטפחות פרימיום בעבודת יד — תחרה, פייטים, נפחים ומטפחות משולבות. משלוח חינם מעל 450 ₪." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.bemunashlema.co.il/shop" />
-        <meta property="og:image" content={heroBanner} />
-        <meta property="og:locale" content="he_IL" />
-        <meta name="twitter:title" content="חנות מטפחות יוקרה | באמונה שלמה" />
-        <meta name="twitter:description" content="קולקציית מטפחות פרימיום בעבודת יד — תחרה, פייטים, נפחים ומטפחות משולבות." />
-        <meta name="twitter:image" content={heroBanner} />
-        <link rel="canonical" href="https://www.bemunashlema.co.il/shop" />
-      </Helmet>
+      <SeoHelmet
+        title="חנות מטפחות יוקרה | באמונה שלמה"
+        description="קולקציית מטפחות פרימיום בעבודת יד — תחרה, פייטים, נפחים ומטפחות משולבות. משלוח חינם מעל 450 ₪. כי המטפחת שלך היא הכתר שלך."
+        path="/shop"
+        image={heroBanner}
+      />
       <ShopHeader />
       <PromoBanner />
 
@@ -209,9 +201,9 @@ const Shop = () => {
           <div className="absolute inset-x-0 bottom-0">
             <div className="relative px-4 pb-6 pt-10">
               <div className="max-w-2xl text-right">
-                <h1 className="font-shop text-4xl font-extrabold text-warm-white leading-tight tracking-tight">
+                <h2 className="font-shop text-4xl font-extrabold text-warm-white leading-tight tracking-tight">
                   מטפחות מעוצבות
-                </h1>
+                </h2>
                 <p className="mt-2 text-lg text-gold font-shop font-semibold tracking-wide">
                   כי המטפחת שלך היא הכתר שלך
                 </p>
