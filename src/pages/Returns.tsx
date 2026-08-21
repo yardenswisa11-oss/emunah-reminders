@@ -2,12 +2,18 @@ import { Link } from "react-router-dom";
 import { useRef } from "react";
 import { ArrowRight, PackageCheck, RotateCcw, XCircle, MapPin, AlertTriangle, Mail, LifeBuoy } from "lucide-react";
 import FeedbackButton, { type FeedbackButtonHandle } from "@/components/FeedbackButton";
+import { SeoHelmet } from "@/components/SeoHelmet";
 
 const Returns = () => {
   const feedbackRef = useRef<FeedbackButtonHandle>(null);
 
   return (
     <div className="min-h-screen bg-background">
+      <SeoHelmet
+        title="מדיניות החזרות | באמונה שלמה"
+        description="מדיניות ביטולים, החזרות והחלפות בחנות באמונה שלמה — מטפחות פרימיום בעבודת יד."
+        path="/returns"
+      />
       <div className="container max-w-3xl mx-auto px-4 py-10" dir="rtl">
         <Link
           to="/shop"

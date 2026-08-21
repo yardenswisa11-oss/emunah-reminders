@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { SeoHelmet } from "@/components/SeoHelmet";
 import { useCartStore } from "@/stores/cartStore";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -55,7 +56,6 @@ const Checkout = () => {
   });
 
   useEffect(() => {
-    document.title = "קופה | באמונה שלמה";
     (async () => {
       const { data } = await supabase.from("shipping_settings").select("*").limit(1).maybeSingle();
       if (data) {
