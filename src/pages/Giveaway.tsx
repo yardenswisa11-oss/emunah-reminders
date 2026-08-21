@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Music2, Share2, Instagram } from "lucide-react";
 import logoShop from "@/assets/logo-shop.png";
+import { SeoHelmet } from "@/components/SeoHelmet";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
@@ -18,17 +19,6 @@ const STEPS = [
 ];
 
 const Giveaway = () => {
-  useEffect(() => {
-    document.title = "מטפחת מעוצבת במתנה | הגרלת אוגוסט — באמונה שלמה";
-    const desc = "הגרלת חודש אוגוסט: מחלקים מטפחת מעוצבת במתנה. ההשתתפות עד 31.8.2026 — משתפות את הסרטון בטיקטוק או באינסטגרם.";
-    let meta = document.querySelector('meta[name="description"]');
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.setAttribute("name", "description");
-      document.head.appendChild(meta);
-    }
-    meta.setAttribute("content", desc);
-  }, []);
 
   const share = (url: string) => {
     // פותח את הסרטון עצמו — משם משתפים ישירות באפליקציה (אינסטגרם / טיקטוק)
@@ -42,6 +32,11 @@ const Giveaway = () => {
 
   return (
     <div dir="rtl" className="min-h-[100dvh] bg-black text-warm-white flex flex-col">
+      <SeoHelmet
+        title="מטפחת מעוצבת במתנה | הגרלת אוגוסט — באמונה שלמה"
+        description="הגרלת חודש אוגוסט: מחלקים מטפחת מעוצבת במתנה. ההשתתפות עד 31.8.2026 — משתפות את הסרטון בטיקטוק או באינסטגרם."
+        path="/giveaway"
+      />
       <header className="pt-5 pb-3 flex flex-col items-center gap-1.5">
         <img src={logoShop} alt="באמונה שלמה" className="h-14 md:h-20 w-auto" />
         <p className="font-shop-body text-sm md:text-base tracking-wide text-warm-white">
