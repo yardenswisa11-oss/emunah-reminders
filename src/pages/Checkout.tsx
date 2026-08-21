@@ -343,6 +343,11 @@ const Checkout = () => {
   if (items.length === 0) {
     return (
       <div className="min-h-screen bg-background">
+        <SeoHelmet
+          title="קופה | באמונה שלמה"
+          description="השלימי את הרכישה בחנות המטפחות של באמונה שלמה — מטפחות פרימיום בעבודת יד, משלוח עד הבית."
+          path="/checkout"
+        />
         <ShopHeader />
         <div className="max-w-md mx-auto py-20 px-4 text-center" dir="rtl">
           <ShoppingBag className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
@@ -358,6 +363,11 @@ const Checkout = () => {
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
+      <SeoHelmet
+        title="קופה | באמונה שלמה"
+        description="השלימי את הרכישה בחנות המטפחות של באמונה שלמה — מטפחות פרימיום בעבודת יד, משלוח עד הבית."
+        path="/checkout"
+      />
       <ShopHeader />
       <main dir="rtl" className="max-w-5xl mx-auto px-4 py-8 overflow-x-hidden">
         <div className="mb-6">
