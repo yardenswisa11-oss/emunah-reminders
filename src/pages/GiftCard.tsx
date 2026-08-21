@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import ShopHeader from "@/components/shop/ShopHeader";
+import { SeoHelmet } from "@/components/SeoHelmet";
 import ShopFooter from "@/components/shop/ShopFooter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -88,6 +89,11 @@ const GiftCard = () => {
 
   return (
     <div dir="rtl" className="min-h-screen bg-black text-warm-white">
+      <SeoHelmet
+        title="גיפטקארד | באמונה שלמה"
+        description="שובר מתנה לחנות המטפחות של באמונה שלמה — המתנה המושלמת לכל אישה. ניתן לרכוש בכל סכום ולשלוח ישירות למייל."
+        path="/gift-card"
+      />
       <ShopHeader />
 
       <main className="max-w-6xl mx-auto px-4 py-10 md:py-16">
