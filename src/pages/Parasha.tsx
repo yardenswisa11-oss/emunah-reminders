@@ -150,6 +150,11 @@ const ParashaPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SeoHelmet
+        title="פרשת השבוע | באמונה שלמה"
+        description="שיעור פרשת השבוע עם הרב מאיר אליהו — צפייה ישירה ורשימת תפוצה."
+        path="/parasha"
+      />
       <TopNav />
 
       <main dir="rtl" className="pt-6 pb-16 px-4">
