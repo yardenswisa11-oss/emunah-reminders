@@ -202,6 +202,7 @@ const Club = () => {
             </div>
             <button
               onClick={() => copy(WELCOME_CODE)}
+              aria-label="העתק קוד קופון WELCOME10"
               className="flex items-center gap-2 h-12 px-5 rounded-full border-2 border-dashed border-gold bg-black/40 text-gold font-shop font-extrabold text-lg tracking-[0.25em] hover:bg-gold/10 transition-colors"
             >
               {copiedCode === WELCOME_CODE ? (

@@ -201,9 +201,9 @@ const Shop = () => {
           <div className="absolute inset-x-0 bottom-0">
             <div className="relative px-4 pb-6 pt-10">
               <div className="max-w-2xl text-right">
-                <h1 className="font-shop text-4xl font-extrabold text-warm-white leading-tight tracking-tight">
+                <h2 className="font-shop text-4xl font-extrabold text-warm-white leading-tight tracking-tight">
                   מטפחות מעוצבות
-                </h1>
+                </h2>
                 <p className="mt-2 text-lg text-gold font-shop font-semibold tracking-wide">
                   כי המטפחת שלך היא הכתר שלך
                 </p>
