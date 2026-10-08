@@ -59,6 +59,8 @@ async function fetchLatestVideo(
 }
 
 Deno.serve(async (req) => {
+  // FROZEN: reminders app paused — shop only. Remove this line to re-enable.
+  if (true) return new Response(JSON.stringify({ ok: true, frozen: true }), { headers: { "Content-Type": "application/json" } });
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   try {

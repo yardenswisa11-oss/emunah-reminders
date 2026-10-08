@@ -97,7 +97,7 @@ async function main() {
 
   if (error) {
     console.error("[generate-sitemap] Supabase error:", error.message);
-    process.exit(1);
+    process.exit(0); // non-fatal: keep existing sitemap
   }
 
   const entries = [...STATIC_ROUTES];
@@ -118,5 +118,5 @@ async function main() {
 
 main().catch((err) => {
   console.error("[generate-sitemap] failed:", err);
-  process.exit(1);
+  process.exit(0); // non-fatal: keep existing sitemap
 });
