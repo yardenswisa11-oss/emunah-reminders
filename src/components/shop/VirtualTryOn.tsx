@@ -249,7 +249,8 @@ const VirtualTryOn = () => {
   };
 
   useEffect(() => {
-    const handler = () => setOpen(true);
+    // Coming soon — virtual try-on is disabled to save credits
+    const handler = () => {};
     window.addEventListener("open-virtual-tryon", handler);
     return () => window.removeEventListener("open-virtual-tryon", handler);
   }, []);
