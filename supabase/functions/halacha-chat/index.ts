@@ -26,6 +26,9 @@ Deno.serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // FROZEN: coming soon — saves credits. Remove this line to re-enable.
+  if (true) return new Response(JSON.stringify({ error: "בקרוב" }), { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+
   try {
     // Require authenticated user
     const authHeader = req.headers.get("Authorization");

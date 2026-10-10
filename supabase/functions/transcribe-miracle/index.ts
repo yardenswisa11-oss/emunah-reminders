@@ -7,6 +7,10 @@ const corsHeaders = {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
+  // FROZEN: coming soon — saves credits. Remove this line to re-enable.
+  if (true) return new Response(JSON.stringify({ error: "בקרוב" }), { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+
+
   try {
     const { audio_base64, mime_type } = await req.json();
     if (!audio_base64) {

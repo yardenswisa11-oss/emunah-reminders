@@ -55,7 +55,7 @@ const HalachaChat = () => {
   useEffect(() => {
     const handler = () => {
       if (window.location.hash === "#halacha-chat") {
-        setOpen(true);
+        // Coming soon — chat stays closed to save credits
         history.replaceState(null, "", window.location.pathname + window.location.search);
       }
     };
