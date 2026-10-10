@@ -71,7 +71,7 @@ const AppInner = () => {
     <>
       <ScrollToTopOnRouteChange />
       <Routes>
-        <Route path="/" element={<Navigate to="/shop" replace />} />
+        <Route path="/" element={<Index />} />
         <Route path="/app" element={<Index />} />
         <Route path="/auth" element={<Auth />} />
         <Route path="/reset-password" element={<ResetPassword />} />
