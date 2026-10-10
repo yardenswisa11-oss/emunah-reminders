@@ -3,7 +3,6 @@ import { Sparkles, Wand2, Crown } from "lucide-react";
 import { storefrontApiRequest, STOREFRONT_PRODUCTS_QUERY } from "@/lib/shopify";
 
 const VirtualTryOnHeroBanner = () => {
-  const open = () => window.dispatchEvent(new CustomEvent("open-virtual-tryon"));
   const [modelImg, setModelImg] = useState<string | null>(null);
 
   useEffect(() => {
@@ -35,9 +34,9 @@ const VirtualTryOnHeroBanner = () => {
 
   return (
     <section dir="rtl" className="px-3 sm:px-4 pt-4">
-      <button
-        onClick={open}
-        className="group relative block w-full max-w-6xl mx-auto overflow-hidden rounded-3xl border-2 border-gold/60 bg-gradient-to-l from-black via-[#1a1208] to-black shadow-2xl hover:shadow-[0_20px_60px_-15px_hsl(var(--gold)/0.6)] transition-all"
+      <div
+        aria-label="מדידה וירטואלית AI — בקרוב"
+        className="group relative block w-full max-w-6xl mx-auto overflow-hidden rounded-3xl border-2 border-gold/40 bg-gradient-to-l from-black via-[#1a1208] to-black shadow-2xl cursor-not-allowed opacity-80"
       >
         {/* shimmer */}
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gold/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
@@ -77,13 +76,13 @@ const VirtualTryOnHeroBanner = () => {
             <p className="mt-1 text-warm-white/85 text-[11px] sm:text-sm md:text-base leading-snug">
               צלמי את עצמך, בחרי מטפחת — וקבלי תוך שניות תצוגה איך היא נראית עלייך.
             </p>
-            <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-l from-gold to-yellow-300 text-black font-shop font-black px-3.5 py-1.5 sm:px-6 sm:py-3 text-xs sm:text-base shadow-gold">
+            <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-muted text-muted-foreground font-shop font-black px-3.5 py-1.5 sm:px-6 sm:py-3 text-xs sm:text-base shadow-gold">
               <Sparkles className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
-              נסי עכשיו — חינם
+              🔒 בקרוב
             </span>
           </div>
         </div>
-      </button>
+      </div>
     </section>
   );
 };

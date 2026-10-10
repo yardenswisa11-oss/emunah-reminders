@@ -262,16 +262,15 @@ const VirtualTryOn = () => {
         dir="rtl"
         className="fixed bottom-0 inset-x-0 z-30"
       >
-        <button
-          onClick={() => setOpen(true)}
-          aria-label="מדידה וירטואלית AI"
-          className="w-full flex items-center justify-center gap-2 bg-gradient-to-l from-gold via-yellow-300 to-gold text-black border-t-2 border-yellow-200/70 shadow-[0_-4px_20px_-4px_hsl(var(--gold)/0.5)] px-4 py-2.5 font-shop font-black hover:brightness-110 active:brightness-95 transition"
+        <div
+          aria-label="מדידה וירטואלית AI — בקרוב"
+          className="w-full flex items-center justify-center gap-2 bg-muted text-muted-foreground border-t-2 border-gold/30 px-4 py-2.5 font-shop font-black cursor-not-allowed"
         >
           <Sparkles className="h-4 w-4 shrink-0" />
           <span className="text-xs sm:text-sm leading-tight whitespace-nowrap">
-            ✨ מדידה וירטואלית AI — בלעדי אצלנו
+            🔒 מדידה וירטואלית AI — בקרוב
           </span>
-        </button>
+        </div>
       </div>
 
 
