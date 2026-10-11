@@ -3,7 +3,9 @@ import { HelmetProvider } from "react-helmet-async";
 import App from "./App.tsx";
 import "./index.css";
 import { maybeRedirectSamsungToChrome } from "./lib/samsungRedirect";
+import { captureTrafficSource } from "./lib/trafficSource";
 
+captureTrafficSource();
 maybeRedirectSamsungToChrome();
 
 // Register Service Worker for notifications (required on mobile Chrome/Android

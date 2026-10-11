@@ -36,6 +36,7 @@ interface UserRow {
   first_name: string | null;
   last_name: string | null;
   gender: string | null;
+  signup_source?: string | null;
   created_at: string;
   last_sign_in_at: string | null;
   is_admin: boolean;
@@ -147,6 +148,9 @@ const AdminUsers = () => {
         })
       : "מעולם לא";
 
+  const sourceLabel = (s?: string | null) =>
+    !s ? "לא ידוע" : s === "direct" ? "ישיר" : s.startsWith("referrer:") ? `אתר: ${s.slice(9)}` : s;
+
   const genderLabel = (g: string | null) =>
     g === "female" ? "נקבה" : g === "male" ? "זכר" : "—";
 
@@ -189,6 +193,7 @@ const AdminUsers = () => {
                 <TableHead className="text-right">שם</TableHead>
                 <TableHead className="text-right">אימייל</TableHead>
                 <TableHead className="text-right">מגדר</TableHead>
+                <TableHead className="text-right">מקור הגעה</TableHead>
                 <TableHead className="text-right">הצטרפות</TableHead>
                 <TableHead className="text-right">התחברות אחרונה</TableHead>
                 <TableHead className="text-right">תפקיד</TableHead>
@@ -198,7 +203,7 @@ const AdminUsers = () => {
             <TableBody>
               {filtered.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
+                  <TableCell colSpan={8} className="text-center text-muted-foreground py-8">
                     לא נמצאו משתמשים
                   </TableCell>
                 </TableRow>
@@ -210,6 +215,7 @@ const AdminUsers = () => {
                     </TableCell>
                     <TableCell className="text-sm">{u.email || "—"}</TableCell>
                     <TableCell>{genderLabel(u.gender)}</TableCell>
+                    <TableCell className="text-sm">{sourceLabel(u.signup_source)}</TableCell>
                     <TableCell className="text-sm">{fmtDate(u.created_at)}</TableCell>
                     <TableCell className="text-sm">{fmtDateTime(u.last_sign_in_at)}</TableCell>
                     <TableCell>
@@ -259,6 +265,7 @@ const AdminUsers = () => {
                 <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground mb-3">
                   <div>מגדר: <span className="text-foreground">{genderLabel(u.gender)}</span></div>
                   <div>הצטרף: <span className="text-foreground">{fmtDate(u.created_at)}</span></div>
+                  <div className="col-span-2">מקור הגעה: <span className="text-foreground">{sourceLabel(u.signup_source)}</span></div>
                   <div className="col-span-2">
                     התחברות אחרונה: <span className="text-foreground">{fmtDateTime(u.last_sign_in_at)}</span>
                   </div>

@@ -10,6 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
 import { Eye, EyeOff, Sparkles, Copy, Check } from "lucide-react";
 import { z } from "zod";
+import { getTrafficSource } from "@/lib/trafficSource";
 
 const emailSchema = z.string().trim().email({ message: "כתובת אימייל לא תקינה (לדוגמה: name@gmail.com)" }).max(255);
 const passwordSchema = z.string().min(1, { message: "יש להזין סיסמה" }).max(72);
@@ -162,7 +163,7 @@ const Auth = () => {
       password: passParse.data,
       options: {
         emailRedirectTo: `${window.location.origin}/`,
-        data: { first_name: fn.data, last_name: lastName.trim() || null, gender: signupGender },
+        data: { first_name: fn.data, last_name: lastName.trim() || null, gender: signupGender, signup_source: getTrafficSource() },
       },
     });
     if (error) {

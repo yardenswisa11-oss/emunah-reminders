@@ -75,7 +75,7 @@ Deno.serve(async (req) => {
       const all = usersList?.users ?? [];
       const ids = all.map((u) => u.id);
       const [{ data: profiles }, { data: roles }] = await Promise.all([
-        supabase.from("profiles").select("user_id, first_name, last_name, gender").in("user_id", ids),
+        supabase.from("profiles").select("user_id, first_name, last_name, gender, signup_source").in("user_id", ids),
         supabase.from("user_roles").select("user_id, role").in("user_id", ids),
       ]);
       const pMap = new Map((profiles ?? []).map((p: any) => [p.user_id, p]));
@@ -88,6 +88,7 @@ Deno.serve(async (req) => {
           first_name: p.first_name ?? null,
           last_name: p.last_name ?? null,
           gender: p.gender ?? null,
+          signup_source: p.signup_source ?? null,
           created_at: u.created_at,
           last_sign_in_at: u.last_sign_in_at ?? null,
           is_admin: adminSet.has(u.id),
