@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Play, Youtube, BookOpen, CalendarDays, BookMarked } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { SeoHelmet } from "@/components/SeoHelmet";
 import { getParashaDatesForYear } from "@/lib/parashaDates";
 import { HebrewCalendar, ParshaEvent, Locale, HDate } from "@hebcal/core";
