@@ -74,45 +74,10 @@ const LessonCard = ({ channel }: { channel: ChannelConfig }) => {
   const [state, setState] = useState<LessonState>({ video: null, loading: true });
   const [open, setOpen] = useState(false);
 
+  // FROZEN: live lookup of the latest lesson is paused ("coming soon") to save credits.
+  // The free YouTube playlist embed is used instead.
   useEffect(() => {
-    let cancelled = false;
-    const MAX_ATTEMPTS = 3;
-
-    const load = async (attempt = 1): Promise<void> => {
-      try {
-        const { data, error } = await supabase.functions.invoke<LatestVideo>(
-          "latest-torah-lesson",
-          { method: "POST", body: { channel: channel.key } },
-        );
-        if (cancelled) return;
-        if (error) throw error;
-        // Server signaled to fall back to the playlist embed.
-        if (!data?.videoId || data?.fallback) {
-          setState({ video: null, loading: false });
-          return;
-        }
-        setState({
-          video: { videoId: data.videoId, title: data.title ?? "" },
-          loading: false,
-        });
-      } catch (e) {
-        if (cancelled) return;
-        if (attempt < MAX_ATTEMPTS) {
-          await new Promise((r) => setTimeout(r, 600 * attempt));
-          if (!cancelled) return load(attempt + 1);
-          return;
-        }
-        console.warn(
-          `Falling back to playlist for ${channel.key} after ${attempt} attempts`,
-        );
-        setState({ video: null, loading: false });
-      }
-    };
-
-    load();
-    return () => {
-      cancelled = true;
-    };
+    setState({ video: null, loading: false });
   }, [channel.key]);
 
   const origin =

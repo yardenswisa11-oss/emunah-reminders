@@ -90,31 +90,11 @@ const ParashaPage = () => {
   });
 
 
-  // Load latest video from Rabbi Meir Eliyahu
+  // FROZEN: live lookup of the latest video is paused ("coming soon") to save credits.
+  // The free YouTube playlist embed is used instead.
   useEffect(() => {
-    let cancelled = false;
-    const load = async () => {
-      try {
-        const { data, error } = await supabase.functions.invoke<{ videoId?: string; title?: string }>(
-          "latest-torah-lesson",
-          { method: "POST", body: { channel: "meir-eliyahu" } },
-        );
-        if (cancelled) return;
-        if (error) throw error;
-        setVideoState({
-          videoId: data?.videoId ?? null,
-          title: data?.title ?? "שיעור מאת הרב מאיר אליהו",
-          loading: false,
-        });
-      } catch {
-        if (cancelled) return;
-        setVideoState({ videoId: null, title: "שיעור מאת הרב מאיר אליהו", loading: false });
-      }
-    };
-    load();
-    return () => { cancelled = true; };
+    setVideoState({ videoId: null, title: "שיעור מאת הרב מאיר אליהו", loading: false });
   }, []);
-
 
   const pastParashot: ParashaInfo[] = useMemo(() => {
     const todayIso = new Date().toISOString().slice(0, 10);
