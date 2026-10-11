@@ -913,6 +913,7 @@ export type Database = {
           last_name: string | null
           life_stage: string | null
           prayer_names: string | null
+          signup_source: string | null
           spouse_name: string | null
           updated_at: string
           user_id: string
@@ -926,6 +927,7 @@ export type Database = {
           last_name?: string | null
           life_stage?: string | null
           prayer_names?: string | null
+          signup_source?: string | null
           spouse_name?: string | null
           updated_at?: string
           user_id: string
@@ -939,6 +941,7 @@ export type Database = {
           last_name?: string | null
           life_stage?: string | null
           prayer_names?: string | null
+          signup_source?: string | null
           spouse_name?: string | null
           updated_at?: string
           user_id?: string
