@@ -12,10 +12,8 @@ const LivePrayerCount = () => {
       if (!cancelled && typeof data === "number") setCount(data);
     };
     load();
-    const t = setInterval(load, 30_000);
     return () => {
       cancelled = true;
-      clearInterval(t);
     };
   }, []);
 

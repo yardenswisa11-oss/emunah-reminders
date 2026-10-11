@@ -80,6 +80,9 @@ Deno.serve(async (req) => {
     return new Response("ok", { headers: corsHeaders });
   }
 
+  // FROZEN: coming soon — saves credits. Remove this line to re-enable.
+  if (true) return new Response(JSON.stringify({ fallback: true, frozen: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+
   try {
     const url = new URL(req.url);
     let channelKey = url.searchParams.get("channel");
