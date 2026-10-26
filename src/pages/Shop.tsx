@@ -704,7 +704,7 @@ const Shop = () => {
 
       {/* WhatsApp Floating Button */}
       <a
-        href="https://wa.me/972527020318?text=%D7%94%D7%99%D7%99!%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%97%D7%A0%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%91%D7%90%D7%9E%D7%95%D7%A0%D7%94%20%D7%A9%D7%9C%D7%9E%D7%94%20%D7%95%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%F0%9F%98%8A"
+        href="https://wa.me/972539419361?text=%D7%94%D7%99%D7%99!%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%97%D7%A0%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%91%D7%90%D7%9E%D7%95%D7%A0%D7%94%20%D7%A9%D7%9C%D7%9E%D7%94%20%D7%95%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%F0%9F%98%8A"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="שלחי הודעה בווצאפ"
