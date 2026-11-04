@@ -1,45 +1,60 @@
 import { Crown, Sparkles } from "lucide-react";
 import { PROMO_TIERS } from "@/lib/promo";
 
-// Launch promo banner — tiered discount by quantity.
+// Launch promo banner — tiered discount by quantity. Highlighted at the top of the shop.
 export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
+  const scrollToProducts = () => {
+    const el = document.getElementById("products") || document.getElementById("shop-products");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    else window.scrollTo({ top: window.innerHeight * 0.9, behavior: "smooth" });
+  };
+
   return (
     <div
       dir="rtl"
-      className={`relative overflow-hidden border-y border-gold/40 bg-gradient-to-l from-black via-[#1a1208] to-black ${
-        compact ? "py-2.5" : "py-3 md:py-4"
+      className={`relative overflow-hidden border-y-2 border-gold/70 bg-gradient-to-l from-black via-[#1a1208] to-black ${
+        compact ? "py-3" : "py-5 md:py-7"
       }`}
     >
-      <div className="pointer-events-none absolute inset-0 -translate-x-full animate-[shimmer_3s_ease-in-out_infinite] bg-gradient-to-l from-transparent via-gold/15 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 -translate-x-full animate-[shimmer_3s_ease-in-out_infinite] bg-gradient-to-l from-transparent via-gold/20 to-transparent" />
+      <div className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 h-40 w-[70%] rounded-full bg-gold/15 blur-3xl" />
 
-      <div className="relative max-w-7xl mx-auto px-4 flex flex-col items-center gap-2 text-center">
-        <div className="flex items-center gap-2 flex-wrap justify-center">
-          <span className="flex items-center gap-1.5 rounded-full bg-gradient-gold px-3 py-1 text-[10px] md:text-xs font-shop font-extrabold text-black shadow-gold tracking-wider uppercase">
-            <Crown className="h-3 w-3" />
-            מבצע השקה
-          </span>
-          <p className="font-shop text-sm md:text-lg font-bold text-warm-white">
-            ככל שקונים יותר — <span className="text-gold">חוסכים יותר!</span>
-          </p>
-        </div>
+      <div className="relative max-w-7xl mx-auto px-4 flex flex-col items-center gap-3 md:gap-4 text-center">
+        <span className="flex items-center gap-1.5 rounded-full bg-gradient-gold px-4 py-1.5 text-xs md:text-sm font-shop font-extrabold text-black shadow-gold tracking-wider animate-pulse">
+          <Crown className="h-4 w-4" />
+          מבצע השקה
+        </span>
 
-        <div className="flex items-center justify-center gap-2 md:gap-3 flex-wrap">
+        <h2 className="font-shop text-2xl md:text-4xl font-extrabold text-warm-white leading-tight">
+          ככל שקונות יותר — <span className="text-gold">חוסכות יותר!</span>
+        </h2>
+
+        <div className="grid grid-cols-3 gap-2 md:gap-4 w-full max-w-2xl">
           {PROMO_TIERS.map((t, i) => (
-            <span
+            <div
               key={t.qty}
-              className="rounded-full border border-gold/40 bg-black/50 px-2.5 py-1 text-[11px] md:text-sm font-shop-body text-warm-white"
+              className="rounded-2xl border border-gold/60 bg-black/60 px-2 py-3 md:py-4 shadow-gold"
             >
-              {i === PROMO_TIERS.length - 1 ? `${t.qty} מטפחות ומעלה` : `${t.qty} מטפחות`}
-              <span className="text-gold font-bold mx-1">← ₪{t.discount} הנחה</span>
-            </span>
+              <p className="font-shop text-2xl md:text-4xl font-extrabold text-gold leading-none">₪{t.discount}</p>
+              <p className="mt-1 text-[11px] md:text-sm font-shop-body text-warm-white/90">
+                הנחה על {i === PROMO_TIERS.length - 1 ? `${t.qty}+ מטפחות` : `${t.qty} מטפחות`}
+              </p>
+            </div>
           ))}
         </div>
 
+        <button
+          type="button"
+          onClick={scrollToProducts}
+          className="h-11 md:h-12 px-8 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg transition-all"
+        >
+          לבחירת מטפחות ←
+        </button>
+
         <p className="inline-flex items-center gap-1 text-[11px] md:text-xs text-gold/90 font-shop-body">
           <Sparkles className="h-3 w-3" />
-          לא כולל מטפחות סייל
+          ההנחה מחושבת אוטומטית בעגלה · לא כולל מטפחות סייל
         </p>
-
       </div>
 
       <style>{`
