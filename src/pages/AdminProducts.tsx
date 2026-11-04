@@ -390,22 +390,24 @@ const AdminProducts = () => {
     setForm((f) => ({ ...f, images: [...f.images, ...newImgs] }));
   };
 
-  const removeImage = (idx: number) => {
+  // Reorder photos and keep each colour linked to the same photo.
+  const applyImageOrder = (order: number[]) => {
     setForm((f) => ({
       ...f,
-      images: f.images.filter((_, i) => i !== idx).map((im, i) => ({ ...im, position: i })),
+      images: order.map((oldIdx, i) => ({ ...f.images[oldIdx], position: i })),
+      variants: remapVariantImages(f.variants, order),
     }));
   };
 
+  const removeImage = (idx: number) => applyImageOrder(orderRemove(form.images.length, idx));
+
   const moveImage = (idx: number, dir: -1 | 1) => {
-    setForm((f) => {
-      const arr = [...f.images];
-      const target = idx + dir;
-      if (target < 0 || target >= arr.length) return f;
-      [arr[idx], arr[target]] = [arr[target], arr[idx]];
-      return { ...f, images: arr.map((im, i) => ({ ...im, position: i })) };
-    });
+    const target = idx + dir;
+    if (target < 0 || target >= form.images.length) return;
+    applyImageOrder(orderSwap(form.images.length, idx, target));
   };
+
+  const setMainImage = (idx: number) => applyImageOrder(orderMoveToFront(form.images.length, idx));
 
   // -------- variant helpers --------
   const addVariant = () =>
@@ -931,14 +933,7 @@ const AdminProducts = () => {
                                   size="sm"
                                   variant="ghost"
                                   className="h-6 px-1.5 text-[10px] text-gold hover:bg-gold hover:text-black"
-                                  onClick={() => {
-                                    setForm((f) => {
-                                      const arr = [...f.images];
-                                      const [moved] = arr.splice(i, 1);
-                                      arr.unshift(moved);
-                                      return { ...f, images: arr.map((im, k) => ({ ...im, position: k })) };
-                                    });
-                                  }}
+                                  onClick={() => setMainImage(i)}
                                   title="הגדירי כתמונה ראשית"
                                 >
                                   ★ ראשית
