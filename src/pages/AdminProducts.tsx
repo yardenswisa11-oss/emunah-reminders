@@ -39,6 +39,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Trash, RotateCcw } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { remapVariantImages, orderMoveToFront, orderRemove, orderSwap } from "@/lib/imageRemap";
 
 type Variant = {
   id?: string;

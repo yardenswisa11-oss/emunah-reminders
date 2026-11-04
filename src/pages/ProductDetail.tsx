@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { SeoHelmet } from "@/components/SeoHelmet";
 import { Link, useParams } from "react-router-dom";
 
@@ -103,9 +103,16 @@ const ProductDetail = () => {
   const images = product?.images?.edges || [];
   const currentImg = images[activeImg]?.node || images[0]?.node;
 
-  // Sync main image to selected variant (by altText match or positional index)
+  // Sync main image to selected variant (by altText match or positional index).
+  // On first load keep the main photo chosen in the admin (image 0).
+  const firstVariantSync = useRef(true);
   useEffect(() => {
     if (!product || !selectedVariantId) return;
+    if (firstVariantSync.current) {
+      firstVariantSync.current = false;
+      setActiveImg(0);
+      return;
+    }
     const idx = getVariantImageIndex(product, selectedVariantId);
     setActiveImg(idx);
   }, [selectedVariantId, product]);
