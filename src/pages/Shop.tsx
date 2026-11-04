@@ -22,7 +22,7 @@ import {
   storefrontApiRequest,
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
-import { SALE_PRICE } from "@/lib/promo";
+import { SALE_PRICE, isSaleItem } from "@/lib/promo";
 import heroBanner from "@/assets/hero-collection-banner.jpg";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import catLace from "@/assets/cat-lace.jpg";
@@ -105,6 +105,9 @@ const Shop = () => {
     ],
     []
   );
+
+  // סייל "בקרוב" עד שיש לפחות מוצר אחד בקטגוריית סייל — נפתח אוטומטית
+  const saleComingSoon = !products.some((p) => isSaleItem(p.node.productType));
 
   // התאמה מדויקת בלבד לפי הקטגוריה שנבחרה בדשבורד (product_type)
   const matchesStaticCat = (p: ShopifyProduct, cat: { match: string[] }) => {
@@ -335,10 +338,14 @@ const Shop = () => {
               const subtitle = ov.subtitle || c.subtitle;
               const img = ov.image_url || c.img;
               const isActive = activeCat === c.key;
+              const comingSoon = c.key === "sale" && saleComingSoon;
               return (
                 <button
                   key={c.key}
+                  disabled={comingSoon}
+                  aria-label={comingSoon ? `${label} — בקרוב` : label}
                   onClick={() => {
+                    if (comingSoon) return;
                     setActiveCat(c.key);
                     document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
                   }}
@@ -368,8 +375,17 @@ const Shop = () => {
                   {/* Shine sweep on hover */}
                   <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12" />
 
+                  {/* Coming soon overlay */}
+                  {comingSoon && (
+                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/55 backdrop-blur-[1px]">
+                      <span className="rounded-full border border-gold/70 bg-black/70 px-4 py-1.5 font-shop text-sm md:text-base font-extrabold text-gold tracking-wide shadow-gold">
+                        🔒 בקרוב
+                      </span>
+                    </div>
+                  )}
+
                   {/* Sale badge */}
-                  {c.key === "sale" && (
+                  {c.key === "sale" && !comingSoon && (
                     <div className="absolute top-2.5 right-2.5 z-20 rounded-full bg-gradient-gold px-2.5 py-1 shadow-gold border border-black/30">
                       <span className="font-shop text-[10px] md:text-xs font-extrabold text-black tracking-wide whitespace-nowrap">
                         ₪{SALE_PRICE} לכל מטפחת
@@ -384,7 +400,7 @@ const Shop = () => {
                       {label}
                     </h3>
                     <p className="mt-0.5 text-[8px] md:text-[10px] text-warm-white/85 tracking-[0.25em] uppercase font-shop">
-                      {c.key === "sale" ? "מבצע קבוע" : subtitle}
+                      {c.key === "sale" ? (comingSoon ? "בקרוב" : "מבצע קבוע") : subtitle}
                     </p>
                     <div className={`mx-auto mt-1.5 h-[2px] rounded-full bg-gradient-gold transition-all duration-500 ${
                       isActive ? "w-14 opacity-100" : "w-6 opacity-60 group-hover:w-12 group-hover:opacity-100"
@@ -531,6 +547,20 @@ const Shop = () => {
         {loading ? (
           <div className="flex justify-center py-20">
             <Loader2 className="h-10 w-10 animate-spin text-gold" />
+          </div>
+        ) : filtered.length === 0 && activeCat === "sale" && !searchQ ? (
+          <div className="text-center py-20 space-y-4">
+            <ShoppingBag className="h-16 w-16 text-gold mx-auto" />
+            <h2 className="text-2xl font-shop font-bold text-gold">הסייל — בקרוב</h2>
+            <p className="text-warm-white/70 max-w-md mx-auto font-shop-body">
+              מטפחות הסייל יעלו ממש בקרוב. בינתיים מוזמנת לגלות את שאר הקולקציה.
+            </p>
+            <button
+              onClick={() => setActiveCat("all")}
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-2.5 text-sm font-shop font-bold text-black shadow-gold"
+            >
+              לכל המטפחות
+            </button>
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-20 space-y-4">
