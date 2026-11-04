@@ -53,9 +53,20 @@ export const ShopHeader = () => {
       }`}
     >
       {/* Announcement bar */}
-      <div className="bg-gradient-to-l from-gold-dark via-gold to-gold-dark py-1.5 text-center text-[11px] font-bold text-black tracking-wider font-shop-body">
-        📦 משלוח חינם בקניה מעל 450 ₪ לכל הארץ
-      </div>
+      <button
+        type="button"
+        onClick={() => window.dispatchEvent(new Event("open-promo-popup"))}
+        className="block w-full bg-gradient-to-l from-gold-dark via-gold to-gold-dark py-1.5 md:py-2 px-2 text-center text-black font-shop-body leading-tight"
+        aria-label="פרטי מבצע ההשקה"
+      >
+        <span className="sm:hidden text-[12px] font-extrabold">
+          👑 מבצע השקה: עד ₪105 הנחה · לחצי לפרטים
+        </span>
+        <span className="hidden sm:inline text-sm font-extrabold">
+          👑 מבצע השקה: 2 מטפחות ₪35 הנחה · 3 ב־₪70 הנחה · 4+ ב־₪105 הנחה
+        </span>
+        <span className="hidden sm:inline text-[11px] md:text-xs font-bold"> | 📦 משלוח חינם מעל 450 ₪</span>
+      </button>
 
       <div className={`max-w-7xl mx-auto px-2 md:px-4 flex items-center justify-between gap-1 md:gap-4 transition-all duration-500 ${scrolled ? "h-16 md:h-20" : "h-20 md:h-24"}`}>
         <Link to="/shop" className="flex items-center shrink-0">

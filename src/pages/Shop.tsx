@@ -8,6 +8,7 @@ import VideoGallery from "@/components/shop/VideoGallery";
 import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
+import PromoPopup from "@/components/shop/PromoPopup";
 import VirtualTryOn from "@/components/shop/VirtualTryOn";
 import VirtualTryOnHeroBanner from "@/components/shop/VirtualTryOnHeroBanner";
 import PromoBanner from "@/components/shop/PromoBanner";
@@ -722,6 +723,7 @@ const Shop = () => {
         <span className="hidden sm:inline">שלחי הודעה</span>
       </a>
       <NewsletterPopup />
+      <PromoPopup />
       <VirtualTryOn />
     </div>
   );

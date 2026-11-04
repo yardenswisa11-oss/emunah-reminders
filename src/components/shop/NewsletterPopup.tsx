@@ -20,14 +20,24 @@ export const NewsletterPopup = () => {
     };
     window.addEventListener("open-newsletter-popup", openHandler);
 
+    // Wait until the promo popup is closed so the two never open together.
     let t: ReturnType<typeof setTimeout> | undefined;
+    const afterPromo = () => {
+      if (t) clearTimeout(t);
+      t = setTimeout(() => setOpen(true), 15000);
+    };
     try {
       const seen = localStorage.getItem(STORAGE_KEY);
-      if (!seen) t = setTimeout(() => setOpen(true), 8000);
+      const promoAlreadyShown = sessionStorage.getItem("promo_popup_shown_v1");
+      if (!seen) {
+        if (promoAlreadyShown) t = setTimeout(() => setOpen(true), 8000);
+        else window.addEventListener("promo-popup-closed", afterPromo, { once: true });
+      }
     } catch {}
 
     return () => {
       window.removeEventListener("open-newsletter-popup", openHandler);
+      window.removeEventListener("promo-popup-closed", afterPromo);
       if (t) clearTimeout(t);
     };
   }, []);

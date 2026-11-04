@@ -1,0 +1,95 @@
+import { useEffect, useState } from "react";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Crown } from "lucide-react";
+import { PROMO_TIERS } from "@/lib/promo";
+
+const SESSION_KEY = "promo_popup_shown_v1";
+export const PROMO_POPUP_CLOSED_EVENT = "promo-popup-closed";
+
+// Shown once per visit, shortly after the shop opens. Can be reopened from the top strip.
+export const PromoPopup = () => {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const openHandler = () => setOpen(true);
+    window.addEventListener("open-promo-popup", openHandler);
+
+    let t: ReturnType<typeof setTimeout> | undefined;
+    try {
+      if (!sessionStorage.getItem(SESSION_KEY)) {
+        t = setTimeout(() => {
+          setOpen(true);
+          try { sessionStorage.setItem(SESSION_KEY, "1"); } catch {}
+        }, 2500);
+      }
+    } catch {}
+
+    return () => {
+      window.removeEventListener("open-promo-popup", openHandler);
+      if (t) clearTimeout(t);
+    };
+  }, []);
+
+  const close = () => {
+    setOpen(false);
+    window.dispatchEvent(new Event(PROMO_POPUP_CLOSED_EVENT));
+  };
+
+  const goShop = () => {
+    close();
+    setTimeout(() => document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={(v) => { if (!v) close(); }}>
+      <DialogContent dir="rtl" className="max-w-md border-2 border-gold/60 bg-gradient-to-b from-black via-black to-navy-deep text-warm-white overflow-hidden">
+        <div className="absolute -top-16 -right-16 h-44 w-44 rounded-full bg-gold/25 blur-3xl" />
+        <div className="absolute -bottom-16 -left-16 h-44 w-44 rounded-full bg-gold/15 blur-3xl" />
+
+        <div className="relative text-center space-y-4 py-2">
+          <div className="mx-auto h-16 w-16 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold">
+            <Crown className="h-8 w-8 text-black" />
+          </div>
+          <DialogTitle className="font-shop text-3xl text-gold text-center">מבצע השקה 👑</DialogTitle>
+          <DialogDescription className="font-shop-body text-warm-white/85 text-center text-base">
+            ככל שקונות יותר — חוסכות יותר!
+          </DialogDescription>
+
+          <div className="space-y-2 pt-1">
+            {PROMO_TIERS.map((t, i) => (
+              <div
+                key={t.qty}
+                className="flex items-center justify-between rounded-xl border border-gold/50 bg-black/60 px-4 py-3"
+              >
+                <span className="font-shop-body text-warm-white">
+                  {i === PROMO_TIERS.length - 1 ? `${t.qty} מטפחות ומעלה` : `${t.qty} מטפחות`}
+                </span>
+                <span className="font-shop text-xl font-extrabold text-gold">₪{t.discount} הנחה</span>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-xs text-warm-white/60 font-shop-body">
+            ההנחה מחושבת אוטומטית בעגלה · לא כולל מטפחות סייל · משלוח חינם מעל 450 ₪
+          </p>
+
+          <button
+            onClick={goShop}
+            className="w-full h-12 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg transition-all"
+          >
+            לבחירת מטפחות
+          </button>
+          <button
+            type="button"
+            onClick={close}
+            className="text-xs text-warm-white/50 hover:text-warm-white/80 font-shop-body"
+          >
+            אולי אחר כך
+          </button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default PromoPopup;
