@@ -28,7 +28,11 @@ export const NewsletterPopup = () => {
     };
     try {
       const seen = localStorage.getItem(STORAGE_KEY);
-      if (!seen) window.addEventListener("promo-popup-closed", afterPromo, { once: true });
+      const promoAlreadyShown = sessionStorage.getItem("promo_popup_shown_v1");
+      if (!seen) {
+        if (promoAlreadyShown) t = setTimeout(() => setOpen(true), 8000);
+        else window.addEventListener("promo-popup-closed", afterPromo, { once: true });
+      }
     } catch {}
 
     return () => {
