@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import logoShop from "@/assets/logo-shop.png";
 import brideIcon from "@/assets/bride-icon.png";
+import { useSaleAvailable } from "@/hooks/useSaleAvailable";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 
@@ -23,6 +24,10 @@ const MENU_CATEGORIES: { key: string; label: string; icon: typeof Layers; coming
 
 export const ShopHeader = () => {
   const wishCount = useWishlistStore((s) => s.ids.length);
+  const saleAvailable = useSaleAvailable();
+  const menuCategories = MENU_CATEGORIES.map((c) =>
+    c.key === "sale" ? { ...c, comingSoon: saleAvailable !== true } : c
+  );
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -116,7 +121,7 @@ export const ShopHeader = () => {
                 <div>
                   <p className="text-[11px] uppercase tracking-[0.25em] text-gold/70 font-shop font-semibold mb-3">קטגוריות</p>
                   <nav className="flex flex-col gap-1">
-                    {MENU_CATEGORIES.map((c) =>
+                    {menuCategories.map((c) =>
                       c.comingSoon ? (
                         <span
                           key={c.key}
