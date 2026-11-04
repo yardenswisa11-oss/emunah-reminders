@@ -22,7 +22,7 @@ import {
   storefrontApiRequest,
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
-import { SALE_PRICE, isSaleItem } from "@/lib/promo";
+import { isSaleItem } from "@/lib/promo";
 import heroBanner from "@/assets/hero-collection-banner.jpg";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import catLace from "@/assets/cat-lace.jpg";
@@ -384,14 +384,6 @@ const Shop = () => {
                     </div>
                   )}
 
-                  {/* Sale badge */}
-                  {c.key === "sale" && !comingSoon && (
-                    <div className="absolute top-2.5 right-2.5 z-20 rounded-full bg-gradient-gold px-2.5 py-1 shadow-gold border border-black/30">
-                      <span className="font-shop text-[10px] md:text-xs font-extrabold text-black tracking-wide whitespace-nowrap">
-                        ₪{SALE_PRICE} לכל מטפחת
-                      </span>
-                    </div>
-                  )}
 
                   {/* Label block */}
                   <div className="absolute bottom-0 left-0 right-0 p-2.5 md:p-3 text-center z-20">
