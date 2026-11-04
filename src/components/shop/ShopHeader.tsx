@@ -59,7 +59,10 @@ export const ShopHeader = () => {
         className="block w-full bg-gradient-to-l from-gold-dark via-gold to-gold-dark py-1.5 md:py-2 px-2 text-center text-black font-shop-body leading-tight"
         aria-label="פרטי מבצע ההשקה"
       >
-        <span className="text-[12px] md:text-sm font-extrabold">
+        <span className="sm:hidden text-[12px] font-extrabold">
+          👑 מבצע השקה: עד ₪105 הנחה · לחצי לפרטים
+        </span>
+        <span className="hidden sm:inline text-sm font-extrabold">
           👑 מבצע השקה: 2 מטפחות ₪35 הנחה · 3 ב־₪70 הנחה · 4+ ב־₪105 הנחה
         </span>
         <span className="hidden sm:inline text-[11px] md:text-xs font-bold"> | 📦 משלוח חינם מעל 450 ₪</span>
