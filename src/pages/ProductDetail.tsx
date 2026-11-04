@@ -63,6 +63,7 @@ const ProductDetail = () => {
       try {
         const data = await storefrontApiRequest(PRODUCT_BY_HANDLE_QUERY, { handle });
         const p = data?.data?.product;
+        firstVariantSync.current = true;
         setProduct(p);
         if (p?.variants?.edges?.[0]) setSelectedVariantId(p.variants.edges[0].node.id);
       } finally {
