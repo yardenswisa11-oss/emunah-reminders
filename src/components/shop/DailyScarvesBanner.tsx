@@ -6,11 +6,11 @@ const DailyScarvesBanner = () => (
   <section
     dir="rtl"
     aria-label="מטפחות יומיומיות"
-    className="relative mb-12 overflow-hidden rounded-3xl border border-gold/40 bg-gradient-to-br from-black via-navy to-black px-6 py-10 md:px-12 md:py-14 text-center shadow-gold"
+    className="relative mb-12 overflow-hidden rounded-3xl border-2 border-gold/60 bg-gradient-to-br from-rose-deep via-rose to-rose-deep px-6 py-10 md:px-12 md:py-14 text-center shadow-gold"
   >
-    {/* soft gold glows */}
-    <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-gold/15 blur-3xl" />
-    <div className="pointer-events-none absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-gold/10 blur-3xl" />
+    {/* soft glows */}
+    <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-rose-light/25 blur-3xl" />
+    <div className="pointer-events-none absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-gold/20 blur-3xl" />
 
     {/* inner frame + corner ornaments */}
     <div className="pointer-events-none absolute inset-3 rounded-2xl border border-gold/15" />
@@ -20,16 +20,16 @@ const DailyScarvesBanner = () => (
     <div className="pointer-events-none absolute bottom-5 left-5 h-4 w-4 border-b border-l border-gold/70" />
 
     <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-4">
-      <span className="text-[10px] md:text-xs tracking-[0.15em] text-gold/80 font-shop font-semibold">
+      <span className="rounded-full bg-rose-deep/60 px-3 py-1 text-[10px] md:text-xs tracking-[0.15em] text-gold-bright font-shop font-semibold ring-1 ring-gold/40">
         קולקציית יומיום
       </span>
       <div className="h-px w-16 bg-gradient-to-r from-transparent via-gold to-transparent" />
 
-      <h2 className="font-shop text-2xl md:text-4xl font-extrabold leading-tight text-gradient-gold">
+      <h2 className="font-shop text-2xl md:text-4xl font-extrabold leading-tight text-warm-white drop-shadow-md">
         מחפשת מטפחות יומיומיות?
       </h2>
 
-      <p className="font-shop-body text-base md:text-lg leading-relaxed text-warm-white/85">
+      <p className="font-shop-body text-base md:text-lg leading-relaxed text-rose-light">
         מטפחות יפות ונוחות לכל יום, במחירים של עד 70 ₪ בלבד! 💕
       </p>
 
