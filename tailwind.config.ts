@@ -60,6 +60,10 @@ export default {
           dark: "hsl(var(--gold-dark))",
           bright: "hsl(var(--gold-bright))",
         },
+        whatsapp: {
+          DEFAULT: "hsl(var(--whatsapp))",
+          foreground: "hsl(var(--whatsapp-foreground))",
+        },
         navy: {
           DEFAULT: "hsl(var(--navy))",
           deep: "hsl(var(--navy-deep))",

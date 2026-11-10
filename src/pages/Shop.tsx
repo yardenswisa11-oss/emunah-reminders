@@ -15,6 +15,7 @@ import PromoBanner from "@/components/shop/PromoBanner";
 import CarouselRow from "@/components/shop/CarouselRow";
 
 import RemindersAppBanner from "@/components/shop/RemindersAppBanner";
+import DailyScarvesBanner from "@/components/shop/DailyScarvesBanner";
 import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, Gift, Heart, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
@@ -403,6 +404,9 @@ const Shop = () => {
             })}
             </div>
           </div>
+
+        {/* Everyday scarves → WhatsApp */}
+        <DailyScarvesBanner />
 
         {/* Gift Card Banner */}
         <Link
