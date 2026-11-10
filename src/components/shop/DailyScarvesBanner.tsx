@@ -20,7 +20,7 @@ const DailyScarvesBanner = () => (
     <div className="pointer-events-none absolute bottom-5 left-5 h-4 w-4 border-b border-l border-gold/70" />
 
     <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-4">
-      <span className="text-[10px] md:text-xs tracking-[0.35em] text-gold/80 font-shop font-semibold">
+      <span className="text-[10px] md:text-xs tracking-[0.15em] text-gold/80 font-shop font-semibold">
         קולקציית יומיום
       </span>
       <div className="h-px w-16 bg-gradient-to-r from-transparent via-gold to-transparent" />
