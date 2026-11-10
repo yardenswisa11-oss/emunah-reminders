@@ -25,7 +25,7 @@ const DailyScarvesBanner = () => (
       </span>
       <div className="h-px w-16 bg-gradient-to-r from-transparent via-gold to-transparent" />
 
-      <h2 className="font-shop text-2xl md:text-4xl font-extrabold leading-tight text-transparent bg-clip-text bg-gradient-gold">
+      <h2 className="font-shop text-2xl md:text-4xl font-extrabold leading-tight text-gradient-gold">
         מחפשת מטפחות יומיומיות?
       </h2>
 
