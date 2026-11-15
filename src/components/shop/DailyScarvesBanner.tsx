@@ -18,9 +18,9 @@ const DailyScarvesBanner = () => (
     <div className="pointer-events-none absolute top-5 right-5 h-4 w-4 border-t border-r border-gold/70" />
     <div className="pointer-events-none absolute bottom-5 left-5 h-4 w-4 border-b border-l border-gold/70" />
 
-    <div className="relative mx-auto grid max-w-4xl items-center gap-7 p-6 md:grid-cols-[auto_1fr] md:gap-10 md:p-10 lg:gap-12 lg:p-12">
+    <div className="relative mx-auto grid max-w-3xl items-center gap-7 p-6 md:grid-cols-[auto_1fr] md:gap-10 md:p-10 lg:gap-12 lg:p-12">
       {/* photo */}
-      <div className="relative mx-auto w-[190px] shrink-0 md:mx-0 md:w-[240px] lg:w-[270px]">
+      <div className="relative mx-auto w-[190px] shrink-0 md:mx-0 md:w-[230px] lg:w-[250px]">
         <div className="absolute -inset-1.5 rounded-2xl bg-gradient-to-b from-gold/70 via-gold/25 to-gold/70 opacity-80 blur-[1px]" />
         <img
           src={dailyScarvesModel.url}
