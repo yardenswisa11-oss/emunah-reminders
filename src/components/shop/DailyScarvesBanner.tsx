@@ -31,17 +31,17 @@ const DailyScarvesBanner = () => (
       </div>
 
       {/* copy */}
-      <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-right">
+      <div className="flex flex-col items-center gap-4 text-center">
         <span className="text-[10px] md:text-xs tracking-[0.15em] text-gold/80 font-shop font-semibold">
           קולקציית יומיום
         </span>
         <div className="h-px w-16 bg-gradient-to-r from-transparent via-gold to-transparent md:mr-0" />
 
-        <h2 className="font-shop text-2xl md:text-4xl font-extrabold leading-tight text-gradient-gold">
+        <h2 className="font-shop text-2xl md:text-4xl lg:text-5xl font-extrabold leading-tight text-gradient-gold">
           מחפשת מטפחות יומיומיות?
         </h2>
 
-        <p className="font-shop-body text-base md:text-lg leading-relaxed text-warm-white/85">
+        <p className="font-shop-body text-base md:text-lg lg:text-xl leading-relaxed text-warm-white/85">
           מטפחות יפות ונוחות לכל יום, במחירים של עד 60 ₪ בלבד! 💕
         </p>
 
