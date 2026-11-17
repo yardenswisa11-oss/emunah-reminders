@@ -8,13 +8,13 @@ import { Loader2, ArrowRight, Upload, RotateCcw, Save } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
 import catLace from "@/assets/cat-lace.jpg";
 import catSequins from "@/assets/cat-sequins.jpg";
 import catEvening from "@/assets/cat-evening.jpg";
 import catShabbat from "@/assets/cat-shabbat.jpg";
 import catSpecialDesignAsset from "@/assets/cat-special-design.jpeg.asset.json";
 
-const ADMIN_EMAIL = "tslil157@gmail.com";
 const SIGNED_URL_EXPIRY = 60 * 60 * 24 * 365 * 50;
 
 const CATEGORIES = [
@@ -29,8 +29,9 @@ type Override = { image_url?: string | null; label?: string | null; subtitle?: s
 
 const AdminCategories = () => {
   const navigate = useNavigate();
-  const { user, loading: authLoading } = useAuth();
-  const isAdmin = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+  const { user, loading: authBaseLoading } = useAuth();
+  const { isAdmin, checking: roleChecking } = useIsAdmin(user?.id);
+  const authLoading = authBaseLoading || roleChecking;
   const [overrides, setOverrides] = useState<Record<string, Override>>({});
   const [drafts, setDrafts] = useState<Record<string, { label: string; subtitle: string }>>({});
   const [loading, setLoading] = useState(true);

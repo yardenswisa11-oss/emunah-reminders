@@ -27,8 +27,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
 
-const ADMIN_EMAIL = "tslil157@gmail.com";
 
 interface UserRow {
   user_id: string;
@@ -44,14 +44,14 @@ interface UserRow {
 
 const AdminUsers = () => {
   const navigate = useNavigate();
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authBaseLoading } = useAuth();
+  const { isAdmin, checking: roleChecking } = useIsAdmin(user?.id);
+  const authLoading = authBaseLoading || roleChecking;
   const [users, setUsers] = useState<UserRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [toDelete, setToDelete] = useState<UserRow | null>(null);
   const [deleting, setDeleting] = useState(false);
-
-  const isAdmin = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 
   const load = async () => {
     const { data, error } = await supabase.functions.invoke("admin-api", {

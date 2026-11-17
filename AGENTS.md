@@ -6,4 +6,5 @@
 - Gift cards start `pending` and become usable/emailed only via the admin-verified `activate-gift-card` function; transactional emails are sent only from server functions that read the order/card from the DB, never from client-supplied content.
 - Admin edge functions must verify the caller with `auth.getUser(token)` and `has_role(..., 'admin')`, never by decoding JWT claims or matching an email — unsigned claims are forgeable.
 - Club membership benefits (10% discount, saved checkout details, joining) apply only to the signed-in user's confirmed email (`current_verified_email()` / `am_i_club_member()`), enforced again in `place-order` — an email typed into a form proves nothing.
+- Admin screens decide access with `useIsAdmin` (user_roles), never by comparing the email.
 - The card decryption password lives only in the `CARD_DECRYPT_PASSWORD` secret; never hardcode it.

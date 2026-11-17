@@ -7,6 +7,7 @@ import { Users, MessageSquareWarning, CheckCircle2, Loader2, ArrowRight, Smartph
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
 
 interface Stats {
   total_users: number;
@@ -27,16 +28,15 @@ interface FeedbackRow {
   user_id: string | null;
 }
 
-const ADMIN_EMAIL = "tslil157@gmail.com";
 
 const Admin = () => {
   const navigate = useNavigate();
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authBaseLoading } = useAuth();
+  const { isAdmin, checking: roleChecking } = useIsAdmin(user?.id);
+  const authLoading = authBaseLoading || roleChecking;
   const [stats, setStats] = useState<Stats | null>(null);
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
   const [loading, setLoading] = useState(true);
-
-  const isAdmin = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 
   useEffect(() => {
     if (authLoading) return;

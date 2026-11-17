@@ -66,8 +66,11 @@ Deno.serve(async (req) => {
 
     // Club membership requirement
     const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-    const userEmail = userData.user.email ?? '';
-    const { data: isMember } = await adminClient.rpc('is_club_member', { _email: userEmail });
+    // Membership counts only for a confirmed account email
+    const userEmail = userData.user.email_confirmed_at ? (userData.user.email ?? '').toLowerCase() : '';
+    const { data: isMember } = userEmail
+      ? await adminClient.rpc('is_club_member', { _email: userEmail })
+      : { data: false };
     if (!isMember) {
       return new Response(JSON.stringify({
         error: 'המדידה הוירטואלית זמינה לחברות מועדון בלבד — הצטרפי למועדון (בחינם) ותוכלי להשתמש בה 💛',
