@@ -14,18 +14,20 @@ import { cn } from "@/lib/utils";
 import logoShop from "@/assets/logo-shop.png";
 
 const PRESET_AMOUNTS = [100, 200, 350, 500, 1000];
+const WHATSAPP_NUMBER = "972539419361";
 
 const GiftCard = () => {
   const [amount, setAmount] = useState<number>(350);
   const [custom, setCustom] = useState("");
   const [senderName, setSenderName] = useState("");
   const [senderEmail, setSenderEmail] = useState("");
+  const [senderPhone, setSenderPhone] = useState("");
   const [recipientName, setRecipientName] = useState("");
   const [recipientEmail, setRecipientEmail] = useState("");
   const [message, setMessage] = useState("");
   const [deliveryDate, setDeliveryDate] = useState("");
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState<{ code: string; amount: number } | null>(null);
+  const [success, setSuccess] = useState<{ amount: number } | null>(null);
 
   const finalAmount = useMemo(() => {
     if (custom) {
@@ -37,7 +39,7 @@ const GiftCard = () => {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!senderName.trim() || !recipientName.trim() || !recipientEmail.trim()) {
+    if (!senderName.trim() || !senderPhone.trim() || !recipientName.trim() || !recipientEmail.trim()) {
       toast.error("נא למלא את כל שדות החובה");
       return;
     }
@@ -51,34 +53,19 @@ const GiftCard = () => {
         body: {
           amount: finalAmount,
           sender_name: senderName.trim(),
+          sender_phone: senderPhone.trim(),
           sender_email: senderEmail.trim() || undefined,
           recipient_name: recipientName.trim(),
           recipient_email: recipientEmail.trim(),
           message: message.trim() || undefined,
           delivery_date: deliveryDate || undefined,
-          delivery_method: "email_and_pdf",
         },
       });
       if (error) throw error;
       if (!data?.ok) throw new Error(data?.error || "שגיאה");
-      // Send the branded gift card email (recipient + optional sender copy)
-      try {
-        await supabase.functions.invoke("send-gift-card-email", {
-          body: {
-            code: data.gift_card.code,
-            amount: data.gift_card.amount,
-            senderName: senderName.trim(),
-            senderEmail: senderEmail.trim() || undefined,
-            recipientName: recipientName.trim(),
-            recipientEmail: recipientEmail.trim(),
-            message: message.trim() || undefined,
-          },
-        });
-      } catch (mailErr) {
-        console.error("gift card email error", mailErr);
-      }
-      setSuccess({ code: data.gift_card.code, amount: data.gift_card.amount });
-      toast.success("הגיפטקארד נוצר ונשלח בהצלחה!");
+      // The gift card is emailed to the recipient only after payment is confirmed.
+      setSuccess({ amount: data.request.amount });
+      toast.success("הבקשה התקבלה!");
     } catch (err: any) {
       console.error(err);
       toast.error("לא הצלחנו ליצור את הגיפטקארד", { description: err?.message });
@@ -170,7 +157,7 @@ const GiftCard = () => {
 
             {/* Perks */}
             <ul className="mt-6 space-y-2 text-sm font-shop-body text-warm-white/80">
-              <li className="flex items-center gap-2"><Check className="h-4 w-4 text-gold" /> נשלח אוטומטית למייל הנמענת</li>
+              <li className="flex items-center gap-2"><Check className="h-4 w-4 text-gold" /> נשלח למייל הנמענת מיד אחרי התשלום</li>
               <li className="flex items-center gap-2"><Check className="h-4 w-4 text-gold" /> תוקף שנה מיום הרכישה</li>
               <li className="flex items-center gap-2"><Check className="h-4 w-4 text-gold" /> ניתן לממש בכל החנות</li>
               <li className="flex items-center gap-2"><Check className="h-4 w-4 text-gold" /> אפשרות לדחות את המשלוח לתאריך מיוחד</li>
@@ -183,15 +170,23 @@ const GiftCard = () => {
               <div className="mx-auto h-16 w-16 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold">
                 <Check className="h-8 w-8 text-black" />
               </div>
-              <h2 className="font-shop text-2xl text-gold">הגיפטקארד מוכן! 🎉</h2>
-              <p className="font-shop-body text-warm-white/80">
-                שלחנו את הגיפטקארד ל‑<strong>{recipientEmail}</strong>
-                {deliveryDate ? ` בתאריך ${new Date(deliveryDate).toLocaleDateString("he-IL")}` : ""}.
+              <h2 className="font-shop text-2xl text-gold">הבקשה התקבלה! 🎉</h2>
+              <p className="font-shop-body text-warm-white/80 leading-relaxed">
+                ניצור איתך קשר בטלפון <strong dir="ltr">{senderPhone}</strong> להשלמת התשלום של ₪{success.amount}.
+                <br />
+                מיד אחרי התשלום הגיפטקארד יישלח ל‑<strong>{recipientEmail}</strong>.
               </p>
-              <div className="inline-block px-6 py-4 rounded-xl border-2 border-dashed border-gold bg-gold/10">
-                <div className="text-[10px] tracking-[0.3em] text-gold/70 mb-1">קוד הגיפטקארד</div>
-                <div className="font-shop text-2xl font-extrabold text-gold tracking-[0.2em]">{success.code}</div>
-              </div>
+              <Button asChild className="bg-whatsapp text-whatsapp-foreground font-bold hover:bg-whatsapp/90">
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                    `היי, הזמנתי גיפטקארד ב־₪${success.amount} עבור ${recipientName} ואשמח להשלים את התשלום 💝`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  להשלמת התשלום בוואטסאפ
+                </a>
+              </Button>
               <div className="flex gap-3 justify-center pt-2">
                 <Button asChild className="bg-gradient-gold text-black font-bold shadow-gold">
                   <Link to="/shop">לחנות <ArrowLeft className="h-4 w-4 mr-1" /></Link>
@@ -248,6 +243,11 @@ const GiftCard = () => {
                       className="bg-black/60 border-gold/30 text-warm-white" placeholder="שמך" />
                   </div>
                   <div className="space-y-1.5">
+                    <Label className="text-gold text-sm">הטלפון שלך * (לתשלום)</Label>
+                    <Input type="tel" dir="ltr" value={senderPhone} onChange={(e) => setSenderPhone(e.target.value)} maxLength={20} required
+                      className="bg-black/60 border-gold/30 text-warm-white" placeholder="05X-XXXXXXX" />
+                  </div>
+                  <div className="space-y-1.5 sm:col-span-2">
                     <Label className="text-warm-white/80 text-sm">המייל שלך (אופציונלי)</Label>
                     <Input type="email" value={senderEmail} onChange={(e) => setSenderEmail(e.target.value)} maxLength={255}
                       className="bg-black/60 border-gold/30 text-warm-white" placeholder="לאישור הזמנה" />
@@ -286,11 +286,11 @@ const GiftCard = () => {
               <Button type="submit" disabled={loading}
                 className="w-full h-14 bg-gradient-gold text-black font-shop font-bold text-lg shadow-gold hover:shadow-gold-lg">
                 {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <>
-                  <Gift className="h-5 w-5 ml-2" /> צרי גיפטקארד ב‑₪{finalAmount}
+                  <Gift className="h-5 w-5 ml-2" /> להזמנת גיפטקארד ב‑₪{finalAmount}
                 </>}
               </Button>
               <p className="text-xs text-warm-white/50 text-center">
-                בלחיצה על הכפתור נוצר גיפטקארד ייעודי עם קוד ייחודי שיישלח למייל הנמענת.
+                אחרי השליחה ניצור איתך קשר לתשלום. הגיפטקארד יישלח למייל הנמענת מיד אחרי שהתשלום יתקבל.
               </p>
             </form>
           )}

@@ -283,6 +283,7 @@ export type Database = {
           recipient_name: string
           sender_email: string | null
           sender_name: string
+          sender_phone: string | null
           status: string
           updated_at: string
         }
@@ -302,6 +303,7 @@ export type Database = {
           recipient_name: string
           sender_email?: string | null
           sender_name: string
+          sender_phone?: string | null
           status?: string
           updated_at?: string
         }
@@ -321,6 +323,7 @@ export type Database = {
           recipient_name?: string
           sender_email?: string | null
           sender_name?: string
+          sender_phone?: string | null
           status?: string
           updated_at?: string
         }
@@ -1356,6 +1359,14 @@ export type Database = {
           msg_id: number
           read_ct: number
         }[]
+      }
+      redeem_gift_card: {
+        Args: { _amount: number; _code: string }
+        Returns: boolean
+      }
+      restore_gift_card: {
+        Args: { _amount: number; _code: string }
+        Returns: undefined
       }
       touch_streak: {
         Args: never

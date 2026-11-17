@@ -21,6 +21,7 @@ import AdminCategories from "./pages/AdminCategories.tsx";
 import AdminLogin from "./pages/AdminLogin.tsx";
 import AdminUsers from "./pages/AdminUsers.tsx";
 import AdminOrders from "./pages/AdminOrders.tsx";
+import AdminGiftCards from "./pages/AdminGiftCards.tsx";
 import AdminShipping from "./pages/AdminShipping.tsx";
 import Shop from "./pages/Shop.tsx";
 import ProductDetail from "./pages/ProductDetail.tsx";
@@ -86,6 +87,7 @@ const AppInner = () => {
         <Route path="/admin/categories" element={<AdminCategories />} />
         <Route path="/admin/users" element={<AdminUsers />} />
         <Route path="/admin/orders" element={<AdminOrders />} />
+        <Route path="/admin/gift-cards" element={<AdminGiftCards />} />
         <Route path="/admin/shipping" element={<AdminShipping />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/product/:handle" element={<ProductDetail />} />

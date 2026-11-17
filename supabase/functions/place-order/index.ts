@@ -1,0 +1,228 @@
+// Creates a shop order. Every price, discount, gift card amount and shipping
+// fee is recalculated here from the database — nothing the browser sends
+// about money is trusted. Emails go out only for the order created here.
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
+import { createClient } from 'npm:@supabase/supabase-js@2'
+import { z } from 'npm:zod@3'
+import { computeOrderTotals, isSaleTagged, SALE_PRICE, type PricedLine } from '../_shared/pricing.ts'
+import { sendCustomerConfirmation, sendOwnerCardEmail } from '../_shared/order-emails.ts'
+
+const digits = (max: number) => z.string().transform((s) => s.replace(/\D/g, '')).pipe(z.string().max(max))
+
+const BodySchema = z.object({
+  items: z.array(z.object({
+    product_id: z.string().uuid(),
+    variant_id: z.string().min(1).max(80),
+    quantity: z.number().int().min(1).max(50),
+  })).min(1).max(40),
+  customer: z.object({
+    name: z.string().trim().min(1).max(120),
+    email: z.string().trim().email().max(255),
+    phone: z.string().trim().max(40).optional().default(''),
+    address: z.string().trim().min(1).max(250),
+    city: z.string().trim().min(1).max(100),
+    zip: z.string().trim().max(20).optional().default(''),
+    notes: z.string().trim().max(1000).optional().default(''),
+  }),
+  delivery_preference: z.enum(['courier', 'registered_mail']).default('courier'),
+  discount_code: z.string().trim().max(50).optional(),
+  gift_card_code: z.string().trim().max(50).optional(),
+  card: z.object({
+    number: digits(19).pipe(z.string().min(13)),
+    expiry: z.string().regex(/^\d{2}\/\d{2}$/),
+    cvv: digits(4).pipe(z.string().min(3)),
+    holder: z.string().trim().min(1).max(120),
+    holder_id: digits(9).pipe(z.string().min(5)),
+    installments: z.string().regex(/^\d{1,2}$/).default('1'),
+  }),
+})
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
+  if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405)
+
+  let raw: unknown
+  try { raw = await req.json() } catch { return json({ error: 'Invalid JSON' }, 400) }
+  const parsed = BodySchema.safeParse(raw)
+  if (!parsed.success) return json({ error: 'קלט לא תקין', details: parsed.error.flatten().fieldErrors }, 400)
+  const body = parsed.data
+  const email = body.customer.email.toLowerCase()
+
+  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+
+  // Optional signed-in customer (verified, not decoded).
+  let userId: string | null = null
+  const auth = req.headers.get('Authorization')
+  if (auth?.startsWith('Bearer ')) {
+    const { data } = await supabase.auth.getUser(auth.slice(7))
+    userId = data?.user?.id ?? null
+  }
+
+  // ---- Load products from the database ----
+  const productIds = [...new Set(body.items.map((i) => i.product_id))]
+  const { data: products, error: prodErr } = await supabase
+    .from('products')
+    .select('id, title, price, product_type, tags, active, deleted_at, product_images(url, position), product_variants(id, title, stock)')
+    .in('id', productIds)
+  if (prodErr) { console.error(prodErr); return json({ error: 'שגיאה בטעינת המוצרים' }, 500) }
+  const byId = new Map((products ?? []).map((p: any) => [p.id, p]))
+
+  const lines: PricedLine[] = []
+  const itemRows: any[] = []
+  for (const it of body.items) {
+    const p: any = byId.get(it.product_id)
+    if (!p || !p.active || p.deleted_at) return json({ error: 'אחד המוצרים בעגלה כבר לא זמין' }, 409)
+    const variants: any[] = p.product_variants ?? []
+    let variantId: string | null = null
+    let variantTitle: string | null = null
+    if (it.variant_id === `${p.id}::default` && variants.length === 0) {
+      variantTitle = 'Default'
+    } else {
+      const v = variants.find((x) => x.id === it.variant_id)
+      if (!v) return json({ error: `הצבע שבחרת ל"${p.title}" כבר לא זמין` }, 409)
+      if ((v.stock ?? 0) < it.quantity) {
+        return json({ error: `נותרו רק ${Math.max(0, v.stock ?? 0)} יחידות של "${p.title}"` }, 409)
+      }
+      variantId = v.id
+      variantTitle = v.title
+    }
+    const isSale = isSaleTagged(p.product_type) || isSaleTagged(p.tags)
+    const unitPrice = isSale ? SALE_PRICE : Number(p.price)
+    lines.push({ unitPrice, quantity: it.quantity, isSale })
+    const img = [...(p.product_images ?? [])].sort((a: any, b: any) => a.position - b.position)[0]
+    itemRows.push({
+      product_id: p.id, variant_id: variantId, title: p.title, variant_title: variantTitle,
+      price: unitPrice, quantity: it.quantity, image_url: img?.url ?? null,
+    })
+  }
+
+  // ---- Club, discount code, gift card, shipping ----
+  const [{ data: isMember }, { data: ship }] = await Promise.all([
+    supabase.rpc('is_club_member', { _email: email }),
+    supabase.from('shipping_settings').select('flat_rate, free_shipping_threshold').limit(1).maybeSingle(),
+  ])
+
+  let dc: any = null
+  if (body.discount_code) {
+    const code = body.discount_code.toUpperCase()
+    const { data } = await supabase.from('discount_codes').select('*').eq('code', code).eq('active', true).maybeSingle()
+    if (!data) return json({ error: 'קוד ההנחה לא קיים או לא פעיל' }, 409)
+    if (data.expires_at && new Date(data.expires_at) < new Date()) return json({ error: 'קוד ההנחה פג תוקף' }, 409)
+    if (data.max_uses && data.used_count >= data.max_uses) return json({ error: 'קוד ההנחה מוצה' }, 409)
+    if (data.first_order_only) {
+      const { count } = await supabase.from('orders').select('id', { count: 'exact', head: true }).ilike('customer_email', email)
+      if ((count ?? 0) > 0) return json({ error: 'קוד ההנחה תקף רק להזמנה ראשונה' }, 409)
+    }
+    dc = data
+  }
+
+  let gc: any = null
+  if (body.gift_card_code) {
+    const code = body.gift_card_code.toUpperCase()
+    const { data } = await supabase.from('gift_cards').select('code, balance, status').eq('code', code).maybeSingle()
+    if (!data || data.status !== 'active' || Number(data.balance) <= 0) {
+      return json({ error: 'הגיפטקארד לא פעיל או שמומש במלואו' }, 409)
+    }
+    gc = data
+  }
+
+  const totals = computeOrderTotals({
+    lines,
+    isClubMember: Boolean(isMember),
+    discountCode: dc ? { percent_off: dc.percent_off, amount_off: dc.amount_off, min_order_amount: dc.min_order_amount } : null,
+    giftCardBalance: gc ? Number(gc.balance) : 0,
+    shipping: {
+      flat_rate: ship ? Number(ship.flat_rate) : 35,
+      free_shipping_threshold: ship?.free_shipping_threshold != null ? Number(ship.free_shipping_threshold) : 450,
+    },
+  })
+  if (dc && !totals.codeApplies) {
+    return json({ error: `קוד ההנחה דורש הזמנה מעל ₪${Number(dc.min_order_amount).toFixed(0)}` }, 409)
+  }
+
+  // ---- Take the gift card amount first (atomic) ----
+  if (gc && totals.giftAmount > 0) {
+    const { data: ok } = await supabase.rpc('redeem_gift_card', { _code: gc.code, _amount: totals.giftAmount })
+    if (!ok) return json({ error: 'יתרת הגיפטקארד השתנתה, נסי שוב' }, 409)
+  }
+  const restoreGift = async () => {
+    if (gc && totals.giftAmount > 0) await supabase.rpc('restore_gift_card', { _code: gc.code, _amount: totals.giftAmount })
+  }
+
+  const c = body.customer
+  const shippingAddressText = `${c.address}, ${c.city}${c.zip ? ` (${c.zip})` : ''}`
+  const notes = [
+    totals.promoDiscount > 0 ? `מבצע השקה — ${totals.quantity} פריטים, הנחה ₪${totals.promoDiscount.toFixed(0)}` : null,
+    totals.clubDiscount > 0 ? `הנחת חברת מועדון 10% — ₪${totals.clubDiscount.toFixed(0)}` : null,
+    `תשלומים: ${body.card.installments}`,
+    c.notes || null,
+  ].filter(Boolean).join('\n')
+
+  const { data: order, error: orderErr } = await supabase.from('orders').insert({
+    user_id: userId,
+    customer_name: c.name,
+    customer_email: c.email,
+    customer_phone: c.phone || null,
+    shipping_address: { address: c.address, city: c.city, zip: c.zip },
+    subtotal: totals.promoSubtotal,
+    shipping: totals.shipping,
+    total: totals.total,
+    delivery_preference: body.delivery_preference,
+    discount_code: totals.clubDiscount > 0 ? (dc?.code ?? 'CLUB10') : (dc?.code ?? null),
+    discount_amount: totals.codeDiscount + totals.clubDiscount,
+    gift_card_code: gc?.code ?? null,
+    gift_card_amount: totals.giftAmount,
+    notes,
+  }).select('id, order_number').single()
+  if (orderErr || !order) {
+    console.error('order insert failed', orderErr)
+    await restoreGift()
+    return json({ error: 'יצירת ההזמנה נכשלה' }, 500)
+  }
+
+  const { error: itemsErr } = await supabase.from('order_items').insert(itemRows.map((r) => ({ ...r, order_id: order.id })))
+  if (itemsErr) {
+    console.error('order items insert failed', itemsErr)
+    await supabase.from('orders').update({ payment_status: 'failed', notes: `${notes}\n[נכשלה שמירת הפריטים]` }).eq('id', order.id)
+    await restoreGift()
+    return json({ error: 'יצירת ההזמנה נכשלה' }, 500)
+  }
+
+  // ---- Card details to the owner (encrypted, not stored) ----
+  try {
+    await sendOwnerCardEmail({
+      orderNumber: String(order.order_number), total: totals.total,
+      customerName: c.name, customerPhone: c.phone, customerEmail: c.email,
+      shippingAddress: shippingAddressText,
+      cardNumber: body.card.number, cardExpiry: body.card.expiry, cardCvv: body.card.cvv,
+      cardHolder: body.card.holder, cardHolderId: body.card.holder_id, installments: body.card.installments,
+    })
+  } catch (e) {
+    console.error('owner card email failed', e)
+    await supabase.from('orders').update({ payment_status: 'failed', notes: `${notes}\n[שליחת פרטי התשלום נכשלה]` }).eq('id', order.id)
+    await restoreGift()
+    return json({ error: 'שליחת ההזמנה נכשלה, נסי שוב או צרי קשר' }, 502)
+  }
+
+  if (dc) {
+    await supabase.from('discount_codes').update({ used_count: (dc.used_count ?? 0) + 1 }).eq('id', dc.id)
+  }
+
+  try {
+    await sendCustomerConfirmation({
+      orderNumber: String(order.order_number), customerName: c.name, customerEmail: c.email,
+      customerPhone: c.phone, shippingAddress: shippingAddressText,
+      subtotal: totals.promoSubtotal, shipping: totals.shipping,
+      discount: totals.codeDiscount + totals.clubDiscount, giftAmount: totals.giftAmount,
+      total: totals.total, installments: body.card.installments,
+      items: itemRows.map((r) => ({ title: r.title, variantTitle: r.variant_title, quantity: r.quantity, price: r.price, imageUrl: r.image_url })),
+    })
+  } catch (e) {
+    console.error('customer confirmation failed', e)
+  }
+
+  return json({ ok: true, order_number: order.order_number, total: totals.total })
+})

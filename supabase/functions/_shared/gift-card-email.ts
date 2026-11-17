@@ -1,18 +1,8 @@
-// Sends a branded gift card email to the recipient (and optional copy to sender).
-import { sendLovableEmail } from 'npm:@lovable.dev/email-js'
-import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
+// Gift card email, sent only by the admin "confirm payment" action for a
+// gift card that exists in the database.
+import { escapeHtml as esc, sendEmail, SITE_NAME, SITE_URL } from './order-emails.ts'
 
-const SENDER_DOMAIN = 'notify.bemunashlema.co.il'
-const FROM_ADDRESS = `giftcards@${SENDER_DOMAIN}`
-const SITE_NAME = 'באמונה שלמה'
-const SITE_URL = 'https://bemunashlema.co.il'
 const LOGO_URL = `${SITE_URL}/__l5e/assets-v1/fa772b18-4829-4d58-a1f6-50a96803ef2c/logo-shop.png`
-
-function esc(s: unknown): string {
-  return String(s ?? '')
-    .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;').replaceAll("'", '&#39;')
-}
 
 function buildHtml(p: {
   code: string
@@ -97,80 +87,25 @@ function buildHtml(p: {
 </body></html>`
 }
 
-Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders })
-  if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'Method not allowed' }), {
-      status: 405, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
-  }
-
-  const apiKey = Deno.env.get('LOVABLE_API_KEY')
-  if (!apiKey) {
-    return new Response(JSON.stringify({ error: 'Server config error' }), {
-      status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
-  }
-
-  let body: any
-  try { body = await req.json() } catch {
-    return new Response(JSON.stringify({ error: 'Invalid JSON' }), {
-      status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
-  }
-
-  const code = String(body.code ?? '').slice(0, 40)
-  const amount = Number(body.amount ?? 0)
-  const senderName = String(body.senderName ?? '').slice(0, 120)
-  const senderEmail = String(body.senderEmail ?? '').slice(0, 200)
-  const recipientName = String(body.recipientName ?? '').slice(0, 120)
-  const recipientEmail = String(body.recipientEmail ?? '').slice(0, 200)
-  const message = String(body.message ?? '').slice(0, 500)
-
-  if (!code || !amount || !recipientEmail || !recipientName || !senderName) {
-    return new Response(JSON.stringify({ error: 'Missing required fields' }), {
-      status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
-  }
-
-  async function send(to: string, forRecipient: boolean) {
-    const html = buildHtml({ code, amount, senderName, recipientName, message: message || undefined, forRecipient })
-    const messageId = `giftcard-${code}-${forRecipient ? 'r' : 's'}-${Date.now()}`
-    const unsubscribeToken = Array.from(crypto.getRandomValues(new Uint8Array(32)))
-      .map((b) => b.toString(16).padStart(2, '0')).join('')
-    await sendLovableEmail(
-      {
-        to,
-        from: `${SITE_NAME} <${FROM_ADDRESS}>`,
-        sender_domain: SENDER_DOMAIN,
-        subject: forRecipient
-          ? `🎁 קיבלת גיפטקארד מ${senderName} — ${SITE_NAME}`
-          : `✅ הגיפטקארד שלך נשלח ל${recipientName}`,
-        html,
-        text: `גיפטקארד ${SITE_NAME}\nקוד: ${code}\nערך: ₪${amount}\nלכבוד: ${recipientName}\nמאת: ${senderName}${message ? `\nברכה: ${message}` : ''}\n\nלחנות: ${SITE_URL}/shop`,
-        purpose: 'transactional',
-        label: 'gift-card',
-        idempotency_key: messageId,
-        message_id: messageId,
-        unsubscribe_token: unsubscribeToken,
-      },
-      { apiKey, sendUrl: Deno.env.get('LOVABLE_SEND_URL') },
-    )
-  }
-
-  try {
-    await send(recipientEmail, true)
-    if (senderEmail && senderEmail !== recipientEmail) {
-      await send(senderEmail, false)
-    }
-  } catch (e) {
-    console.error('gift card email failed', e)
-    return new Response(JSON.stringify({ error: 'Send failed', details: String((e as Error).message ?? e) }), {
-      status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
-  }
-
-  return new Response(JSON.stringify({ success: true }), {
-    status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+export async function sendGiftCardEmails(gc: {
+  code: string; amount: number; sender_name: string; sender_email: string | null
+  recipient_name: string; recipient_email: string; message: string | null
+}) {
+  const send = (to: string, forRecipient: boolean) => sendEmail({
+    to, fromLocal: 'giftcards',
+    subject: forRecipient
+      ? `🎁 קיבלת גיפטקארד מ${gc.sender_name} — ${SITE_NAME}`
+      : `✅ הגיפטקארד שלך נשלח ל${gc.recipient_name}`,
+    html: buildHtml({
+      code: gc.code, amount: Number(gc.amount), senderName: gc.sender_name,
+      recipientName: gc.recipient_name, message: gc.message || undefined, forRecipient,
+    }),
+    text: `גיפטקארד ${SITE_NAME}\nקוד: ${gc.code}\nערך: ₪${gc.amount}\nלכבוד: ${gc.recipient_name}\nמאת: ${gc.sender_name}${gc.message ? `\nברכה: ${gc.message}` : ''}\n\nלחנות: ${SITE_URL}/shop`,
+    label: 'gift-card',
+    messageId: `giftcard-${gc.code}-${forRecipient ? 'r' : 's'}-${Date.now()}`,
   })
-})
+  await send(gc.recipient_email, true)
+  if (gc.sender_email && gc.sender_email.toLowerCase() !== gc.recipient_email.toLowerCase()) {
+    await send(gc.sender_email, false)
+  }
+}

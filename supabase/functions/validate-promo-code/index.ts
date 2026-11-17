@@ -33,7 +33,10 @@ Deno.serve(async (req) => {
         .eq('code', code)
         .maybeSingle()
       if (!gc) return ok({ valid: false, message: 'גיפטקארד לא קיים' })
-      if (gc.status === 'redeemed' || Number(gc.balance) <= 0) {
+      if (gc.status === 'pending') {
+        return ok({ valid: false, message: 'הגיפטקארד עדיין לא הופעל — הוא יופעל אחרי אישור התשלום' })
+      }
+      if (gc.status !== 'active' || Number(gc.balance) <= 0) {
         return ok({ valid: false, message: 'הגיפטקארד מומש במלואו' })
       }
       const balance = Number(gc.balance)

@@ -1,84 +1,93 @@
+// Records a gift card REQUEST. The card stays "pending" (unusable, no email to
+// the recipient) until the owner confirms payment in the admin. The code is
+// never returned to the browser.
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@3'
+import { escapeHtml, OWNER_EMAIL, sendEmail, SITE_URL } from '../_shared/order-emails.ts'
 
 const BodySchema = z.object({
-  amount: z.number().min(50).max(2000),
+  amount: z.number().int().min(50).max(2000),
   sender_name: z.string().trim().min(1).max(80),
+  sender_phone: z.string().trim().min(9).max(20).regex(/^[\d+\-\s()]+$/),
   sender_email: z.string().trim().email().max(255).optional(),
   recipient_name: z.string().trim().min(1).max(80),
   recipient_email: z.string().trim().email().max(255),
   message: z.string().trim().max(500).optional(),
-  delivery_date: z.string().optional(),
-  delivery_method: z.enum(['email_and_pdf', 'email', 'pdf']).default('email_and_pdf'),
+  delivery_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
 })
 
 function randomCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  const bytes = crypto.getRandomValues(new Uint8Array(12))
   let s = 'GIFT-'
-  for (let i = 0; i < 10; i++) s += chars[Math.floor(Math.random() * chars.length)]
+  for (const b of bytes) s += chars[b % chars.length]
   return s
 }
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
   try {
     const parsed = BodySchema.safeParse(await req.json())
-    if (!parsed.success) {
-      return new Response(JSON.stringify({ error: 'Invalid input', details: parsed.error.flatten() }), {
-        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      })
-    }
+    if (!parsed.success) return json({ error: 'Invalid input', details: parsed.error.flatten() }, 400)
     const body = parsed.data
-    const supabase = createClient(
-      Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
-    )
+    const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
 
-    // Generate unique code (retry up to 5 times)
-    let code = randomCode()
-    for (let i = 0; i < 5; i++) {
-      const { data: exists } = await supabase
-        .from('gift_cards')
-        .select('id')
-        .eq('code', code)
-        .maybeSingle()
-      if (!exists) break
-      code = randomCode()
-    }
-
-    const { data: gc, error } = await supabase
-      .from('gift_cards')
-      .insert({
-        code,
+    let gc: any = null
+    for (let i = 0; i < 5 && !gc; i++) {
+      const { data, error } = await supabase.from('gift_cards').insert({
+        code: randomCode(),
         amount: body.amount,
         balance: body.amount,
         sender_name: body.sender_name,
+        sender_phone: body.sender_phone,
         sender_email: body.sender_email ?? null,
         recipient_name: body.recipient_name,
         recipient_email: body.recipient_email,
         message: body.message ?? null,
         delivery_date: body.delivery_date ?? null,
-        delivery_method: body.delivery_method,
+        delivery_method: 'email',
         status: 'pending',
-      })
-      .select('id, code, amount')
-      .single()
+      }).select('id, amount, created_at').single()
+      if (!error) gc = data
+      else if (error.code !== '23505') { console.error('insert gift_card error', error); break }
+    }
+    if (!gc) return json({ error: 'Failed to create gift card' }, 500)
 
-    if (error) {
-      console.error('insert gift_card error', error)
-      return new Response(JSON.stringify({ error: 'Failed to create gift card' }), {
-        status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    // Let the owner know there is a gift card waiting for payment.
+    try {
+      const rows = [
+        ['סכום', `₪${body.amount}`],
+        ['שם המזמינה', body.sender_name],
+        ['טלפון', body.sender_phone],
+        ['מייל המזמינה', body.sender_email ?? '—'],
+        ['לכבוד', `${body.recipient_name} (${body.recipient_email})`],
+        ['תאריך משלוח מבוקש', body.delivery_date ?? 'מיד אחרי התשלום'],
+        ['ברכה', body.message ?? '—'],
+      ]
+      await sendEmail({
+        to: OWNER_EMAIL, fromLocal: 'giftcards',
+        subject: `🎁 בקשת גיפטקארד חדשה — ₪${body.amount} — ממתינה לתשלום`,
+        html: `<div dir="rtl" style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;">
+<h1 style="color:#b8860b;">🎁 בקשת גיפטקארד חדשה</h1>
+<p>הגיפטקארד <strong>לא נשלח עדיין</strong>. אחרי שהתקבל תשלום, אשרי אותו בעמוד הגיפטקארדים באדמין והוא יישלח לנמענת.</p>
+<table style="width:100%;border-collapse:collapse;">${rows.map(([k, v]) => `<tr><td style="padding:6px 0;color:#666;width:150px;">${escapeHtml(k)}:</td><td style="padding:6px 0;"><strong>${escapeHtml(v)}</strong></td></tr>`).join('')}</table>
+<p style="margin-top:20px;"><a href="${SITE_URL}/admin/gift-cards" style="background:#b8860b;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;">לעמוד הגיפטקארדים</a></p>
+</div>`,
+        text: `בקשת גיפטקארד חדשה — ממתינה לתשלום\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${SITE_URL}/admin/gift-cards`,
+        label: 'gift-card-request',
+        messageId: `giftcard-request-${gc.id}`,
       })
+    } catch (e) {
+      console.error('owner gift card notice failed', e)
     }
 
-    return new Response(JSON.stringify({ ok: true, gift_card: gc }), {
-      status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
+    return json({ ok: true, request: { id: gc.id, amount: gc.amount } })
   } catch (e) {
     console.error(e)
-    return new Response(JSON.stringify({ error: 'Server error' }), {
-      status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
+    return json({ error: 'Server error' }, 500)
   }
 })

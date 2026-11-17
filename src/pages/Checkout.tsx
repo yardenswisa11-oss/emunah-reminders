@@ -228,109 +228,49 @@ const Checkout = () => {
     }
     setSubmitting(true);
     try {
-      // Ensure user_id matches the actual auth session (auth.uid()) to satisfy RLS.
-      // If session is missing/expired, insert as guest (user_id null).
-      const { data: sessionData } = await supabase.auth.getSession();
-      const authUserId = sessionData?.session?.user?.id ?? null;
-
-      // 1) Create the order row — WITHOUT any card data.
-      const { data: order, error: orderErr } = await supabase
-        .from("orders")
-        .insert({
-          user_id: authUserId,
-          customer_name: form.name,
-          customer_email: form.email,
-          customer_phone: form.phone || null,
-          shipping_address: {
+      // The server recalculates every price, discount and shipping fee from
+      // the store's data, saves the order and sends the emails.
+      const { data, error } = await supabase.functions.invoke("place-order", {
+        body: {
+          items: items.map((i) => ({
+            product_id: i.product.node.id,
+            variant_id: i.variantId,
+            quantity: i.quantity,
+          })),
+          customer: {
+            name: form.name,
+            email: form.email,
+            phone: form.phone,
             address: form.address,
             city: form.city,
             zip: form.zip,
+            notes: form.notes,
           },
-          subtotal: promoSubtotal,
-          shipping: shipPrice,
-          total,
           delivery_preference: deliveryPreference,
-          discount_code: clubDiscount > 0 ? (discount?.code ?? "CLUB10") : (discount?.code ?? null),
-          discount_amount: discountAmount + clubDiscount,
-          gift_card_code: giftCard?.code ?? null,
-          gift_card_amount: giftAmount,
-          notes: [
-            promoDiscount > 0 ? `${PROMO_LABEL} — ${promo.quantity} פריטים, הנחה ₪${promoDiscount.toFixed(0)}` : null,
-            clubDiscount > 0 ? `הנחת חברת מועדון 10% — ₪${clubDiscount.toFixed(0)}` : null,
-            `תשלומים: ${card.installments}`,
-            null,
-            form.notes || null,
-          ].filter(Boolean).join("\n") || null,
-        })
-        .select("id, order_number")
-        .single();
-      if (orderErr || !order) throw orderErr || new Error("יצירת הזמנה נכשלה");
-
-      // 2) Create order items
-      const itemRows = items.map((i) => ({
-        order_id: order.id,
-        product_id: i.product.node.id,
-        variant_id: null,
-        title: i.product.node.title,
-        variant_title: i.variantTitle,
-        price: Number(i.price.amount),
-        quantity: i.quantity,
-        image_url: i.product.node.images.edges[0]?.node.url || null,
-      }));
-      const { error: itemsErr } = await supabase.from("order_items").insert(itemRows);
-      if (itemsErr) throw itemsErr;
-
-      // 3) Send card details to owner's private email — NOT stored anywhere.
-      const { error: emailErr } = await supabase.functions.invoke("send-order-card-email", {
-        body: {
-          orderNumber: order.order_number,
-          total,
-          customerName: form.name,
-          customerPhone: form.phone,
-          customerEmail: form.email,
-          shippingAddress: `${form.address}, ${form.city}${form.zip ? ` (${form.zip})` : ""}`,
-          cardNumber: cardDigits,
-          cardExpiry: card.expiry,
-          cardCvv: cvvDigits,
-          cardHolder: card.holder.trim(),
-          cardHolderId: idDigits,
-          installments: card.installments,
-          deliveryPreference,
+          discount_code: discount?.code,
+          gift_card_code: giftCard?.code,
+          card: {
+            number: cardDigits,
+            expiry: card.expiry,
+            cvv: cvvDigits,
+            holder: card.holder.trim(),
+            holder_id: idDigits,
+            installments: card.installments,
+          },
         },
       });
-      if (emailErr) {
-        console.error("send-order-card-email failed", emailErr);
-        toast.error("שגיאה בשליחת ההזמנה. נא לנסות שוב או ליצור קשר.");
+      if (error || !data?.ok) {
+        let message = data?.error as string | undefined;
+        const ctx = (error as any)?.context;
+        if (!message && ctx && typeof ctx.json === "function") {
+          try { message = (await ctx.json())?.error; } catch { /* ignore */ }
+        }
+        toast.error("שגיאה ביצירת ההזמנה", { description: message || "נא לנסות שוב או ליצור קשר." });
         return;
       }
 
-      // 4) Send confirmation email to the customer (non-blocking).
-      supabase.functions.invoke("send-order-confirmation-email", {
-        body: {
-          orderNumber: order.order_number,
-          customerName: form.name,
-          customerEmail: form.email,
-          customerPhone: form.phone,
-          shippingAddress: `${form.address}, ${form.city}${form.zip ? ` (${form.zip})` : ""}`,
-          subtotal: promoSubtotal,
-          shipping: shipPrice,
-          discount: discountAmount + clubDiscount,
-          giftAmount,
-          total,
-          installments: card.installments,
-          deliveryPreference,
-          items: items.map((i) => ({
-            title: i.product.node.title,
-            variantTitle: i.variantTitle,
-            quantity: i.quantity,
-            price: Number(i.price.amount),
-            imageUrl: i.product.node.images.edges[0]?.node.url || null,
-          })),
-        },
-      }).catch((e) => console.error("send-order-confirmation-email failed", e));
-
       clearCart();
-      navigate(`/order-success?order=${order.order_number}&status=pending`);
+      navigate(`/order-success?order=${data.order_number}&status=pending`);
       return;
 
     } catch (err) {

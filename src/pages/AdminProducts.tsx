@@ -37,7 +37,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Trash, RotateCcw } from "lucide-react";
+import { Trash, RotateCcw, Gift } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { remapVariantImages, orderMoveToFront, orderRemove, orderSwap } from "@/lib/imageRemap";
 
@@ -638,6 +638,11 @@ const AdminProducts = () => {
             <Button asChild variant="outline" size="sm">
               <Link to="/admin/orders">
                 <PackageCheck className="h-4 w-4 ml-1" /> הזמנות
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/admin/gift-cards">
+                <Gift className="h-4 w-4 ml-1" /> גיפטקארדים
               </Link>
             </Button>
             <Button asChild variant="outline" size="sm">

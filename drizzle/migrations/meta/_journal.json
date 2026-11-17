@@ -15,6 +15,13 @@
       "when": 1794856637270,
       "tag": "0001_restrict_product_images_read",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794927240797,
+      "tag": "0002_server_side_orders_and_gift_cards",
+      "breakpoints": true
     }
   ]
 }

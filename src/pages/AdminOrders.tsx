@@ -139,6 +139,9 @@ const AdminOrders = () => {
             <Button asChild variant="outline" size="sm">
               <Link to="/admin/products">מוצרים</Link>
             </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/admin/gift-cards">גיפטקארדים</Link>
+            </Button>
             <Button variant="outline" size="sm" onClick={() => navigate("/admin")}>
               דשבורד
             </Button>
