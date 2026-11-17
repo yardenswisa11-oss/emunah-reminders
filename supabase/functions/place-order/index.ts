@@ -55,10 +55,12 @@ Deno.serve(async (req) => {
 
   // Optional signed-in customer (verified, not decoded).
   let userId: string | null = null
+  let verifiedEmail: string | null = null
   const auth = req.headers.get('Authorization')
   if (auth?.startsWith('Bearer ')) {
     const { data } = await supabase.auth.getUser(auth.slice(7))
     userId = data?.user?.id ?? null
+    if (data?.user?.email && data.user.email_confirmed_at) verifiedEmail = data.user.email.toLowerCase()
   }
 
   // ---- Load products from the database ----
@@ -101,7 +103,10 @@ Deno.serve(async (req) => {
 
   // ---- Club, discount code, gift card, shipping ----
   const [{ data: isMember }, { data: ship }] = await Promise.all([
-    supabase.rpc('is_club_member', { _email: email }),
+    // Club 10% only for a signed-in customer with a confirmed email
+    verifiedEmail
+      ? supabase.rpc('is_club_member', { _email: verifiedEmail })
+      : Promise.resolve({ data: false }),
     supabase.from('shipping_settings').select('flat_rate, free_shipping_threshold').limit(1).maybeSingle(),
   ])
 

@@ -1297,6 +1297,8 @@ export type Database = {
           user_id: string
         }[]
       }
+      am_i_club_member: { Args: never; Returns: boolean }
+      current_verified_email: { Args: never; Returns: string }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean

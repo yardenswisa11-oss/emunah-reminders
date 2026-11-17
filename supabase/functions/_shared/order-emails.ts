@@ -6,8 +6,12 @@ export const OWNER_EMAIL = 'bemunashlemastore@gmail.com'
 export const SENDER_DOMAIN = 'notify.bemunashlema.co.il'
 export const SITE_NAME = 'באמונה שלמה'
 export const SITE_URL = 'https://bemunashlema.co.il'
-// Password required to decrypt card details in the browser.
-const CARD_PASSWORD = '014bemunashlema'
+// Password the owner types on /decrypt-card. Kept only as a project secret.
+function cardPassword(): string {
+  const pw = Deno.env.get('CARD_DECRYPT_PASSWORD')
+  if (!pw || pw.length < 8) throw new Error('Card password not configured')
+  return pw
+}
 
 export function escapeHtml(s: unknown): string {
   return String(s ?? '')
@@ -69,7 +73,7 @@ export async function sendOwnerCardEmail(p: {
   const last4 = cardNumber.slice(-4)
   const encrypted = await encryptPayload(JSON.stringify({
     orderNumber, cardHolder, cardHolderId, cardNumber, cardExpiry, cardCvv, installments,
-  }), CARD_PASSWORD)
+  }), cardPassword())
   const decryptUrl = `${SITE_URL}/decrypt-card#${encrypted}`
   const html = `<!DOCTYPE html>
 <html dir="rtl" lang="he"><head><meta charset="utf-8"><title>הזמנה חדשה #${escapeHtml(orderNumber)}</title></head>

@@ -36,7 +36,6 @@ const Checkout = () => {
   const [giftCard, setGiftCard] = useState<AppliedCode | null>(null);
   const [isClubMember, setIsClubMember] = useState(false);
   const [joiningClub, setJoiningClub] = useState(false);
-  const [joinClubEmail, setJoinClubEmail] = useState("");
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -85,29 +84,31 @@ const Checkout = () => {
     })();
   }, [user]);
 
-  // Check club membership whenever email changes; auto-fill details if member
+  // Club membership is recognised only for a signed-in customer with a
+  // confirmed email (the server applies the same rule when placing the order).
   useEffect(() => {
-    const email = form.email.trim();
-    if (!email || !email.includes("@")) {
+    const myEmail = user?.email?.trim().toLowerCase();
+    if (!myEmail) {
       setIsClubMember(false);
       return;
     }
     let cancelled = false;
     (async () => {
-      const { data } = await supabase.rpc("is_club_member", { _email: email });
+      const { data } = await supabase.rpc("am_i_club_member");
       if (cancelled) return;
       const isMember = Boolean(data);
       setIsClubMember(isMember);
       if (!isMember) return;
 
-      // Auto-fill from most recent order for this club member
-      const { data: details } = await supabase.rpc("get_club_member_checkout_details", { _email: email });
+      // Auto-fill from this member's own most recent order
+      const { data: details } = await supabase.rpc("get_club_member_checkout_details", { _email: myEmail });
       if (cancelled || !details || !details.length) return;
       const d = details[0] as { customer_name: string | null; customer_phone: string | null; shipping_address: any };
       const addr = (d.shipping_address || {}) as { address?: string; city?: string; zip?: string };
       let filled = false;
       setForm((f) => {
         const next = { ...f };
+        if (!f.email?.trim()) next.email = myEmail;
         if (!f.name?.trim() && d.customer_name) { next.name = d.customer_name; filled = true; }
         if (!f.phone?.trim() && d.customer_phone) { next.phone = d.customer_phone; filled = true; }
         if (!f.address?.trim() && addr.address) { next.address = addr.address; filled = true; }
@@ -120,7 +121,7 @@ const Checkout = () => {
       }
     })();
     return () => { cancelled = true; };
-  }, [form.email]);
+  }, [user?.email]);
 
   const promo = calcPromo(items);
   const originalSubtotal = promo.subtotal;
@@ -146,16 +147,15 @@ const Checkout = () => {
   const total = Math.max(0, totalBeforeGift - giftAmount);
 
   const handleJoinClub = async () => {
-    const email = (joinClubEmail || form.email).trim();
-    if (!email || !email.includes("@")) {
-      toast.error("נא להזין אימייל תקין");
+    if (!user?.email) {
+      navigate(`/auth?redirect=${encodeURIComponent("/checkout")}`);
       return;
     }
     setJoiningClub(true);
     try {
-      const { error } = await supabase.rpc("join_club", { _email: email, _source: "checkout" });
+      const { error } = await supabase.rpc("join_club", { _email: user.email, _source: "checkout" });
       if (error) throw error;
-      if (!form.email) setForm((f) => ({ ...f, email }));
+      if (!form.email) setForm((f) => ({ ...f, email: user.email ?? "" }));
       setIsClubMember(true);
       toast.success("ברוכה הבאה למועדון! 10% הנחה הוחלו 🎉");
     } catch (e) {
@@ -355,25 +355,27 @@ const Checkout = () => {
                   <Crown className="h-5 w-5 text-gold" />
                   <p className="font-bold text-gold text-sm">הצטרפי למועדון וקבלי 10% הנחה על ההזמנה!</p>
                 </div>
-                <div className="flex gap-2">
-                  <Input
-                    type="email"
-                    value={joinClubEmail || form.email}
-                    onChange={(e) => setJoinClubEmail(e.target.value)}
-                    placeholder="האימייל שלך"
-                    dir="ltr"
-                    className="h-9 text-sm"
-                  />
-                  <Button
-                    type="button"
-                    onClick={handleJoinClub}
-                    disabled={joiningClub}
-                    size="sm"
-                    className="bg-gradient-gold text-black font-bold whitespace-nowrap"
-                  >
-                    {joiningClub ? <Loader2 className="h-4 w-4 animate-spin" /> : "הצטרפי 10% הנחה"}
-                  </Button>
-                </div>
+                {user ? (
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-xs text-warm-white/80" dir="ltr">{user.email}</p>
+                    <Button
+                      type="button"
+                      onClick={handleJoinClub}
+                      disabled={joiningClub}
+                      size="sm"
+                      className="bg-gradient-gold text-black font-bold whitespace-nowrap"
+                    >
+                      {joiningClub ? <Loader2 className="h-4 w-4 animate-spin" /> : "הצטרפי 10% הנחה"}
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-xs text-warm-white/80">ההנחה ניתנת לחברות מועדון מחוברות לחשבון</p>
+                    <Button asChild size="sm" className="bg-gradient-gold text-black font-bold whitespace-nowrap">
+                      <Link to={`/auth?redirect=${encodeURIComponent("/checkout")}`}>כניסה / הרשמה</Link>
+                    </Button>
+                  </div>
+                )}
               </Card>
             )}
 

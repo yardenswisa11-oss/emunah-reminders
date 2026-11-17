@@ -67,7 +67,7 @@ const VirtualTryOn = () => {
         setIsMember(false);
         return;
       }
-      const { data } = await supabase.rpc("is_club_member", { _email: email });
+      const { data } = await supabase.rpc("am_i_club_member");
       setIsMember(!!data);
     })();
   }, [open]);

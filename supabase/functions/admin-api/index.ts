@@ -1,7 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
-const ADMIN_EMAIL = "tslil157@gmail.com";
-
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -22,29 +20,24 @@ const json = (body: unknown, status = 200) =>
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   try {
-    // Verify caller is the admin
+    // Verify the caller's session with the auth server, then check the admin role.
     const authHeader = req.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) {
       return json({ error: "Unauthorized" }, 401);
     }
-    const token = authHeader.replace("Bearer ", "");
-    let claims: any = null;
-    try {
-      const payload = token.split(".")[1];
-      const b64 = payload.replace(/-/g, "+").replace(/_/g, "/");
-      const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
-      claims = JSON.parse(atob(padded));
-    } catch (_) {
+    const token = authHeader.slice(7);
+    const { data: userData, error: userErr } = await supabase.auth.getUser(token);
+    if (userErr || !userData?.user) {
       return json({ error: "Unauthorized" }, 401);
     }
-    if (!claims?.sub || !claims?.exp || claims.exp * 1000 < Date.now()) {
-      return json({ error: "Unauthorized" }, 401);
-    }
-    const email: string | undefined = claims.email;
-    if (email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+    const callerUserId: string = userData.user.id;
+    const { data: isAdmin, error: roleErr } = await supabase.rpc("has_role", {
+      _user_id: callerUserId,
+      _role: "admin",
+    });
+    if (roleErr || isAdmin !== true) {
       return json({ error: "Forbidden" }, 403);
     }
-    const callerUserId: string = claims.sub;
 
     const { action, payload } = await req.json();
 
@@ -118,6 +111,7 @@ Deno.serve(async (req) => {
 
     return json({ error: "Unknown action" }, 400);
   } catch (e) {
-    return json({ error: (e as Error).message }, 500);
+    console.error("admin-api error", e);
+    return json({ error: "Server error" }, 500);
   }
 });

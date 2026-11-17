@@ -29,6 +29,13 @@
       "when": 1794927663083,
       "tag": "0003_lock_email_queue_functions",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794928979439,
+      "tag": "0004_lock_admin_club_and_public_forms",
+      "breakpoints": true
     }
   ]
 }

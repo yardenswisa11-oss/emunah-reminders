@@ -4,3 +4,6 @@
 - Brand-specific colors (e.g. WhatsApp green) are added as HSL tokens in `src/index.css` + `tailwind.config.ts`, never hardcoded hex in components — keeps theming consistent.
 - Shop orders are created only by the `place-order` edge function, which recomputes prices from the DB via `supabase/functions/_shared/pricing.ts` (unit-tested in `src/lib/orderPricing.test.ts`); keep it in sync with `src/lib/promo.ts` — the browser total is display-only and clients cannot insert orders.
 - Gift cards start `pending` and become usable/emailed only via the admin-verified `activate-gift-card` function; transactional emails are sent only from server functions that read the order/card from the DB, never from client-supplied content.
+- Admin edge functions must verify the caller with `auth.getUser(token)` and `has_role(..., 'admin')`, never by decoding JWT claims or matching an email — unsigned claims are forgeable.
+- Club membership benefits (10% discount, saved checkout details, joining) apply only to the signed-in user's confirmed email (`current_verified_email()` / `am_i_club_member()`), enforced again in `place-order` — an email typed into a form proves nothing.
+- The card decryption password lives only in the `CARD_DECRYPT_PASSWORD` secret; never hardcode it.
