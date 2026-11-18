@@ -24,6 +24,7 @@ import {
   Truck,
   PackageCheck,
   Search,
+  Sparkles,
 } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog";
@@ -648,6 +649,11 @@ const AdminProducts = () => {
             <Button asChild variant="outline" size="sm">
               <Link to="/admin/shipping">
                 <Truck className="h-4 w-4 ml-1" /> משלוחים
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/admin/club">
+                <Sparkles className="h-4 w-4 ml-1" /> חברות מועדון
               </Link>
             </Button>
             <Button variant="outline" size="sm" onClick={openTrash}>
