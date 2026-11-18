@@ -3,10 +3,10 @@ import { toast } from "sonner";
 
 /**
  * Shares the shop with a preview that shows the boutique (not the reminders app).
- * /shop.html is a static page with shop-specific og tags that instantly
+ * /shop-share.html is a static page with shop-specific og tags that instantly
  * redirects real visitors to /shop.
  */
-export const SHOP_SHARE_URL = "https://bemunashlema.co.il/shop.html";
+export const SHOP_SHARE_URL = "https://bemunashlema.co.il/shop-share.html";
 
 const SHARE_TITLE = "באמונה שלמה — חנות מטפחות יוקרה";
 const SHARE_TEXT =

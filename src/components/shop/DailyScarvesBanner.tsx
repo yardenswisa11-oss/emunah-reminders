@@ -2,13 +2,15 @@ import dailyScarvesModel from "@/assets/daily-scarves-model.jpg.asset.json";
 
 const WHATSAPP_NUMBER = "972539419361";
 const WHATSAPP_MESSAGE = "היי, אשמח לראות את קולקציית מטפחות היומיום 💕";
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+export const DAILY_SCARVES_WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
-const DailyScarvesBanner = () => (
+type Props = { className?: string; headingLevel?: "h1" | "h2" };
+
+const DailyScarvesBanner = ({ className = "mb-12", headingLevel: Heading = "h2" }: Props) => (
   <section
     dir="rtl"
     aria-label="מטפחות יומיומיות"
-    className="relative mb-12 overflow-hidden rounded-3xl border border-gold/40 bg-gradient-to-br from-black via-navy to-black shadow-gold"
+    className={`relative ${className} overflow-hidden rounded-3xl border border-gold/40 bg-gradient-to-br from-black via-navy to-black shadow-gold`}
   >
     {/* soft gold glows */}
     <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-gold/15 blur-3xl" />
@@ -25,7 +27,7 @@ const DailyScarvesBanner = () => (
         <img
           src={dailyScarvesModel.url}
           alt="מטפחת יומיום בדוגמת ברדס"
-          loading="lazy"
+          loading={Heading === "h1" ? "eager" : "lazy"}
           className="relative aspect-[3/4] w-full rounded-2xl object-cover object-top ring-1 ring-gold/40"
         />
       </div>
@@ -37,9 +39,9 @@ const DailyScarvesBanner = () => (
         </span>
         <div className="h-px w-16 bg-gradient-to-r from-transparent via-gold to-transparent md:mr-0" />
 
-        <h2 className="font-shop text-2xl md:text-4xl lg:text-5xl font-extrabold leading-tight text-gradient-gold">
+        <Heading className="font-shop text-2xl md:text-4xl lg:text-5xl font-extrabold leading-tight text-gradient-gold">
           מחפשת מטפחות יומיומיות?
-        </h2>
+        </Heading>
 
         <p className="font-shop-body text-base md:text-lg lg:text-xl leading-relaxed text-warm-white/85">
           מטפחות יפות ונוחות לכל יום, במחירים של עד 60 ₪ בלבד! 💕
@@ -50,7 +52,7 @@ const DailyScarvesBanner = () => (
         </span>
 
         <a
-          href={WHATSAPP_URL}
+          href={DAILY_SCARVES_WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-2 inline-flex items-center gap-2.5 rounded-full bg-whatsapp px-7 py-3 md:px-9 md:py-3.5 text-sm md:text-base font-shop font-bold text-whatsapp-foreground shadow-lg shadow-whatsapp/30 ring-1 ring-gold/40 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-whatsapp/40"

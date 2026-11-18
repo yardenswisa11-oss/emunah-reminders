@@ -34,6 +34,7 @@ import GiftCard from "./pages/GiftCard.tsx";
 import Club from "./pages/Club.tsx";
 import Parasha from "./pages/Parasha.tsx";
 import Giveaway from "./pages/Giveaway.tsx";
+import DailyScarves from "./pages/DailyScarves.tsx";
 import DecryptCard from "./pages/DecryptCard.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import FeedbackButton from "./components/FeedbackButton";
@@ -102,6 +103,9 @@ const AppInner = () => {
         <Route path="/parasha" element={<Parasha />} />
         <Route path="/giveaway" element={<Giveaway />} />
         <Route path="/win" element={<Giveaway />} />
+        <Route path="/daily" element={<DailyScarves />} />
+        {/* old share links */}
+        <Route path="/shop.html" element={<Navigate to="/shop" replace />} />
         <Route path="/decrypt-card" element={<DecryptCard />} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
