@@ -25,7 +25,7 @@ const DailyScarves = () => (
     <main className="flex-1 container max-w-5xl mx-auto px-4 pb-24 md:pb-10">
       <DailyScarvesBanner className="mb-8" headingLevel="h1" />
 
-      <div className="flex flex-col items-center gap-3 text-center">
+      <div className="scroll-mb-20 flex flex-col items-center gap-3 text-center">
         <p className="font-shop-body text-sm md:text-base text-warm-white/70">
           רוצה לראות גם את המטפחות המעוצבות שלנו?
         </p>
