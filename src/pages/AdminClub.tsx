@@ -330,74 +330,129 @@ const AdminClub = () => {
               : "לא נמצאו תוצאות לחיפוש."}
           </Card>
         ) : (
-          <Card className="border-gold/30 overflow-hidden">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>מייל</TableHead>
-                  <TableHead>סטטוס</TableHead>
-                  <TableHead>איך הצטרפה</TableHead>
-                  <TableHead>הצטרפה</TableHead>
-                  <TableHead>יציאה</TableHead>
-                  <TableHead className="text-left">פעולה</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filtered.map((m) => (
-                  <TableRow key={m.id}>
-                    <TableCell dir="ltr" className="text-right font-medium">
+          <>
+            {/* Phone: one card per member */}
+            <div className="space-y-3 md:hidden">
+              {filtered.map((m) => (
+                <Card key={m.id} className="p-4 border-gold/30">
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <p dir="ltr" className="text-right font-medium break-all">
                       {m.email}
-                    </TableCell>
-                    <TableCell>
-                      {m.unsubscribed_at ? (
-                        <Badge variant="outline">לא במועדון</Badge>
+                    </p>
+                    {m.unsubscribed_at ? (
+                      <Badge variant="outline" className="shrink-0">
+                        לא במועדון
+                      </Badge>
+                    ) : (
+                      <Badge className="bg-gradient-gold text-black shrink-0">
+                        חברה
+                      </Badge>
+                    )}
+                  </div>
+                  <p className="text-xs text-muted-foreground mb-3">
+                    {sourceLabel(m.source)} · הצטרפה {fmtDate(m.created_at)}
+                    {m.unsubscribed_at && ` · יצאה ${fmtDate(m.unsubscribed_at)}`}
+                  </p>
+                  {m.unsubscribed_at ? (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="w-full"
+                      disabled={busy === m.id}
+                      onClick={() => restore(m)}
+                    >
+                      {busy === m.id ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
                       ) : (
-                        <Badge className="bg-gradient-gold text-black">
-                          חברה
-                        </Badge>
+                        <UserPlus className="h-4 w-4 ml-1" />
                       )}
-                    </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {sourceLabel(m.source)}
-                    </TableCell>
-                    <TableCell className="text-sm">
-                      {fmtDate(m.created_at)}
-                    </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {fmtDate(m.unsubscribed_at)}
-                    </TableCell>
-                    <TableCell className="text-left">
-                      {m.unsubscribed_at ? (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          disabled={busy === m.id}
-                          onClick={() => restore(m)}
-                        >
-                          {busy === m.id ? (
-                            <Loader2 className="h-4 w-4 animate-spin" />
-                          ) : (
-                            <UserPlus className="h-4 w-4 ml-1" />
-                          )}
-                          החזרה
-                        </Button>
-                      ) : (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          className="text-red-600 hover:text-red-700"
-                          onClick={() => setToRemove(m)}
-                        >
-                          <UserMinus className="h-4 w-4 ml-1" />
-                          הסרה
-                        </Button>
-                      )}
-                    </TableCell>
+                      החזרה למועדון
+                    </Button>
+                  ) : (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="w-full text-red-600 border-red-600/40 hover:text-red-700"
+                      onClick={() => setToRemove(m)}
+                    >
+                      <UserMinus className="h-4 w-4 ml-1" />
+                      הסרה מהמועדון
+                    </Button>
+                  )}
+                </Card>
+              ))}
+            </div>
+
+            {/* Desktop: table */}
+            <Card className="border-gold/30 overflow-hidden hidden md:block">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>מייל</TableHead>
+                    <TableHead>סטטוס</TableHead>
+                    <TableHead>איך הצטרפה</TableHead>
+                    <TableHead>הצטרפה</TableHead>
+                    <TableHead>יציאה</TableHead>
+                    <TableHead className="text-left">פעולה</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Card>
+                </TableHeader>
+                <TableBody>
+                  {filtered.map((m) => (
+                    <TableRow key={m.id}>
+                      <TableCell dir="ltr" className="text-right font-medium">
+                        {m.email}
+                      </TableCell>
+                      <TableCell>
+                        {m.unsubscribed_at ? (
+                          <Badge variant="outline">לא במועדון</Badge>
+                        ) : (
+                          <Badge className="bg-gradient-gold text-black">
+                            חברה
+                          </Badge>
+                        )}
+                      </TableCell>
+                      <TableCell className="text-sm text-muted-foreground">
+                        {sourceLabel(m.source)}
+                      </TableCell>
+                      <TableCell className="text-sm">
+                        {fmtDate(m.created_at)}
+                      </TableCell>
+                      <TableCell className="text-sm text-muted-foreground">
+                        {fmtDate(m.unsubscribed_at)}
+                      </TableCell>
+                      <TableCell className="text-left">
+                        {m.unsubscribed_at ? (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={busy === m.id}
+                            onClick={() => restore(m)}
+                          >
+                            {busy === m.id ? (
+                              <Loader2 className="h-4 w-4 animate-spin" />
+                            ) : (
+                              <UserPlus className="h-4 w-4 ml-1" />
+                            )}
+                            החזרה
+                          </Button>
+                        ) : (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="text-red-600 hover:text-red-700"
+                            onClick={() => setToRemove(m)}
+                          >
+                            <UserMinus className="h-4 w-4 ml-1" />
+                            הסרה
+                          </Button>
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Card>
+          </>
         )}
       </div>
 
