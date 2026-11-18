@@ -6,15 +6,18 @@ import {
   Body, Button, Container, Head, Heading, Html, Preview, Section, Text,
 } from 'npm:@react-email/components@0.0.22'
 
+// Brand name shown in the email (kept in Hebrew regardless of the sender config).
+const BRAND = 'באמונה שלמה'
+
 interface Props { siteName: string; confirmationUrl: string }
 
 export const MagicLinkEmail = ({ siteName, confirmationUrl }: Props) => (
   <Html lang="he" dir="rtl">
     <Head />
-    <Preview>קישור כניסה ל-{siteName}</Preview>
+    <Preview>קישור כניסה ל-{BRAND}</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Section style={header}><Heading style={brand}>✨ {siteName}</Heading></Section>
+        <Section style={header}><Heading style={brand}>✨ {BRAND}</Heading></Section>
         <Section style={card}>
           <Heading style={h1}>קישור כניסה</Heading>
           <Text style={text}>לחצי על הכפתור כדי להיכנס לחשבון שלך.</Text>
@@ -23,7 +26,7 @@ export const MagicLinkEmail = ({ siteName, confirmationUrl }: Props) => (
           </Section>
           <Text style={muted}>אם לא ביקשת קישור — אפשר להתעלם.</Text>
         </Section>
-        <Text style={footer}>💛 {siteName}</Text>
+        <Text style={footer}>💛 {BRAND}</Text>
       </Container>
     </Body>
   </Html>

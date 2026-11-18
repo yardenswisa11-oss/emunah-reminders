@@ -6,15 +6,18 @@ import {
   Body, Button, Container, Head, Heading, Html, Preview, Section, Text,
 } from 'npm:@react-email/components@0.0.22'
 
-interface Props { siteName: string; confirmationUrl: string }
+// Brand name shown in the email (kept in Hebrew regardless of the sender config).
+const BRAND = 'באמונה שלמה'
+
+interface Props { siteName: string; siteUrl?: string; recipient?: string; confirmationUrl: string }
 
 export const SignupEmail = ({ siteName, confirmationUrl }: Props) => (
   <Html lang="he" dir="rtl">
     <Head />
-    <Preview>אישור הרשמה ל-{siteName}</Preview>
+    <Preview>אישור הרשמה ל-{BRAND}</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Section style={header}><Heading style={brand}>✨ {siteName}</Heading></Section>
+        <Section style={header}><Heading style={brand}>✨ {BRAND}</Heading></Section>
         <Section style={card}>
           <Heading style={h1}>ברוכים הבאים! 🌸</Heading>
           <Text style={text}>
@@ -25,7 +28,7 @@ export const SignupEmail = ({ siteName, confirmationUrl }: Props) => (
           </Section>
           <Text style={muted}>אם לא נרשמת — אפשר להתעלם מהמייל הזה.</Text>
         </Section>
-        <Text style={footer}>💛 {siteName}</Text>
+        <Text style={footer}>💛 {BRAND}</Text>
       </Container>
     </Body>
   </Html>

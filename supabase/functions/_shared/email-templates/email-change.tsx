@@ -6,6 +6,9 @@ import {
   Body, Button, Container, Head, Heading, Html, Preview, Section, Text,
 } from 'npm:@react-email/components@0.0.22'
 
+// Brand name shown in the email (kept in Hebrew regardless of the sender config).
+const BRAND = 'באמונה שלמה'
+
 interface Props {
   siteName: string
   oldEmail: string
@@ -17,10 +20,10 @@ interface Props {
 export const EmailChangeEmail = ({ siteName, oldEmail, newEmail, confirmationUrl }: Props) => (
   <Html lang="he" dir="rtl">
     <Head />
-    <Preview>אישור שינוי כתובת מייל ב-{siteName}</Preview>
+    <Preview>אישור שינוי כתובת מייל ב-{BRAND}</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Section style={header}><Heading style={brand}>✨ {siteName}</Heading></Section>
+        <Section style={header}><Heading style={brand}>✨ {BRAND}</Heading></Section>
         <Section style={card}>
           <Heading style={h1}>אישור שינוי כתובת מייל</Heading>
           <Text style={text}>
@@ -31,7 +34,7 @@ export const EmailChangeEmail = ({ siteName, oldEmail, newEmail, confirmationUrl
           </Section>
           <Text style={muted}>אם לא ביקשת זאת — מומלץ לאבטח את החשבון מיד.</Text>
         </Section>
-        <Text style={footer}>💛 {siteName}</Text>
+        <Text style={footer}>💛 {BRAND}</Text>
       </Container>
     </Body>
   </Html>
