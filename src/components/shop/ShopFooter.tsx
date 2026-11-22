@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Instagram, ShoppingBag, Gift, Sparkles, Loader2, Check, Mail } from "lucide-react";
+import { TikTokIcon, TIKTOK_URL, TIKTOK_HANDLE } from "@/components/shop/TikTokIcon";
 import { SHOP_EMAIL, SHOP_EMAIL_HREF } from "@/lib/contact";
 import { useState } from "react";
 import logoShop from "@/assets/logo-shop.png";
@@ -115,7 +116,7 @@ const ShopFooter = () => {
 
           {/* Instagram */}
           <div className="space-y-3">
-            <h4 className="text-gold font-heading font-bold text-lg">עקבו אחרינו באינסטגרם</h4>
+            <h4 className="text-gold font-heading font-bold text-lg">עקבו אחרינו</h4>
             <a
               href={INSTAGRAM_URL}
               target="_blank"
@@ -134,6 +135,21 @@ const ShopFooter = () => {
               </div>
               <div className="mt-3 text-center text-xs font-semibold text-gold group-hover:underline">
                 עקבו עכשיו ←
+              </div>
+            </a>
+            <a
+              href={TIKTOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`טיקטוק ${TIKTOK_HANDLE}`}
+              className="flex items-center gap-3 rounded-xl border border-gold/30 p-4 hover:border-gold/60 transition-all"
+            >
+              <div className="flex items-center justify-center h-12 w-12 rounded-full bg-warm-white text-black shrink-0">
+                <TikTokIcon className="h-6 w-6" />
+              </div>
+              <div className="text-right flex-1 min-w-0">
+                <div className="text-warm-white font-semibold truncate">@{TIKTOK_HANDLE}</div>
+                <div className="text-xs text-warm-white/70">סרטוני קשירה והשראה בטיקטוק</div>
               </div>
             </a>
             <div className="flex flex-wrap items-center md:justify-start justify-center gap-3 pt-2">

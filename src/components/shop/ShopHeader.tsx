@@ -9,6 +9,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose 
 import logoShop from "@/assets/logo-shop.png";
 import brideIcon from "@/assets/bride-icon.png";
 
+import { TikTokIcon, TIKTOK_URL } from "@/components/shop/TikTokIcon";
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 
 const MENU_CATEGORIES: { key: string; label: string; icon: typeof Layers; comingSoon?: boolean }[] = [
@@ -91,6 +92,7 @@ export const ShopHeader = () => {
           <Link to="/club" className="hover:text-gold transition-colors inline-flex items-center gap-1"><Crown className="h-3.5 w-3.5" />מועדון</Link>
           
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">אינסטגרם</a>
+          <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">טיקטוק</a>
           <span className="inline-flex items-center gap-1.5 text-gold/80 cursor-default">
             <img src={brideIcon} alt="" width={28} height={28} className="h-7 w-7 object-contain drop-shadow" />
             בקרוב מארזים לכלות
@@ -178,6 +180,14 @@ export const ShopHeader = () => {
                       className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors"
                     >
                       <Instagram className="h-4 w-4 text-gold" /> אינסטגרם
+                    </a>
+                    <a
+                      href={TIKTOK_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors"
+                    >
+                      <TikTokIcon className="h-4 w-4 text-gold" /> טיקטוק
                     </a>
                   </nav>
                 </div>
