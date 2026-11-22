@@ -1,42 +1,42 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { useLayoutEffect } from "react";
+import { lazy, Suspense, useLayoutEffect } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/useAuth";
 import { useCartSync } from "@/hooks/useCartSync";
 import { usePwaInstallTracker } from "@/hooks/usePwaInstallTracker";
-import Index from "./pages/Index.tsx";
-import Auth from "./pages/Auth.tsx";
-import ResetPassword from "./pages/ResetPassword.tsx";
-import Terms from "./pages/Terms.tsx";
-import Privacy from "./pages/Privacy.tsx";
-import Accessibility from "./pages/Accessibility.tsx";
-import Returns from "./pages/Returns.tsx";
+const Index = lazy(() => import("./pages/Index.tsx"));
+const Auth = lazy(() => import("./pages/Auth.tsx"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword.tsx"));
+const Terms = lazy(() => import("./pages/Terms.tsx"));
+const Privacy = lazy(() => import("./pages/Privacy.tsx"));
+const Accessibility = lazy(() => import("./pages/Accessibility.tsx"));
+const Returns = lazy(() => import("./pages/Returns.tsx"));
 
-import Admin from "./pages/Admin.tsx";
-import AdminProducts from "./pages/AdminProducts.tsx";
-import AdminCategories from "./pages/AdminCategories.tsx";
-import AdminLogin from "./pages/AdminLogin.tsx";
-import AdminUsers from "./pages/AdminUsers.tsx";
-import AdminOrders from "./pages/AdminOrders.tsx";
-import AdminGiftCards from "./pages/AdminGiftCards.tsx";
-import AdminClub from "./pages/AdminClub.tsx";
-import AdminShipping from "./pages/AdminShipping.tsx";
-import Shop from "./pages/Shop.tsx";
-import ProductDetail from "./pages/ProductDetail.tsx";
-import About from "./pages/About.tsx";
-import Wishlist from "./pages/Wishlist.tsx";
-import Checkout from "./pages/Checkout.tsx";
-import OrderSuccess from "./pages/OrderSuccess.tsx";
-import GiftCard from "./pages/GiftCard.tsx";
-import Club from "./pages/Club.tsx";
-import Parasha from "./pages/Parasha.tsx";
-import Giveaway from "./pages/Giveaway.tsx";
-import DailyScarves from "./pages/DailyScarves.tsx";
-import DecryptCard from "./pages/DecryptCard.tsx";
-import NotFound from "./pages/NotFound.tsx";
+const Admin = lazy(() => import("./pages/Admin.tsx"));
+const AdminProducts = lazy(() => import("./pages/AdminProducts.tsx"));
+const AdminCategories = lazy(() => import("./pages/AdminCategories.tsx"));
+const AdminLogin = lazy(() => import("./pages/AdminLogin.tsx"));
+const AdminUsers = lazy(() => import("./pages/AdminUsers.tsx"));
+const AdminOrders = lazy(() => import("./pages/AdminOrders.tsx"));
+const AdminGiftCards = lazy(() => import("./pages/AdminGiftCards.tsx"));
+const AdminClub = lazy(() => import("./pages/AdminClub.tsx"));
+const AdminShipping = lazy(() => import("./pages/AdminShipping.tsx"));
+const Shop = lazy(() => import("./pages/Shop.tsx"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail.tsx"));
+const About = lazy(() => import("./pages/About.tsx"));
+const Wishlist = lazy(() => import("./pages/Wishlist.tsx"));
+const Checkout = lazy(() => import("./pages/Checkout.tsx"));
+const OrderSuccess = lazy(() => import("./pages/OrderSuccess.tsx"));
+const GiftCard = lazy(() => import("./pages/GiftCard.tsx"));
+const Club = lazy(() => import("./pages/Club.tsx"));
+const Parasha = lazy(() => import("./pages/Parasha.tsx"));
+const Giveaway = lazy(() => import("./pages/Giveaway.tsx"));
+const DailyScarves = lazy(() => import("./pages/DailyScarves.tsx"));
+const DecryptCard = lazy(() => import("./pages/DecryptCard.tsx"));
+const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 import FeedbackButton from "./components/FeedbackButton";
 import ScrollToTopButton from "./components/ScrollToTopButton";
 import AccessibilityButton from "./components/AccessibilityButton";
@@ -73,6 +73,8 @@ const AppInner = () => {
   return (
     <>
       <ScrollToTopOnRouteChange />
+      {/* Each page loads only when visited, so shoppers don't download the admin/app code */}
+      <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/app" element={<Index />} />
@@ -110,6 +112,7 @@ const AppInner = () => {
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
       
       <ScrollToTopButton />
       <AccessibilityButton />

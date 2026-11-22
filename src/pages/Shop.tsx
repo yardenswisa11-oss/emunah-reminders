@@ -16,7 +16,7 @@ import CarouselRow from "@/components/shop/CarouselRow";
 
 import RemindersAppBanner from "@/components/shop/RemindersAppBanner";
 import { DAILY_SCARVES_WHATSAPP_URL } from "@/components/shop/DailyScarvesBanner";
-import dailyScarvesModel from "@/assets/daily-scarves-model.jpg.asset.json";
+import dailyScarvesModel from "@/assets/daily-scarves-model-small.jpg.asset.json";
 import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, Gift, Heart, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
@@ -577,7 +577,7 @@ const Shop = () => {
 
         {/* Products */}
         {loading ? (
-          <div className="flex justify-center py-20">
+          <div className="flex justify-center items-start pt-20 min-h-[70vh]">
             <Loader2 className="h-10 w-10 animate-spin text-gold" />
           </div>
         ) : filtered.length === 0 ? (

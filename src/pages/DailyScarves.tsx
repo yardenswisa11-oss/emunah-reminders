@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import logoShop from "@/assets/logo-shop.png";
 import { SeoHelmet } from "@/components/SeoHelmet";
 import DailyScarvesBanner, { DAILY_SCARVES_WHATSAPP_URL } from "@/components/shop/DailyScarvesBanner";
-import dailyScarvesModel from "@/assets/daily-scarves-model.jpg.asset.json";
+import dailyScarvesModel from "@/assets/daily-scarves-model-small.jpg.asset.json";
 
 /** Stand-alone promo page for the everyday scarves (WhatsApp sales) — shareable at /daily. */
 const DailyScarves = () => (

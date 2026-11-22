@@ -1,4 +1,4 @@
-import dailyScarvesModel from "@/assets/daily-scarves-model.jpg.asset.json";
+import dailyScarvesModel from "@/assets/daily-scarves-model-small.jpg.asset.json";
 
 const WHATSAPP_NUMBER = "972539419361";
 const WHATSAPP_MESSAGE = "היי, אשמח לראות את קולקציית מטפחות היומיום 💕";

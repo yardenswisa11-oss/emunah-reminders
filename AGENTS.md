@@ -9,3 +9,4 @@
 - Admin screens decide access with `useIsAdmin` (user_roles), never by comparing the email.
 - The card decryption password lives only in the `CARD_DECRYPT_PASSWORD` secret; never hardcode it.
 - Stock is taken only inside `place-order` via the `reserve_order_stock` DB function (atomic, service-role only), and given back by the `orders_sync_stock` trigger on cancel/fail/refund/delete — the browser never changes stock, so two shoppers can't oversell.
+- All pages in `src/App.tsx` are loaded with `React.lazy` inside one `Suspense` — shoppers download only the page they open, not the admin/app code.

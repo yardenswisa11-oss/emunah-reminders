@@ -220,7 +220,8 @@ const ProductDetail = () => {
         </div>
 
         {loading ? (
-          <div className="flex justify-center py-20">
+          // Reserve page height while loading so the footer doesn't flash and jump
+          <div className="flex justify-center items-start pt-20 min-h-[100vh]">
             <Loader2 className="h-10 w-10 animate-spin text-gold" />
           </div>
         ) : !product ? (
