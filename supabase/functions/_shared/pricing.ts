@@ -4,11 +4,21 @@
 export const SALE_PRICE = 60;
 export const CLUB_PERCENT = 10;
 
-export function getTierDiscount(qty: number): number {
-  if (qty >= 4) return 105;
-  if (qty === 3) return 70;
-  if (qty === 2) return 35;
-  return 0;
+// Launch promo: a flat percentage off every scarf in these categories.
+export const LAUNCH_PERCENT = 20;
+export const LAUNCH_CATEGORIES = ["מטפחות משולבות", "מטפחות בעיצוב מיוחד", "מטפחות פרימיום"];
+/** false = no stacking: the club % applies only to items without the launch discount. */
+export const CLUB_STACKS_WITH_LAUNCH = false;
+
+export function isLaunchCategory(types?: string[] | string | null): boolean {
+  if (!types) return false;
+  const arr = Array.isArray(types) ? types : [types];
+  return arr.some((t) => LAUNCH_CATEGORIES.includes(t));
+}
+
+/** Launch unit price, rounded to a whole shekel. */
+export function launchUnitPrice(price: number): number {
+  return Math.round(price * (100 - LAUNCH_PERCENT) / 100);
 }
 
 export function isSaleTagged(values?: string[] | null): boolean {
@@ -19,6 +29,8 @@ export interface PricedLine {
   unitPrice: number;
   quantity: number;
   isSale: boolean;
+  /** in a launch category (ignored for sale items) */
+  isLaunch: boolean;
 }
 
 export interface DiscountCodeRule {
@@ -37,7 +49,7 @@ export interface OrderTotals {
   promoDiscount: number;
   clubDiscount: number;
   codeDiscount: number;
-  /** subtotal after the tiered promo (stored as orders.subtotal) */
+  /** subtotal after the launch promo (stored as orders.subtotal) */
   promoSubtotal: number;
   shipping: number;
   giftAmount: number;
@@ -58,16 +70,16 @@ export function computeOrderTotals(input: {
 }): OrderTotals {
   const { lines, isClubMember, discountCode, giftCardBalance, shipping } = input;
   const subtotal = round2(lines.reduce((s, l) => s + l.unitPrice * l.quantity, 0));
-  const eligible = lines.filter((l) => !l.isSale);
-  const quantity = eligible.reduce((s, l) => s + l.quantity, 0);
-  const eligibleSubtotal = eligible.reduce((s, l) => s + l.unitPrice * l.quantity, 0);
-  const promoCandidate = Math.min(getTierDiscount(quantity), eligibleSubtotal);
+  const launch = lines.filter((l) => l.isLaunch && !l.isSale);
+  const quantity = launch.reduce((s, l) => s + l.quantity, 0);
+  const promoDiscount = round2(
+    launch.reduce((s, l) => s + (l.unitPrice - launchUnitPrice(l.unitPrice)) * l.quantity, 0),
+  );
 
-  // No stacking: whichever is better — club 10% or the tiered promo.
-  const clubCandidate = isClubMember ? round2(subtotal * (CLUB_PERCENT / 100)) : 0;
-  const useClub = clubCandidate > promoCandidate;
-  const clubDiscount = useClub ? clubCandidate : 0;
-  const promoDiscount = useClub ? 0 : promoCandidate;
+  const clubBase = CLUB_STACKS_WITH_LAUNCH
+    ? subtotal - promoDiscount
+    : lines.filter((l) => !(l.isLaunch && !l.isSale)).reduce((s, l) => s + l.unitPrice * l.quantity, 0);
+  const clubDiscount = isClubMember ? round2(clubBase * (CLUB_PERCENT / 100)) : 0;
   const promoSubtotal = Math.max(0, round2(subtotal - promoDiscount));
 
   let codeDiscount = 0;

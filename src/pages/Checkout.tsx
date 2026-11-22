@@ -13,7 +13,7 @@ import ShopHeader from "@/components/shop/ShopHeader";
 import hfdLogo from "@/assets/hfd-logo.png.asset.json";
 import PaymentMethods from "@/components/shop/PaymentMethods";
 import { ArrowRight, Loader2, ShieldCheck, ShoppingBag, Sparkles, Tag, Gift, X, Check, Crown, UserCheck, Lock, Minus, Plus, Trash2 } from "lucide-react";
-import { calcPromo, PROMO_LABEL } from "@/lib/promo";
+import { calcPromo, getCartUnitPrice, PROMO_LABEL, CLUB_PERCENT, LAUNCH_PERCENT } from "@/lib/promo";
 import { toast } from "sonner";
 
 type AppliedCode = {
@@ -125,13 +125,10 @@ const Checkout = () => {
 
   const promo = calcPromo(items);
   const originalSubtotal = promo.subtotal;
-  // No stacking: apply whichever is better for the customer —
-  // club 10% discount OR the tiered launch promo.
-  const clubCandidate = isClubMember ? Math.round(originalSubtotal * 0.10 * 100) / 100 : 0;
-  const promoCandidate = promo.discount;
-  const useClub = clubCandidate > promoCandidate;
-  const clubDiscount = useClub ? clubCandidate : 0;
-  const promoDiscount = useClub ? 0 : promoCandidate;
+  // Launch % on launch-category scarves; club % only on the other items (no stacking).
+  // Mirrors supabase/functions/_shared/pricing.ts — the server recomputes the real total.
+  const promoDiscount = promo.discount;
+  const clubDiscount = isClubMember ? Math.round(promo.clubBase * (CLUB_PERCENT / 100) * 100) / 100 : 0;
   const promoSubtotal = Math.max(0, originalSubtotal - promoDiscount);
   const discountAmount = discount?.amount ?? 0;
   const subtotalAfterDiscount = Math.max(0, promoSubtotal - clubDiscount - discountAmount);
@@ -346,7 +343,7 @@ const Checkout = () => {
                 <Crown className="h-6 w-6 text-gold shrink-0" />
                 <div className="flex-1">
                   <p className="font-bold text-gold text-sm">חברת מועדון מזוהה ✨</p>
-                  <p className="text-xs text-warm-white/80">מוחלת עבורך ההנחה המשתלמת ביותר — ללא כפל הנחות</p>
+                  <p className="text-xs text-warm-white/80">{CLUB_PERCENT}% הנחה על מוצרים שאינם במבצע ההשקה — ללא כפל הנחות</p>
                 </div>
               </Card>
             ) : (
@@ -518,11 +515,21 @@ const Checkout = () => {
                           <Plus className="h-3 w-3" />
                         </button>
                       </div>
-                      <p className="text-sm text-gold font-bold">₪{parseFloat(i.price.amount).toFixed(0)} ליחידה</p>
+                      {(() => {
+                        const { now, was } = getCartUnitPrice(i);
+                        return (
+                          <p className="text-sm text-gold font-bold">
+                            ₪{now.toFixed(0)} ליחידה
+                            {was != null && (
+                              <span className="mr-1.5 text-xs font-normal text-warm-white/55 line-through">₪{was.toFixed(0)}</span>
+                            )}
+                          </p>
+                        );
+                      })()}
                     </div>
                   </div>
                   <div className="text-gold font-extrabold text-base whitespace-nowrap self-center">
-                    ₪{(i.quantity * parseFloat(i.price.amount)).toFixed(0)}
+                    ₪{(i.quantity * getCartUnitPrice(i).now).toFixed(0)}
                   </div>
                 </div>
               ))}
@@ -651,37 +658,6 @@ const Checkout = () => {
               <div className="border-t border-gold/20 pt-3 text-sm space-y-1">
                 <div className="flex justify-between"><span>סכום ביניים</span><span>₪{originalSubtotal.toFixed(0)}</span></div>
 
-                {/* Why this discount? — explain best-of logic to the customer */}
-                {(clubCandidate > 0 || promoCandidate > 0) && (
-                  <div className="rounded-md border border-gold/30 bg-black/30 p-2.5 my-2 text-[11px] leading-relaxed text-warm-white/85 space-y-1">
-                    <div className="flex items-center gap-1.5 text-gold font-bold text-xs">
-                      <Sparkles className="h-3.5 w-3.5" />
-                      בחרנו עבורך את ההנחה המשתלמת ביותר
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="flex items-center gap-1">
-                        <Crown className="h-3 w-3" /> הנחת מועדון 10%
-                      </span>
-                      <span className={useClub ? "text-gold font-bold" : "line-through opacity-60"}>
-                        -₪{clubCandidate.toFixed(0)}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>מבצע השקה ({promo.quantity} מטפחות)</span>
-                      <span className={!useClub && promoCandidate > 0 ? "text-gold font-bold" : "line-through opacity-60"}>
-                        -₪{promoCandidate.toFixed(0)}
-                      </span>
-                    </div>
-                    <p className="text-warm-white/70">
-                      {useClub
-                        ? `אין כפל הנחות — הנחת המועדון (₪${clubCandidate.toFixed(0)}) גבוהה יותר ממבצע ההשקה (₪${promoCandidate.toFixed(0)}), לכן היא זו שהוחלה.`
-                        : clubCandidate > 0
-                          ? `אין כפל הנחות — מבצע ההשקה (₪${promoCandidate.toFixed(0)}) גבוה יותר מהנחת המועדון (₪${clubCandidate.toFixed(0)}), לכן הוא זה שהוחל.`
-                          : "מבצע ההשקה הוחל על ההזמנה שלך."}
-                    </p>
-                  </div>
-                )}
-
                 {promoDiscount > 0 && (
                   <div className="rounded-md border border-gold/40 bg-gradient-to-l from-gold/10 to-transparent p-2 my-2">
                     <div className="flex items-center gap-1.5 text-gold font-bold">
@@ -689,13 +665,10 @@ const Checkout = () => {
                       <span className="text-xs">{PROMO_LABEL}</span>
                     </div>
                     <div className="flex justify-between text-gold mt-1">
-                      <span>הנחת מבצע השקה ({promo.quantity} פריטים)</span>
+                      <span>הנחת השקה {LAUNCH_PERCENT}% ({promo.quantity} מטפחות)</span>
                       <span>-₪{promoDiscount.toFixed(0)}</span>
                     </div>
                   </div>
-                )}
-                {!useClub && promo.nudge && (
-                  <p className="text-xs text-gold font-bold text-right">{promo.nudge}</p>
                 )}
 
                 {/* Promo / Gift card input */}
@@ -757,7 +730,7 @@ const Checkout = () => {
 
                 {clubDiscount > 0 && (
                   <div className="flex justify-between text-gold">
-                    <span className="flex items-center gap-1"><Crown className="h-3 w-3" /> חברת מועדון (10%)</span>
+                    <span className="flex items-center gap-1"><Crown className="h-3 w-3" /> חברת מועדון ({CLUB_PERCENT}%)</span>
                     <span>-₪{clubDiscount.toFixed(0)}</span>
                   </div>
                 )}

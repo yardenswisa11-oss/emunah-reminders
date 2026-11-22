@@ -60,10 +60,10 @@ export const ShopHeader = () => {
         aria-label="פרטי מבצע ההשקה"
       >
         <span className="sm:hidden text-[12px] font-extrabold">
-          👑 מבצע השקה: עד ₪105 הנחה · לחצי לפרטים
+          👑 מבצע השקה: 20% הנחה · לחצי לפרטים
         </span>
         <span className="hidden sm:inline text-sm font-extrabold">
-          👑 מבצע השקה: 2 מטפחות ₪35 הנחה · 3 ב־₪70 הנחה · 4+ ב־₪105 הנחה
+          👑 מבצע השקה: 20% הנחה על מטפחות משולבות, בעיצוב מיוחד ופרימיום
         </span>
         <span className="hidden sm:inline text-[11px] md:text-xs font-bold"> | 📦 משלוח חינם מעל 450 ₪</span>
       </button>

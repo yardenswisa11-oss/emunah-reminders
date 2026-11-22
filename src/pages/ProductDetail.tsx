@@ -5,6 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import ShopFooter from "@/components/shop/ShopFooter";
 import ShopHeader from "@/components/shop/ShopHeader";
 import { getEffectivePrice } from "@/lib/promo";
+import { PriceTag } from "@/components/shop/PriceTag";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -362,15 +363,7 @@ const ProductDetail = () => {
                 <div className="flex items-center justify-between gap-3 border-y border-gold/20 py-4">
                   {(() => {
                     if (!variant) return <p />;
-                    const admin = parseFloat(variant.price.amount);
-              const sale = getEffectivePrice(admin, product.productType);
-              return (
-                <div className="flex items-baseline gap-1.5">
-                  <p className="font-shop text-lg font-extrabold text-gold leading-none">
-                    ₪{sale.toFixed(0)}
-                  </p>
-                </div>
-              );
+                    return <PriceTag adminPrice={parseFloat(variant.price.amount)} productType={product.productType} size="lg" />;
             })()}
                   <div className="flex items-center gap-2">
                     <button
@@ -567,15 +560,7 @@ const ProductDetail = () => {
           <div className="flex-1 min-w-0">
             <p className="text-[11px] text-warm-white/70 truncate">{product.title}</p>
             {(() => {
-              const admin = parseFloat(variant.price.amount);
-              const sale = getEffectivePrice(admin, product.productType);
-              return (
-                <div className="flex items-baseline gap-1.5">
-                  <p className="font-shop text-lg font-extrabold text-gold leading-none">
-                    ₪{sale.toFixed(0)}
-                  </p>
-                </div>
-              );
+              return <PriceTag adminPrice={parseFloat(variant.price.amount)} productType={product.productType} size="lg" />;
             })()}
           </div>
           <Button

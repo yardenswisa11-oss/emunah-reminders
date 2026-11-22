@@ -4,7 +4,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@3'
-import { computeOrderTotals, isSaleTagged, SALE_PRICE, type PricedLine } from '../_shared/pricing.ts'
+import { computeOrderTotals, isLaunchCategory, isSaleTagged, launchUnitPrice, LAUNCH_PERCENT, SALE_PRICE, type PricedLine } from '../_shared/pricing.ts'
 import { sendCustomerConfirmation, sendOwnerCardEmail } from '../_shared/order-emails.ts'
 
 const digits = (max: number) => z.string().transform((s) => s.replace(/\D/g, '')).pipe(z.string().max(max))
@@ -93,11 +93,12 @@ Deno.serve(async (req) => {
     }
     const isSale = isSaleTagged(p.product_type) || isSaleTagged(p.tags)
     const unitPrice = isSale ? SALE_PRICE : Number(p.price)
-    lines.push({ unitPrice, quantity: it.quantity, isSale })
+    const isLaunch = !isSale && isLaunchCategory(p.product_type)
+    lines.push({ unitPrice, quantity: it.quantity, isSale, isLaunch })
     const img = [...(p.product_images ?? [])].sort((a: any, b: any) => a.position - b.position)[0]
     itemRows.push({
       product_id: p.id, variant_id: variantId, title: p.title, variant_title: variantTitle,
-      price: unitPrice, quantity: it.quantity, image_url: img?.url ?? null,
+      price: isLaunch ? launchUnitPrice(unitPrice) : unitPrice, quantity: it.quantity, image_url: img?.url ?? null,
     })
   }
 
@@ -160,7 +161,7 @@ Deno.serve(async (req) => {
   const c = body.customer
   const shippingAddressText = `${c.address}, ${c.city}${c.zip ? ` (${c.zip})` : ''}`
   const notes = [
-    totals.promoDiscount > 0 ? `מבצע השקה — ${totals.quantity} פריטים, הנחה ₪${totals.promoDiscount.toFixed(0)}` : null,
+    totals.promoDiscount > 0 ? `מבצע השקה ${LAUNCH_PERCENT}% — ${totals.quantity} פריטים, הנחה ₪${totals.promoDiscount.toFixed(0)}` : null,
     totals.clubDiscount > 0 ? `הנחת חברת מועדון 10% — ₪${totals.clubDiscount.toFixed(0)}` : null,
     `תשלומים: ${body.card.installments}`,
     c.notes || null,

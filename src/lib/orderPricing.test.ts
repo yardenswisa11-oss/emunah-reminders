@@ -1,48 +1,61 @@
 import { describe, it, expect } from "vitest";
-import { computeOrderTotals, type PricedLine } from "../../supabase/functions/_shared/pricing";
+import { computeOrderTotals, isLaunchCategory, launchUnitPrice, type PricedLine } from "../../supabase/functions/_shared/pricing";
 
 const ship = { flat_rate: 35, free_shipping_threshold: 450 };
 const base = { isClubMember: false, discountCode: null, giftCardBalance: 0, shipping: ship };
-const scarves = (n: number, price = 150): PricedLine[] => [{ unitPrice: price, quantity: n, isSale: false }];
+// launch-category scarves (משולבות / עיצוב מיוחד / פרימיום)
+const scarves = (n: number, price = 150): PricedLine[] => [{ unitPrice: price, quantity: n, isSale: false, isLaunch: true }];
+// scarves outside the launch categories (e.g. נפחים)
+const other = (n: number, price = 150): PricedLine[] => [{ unitPrice: price, quantity: n, isSale: false, isLaunch: false }];
 
 describe("server order pricing", () => {
-  it("one scarf pays full price plus ₪35 shipping", () => {
-    const t = computeOrderTotals({ ...base, lines: scarves(1) });
-    expect(t.total).toBe(185);
+  it("launch scarf gets 20% off, plus ₪35 shipping", () => {
+    const t = computeOrderTotals({ ...base, lines: scarves(1, 150) });
+    expect(t.promoDiscount).toBe(30);
     expect(t.shipping).toBe(35);
+    expect(t.total).toBe(155);
   });
 
-  it("tiered promo: 2 = ₪35, 3 = ₪70, 4+ = ₪105 off", () => {
-    expect(computeOrderTotals({ ...base, lines: scarves(2) }).promoDiscount).toBe(35);
-    expect(computeOrderTotals({ ...base, lines: scarves(3) }).promoDiscount).toBe(70);
-    expect(computeOrderTotals({ ...base, lines: scarves(5) }).promoDiscount).toBe(105);
+  it("20% launch price is rounded to a whole shekel", () => {
+    expect(launchUnitPrice(189)).toBe(151);
+    expect(computeOrderTotals({ ...base, lines: scarves(2, 189) }).promoDiscount).toBe(76);
   });
 
-  it("sale scarves are excluded from the tiered promo", () => {
+  it("only משולבות, עיצוב מיוחד and פרימיום are in the launch promo", () => {
+    expect(isLaunchCategory(["מטפחות משולבות"])).toBe(true);
+    expect(isLaunchCategory(["מטפחות בעיצוב מיוחד"])).toBe(true);
+    expect(isLaunchCategory(["מטפחות פרימיום"])).toBe(true);
+    expect(isLaunchCategory(["נפחים"])).toBe(false);
+    expect(computeOrderTotals({ ...base, lines: other(2) }).promoDiscount).toBe(0);
+  });
+
+  it("sale scarves never get the launch discount", () => {
     const t = computeOrderTotals({
       ...base,
-      lines: [{ unitPrice: 60, quantity: 3, isSale: true }, { unitPrice: 150, quantity: 1, isSale: false }],
+      lines: [{ unitPrice: 60, quantity: 3, isSale: true, isLaunch: true }],
     });
     expect(t.promoDiscount).toBe(0);
   });
 
-  it("club 10% replaces the promo only when it is bigger (no stacking)", () => {
-    const small = computeOrderTotals({ ...base, isClubMember: true, lines: scarves(1, 200) });
-    expect(small.clubDiscount).toBe(20);
-    expect(small.promoDiscount).toBe(0);
-    const tiered = computeOrderTotals({ ...base, isClubMember: true, lines: scarves(2, 150) });
-    expect(tiered.promoDiscount).toBe(35);
-    expect(tiered.clubDiscount).toBe(0);
+  it("no stacking: club 10% only on items without the launch discount", () => {
+    const launchOnly = computeOrderTotals({ ...base, isClubMember: true, lines: scarves(1, 200) });
+    expect(launchOnly.promoDiscount).toBe(40);
+    expect(launchOnly.clubDiscount).toBe(0);
+    const mixed = computeOrderTotals({ ...base, isClubMember: true, lines: [...scarves(1, 200), ...other(1, 100)] });
+    expect(mixed.promoDiscount).toBe(40);
+    expect(mixed.clubDiscount).toBe(10);
   });
 
   it("free shipping from ₪450 after discounts", () => {
-    const t = computeOrderTotals({ ...base, lines: scarves(4, 140) }); // 560 - 105 = 455
+    const t = computeOrderTotals({ ...base, lines: scarves(4, 150) }); // 600 - 120 = 480
     expect(t.shipping).toBe(0);
-    expect(t.total).toBe(455);
+    expect(t.total).toBe(480);
+    const below = computeOrderTotals({ ...base, lines: scarves(3, 180) }); // 540 - 108 = 432
+    expect(below.shipping).toBe(35);
   });
 
   it("gift card covers at most its balance", () => {
-    const t = computeOrderTotals({ ...base, giftCardBalance: 100, lines: scarves(1) });
+    const t = computeOrderTotals({ ...base, giftCardBalance: 100, lines: other(1) });
     expect(t.giftAmount).toBe(100);
     expect(t.total).toBe(85);
   });
@@ -51,7 +64,7 @@ describe("server order pricing", () => {
     const t = computeOrderTotals({
       ...base,
       discountCode: { percent_off: 10, amount_off: null, min_order_amount: 300 },
-      lines: scarves(1),
+      lines: other(1),
     });
     expect(t.codeApplies).toBe(false);
     expect(t.codeDiscount).toBe(0);

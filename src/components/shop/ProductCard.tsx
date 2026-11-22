@@ -6,6 +6,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { ShopifyProduct } from "@/lib/shopify";
 import { getEffectivePrice } from "@/lib/promo";
+import { PriceTag } from "./PriceTag";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -202,19 +203,12 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
         <h3 className="font-shop font-semibold text-base line-clamp-1 text-warm-white group-hover:text-gold transition-colors">
           {node.title}
         </h3>
-        <div className="flex items-center justify-between pt-1">
-          <span className="text-[11px] text-muted-foreground font-shop-body">📦 משלוח חינם מעל 450 ₪</span>
-          {(() => {
-            const admin = parseFloat(node.priceRange.minVariantPrice.amount);
-            const sale = getEffectivePrice(admin, node.productType);
-            return (
-              <div className="flex items-baseline gap-1.5">
-                <p className="text-lg font-shop font-bold text-gold">
-                  ₪{sale.toFixed(0)}
-                </p>
-              </div>
-            );
-          })()}
+        <div className="flex flex-wrap-reverse items-center justify-between gap-x-2 gap-y-1 pt-1">
+          <span className="text-[11px] text-muted-foreground font-shop-body whitespace-nowrap">📦 משלוח חינם מעל 450 ₪</span>
+          <PriceTag
+            adminPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
+            productType={node.productType}
+          />
         </div>
         {(() => {
           const colors = getVariantColors(product);

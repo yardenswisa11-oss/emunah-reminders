@@ -1,7 +1,9 @@
 import { Crown, Sparkles } from "lucide-react";
-import { PROMO_TIERS } from "@/lib/promo";
+import { LAUNCH_PERCENT } from "@/lib/promo";
 
-// Launch promo banner — tiered discount by quantity. Highlighted at the top of the shop.
+const LAUNCH_LINES = ["מטפחות משולבות", "מטפחות בעיצוב מיוחד", "מטפחות פרימיום"];
+
+// Launch promo banner — flat % off the launch categories. Highlighted at the top of the shop.
 export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
   const scrollToProducts = () => {
     const el = document.getElementById("products") || document.getElementById("shop-products");
@@ -26,19 +28,17 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
         </span>
 
         <h2 className="font-shop text-2xl md:text-4xl font-extrabold text-warm-white leading-tight">
-          ככל שקונות יותר — <span className="text-gold">חוסכות יותר!</span>
+          לרגל ההשקה — <span className="text-gold">{LAUNCH_PERCENT}% הנחה!</span>
         </h2>
 
         <div className="grid grid-cols-3 gap-2 md:gap-4 w-full max-w-2xl">
-          {PROMO_TIERS.map((t, i) => (
+          {LAUNCH_LINES.map((name) => (
             <div
-              key={t.qty}
+              key={name}
               className="rounded-2xl border border-gold/60 bg-black/60 px-2 py-3 md:py-4 shadow-gold"
             >
-              <p className="font-shop text-2xl md:text-4xl font-extrabold text-gold leading-none">₪{t.discount}</p>
-              <p className="mt-1 text-[11px] md:text-sm font-shop-body text-warm-white/90">
-                הנחה על {i === PROMO_TIERS.length - 1 ? `${t.qty}+ מטפחות` : `${t.qty} מטפחות`}
-              </p>
+              <p className="font-shop text-2xl md:text-4xl font-extrabold text-gold leading-none">{LAUNCH_PERCENT}%</p>
+              <p className="mt-1 text-[11px] md:text-sm font-shop-body text-warm-white/90">{name}</p>
             </div>
           ))}
         </div>
@@ -53,7 +53,7 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
 
         <p className="inline-flex items-center gap-1 text-[11px] md:text-xs text-gold/90 font-shop-body">
           <Sparkles className="h-3 w-3" />
-          ההנחה מחושבת אוטומטית בעגלה · לא כולל מטפחות סייל
+          המחיר אחרי ההנחה כבר מופיע על כל מטפחת
         </p>
       </div>
 

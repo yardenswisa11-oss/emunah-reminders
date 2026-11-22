@@ -13,7 +13,7 @@ import {
 import { ShoppingBag, Minus, Plus, Trash2, ArrowLeft, Loader2, Truck } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { getVariantImageUrl } from "@/lib/shopify";
-import { calcPromo, PROMO_TIERS } from "@/lib/promo";
+import { calcPromo, getCartUnitPrice, LAUNCH_PERCENT, CLUB_PERCENT } from "@/lib/promo";
 import { Sparkles } from "lucide-react";
 
 const FREE_SHIPPING_THRESHOLD = 450;
@@ -87,9 +87,17 @@ export const CartDrawer = () => {
                         <p className="text-sm text-muted-foreground">
                           {item.selectedOptions.filter((o) => !o.name?.startsWith("_")).map((o) => o.value).join(" • ")}
                         </p>
-                        <p className="font-semibold text-gold">
-                          ₪{parseFloat(item.price.amount).toFixed(0)}
-                        </p>
+                        {(() => {
+                          const { now, was } = getCartUnitPrice(item);
+                          return (
+                            <p className="font-semibold text-gold">
+                              ₪{now.toFixed(0)}
+                              {was != null && (
+                                <span className="mr-1.5 text-xs font-normal text-muted-foreground line-through">₪{was.toFixed(0)}</span>
+                              )}
+                            </p>
+                          );
+                        })()}
                       </div>
                       <div className="flex flex-col items-end gap-2 flex-shrink-0">
                         <Button
@@ -142,16 +150,13 @@ export const CartDrawer = () => {
                 <div className="rounded-lg border border-gold/40 bg-gradient-to-l from-gold/10 to-transparent p-3 text-right">
                   <div className="flex items-center gap-2 text-gold font-shop font-bold text-sm">
                     <Sparkles className="h-4 w-4" />
-                    מבצע השקה — ככל שקונים יותר, חוסכים יותר
+                    מבצע השקה — {LAUNCH_PERCENT}% הנחה
                   </div>
                   <p className="text-xs text-warm-white/80 mt-1">
-                    {PROMO_TIERS.map((t, i) => `${t.qty}${i === PROMO_TIERS.length - 1 ? "+" : ""} → ₪${t.discount}`).join(" · ")} · לא כולל מטפחות סייל
+                    על כל המטפחות המשולבות, בעיצוב מיוחד והפרימיום · ההנחה כבר מחושבת במחיר
                   </p>
-                  {promo.nudge && (
-                    <p className="text-xs text-gold mt-1.5 font-bold">{promo.nudge}</p>
-                  )}
                   <p className="text-[11px] text-warm-white/70 mt-1.5">
-                    חברות מועדון: בקופה נחיל אוטומטית את ההנחה המשתלמת יותר — הנחת מועדון 10% או מבצע ההשקה (אין כפל הנחות).
+                    חברות מועדון: {CLUB_PERCENT}% הנחה על שאר המוצרים (אין כפל הנחות).
                   </p>
                 </div>
 
@@ -162,7 +167,7 @@ export const CartDrawer = () => {
                 </div>
                 {promo.discount > 0 && (
                   <div className="flex justify-between items-center text-sm text-gold">
-                    <span>הנחת מבצע השקה</span>
+                    <span>הנחת השקה {LAUNCH_PERCENT}%</span>
                     <span>-₪{promo.discount.toFixed(0)}</span>
                   </div>
                 )}
