@@ -7,8 +7,8 @@ export const CLUB_PERCENT = 10;
 // Launch promo: a flat percentage off every scarf in these categories.
 export const LAUNCH_PERCENT = 20;
 export const LAUNCH_CATEGORIES = ["מטפחות משולבות", "מטפחות בעיצוב מיוחד", "מטפחות פרימיום"];
-/** true = club % stacks: it applies to every item after the launch discount. */
-export const CLUB_STACKS_WITH_LAUNCH = true;
+/** false = no stacking: the club % applies only to items without the launch discount. */
+export const CLUB_STACKS_WITH_LAUNCH = false;
 
 export function isLaunchCategory(types?: string[] | string | null): boolean {
   if (!types) return false;
