@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { Music2, Share2, Instagram } from "lucide-react";
 import logoShop from "@/assets/logo-shop.png";
 import { SeoHelmet } from "@/components/SeoHelmet";
-import heroVideo from "@/assets/hero-video.mp4.asset.json";
+import heroVideo from "@/assets/hero-video-light.mp4.asset.json";
+import heroPoster from "@/assets/hero-video-poster.jpg.asset.json";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 const TIKTOK_URL = "https://www.tiktok.com/@bemunashlema.store";
@@ -50,6 +51,7 @@ const Giveaway = () => {
           <div className="relative mx-auto w-full max-w-[190px] sm:max-w-[230px] md:max-w-[320px] overflow-hidden rounded-2xl border border-gold/25 bg-black">
             <video
               src={heroVideo.url}
+              poster={heroPoster.url}
               className="w-full aspect-[9/16] max-h-[42vh] md:max-h-none object-cover"
               autoPlay
               muted

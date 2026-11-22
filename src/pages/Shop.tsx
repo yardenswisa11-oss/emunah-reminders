@@ -25,7 +25,8 @@ import {
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
 import heroBanner from "@/assets/hero-collection-banner.jpg";
-import heroVideo from "@/assets/hero-video.mp4.asset.json";
+import heroVideo from "@/assets/hero-video-light.mp4.asset.json";
+import heroPoster from "@/assets/hero-video-poster.jpg.asset.json";
 import catLace from "@/assets/cat-lace.jpg";
 import catEvening from "@/assets/cat-evening.jpg";
 import catShabbat from "@/assets/cat-shabbat.jpg";
@@ -40,6 +41,14 @@ type SortKey = "featured" | "price-asc" | "price-desc" | "name";
 const Shop = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
   const [loading, setLoading] = useState(true);
+  // Decided before first paint so a phone never downloads the desktop video (and vice versa)
+  const [isDesktop, setIsDesktop] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches);
+  useEffect(() => {
+    const mql = window.matchMedia("(min-width: 768px)");
+    const onChange = () => setIsDesktop(mql.matches);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
   const [activeCat, setActiveCat] = useState<string>("all");
   const [sort, setSort] = useState<SortKey>("featured");
   const [bestsellerIds, setBestsellerIds] = useState<string[]>([]);
@@ -189,30 +198,31 @@ const Shop = () => {
       {/* HERO */}
       <section dir="rtl" className="relative overflow-hidden border-b border-gold/20 bg-black">
         {/* Blurred full-bleed background using the same video (desktop only) */}
-        <video
-          src={heroVideo.url}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
+        {/* A still frame is enough here — it's blurred, so no need to download the video twice */}
+        <img
+          src={heroPoster.url}
+          alt=""
           aria-hidden="true"
+          decoding="async"
           className="hidden md:block absolute inset-0 w-full h-full object-cover scale-110 blur-3xl opacity-30 pointer-events-none"
         />
         <div className="hidden md:block absolute inset-0 bg-gradient-to-l from-black/85 via-black/60 to-black/85 pointer-events-none" />
 
         {/* ============ MOBILE HERO (portrait video + overlay text) ============ */}
         <div className="md:hidden relative w-full overflow-hidden" style={{ aspectRatio: "1080 / 1662" }}>
-          <video
-            src={heroVideo.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            className="absolute left-0 w-full"
-            style={{ height: `${(1920 / 1662) * 100}%`, top: `${-(206 / 1662) * 100}%` }}
-          />
+          {!isDesktop && (
+            <video
+              src={heroVideo.url}
+              poster={heroPoster.url}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              className="absolute left-0 w-full"
+              style={{ height: `${(1920 / 1662) * 100}%`, top: `${-(206 / 1662) * 100}%` }}
+            />
+          )}
           <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/70 to-transparent pointer-events-none" />
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
           <div className="absolute inset-x-0 bottom-0">
@@ -286,16 +296,19 @@ const Shop = () => {
                 {/* Decorative gold glow */}
                 <div className="absolute -inset-4 rounded-[2rem] bg-gradient-gold opacity-30 blur-2xl" />
                 <div className="relative overflow-hidden rounded-[1.5rem] ring-1 ring-gold/40 shadow-gold-lg" style={{ aspectRatio: "1080 / 1662" }}>
-                  <video
-                    src={heroVideo.url}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="auto"
-                    className="absolute left-0 w-full"
-                    style={{ height: `${(1920 / 1662) * 100}%`, top: `${-(206 / 1662) * 100}%` }}
-                  />
+                  {isDesktop && (
+                    <video
+                      src={heroVideo.url}
+                      poster={heroPoster.url}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                      className="absolute left-0 w-full"
+                      style={{ height: `${(1920 / 1662) * 100}%`, top: `${-(206 / 1662) * 100}%` }}
+                    />
+                  )}
                   <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
                 </div>
               </div>

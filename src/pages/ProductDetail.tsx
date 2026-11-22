@@ -256,7 +256,7 @@ const ProductDetail = () => {
                             activeImg === i && !missingVariantImage ? "border-gold shadow-gold" : "border-gold/20 opacity-70 hover:opacity-100"
                           )}
                         >
-                          <img src={img.node.url} alt="" className="w-full h-full object-cover object-top bg-secondary/20" />
+                          <img src={img.node.url} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover object-top bg-secondary/20" />
                         </button>
 
                       ))}
@@ -308,6 +308,7 @@ const ProductDetail = () => {
                           <img
                             src={currentImg.url}
                             alt={currentImg.altText || product.title}
+                            {...({ fetchpriority: "high" } as Record<string, string>)}
                             className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                           />
                         </button>
@@ -404,7 +405,7 @@ const ProductDetail = () => {
                           activeImg === i && !missingVariantImage ? "border-gold shadow-gold" : "border-gold/20 opacity-70 hover:opacity-100"
                         )}
                       >
-                        <img src={img.node.url} alt="" className="w-full h-full object-contain object-top bg-secondary/20" />
+                        <img src={img.node.url} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain object-top bg-secondary/20" />
                       </button>
                     ))}
                   </div>
