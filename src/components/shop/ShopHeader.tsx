@@ -8,7 +8,6 @@ import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import logoShop from "@/assets/logo-shop.png";
 import brideIcon from "@/assets/bride-icon.png";
-import { useSaleAvailable } from "@/hooks/useSaleAvailable";
 
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 
@@ -19,15 +18,11 @@ const MENU_CATEGORIES: { key: string; label: string; icon: typeof Layers; coming
   { key: "special", label: "מטפחות בעיצוב מיוחד", icon: Sparkles },
   { key: "premium", label: "מטפחות פרימיום", icon: Crown },
   { key: "volume", label: "נפחים", icon: Layers },
-  { key: "sale", label: "סייל", icon: Tag },
 ];
 
 export const ShopHeader = () => {
   const wishCount = useWishlistStore((s) => s.ids.length);
-  const saleAvailable = useSaleAvailable();
-  const menuCategories = MENU_CATEGORIES.map((c) =>
-    c.key === "sale" ? { ...c, comingSoon: saleAvailable !== true } : c
-  );
+  const menuCategories = MENU_CATEGORIES;
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {

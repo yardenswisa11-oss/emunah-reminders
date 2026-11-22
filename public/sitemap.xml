@@ -13,11 +13,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://bemunashlema.co.il/daily</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://bemunashlema.co.il/about</loc>
     
     <changefreq>monthly</changefreq>

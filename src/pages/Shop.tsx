@@ -15,7 +15,8 @@ import PromoBanner from "@/components/shop/PromoBanner";
 import CarouselRow from "@/components/shop/CarouselRow";
 
 import RemindersAppBanner from "@/components/shop/RemindersAppBanner";
-import DailyScarvesBanner from "@/components/shop/DailyScarvesBanner";
+import { DAILY_SCARVES_WHATSAPP_URL } from "@/components/shop/DailyScarvesBanner";
+import dailyScarvesModel from "@/assets/daily-scarves-model.jpg.asset.json";
 import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, Gift, Heart, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
@@ -23,11 +24,9 @@ import {
   storefrontApiRequest,
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
-import { isSaleItem } from "@/lib/promo";
 import heroBanner from "@/assets/hero-collection-banner.jpg";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import catLace from "@/assets/cat-lace.jpg";
-import catSequins from "@/assets/cat-sequins.jpg";
 import catEvening from "@/assets/cat-evening.jpg";
 import catShabbat from "@/assets/cat-shabbat.jpg";
 import catSpecialDesignAsset from "@/assets/cat-special-design.jpeg.asset.json";
@@ -101,14 +100,11 @@ const Shop = () => {
       { key: "evening", label: "מטפחות משולבות", subtitle: "אלגנטיות", img: catEvening, match: ["מטפחות משולבות"] },
       { key: "special", label: "מטפחות בעיצוב מיוחד", subtitle: "ייחודיות", img: catSpecialDesignAsset.url, match: ["מטפחות בעיצוב מיוחד"] },
       { key: "premium", label: "מטפחות פרימיום", subtitle: "יוקרה", img: catLace, match: ["מטפחות פרימיום"] },
-      { key: "sale", label: "סייל", subtitle: "מבצעים", img: catSequins, match: ["סייל"] },
       { key: "volume", label: "נפחים", subtitle: "וליום", img: catShabbat, match: ["נפחים"] },
     ],
     []
   );
 
-  // סייל "בקרוב" עד שיש לפחות מוצר אחד בקטגוריית סייל — נפתח אוטומטית
-  const saleComingSoon = !products.some((p) => isSaleItem(p.node.productType));
 
   // התאמה מדויקת בלבד לפי הקטגוריה שנבחרה בדשבורד (product_type)
   const matchesStaticCat = (p: ShopifyProduct, cat: { match: string[] }) => {
@@ -333,20 +329,55 @@ const Shop = () => {
             )}
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+            {/* Everyday scarves → WhatsApp (first, full-width so no one misses it) */}
+            <a
+              href={DAILY_SCARVES_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="מטפחות יומיום עד 60 ₪, 3 ב־120 ₪ — לצפייה בדגמים בוואטסאפ"
+              className="group relative col-span-2 md:col-span-4 overflow-hidden rounded-2xl border border-gold/50 bg-gradient-to-br from-black via-navy to-black shadow-gold transition-all duration-500 hover:-translate-y-0.5 hover:shadow-gold-lg"
+            >
+              <div className="pointer-events-none absolute -top-16 -left-16 h-44 w-44 rounded-full bg-gold/15 blur-3xl" />
+              <div className="pointer-events-none absolute top-2 right-2 h-3 w-3 border-t border-r border-gold/70 rounded-tr" />
+              <div className="pointer-events-none absolute bottom-2 left-2 h-3 w-3 border-b border-l border-gold/70 rounded-bl" />
+              <div className="relative flex items-center gap-4 md:gap-8 p-3 md:p-5">
+                <div className="relative w-28 sm:w-32 md:w-40 shrink-0">
+                  <div className="absolute -inset-1 rounded-xl bg-gradient-to-b from-gold/70 via-gold/25 to-gold/70 opacity-80 blur-[1px]" />
+                  <img
+                    src={dailyScarvesModel.url}
+                    alt="מטפחת יומיום"
+                    loading="lazy"
+                    className="relative aspect-[3/4] w-full rounded-xl object-cover object-top ring-1 ring-gold/40"
+                  />
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col items-center gap-2 md:gap-3 text-center">
+                  <span className="text-[10px] md:text-xs tracking-[0.15em] text-gold/80 font-shop font-semibold">קולקציית יומיום</span>
+                  <h3 className="font-shop text-lg sm:text-xl md:text-3xl font-extrabold leading-tight text-gradient-gold">
+                    מחפשת מטפחות יומיומיות?
+                  </h3>
+                  <p className="font-shop-body text-xs sm:text-sm md:text-lg text-warm-white/85">
+                    יפות ונוחות לכל יום — עד 60 ₪ בלבד 💕
+                  </p>
+                  <span className="inline-flex items-center rounded-full border border-gold/60 bg-gold/10 px-3 py-1 md:px-5 md:py-1.5 font-shop text-sm md:text-lg font-extrabold text-gold">
+                    3 ב־120 ₪
+                  </span>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-4 py-2 md:px-7 md:py-2.5 text-xs md:text-base font-shop font-bold text-whatsapp-foreground shadow-lg shadow-whatsapp/30 ring-1 ring-gold/40 transition-transform duration-300 group-hover:scale-105">
+                    לצפייה בדגמים בוואטסאפ
+                  </span>
+                </div>
+              </div>
+            </a>
             {staticCategories.map((c) => {
               const ov = categoryOverrides[c.key] || {};
               const label = ov.label || c.label;
               const subtitle = ov.subtitle || c.subtitle;
               const img = ov.image_url || c.img;
               const isActive = activeCat === c.key;
-              const comingSoon = c.key === "sale" && saleComingSoon;
               return (
                 <button
                   key={c.key}
-                  disabled={comingSoon}
-                  aria-label={comingSoon ? `${label} — בקרוב` : label}
+                  aria-label={label}
                   onClick={() => {
-                    if (comingSoon) return;
                     setActiveCat(c.key);
                     document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
                   }}
@@ -376,15 +407,6 @@ const Shop = () => {
                   {/* Shine sweep on hover */}
                   <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12" />
 
-                  {/* Coming soon overlay */}
-                  {comingSoon && (
-                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/55 backdrop-blur-[1px]">
-                      <span className="rounded-full border border-gold/70 bg-black/70 px-4 py-1.5 font-shop text-sm md:text-base font-extrabold text-gold tracking-wide shadow-gold">
-                        🔒 בקרוב
-                      </span>
-                    </div>
-                  )}
-
 
                   {/* Label block */}
                   <div className="absolute bottom-0 left-0 right-0 p-2.5 md:p-3 text-center z-20">
@@ -393,7 +415,7 @@ const Shop = () => {
                       {label}
                     </h3>
                     <p className="mt-0.5 text-[8px] md:text-[10px] text-warm-white/85 tracking-[0.25em] uppercase font-shop">
-                      {c.key === "sale" ? (comingSoon ? "בקרוב" : "מבצע קבוע") : subtitle}
+                      {subtitle}
                     </p>
                     <div className={`mx-auto mt-1.5 h-[2px] rounded-full bg-gradient-gold transition-all duration-500 ${
                       isActive ? "w-14 opacity-100" : "w-6 opacity-60 group-hover:w-12 group-hover:opacity-100"
@@ -405,8 +427,6 @@ const Shop = () => {
             </div>
           </div>
 
-        {/* Everyday scarves → WhatsApp */}
-        <DailyScarvesBanner />
 
         {/* Gift Card Banner */}
         <Link
@@ -543,20 +563,6 @@ const Shop = () => {
         {loading ? (
           <div className="flex justify-center py-20">
             <Loader2 className="h-10 w-10 animate-spin text-gold" />
-          </div>
-        ) : filtered.length === 0 && activeCat === "sale" && !searchQ ? (
-          <div className="text-center py-20 space-y-4">
-            <ShoppingBag className="h-16 w-16 text-gold mx-auto" />
-            <h2 className="text-2xl font-shop font-bold text-gold">הסייל — בקרוב</h2>
-            <p className="text-warm-white/70 max-w-md mx-auto font-shop-body">
-              מטפחות הסייל יעלו ממש בקרוב. בינתיים מוזמנת לגלות את שאר הקולקציה.
-            </p>
-            <button
-              onClick={() => setActiveCat("all")}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-2.5 text-sm font-shop font-bold text-black shadow-gold"
-            >
-              לכל המטפחות
-            </button>
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-20 space-y-4">
