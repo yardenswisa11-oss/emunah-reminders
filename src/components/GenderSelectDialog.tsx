@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -6,18 +7,23 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { Crown, Sparkles } from "lucide-react";
 
+const APP_PATHS = ["/", "/app", "/parasha"];
+
 const GenderSelectDialog = () => {
   const { user, profile, loading, refreshProfile } = useAuth();
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const { pathname } = useLocation();
+  // Only the reminders app personalises by gender — never block shoppers.
+  const isAppPage = APP_PATHS.includes(pathname);
 
   useEffect(() => {
-    if (!loading && user && profile && !profile.gender) {
+    if (isAppPage && !loading && user && profile && !profile.gender) {
       setOpen(true);
     } else {
       setOpen(false);
     }
-  }, [loading, user, profile]);
+  }, [isAppPage, loading, user, profile]);
 
   const choose = async (gender: "female" | "male") => {
     if (!user) return;
