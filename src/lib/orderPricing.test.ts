@@ -37,13 +37,20 @@ describe("server order pricing", () => {
     expect(t.promoDiscount).toBe(0);
   });
 
-  it("no stacking: club 10% only on items without the launch discount", () => {
+  it("club members get 20% launch and then another 10% on the launch price", () => {
     const launchOnly = computeOrderTotals({ ...base, isClubMember: true, lines: scarves(1, 200) });
-    expect(launchOnly.promoDiscount).toBe(40);
-    expect(launchOnly.clubDiscount).toBe(0);
+    expect(launchOnly.promoDiscount).toBe(40); // 200 -> 160
+    expect(launchOnly.clubDiscount).toBe(16); // 10% of 160
+    expect(launchOnly.total).toBe(144 + 35);
     const mixed = computeOrderTotals({ ...base, isClubMember: true, lines: [...scarves(1, 200), ...other(1, 100)] });
     expect(mixed.promoDiscount).toBe(40);
-    expect(mixed.clubDiscount).toBe(10);
+    expect(mixed.clubDiscount).toBe(26); // 10% of (160 + 100)
+  });
+
+  it("non-members get only the 20% launch discount", () => {
+    const t = computeOrderTotals({ ...base, isClubMember: false, lines: scarves(1, 200) });
+    expect(t.clubDiscount).toBe(0);
+    expect(t.total).toBe(160 + 35);
   });
 
   it("free shipping from ₪450 after discounts", () => {

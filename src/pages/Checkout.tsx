@@ -125,7 +125,7 @@ const Checkout = () => {
 
   const promo = calcPromo(items);
   const originalSubtotal = promo.subtotal;
-  // Launch % on launch-category scarves; club % only on the other items (no stacking).
+  // Launch % on launch-category scarves, then club % on the whole order after it (stacks).
   // Mirrors supabase/functions/_shared/pricing.ts — the server recomputes the real total.
   const promoDiscount = promo.discount;
   const clubDiscount = isClubMember ? Math.round(promo.clubBase * (CLUB_PERCENT / 100) * 100) / 100 : 0;
@@ -343,7 +343,7 @@ const Checkout = () => {
                 <Crown className="h-6 w-6 text-gold shrink-0" />
                 <div className="flex-1">
                   <p className="font-bold text-gold text-sm">חברת מועדון מזוהה ✨</p>
-                  <p className="text-xs text-warm-white/80">{CLUB_PERCENT}% הנחה על מוצרים שאינם במבצע ההשקה — ללא כפל הנחות</p>
+                  <p className="text-xs text-warm-white/80">עוד {CLUB_PERCENT}% הנחה על כל ההזמנה — גם על מחירי המבצע</p>
                 </div>
               </Card>
             ) : (

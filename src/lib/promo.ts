@@ -58,7 +58,7 @@ export interface PromoResult {
   total: number;
   /** number of scarves that got the launch discount */
   quantity: number;
-  /** amount the club % applies to (items without the launch discount) */
+  /** amount the club % applies to (everything, after the launch discount) */
   clubBase: number;
 }
 
