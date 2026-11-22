@@ -80,6 +80,8 @@ export function computeOrderTotals(input: {
     ? subtotal - promoDiscount
     : lines.filter((l) => !(l.isLaunch && !l.isSale)).reduce((s, l) => s + l.unitPrice * l.quantity, 0);
   const clubDiscount = isClubMember ? round2(clubBase * (CLUB_PERCENT / 100)) : 0;
+  // Discount codes (e.g. WELCOME10) never stack on launch-discounted scarves.
+  const codeBase = round2(lines.filter((l) => !(l.isLaunch && !l.isSale)).reduce((s, l) => s + l.unitPrice * l.quantity, 0));
   const promoSubtotal = Math.max(0, round2(subtotal - promoDiscount));
 
   let codeDiscount = 0;
@@ -89,12 +91,12 @@ export function computeOrderTotals(input: {
       codeApplies = false;
     } else {
       if (discountCode.percent_off) {
-        codeDiscount = round2(promoSubtotal * (discountCode.percent_off / 100));
+        codeDiscount = round2(codeBase * (discountCode.percent_off / 100));
       }
       if (discountCode.amount_off) {
         codeDiscount = Math.max(codeDiscount, Number(discountCode.amount_off));
       }
-      codeDiscount = Math.min(codeDiscount, promoSubtotal);
+      codeDiscount = Math.min(codeDiscount, codeBase);
     }
   }
 

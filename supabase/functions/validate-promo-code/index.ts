@@ -5,6 +5,8 @@ import { z } from 'npm:zod@3'
 const BodySchema = z.object({
   code: z.string().trim().min(1).max(50),
   subtotal: z.number().min(0),
+  /** part of the order a discount code may apply to (items outside the launch promo) */
+  eligible_subtotal: z.number().min(0).optional(),
   email: z.string().trim().email().max(255).optional(),
 })
 
@@ -74,16 +76,22 @@ Deno.serve(async (req) => {
         return ok({ valid: false, message: 'הקוד תקף רק להזמנה ראשונה' })
       }
     }
+    // Display only — place-order recomputes the real discount from the database.
+    const eligible = Math.min(subtotal, parsed.data.eligible_subtotal ?? subtotal)
+    if (eligible <= 0) {
+      return ok({ valid: false, message: 'קוד ההנחה לא חל על מטפחות במבצע ההשקה — הוסיפי מוצר שלא במבצע' })
+    }
     let discount = 0
-    if (dc.percent_off) discount = Math.round(subtotal * (dc.percent_off / 100) * 100) / 100
+    if (dc.percent_off) discount = Math.round(eligible * (dc.percent_off / 100) * 100) / 100
     if (dc.amount_off) discount = Math.max(discount, Number(dc.amount_off))
-    discount = Math.min(discount, subtotal)
+    discount = Math.min(discount, eligible)
     return ok({
       valid: true, type: 'discount', code: dc.code,
       amount: discount,
       percent_off: dc.percent_off ?? null,
+      amount_off: dc.amount_off ?? null,
       message: dc.percent_off
-        ? `${dc.percent_off}% הנחה — חיסכון ₪${discount.toFixed(2)}`
+        ? `${dc.percent_off}% הנחה על מוצרים שלא במבצע — חיסכון ₪${discount.toFixed(2)}`
         : `הנחה ₪${discount.toFixed(2)}`,
     })
   } catch (e) {

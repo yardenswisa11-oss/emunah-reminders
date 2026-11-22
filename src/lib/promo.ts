@@ -60,6 +60,8 @@ export interface PromoResult {
   quantity: number;
   /** amount the club % applies to (items without the launch discount) */
   clubBase: number;
+  /** amount discount codes apply to (items without the launch discount) */
+  codeBase: number;
 }
 
 export function isSaleCartItem(item: CartItem): boolean {
@@ -101,5 +103,6 @@ export function calcPromo(items: CartItem[]): PromoResult {
     total: Math.max(0, subtotal - discount),
     quantity,
     clubBase: CLUB_STACKS_WITH_LAUNCH ? subtotal - discount : nonLaunch,
+    codeBase: nonLaunch,
   };
 }

@@ -46,6 +46,14 @@ describe("server order pricing", () => {
     expect(mixed.clubDiscount).toBe(10);
   });
 
+  it("WELCOME10 code applies only to items outside the launch promo", () => {
+    const code = { percent_off: 10, amount_off: null, min_order_amount: 0 };
+    const launchOnly = computeOrderTotals({ ...base, discountCode: code, lines: scarves(1, 200) });
+    expect(launchOnly.codeDiscount).toBe(0);
+    const mixed = computeOrderTotals({ ...base, discountCode: code, lines: [...scarves(1, 200), ...other(1, 100)] });
+    expect(mixed.codeDiscount).toBe(10);
+  });
+
   it("free shipping from ₪450 after discounts", () => {
     const t = computeOrderTotals({ ...base, lines: scarves(4, 150) }); // 600 - 120 = 480
     expect(t.shipping).toBe(0);

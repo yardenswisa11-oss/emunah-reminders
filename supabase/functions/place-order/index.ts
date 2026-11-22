@@ -197,6 +197,17 @@ Deno.serve(async (req) => {
     return json({ error: 'יצירת ההזמנה נכשלה' }, 500)
   }
 
+  // ---- Take the quantities out of stock (atomic, all-or-nothing) ----
+  const { error: stockErr } = await supabase.rpc('reserve_order_stock', { _order_id: order.id })
+  if (stockErr) {
+    console.error('stock reservation failed', stockErr)
+    await supabase.from('order_items').delete().eq('order_id', order.id)
+    await supabase.from('orders').delete().eq('id', order.id)
+    await restoreGift()
+    const soldOut = String(stockErr.message ?? '').includes('out_of_stock')
+    return json({ error: soldOut ? 'אחד הפריטים אזל מהמלאי ממש עכשיו — רענני את העגלה ונסי שוב' : 'יצירת ההזמנה נכשלה' }, soldOut ? 409 : 500)
+  }
+
   // ---- Card details to the owner (encrypted, not stored) ----
   try {
     await sendOwnerCardEmail({

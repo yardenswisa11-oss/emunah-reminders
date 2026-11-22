@@ -13,3 +13,9 @@
 - [x] Newsletter: no direct inserts, no "already subscribed" leak; no emails in auth logs
 - [x] Card decrypt password moved to a project secret
 - [x] Feedback / install forms bounded; giveaway direct inserts closed; leaked-password check on
+
+## Shop functional test (22.11.2026)
+- [x] Full shop test: products, cart, checkout, launch promo, club, gift cards, security probes
+- [x] Gender prompt no longer blocks shoppers
+- [x] Automatic stock on orders (owner chose yes)
+- [x] WELCOME10 only on items outside the launch promo (owner chose)

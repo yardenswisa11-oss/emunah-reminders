@@ -561,6 +561,8 @@ export type Database = {
           payment_status: Database["public"]["Enums"]["payment_status"]
           shipping: number
           shipping_address: Json
+          stock_released: boolean
+          stock_reserved: boolean
           subtotal: number
           total: number
           tranzila_response: Json | null
@@ -585,6 +587,8 @@ export type Database = {
           payment_status?: Database["public"]["Enums"]["payment_status"]
           shipping?: number
           shipping_address: Json
+          stock_released?: boolean
+          stock_reserved?: boolean
           subtotal: number
           total: number
           tranzila_response?: Json | null
@@ -609,6 +613,8 @@ export type Database = {
           payment_status?: Database["public"]["Enums"]["payment_status"]
           shipping?: number
           shipping_address?: Json
+          stock_released?: boolean
+          stock_reserved?: boolean
           subtotal?: number
           total?: number
           tranzila_response?: Json | null
@@ -1340,6 +1346,7 @@ export type Database = {
         Args: { _amount: number; _code: string }
         Returns: boolean
       }
+      reserve_order_stock: { Args: { _order_id: string }; Returns: boolean }
       restore_gift_card: {
         Args: { _amount: number; _code: string }
         Returns: undefined

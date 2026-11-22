@@ -21,6 +21,8 @@ type AppliedCode = {
   type: "discount" | "gift_card";
   amount: number;
   message: string;
+  percentOff?: number | null;
+  amountOff?: number | null;
 };
 
 const Checkout = () => {
@@ -130,7 +132,16 @@ const Checkout = () => {
   const promoDiscount = promo.discount;
   const clubDiscount = isClubMember ? Math.round(promo.clubBase * (CLUB_PERCENT / 100) * 100) / 100 : 0;
   const promoSubtotal = Math.max(0, originalSubtotal - promoDiscount);
-  const discountAmount = discount?.amount ?? 0;
+  // Codes (e.g. WELCOME10) apply only to items outside the launch promo — recomputed live as the cart changes.
+  const discountAmount = discount
+    ? Math.min(
+        promo.codeBase,
+        Math.max(
+          discount.percentOff ? Math.round(promo.codeBase * (discount.percentOff / 100) * 100) / 100 : 0,
+          discount.amountOff ?? 0,
+        ),
+      )
+    : 0;
   const subtotalAfterDiscount = Math.max(0, promoSubtotal - clubDiscount - discountAmount);
   // Free shipping threshold is evaluated after all discounts (incl. gift card).
   const giftCandidate = giftCard?.amount ?? 0;
@@ -168,7 +179,7 @@ const Checkout = () => {
     setValidatingCode(true);
     try {
       const { data, error } = await supabase.functions.invoke("validate-promo-code", {
-        body: { code, subtotal: promoSubtotal, email: form.email || undefined },
+        body: { code, subtotal: promoSubtotal, eligible_subtotal: promo.codeBase, email: form.email || undefined },
       });
       if (error) throw error;
       if (!data?.valid) {
@@ -177,6 +188,7 @@ const Checkout = () => {
       }
       const applied: AppliedCode = {
         code: data.code, type: data.type, amount: Number(data.amount), message: data.message,
+        percentOff: data.percent_off ?? null, amountOff: data.amount_off != null ? Number(data.amount_off) : null,
       };
       if (data.type === "gift_card") {
         setGiftCard(applied);

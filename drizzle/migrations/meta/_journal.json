@@ -36,6 +36,13 @@
       "when": 1794928979439,
       "tag": "0004_lock_admin_club_and_public_forms",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795337375028,
+      "tag": "0005_auto_stock_on_orders",
+      "breakpoints": true
     }
   ]
 }
