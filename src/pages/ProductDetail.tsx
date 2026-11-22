@@ -30,7 +30,7 @@ import {
   ZoomIn,
 } from "lucide-react";
 
-import { storefrontApiRequest, PRODUCT_BY_HANDLE_QUERY, STOREFRONT_PRODUCTS_QUERY, ShopifyProduct, getVariantImageIndex } from "@/lib/shopify";
+import { storefrontApiRequest, PRODUCT_BY_HANDLE_QUERY, STOREFRONT_PRODUCTS_QUERY, ShopifyProduct, findVariantImageIndex } from "@/lib/shopify";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { useCartStore } from "@/stores/cartStore";
 import { useWishlistStore } from "@/stores/wishlistStore";
@@ -48,6 +48,8 @@ const ProductDetail = () => {
   const [related, setRelated] = useState<ShopifyProduct[]>([]);
 
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  // True when the chosen color has no photo of its own — show a note instead of another color's photo.
+  const [missingVariantImage, setMissingVariantImage] = useState(false);
 
   const addItem = useCartStore((s) => s.addItem);
   const isLoading = useCartStore((s) => s.isLoading);
@@ -113,15 +115,35 @@ const ProductDetail = () => {
     if (firstVariantSync.current) {
       firstVariantSync.current = false;
       setActiveImg(0);
+      setMissingVariantImage(false);
       return;
     }
-    const idx = getVariantImageIndex(product, selectedVariantId);
-    setActiveImg(idx);
+    const idx = findVariantImageIndex(product, selectedVariantId);
+    if (idx === null) {
+      setMissingVariantImage(true);
+    } else {
+      setMissingVariantImage(false);
+      setActiveImg(idx);
+    }
   }, [selectedVariantId, product]);
 
-  const nextImg = () => setActiveImg((i) => (i + 1) % Math.max(1, images.length));
-  const prevImg = () =>
+  const showImg = (i: number) => {
+    setMissingVariantImage(false);
+    setActiveImg(i);
+  };
+  const nextImg = () => {
+    setMissingVariantImage(false);
+    setActiveImg((i) => (i + 1) % Math.max(1, images.length));
+  };
+  const prevImg = () => {
+    setMissingVariantImage(false);
     setActiveImg((i) => (i - 1 + Math.max(1, images.length)) % Math.max(1, images.length));
+  };
+  const variantColorHex = variant?.selectedOptions?.find((o: any) => o.name === "צבע")?.value as string | undefined;
+  const variantName = (variant?.title || "").trim();
+  const missingPhotoWhatsappUrl = `https://wa.me/972539419361?text=${encodeURIComponent(
+    `היי, אשמח לראות תמונה של ${product?.title?.trim() || "המטפחת"} בצבע ${variantName} 💕`
+  )}`;
 
   // JSON-LD structured data for SEO / rich snippets
   const jsonLd = useMemo(() => {
@@ -227,10 +249,10 @@ const ProductDetail = () => {
                       {images.map((img: any, i: number) => (
                         <button
                           key={img.node.url}
-                          onClick={() => setActiveImg(i)}
+                          onClick={() => showImg(i)}
                           className={cn(
                             "aspect-[3/4] w-full rounded-lg overflow-hidden border-2 transition-all shrink-0",
-                            activeImg === i ? "border-gold shadow-gold" : "border-gold/20 opacity-70 hover:opacity-100"
+                            activeImg === i && !missingVariantImage ? "border-gold shadow-gold" : "border-gold/20 opacity-70 hover:opacity-100"
                           )}
                         >
                           <img src={img.node.url} alt="" className="w-full h-full object-cover object-top bg-secondary/20" />
@@ -241,7 +263,40 @@ const ProductDetail = () => {
                   )}
 
                   <div className="relative flex-1 aspect-[4/5] overflow-hidden rounded-2xl border border-gold/20 bg-secondary/20 group">
-                    {currentImg ? (
+                    {missingVariantImage ? (
+                      <div className="w-full h-full flex flex-col items-center justify-center gap-4 px-6 text-center bg-black/60">
+                        {variantColorHex?.startsWith("#") && (
+                          <span
+                            className="h-16 w-16 rounded-full border-2 border-gold shadow-gold"
+                            style={{ backgroundColor: variantColorHex }}
+                            aria-hidden="true"
+                          />
+                        )}
+                        <p className="font-shop text-lg md:text-xl font-bold text-warm-white">
+                          עדיין אין תמונה לצבע {variantName ? `"${variantName}"` : "הזה"}
+                        </p>
+                        <p className="text-sm text-warm-white/70 max-w-xs">
+                          {variant?.availableForSale ? "הצבע זמין להזמנה. " : ""}רוצה לראות אותו? נשלח לך תמונה בוואטסאפ
+                        </p>
+                        <a
+                          href={missingPhotoWhatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-6 py-2.5 text-sm font-shop font-bold text-whatsapp-foreground shadow-lg shadow-whatsapp/30 transition-transform hover:scale-105"
+                        >
+                          לבקש תמונה בוואטסאפ
+                        </a>
+                        {images.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => showImg(0)}
+                            className="text-xs text-gold underline underline-offset-4 hover:text-gold/80"
+                          >
+                            לצפייה בתמונות הדגם בצבעים אחרים
+                          </button>
+                        )}
+                      </div>
+                    ) : currentImg ? (
                       <>
                         <button
                           type="button"
@@ -342,10 +397,10 @@ const ProductDetail = () => {
                     {images.map((img: any, i: number) => (
                       <button
                         key={img.node.url}
-                        onClick={() => setActiveImg(i)}
+                        onClick={() => showImg(i)}
                         className={cn(
                           "aspect-square rounded-lg overflow-hidden border-2 transition-all",
-                          activeImg === i ? "border-gold shadow-gold" : "border-gold/20 opacity-70 hover:opacity-100"
+                          activeImg === i && !missingVariantImage ? "border-gold shadow-gold" : "border-gold/20 opacity-70 hover:opacity-100"
                         )}
                       >
                         <img src={img.node.url} alt="" className="w-full h-full object-contain object-top bg-secondary/20" />

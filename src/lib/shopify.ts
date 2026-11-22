@@ -228,18 +228,22 @@ type AnyProductNode = ShopifyProduct["node"] | any;
 /**
  * Find the image index that best matches a given variant.
  * Strategy:
- *   1. Match by image altText containing the variant's color value or title.
- *   2. Fall back to the variant's positional index (image[i] ↔ variant[i]).
- *   3. Fall back to 0 (first image).
+ *   1. Explicit "_image" mapping set in the admin.
+ *   2. Match by image altText containing the variant's color value or title.
+ *   Never guesses by position — a color without its own photo gets no photo.
  */
-export function getVariantImageIndex(product: AnyProductNode, variantId: string | null | undefined): number {
-  if (!product) return 0;
+/**
+ * The photo the admin actually linked to this variant (explicit "_image"
+ * index or an altText match), or null when this color has no photo of its own.
+ * A product with a single variant always uses its first photo.
+ */
+export function findVariantImageIndex(product: AnyProductNode, variantId: string | null | undefined): number | null {
+  if (!product) return null;
   const images = product.images?.edges || [];
-  if (images.length === 0 || !variantId) return 0;
+  if (images.length === 0 || !variantId) return null;
   const variants = product.variants?.edges || [];
-  const variantEdge = variants.find((v: any) => v.node.id === variantId);
-  const variant = variantEdge?.node;
-  if (!variant) return 0;
+  const variant = variants.find((v: any) => v.node.id === variantId)?.node;
+  if (!variant) return null;
 
   // 1. Explicit admin mapping via a hidden option "_image" holding the image index.
   const explicit = variant.selectedOptions?.find((o: any) => o.name === "_image")?.value;
@@ -248,9 +252,9 @@ export function getVariantImageIndex(product: AnyProductNode, variantId: string 
     if (!isNaN(n) && n >= 0 && n < images.length) return n;
   }
 
+  // 2. Image altText mentioning the color value or variant title.
   const color = variant.selectedOptions?.find((o: any) => o.name === "צבע")?.value?.toLowerCase();
-  const title = (variant.title || "").toLowerCase();
-
+  const title = (variant.title || "").trim().toLowerCase();
   const matchIdx = images.findIndex((img: any) => {
     const alt = (img.node.altText || "").toLowerCase();
     if (!alt) return false;
@@ -260,9 +264,14 @@ export function getVariantImageIndex(product: AnyProductNode, variantId: string 
   });
   if (matchIdx >= 0) return matchIdx;
 
-  const posIdx = variants.findIndex((v: any) => v.node.id === variantId);
-  if (posIdx >= 0 && posIdx < images.length) return posIdx;
-  return 0;
+  // 3. Single-variant product: its photos are by definition this variant.
+  if (variants.length <= 1) return 0;
+  return null;
+}
+
+/** Like findVariantImageIndex but always returns a usable index (falls back to the main photo). */
+export function getVariantImageIndex(product: AnyProductNode, variantId: string | null | undefined): number {
+  return findVariantImageIndex(product, variantId) ?? 0;
 }
 
 export function getVariantImageUrl(product: AnyProductNode, variantId: string | null | undefined): string | undefined {
