@@ -14,6 +14,26 @@
     </script>
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
+    <!-- Fonts: linked from HTML (not CSS @import) so they start downloading immediately -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Figtree:wght@300;400;500;600;700&display=swap" />
+    <!-- Shop: start downloading the hero cover photo before the app code runs -->
+    <script>
+      if (/^\/shop\/?$/.test(location.pathname)) {
+        var l = document.createElement('link');
+        l.rel = 'preload'; l.as = 'image';
+        l.href = '/__l5e/assets-v1/082ace89-734d-4005-ac3b-d51b9e765c52/hero-video-poster.jpg';
+        l.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(l);
+      } else if (/^\/daily\/?$/.test(location.pathname)) {
+        var d = document.createElement('link');
+        d.rel = 'preload'; d.as = 'image';
+        d.href = '/__l5e/assets-v1/71fe96f7-b497-4c21-bd55-385f485efdfd/daily-scarves-model-small.jpg';
+        d.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(d);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon.png">
     <title>באמונה שלמה — אפליקציית תזכורות דתיות וניהול אורח חיים יהודי</title>
