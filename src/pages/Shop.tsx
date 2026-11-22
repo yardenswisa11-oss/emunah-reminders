@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { SeoHelmet } from "@/components/SeoHelmet";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import ShopFooter from "@/components/shop/ShopFooter";
 import Testimonials from "@/components/shop/Testimonials";
@@ -47,6 +47,7 @@ const Shop = () => {
     Record<string, { image_url?: string | null; label?: string | null; subtitle?: string | null }>
   >({});
   const [params] = useSearchParams();
+  const location = useLocation();
   const searchQ = params.get("q")?.toLowerCase() || "";
   const catParam = params.get("cat");
 
@@ -87,6 +88,21 @@ const Shop = () => {
   useEffect(() => {
     setActiveCat(catParam || "all");
   }, [catParam]);
+
+  // A menu link to a category or a search jumps straight to the products,
+  // instead of leaving the shopper at the top of the home page.
+  useEffect(() => {
+    if (!catParam && !searchQ) {
+      // plain "/shop" (e.g. the "חנות" link) always opens at the top
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (loading) return;
+    const t = window.setTimeout(() => {
+      document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
+    return () => window.clearTimeout(t);
+  }, [loading, catParam, searchQ, location.key]);
 
   const categories = useMemo(() => {
     const set = new Set<string>();
@@ -537,7 +553,7 @@ const Shop = () => {
         <RemindersAppBanner />
 
         {/* Toolbar */}
-        <div id="products" className="flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-gold/15 pb-4">
+        <div id="products" className="scroll-mt-28 md:scroll-mt-32 flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-gold/15 pb-4">
           <p className="text-sm text-warm-white/70 font-shop-body">
             {loading ? "טוען..." : `${filtered.length} ${filtered.length === 1 ? "מוצר" : "מוצרים"}`}
             {searchQ && (

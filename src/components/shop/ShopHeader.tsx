@@ -128,7 +128,7 @@ export const ShopHeader = () => {
                       ) : (
                         <SheetClose asChild key={c.key}>
                           <Link
-                            to={c.key === "all" ? "/shop" : `/shop?cat=${c.key}`}
+                            to={`/shop?cat=${c.key}`}
                             className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-shop-body text-warm-white hover:bg-gold/10 hover:text-gold transition-colors border border-transparent hover:border-gold/30"
                           >
                             <c.icon className="h-4 w-4 text-gold" />
