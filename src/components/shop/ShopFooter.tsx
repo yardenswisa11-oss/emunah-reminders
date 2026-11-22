@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Instagram, ShoppingBag, Gift, Sparkles, Loader2, Check } from "lucide-react";
+import { Instagram, ShoppingBag, Gift, Sparkles, Loader2, Check, Mail } from "lucide-react";
+import { SHOP_EMAIL, SHOP_EMAIL_HREF } from "@/lib/contact";
 import { useState } from "react";
 import logoShop from "@/assets/logo-shop.png";
 import FeedbackButton from "@/components/FeedbackButton";
@@ -135,8 +136,16 @@ const ShopFooter = () => {
                 עקבו עכשיו ←
               </div>
             </a>
-            <div className="flex md:justify-start justify-center pt-2">
+            <div className="flex flex-wrap items-center md:justify-start justify-center gap-3 pt-2">
               <FeedbackButton variant="support" />
+              <a
+                href={SHOP_EMAIL_HREF}
+                className="inline-flex items-center gap-1.5 text-sm text-warm-white/90 hover:text-gold transition-colors"
+                dir="ltr"
+              >
+                <Mail className="h-4 w-4 text-gold" />
+                {SHOP_EMAIL}
+              </a>
             </div>
           </div>
         </div>

@@ -96,24 +96,27 @@ const FeedbackButton = forwardRef<FeedbackButtonHandle, FeedbackButtonProps>(
     const fullName = [profile?.first_name, profile?.last_name]
       .filter(Boolean)
       .join(" ");
-    const submittedEmail = parsed.data.email?.trim() || user?.email || null;
-    const submittedPhone = parsed.data.phone?.trim() || null;
-    const { error } = await supabase.from("feedback").insert({
-      user_id: user?.id ?? null,
-      name: fullName || null,
-      email: submittedEmail,
-      phone: submittedPhone,
-      message: parsed.data.message,
-      page_url:
-        typeof window !== "undefined"
-          ? window.location.pathname + window.location.search
-          : null,
+    const submittedEmail = parsed.data.email?.trim() || "";
+    const submittedPhone = parsed.data.phone?.trim() || "";
+    // Saved and emailed to the shop owner by the server.
+    const { data, error } = await supabase.functions.invoke("submit-inquiry", {
+      body: {
+        kind: variant,
+        name: fullName,
+        email: submittedEmail,
+        phone: submittedPhone,
+        message: parsed.data.message,
+        page_url:
+          typeof window !== "undefined"
+            ? (window.location.pathname + window.location.search).slice(0, 500)
+            : undefined,
+      },
     });
     setSubmitting(false);
-    if (error) {
+    if (error || !data?.ok) {
       toast({
         title: "שליחה נכשלה",
-        description: error.message,
+        description: "לא הצלחנו לשלוח את הפנייה, נסי שוב בעוד רגע",
         variant: "destructive",
       });
       return;

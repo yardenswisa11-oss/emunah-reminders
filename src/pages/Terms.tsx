@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { SeoHelmet } from "@/components/SeoHelmet";
+import { SHOP_EMAIL, SHOP_EMAIL_HREF } from "@/lib/contact";
 
 const Terms = () => {
   const location = useLocation();
@@ -96,8 +97,9 @@ const Terms = () => {
           <section>
             <h2 className="text-xl font-heading font-bold text-foreground mb-2">8. יצירת קשר</h2>
             <p>
-              לכל שאלה, בקשה או פנייה בנושא התקנון או זכויות יוצרים — ניתן לפנות אלינו דרך
-              עמוד הראשי של האתר.
+              לכל שאלה, בקשה או פנייה בנושא התקנון או זכויות יוצרים — ניתן לפנות אלינו במייל{" "}
+              <a href={SHOP_EMAIL_HREF} className="text-gold underline underline-offset-4" dir="ltr">{SHOP_EMAIL}</a>
+              {" "}או דרך כפתור "תמיכה ופניות" בתחתית האתר.
             </p>
           </section>
 

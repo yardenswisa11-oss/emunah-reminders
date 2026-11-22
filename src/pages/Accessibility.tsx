@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { SeoHelmet } from "@/components/SeoHelmet";
+import { SHOP_EMAIL, SHOP_EMAIL_HREF } from "@/lib/contact";
 
 const Accessibility = () => {
   return (
@@ -78,8 +79,9 @@ const Accessibility = () => {
               דרכי פנייה לרכז הנגישות
             </h2>
             <p>
-              נתקלת בבעיית נגישות? נשמח לטפל בזה במהירות. ניתן לפנות אלינו דרך עמוד הקשר
-              באפליקציה ולציין: תיאור התקלה, הדף שבו התרחשה, וסוג הטכנולוגיה המסייעת
+              נתקלת בבעיית נגישות? נשמח לטפל בזה במהירות. ניתן לפנות אלינו במייל{" "}
+              <a href={SHOP_EMAIL_HREF} className="text-gold underline underline-offset-4" dir="ltr">{SHOP_EMAIL}</a>
+              {" "}או דרך כפתור "תמיכה ופניות", ולציין: תיאור התקלה, הדף שבו התרחשה, וסוג הטכנולוגיה המסייעת
               שבשימוש (אם רלוונטי).
             </p>
             <p className="mt-2 text-sm text-muted-foreground">

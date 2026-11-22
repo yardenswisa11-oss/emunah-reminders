@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { ArrowRight, PackageCheck, RotateCcw, XCircle, MapPin, AlertTriangle, Mail, LifeBuoy } from "lucide-react";
 import FeedbackButton, { type FeedbackButtonHandle } from "@/components/FeedbackButton";
 import { SeoHelmet } from "@/components/SeoHelmet";
+import { SHOP_EMAIL, SHOP_EMAIL_HREF } from "@/lib/contact";
 
 const Returns = () => {
   const feedbackRef = useRef<FeedbackButtonHandle>(null);
@@ -112,6 +113,11 @@ const Returns = () => {
                 פתיחת תיבת תמיכה
               </button>
             </div>
+            <p className="mt-4 flex flex-wrap items-center gap-2">
+              <Mail className="w-4 h-4 text-gold" />
+              <span className="font-medium">מייל:</span>
+              <a href={SHOP_EMAIL_HREF} className="text-gold underline underline-offset-4" dir="ltr">{SHOP_EMAIL}</a>
+            </p>
             <p className="mt-4 flex items-center gap-2">
               <MapPin className="w-4 h-4 text-gold" />
               <span><strong>כתובת להחזרת מוצרים:</strong> יבנאל, ישראל.</span>
