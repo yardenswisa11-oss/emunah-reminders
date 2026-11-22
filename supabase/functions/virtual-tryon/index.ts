@@ -16,8 +16,6 @@ const DAILY_LIMIT = 1;
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
-  // FROZEN: coming soon — saves credits. Remove this line to re-enable.
-  if (true) return new Response(JSON.stringify({ error: 'בקרוב' }), { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 
 
   try {

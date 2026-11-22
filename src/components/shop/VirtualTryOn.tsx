@@ -249,8 +249,7 @@ const VirtualTryOn = () => {
   };
 
   useEffect(() => {
-    // Coming soon — virtual try-on is disabled to save credits
-    const handler = () => {};
+    const handler = () => setOpen(true);
     window.addEventListener("open-virtual-tryon", handler);
     return () => window.removeEventListener("open-virtual-tryon", handler);
   }, []);
@@ -262,15 +261,16 @@ const VirtualTryOn = () => {
         dir="rtl"
         className="fixed bottom-0 inset-x-0 z-30"
       >
-        <div
-          aria-label="מדידה וירטואלית AI — בקרוב"
-          className="w-full flex items-center justify-center gap-2 bg-muted text-muted-foreground border-t-2 border-gold/30 px-4 py-2.5 font-shop font-black cursor-not-allowed"
+        <button
+          onClick={() => setOpen(true)}
+          aria-label="מדידה וירטואלית AI"
+          className="w-full flex items-center justify-center gap-2 bg-gradient-to-l from-gold via-yellow-300 to-gold text-black border-t-2 border-yellow-200/70 shadow-[0_-4px_20px_-4px_hsl(var(--gold)/0.5)] px-4 py-2.5 font-shop font-black hover:brightness-110 active:brightness-95 transition"
         >
           <Sparkles className="h-4 w-4 shrink-0" />
           <span className="text-xs sm:text-sm leading-tight whitespace-nowrap">
-            🔒 מדידה וירטואלית AI — בקרוב
+            ✨ מדידה וירטואלית AI — לחברות מועדון
           </span>
-        </div>
+        </button>
       </div>
 
 
