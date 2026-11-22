@@ -54,7 +54,7 @@ export const PromoPopup = () => {
           </div>
           <DialogTitle className="font-shop text-3xl text-gold text-center">מבצע השקה 👑</DialogTitle>
           <DialogDescription className="font-shop-body text-warm-white/85 text-center text-base">
-            לרגל ההשקה — {LAUNCH_PERCENT}% הנחה על כל המטפחות האלה:
+            לרגל ההשקה — <span className="text-promo-highlight font-extrabold">{LAUNCH_PERCENT}% הנחה</span> על כל המטפחות האלה:
           </DialogDescription>
 
           <div className="space-y-2 pt-1">
@@ -64,7 +64,7 @@ export const PromoPopup = () => {
                 className="flex items-center justify-between rounded-xl border border-gold/50 bg-black/60 px-4 py-3"
               >
                 <span className="font-shop-body text-warm-white">{name}</span>
-                <span className="font-shop text-xl font-extrabold text-gold">{LAUNCH_PERCENT}% הנחה</span>
+                <span className="font-shop text-xl font-extrabold text-promo-highlight">{LAUNCH_PERCENT}% הנחה</span>
               </div>
             ))}
           </div>

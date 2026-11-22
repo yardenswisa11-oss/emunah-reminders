@@ -24,7 +24,7 @@ export const PriceTag = ({ adminPrice, productType, size = "sm", className }: Pr
           >
             ₪{was.toFixed(0)}
           </p>
-          <span dir="ltr" className="rounded-full bg-gradient-gold px-1.5 py-0.5 text-[10px] font-shop font-extrabold text-black leading-none">
+          <span dir="ltr" className="rounded-full border border-promo-highlight/60 bg-background px-1.5 py-0.5 text-[10px] font-shop font-extrabold text-promo-highlight leading-none">
             -{LAUNCH_PERCENT}%
           </span>
         </>

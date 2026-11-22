@@ -28,7 +28,7 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
         </span>
 
         <h2 className="font-shop text-2xl md:text-4xl font-extrabold text-warm-white leading-tight">
-          לרגל ההשקה — <span className="text-gold">{LAUNCH_PERCENT}% הנחה!</span>
+          לרגל ההשקה — <span className="text-promo-highlight">{LAUNCH_PERCENT}% הנחה!</span>
         </h2>
 
         <div className="grid grid-cols-3 gap-2 md:gap-4 w-full max-w-2xl">
@@ -37,7 +37,7 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
               key={name}
               className="rounded-2xl border border-gold/60 bg-black/60 px-2 py-3 md:py-4 shadow-gold"
             >
-              <p className="font-shop text-2xl md:text-4xl font-extrabold text-gold leading-none">{LAUNCH_PERCENT}%</p>
+              <p className="font-shop text-2xl md:text-4xl font-extrabold text-promo-highlight leading-none">{LAUNCH_PERCENT}%</p>
               <p className="mt-1 text-[11px] md:text-sm font-shop-body text-warm-white/90">{name}</p>
             </div>
           ))}
