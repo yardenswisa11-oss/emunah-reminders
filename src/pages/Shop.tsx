@@ -530,6 +530,9 @@ const Shop = () => {
 
 
 
+        {/* Giving project: "הכתר שלך – השמחה שלה" */}
+        <GivingBanner className="mb-12" />
+
         {/* Bestsellers gallery — populated automatically as stock decreases */}
         {(() => {
           const byId = new Map(products.map((p) => [p.node.id, p]));
@@ -719,9 +722,6 @@ const Shop = () => {
             </span>
           </div>
         </button>
-
-        {/* Giving project: "הכתר שלך – השמחה שלה" */}
-        <GivingBanner />
 
         {/* Editorial banner */}
         <section className="mt-20 relative overflow-hidden rounded-3xl border border-gold/30 bg-gradient-to-l from-black via-black/95 to-gold/10 p-8 md:p-14">
