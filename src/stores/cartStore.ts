@@ -4,6 +4,8 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { toast } from "sonner";
+import { metaTrack } from "@/lib/metaPixel";
+import { getCartUnitPrice } from "@/lib/promo";
 import { ShopifyProduct } from "@/lib/shopify";
 
 export interface CartItem {
@@ -99,6 +101,14 @@ export const useCartStore = create<CartStore>()(
         } else {
           set({ items: [...items, { ...item, lineId: null }] });
         }
+        metaTrack("AddToCart", {
+          content_ids: [item.product.node.id],
+          content_type: "product",
+          content_name: item.product.node.title,
+          value: Math.round(getCartUnitPrice({ ...item, lineId: null }).now * item.quantity * 100) / 100,
+          currency: "ILS",
+          num_items: item.quantity,
+        });
         return true;
       },
 

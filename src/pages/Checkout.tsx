@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { metaTrack, metaPurchase } from "@/lib/metaPixel";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { SeoHelmet } from "@/components/SeoHelmet";
@@ -126,6 +127,25 @@ const Checkout = () => {
   }, [user?.email]);
 
   const promo = calcPromo(items);
+  const checkoutTracked = useRef(false);
+  useEffect(() => {
+    if (checkoutTracked.current || items.length === 0) return;
+    checkoutTracked.current = true;
+    // Same cart reopened or refreshed in this visit → not a new checkout start
+    const sig = items.map((i) => `${i.variantId}x${i.quantity}`).sort().join(",");
+    try {
+      if (sessionStorage.getItem("meta_ic") === sig) return;
+      sessionStorage.setItem("meta_ic", sig);
+    } catch { /* ignore */ }
+    metaTrack("InitiateCheckout", {
+      content_ids: items.map((i) => i.product.node.id),
+      content_type: "product",
+      value: Math.round(promo.total * 100) / 100,
+      currency: "ILS",
+      num_items: items.reduce((n, i) => n + i.quantity, 0),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items.length]);
   const originalSubtotal = promo.subtotal;
   // Launch % on launch-category scarves; club % only on the other items (no stacking).
   // Mirrors supabase/functions/_shared/pricing.ts — the server recomputes the real total.
@@ -278,6 +298,7 @@ const Checkout = () => {
         return;
       }
 
+      metaPurchase(data.order_number, Number(data.total) || 0, items.reduce((n, i) => n + i.quantity, 0));
       clearCart();
       navigate(`/order-success?order=${data.order_number}&status=pending`);
       return;

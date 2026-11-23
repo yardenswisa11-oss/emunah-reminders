@@ -12,3 +12,4 @@
 - All pages in `src/App.tsx` are loaded with `React.lazy` inside one `Suspense` — shoppers download only the page they open, not the admin/app code.
 - Admin product-photo uploads are shrunk in the browser (`shrinkPhoto` in `AdminProducts.tsx`) before storage — shoppers download product photos directly, so originals must stay small.
 - Site support/feedback inquiries go through the `submit-inquiry` function, which saves the row and emails the owner (`OWNER_EMAIL` in `_shared/order-emails.ts`); customer-facing contact email lives in `src/lib/contact.ts`.
+- Meta Pixel lives only in `src/lib/metaPixel.ts` (events via `metaTrack`/`metaPurchase`, PageView from `MetaPixelRoutes`), gated by `canTrack("advertising")` from `src/lib/consent.ts` and limited to shop paths — one place decides consent, pages and dedupe, so events are never double-sent or leak to app/admin pages.

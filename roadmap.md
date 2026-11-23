@@ -19,3 +19,7 @@
 - [x] Gender prompt no longer blocks shoppers
 - [x] Automatic stock on orders (owner chose yes)
 - [x] WELCOME10 only on items outside the launch promo (owner chose)
+
+## Meta Pixel (23.11.2026)
+- [x] Pixel 693522684966854 on shop pages: PageView, ViewContent, AddToCart, InitiateCheckout, Purchase (on order sent, real total, ILS — owner chose)
+- [x] Consent (owner chose): no banner; pixel off in EU/UK/CH/Canada/unknown and with GPC

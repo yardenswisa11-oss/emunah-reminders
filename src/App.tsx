@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import MetaPixelRoutes from "@/components/MetaPixelRoutes";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { lazy, Suspense, useLayoutEffect } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -73,6 +74,7 @@ const AppInner = () => {
   return (
     <>
       <ScrollToTopOnRouteChange />
+      <MetaPixelRoutes />
       {/* Each page loads only when visited, so shoppers don't download the admin/app code */}
       <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
       <Routes>

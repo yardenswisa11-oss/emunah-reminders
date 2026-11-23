@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { metaTrack } from "@/lib/metaPixel";
 import { SeoHelmet } from "@/components/SeoHelmet";
 import { Link, useParams } from "react-router-dom";
 
 import ShopFooter from "@/components/shop/ShopFooter";
 import ShopHeader from "@/components/shop/ShopHeader";
-import { getEffectivePrice } from "@/lib/promo";
+import { getEffectivePrice, getDisplayPrice } from "@/lib/promo";
 import { PriceTag } from "@/components/shop/PriceTag";
 import { Button } from "@/components/ui/button";
 import {
@@ -74,6 +75,20 @@ const ProductDetail = () => {
       }
     })();
   }, [handle]);
+
+  const viewTracked = useRef<string | null>(null);
+  useEffect(() => {
+    if (!product || viewTracked.current === product.id) return;
+    viewTracked.current = product.id;
+    const raw = parseFloat(product.variants?.edges?.[0]?.node?.price?.amount ?? "0");
+    metaTrack("ViewContent", {
+      content_ids: [product.id],
+      content_type: "product",
+      content_name: product.title,
+      value: getDisplayPrice(raw, product.productType).now,
+      currency: "ILS",
+    });
+  }, [product]);
 
   // Fetch related products (same productType) + track recently viewed
   useEffect(() => {
