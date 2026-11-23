@@ -23,6 +23,7 @@ const STATIC_ROUTES = [
   { path: "/privacy", priority: "0.5", changefreq: "monthly" },
   { path: "/accessibility", priority: "0.5", changefreq: "monthly" },
   { path: "/parasha", priority: "0.6", changefreq: "weekly" },
+  { path: "/giving", priority: "0.7", changefreq: "monthly" },
   { path: "/giveaway", priority: "0.6", changefreq: "weekly" },
 ];
 

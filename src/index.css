@@ -58,6 +58,9 @@
     --sapphire-glow: 351 65% 55%;
     --cream: 40 35% 85%;
     --cream-dark: 40 28% 72%;
+    /* Soft ivory + deep cocoa text — used by the giving project (light cream/gold) */
+    --ivory: 40 45% 95%;
+    --ivory-foreground: 30 30% 16%;
     --warm-white: 40 45% 90%;
     --parchment: 0 0% 9%;
 

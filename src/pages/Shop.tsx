@@ -4,6 +4,7 @@ import { useLocation, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import ShopFooter from "@/components/shop/ShopFooter";
 import Testimonials from "@/components/shop/Testimonials";
+import GivingBanner from "@/components/shop/GivingBanner";
 import VideoGallery from "@/components/shop/VideoGallery";
 import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
@@ -718,6 +719,9 @@ const Shop = () => {
             </span>
           </div>
         </button>
+
+        {/* Giving project: "הכתר שלך – השמחה שלה" */}
+        <GivingBanner />
 
         {/* Editorial banner */}
         <section className="mt-20 relative overflow-hidden rounded-3xl border border-gold/30 bg-gradient-to-l from-black via-black/95 to-gold/10 p-8 md:p-14">

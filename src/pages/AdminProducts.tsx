@@ -38,7 +38,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Trash, RotateCcw, Gift } from "lucide-react";
+import { Trash, RotateCcw, Gift, Crown } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { remapVariantImages, orderMoveToFront, orderRemove, orderSwap } from "@/lib/imageRemap";
 
@@ -682,6 +682,11 @@ const AdminProducts = () => {
             <Button asChild variant="outline" size="sm">
               <Link to="/admin/club">
                 <Sparkles className="h-4 w-4 ml-1" /> חברות מועדון
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/admin/giving">
+                <Crown className="h-4 w-4 ml-1" /> מיזם החסד
               </Link>
             </Button>
             <Button variant="outline" size="sm" onClick={openTrash}>

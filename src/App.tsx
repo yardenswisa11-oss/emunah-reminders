@@ -36,6 +36,8 @@ const Club = lazy(() => import("./pages/Club.tsx"));
 const Parasha = lazy(() => import("./pages/Parasha.tsx"));
 const Giveaway = lazy(() => import("./pages/Giveaway.tsx"));
 const DailyScarves = lazy(() => import("./pages/DailyScarves.tsx"));
+const Giving = lazy(() => import("./pages/Giving.tsx"));
+const AdminGiving = lazy(() => import("./pages/AdminGiving.tsx"));
 const DecryptCard = lazy(() => import("./pages/DecryptCard.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 import FeedbackButton from "./components/FeedbackButton";
@@ -95,6 +97,7 @@ const AppInner = () => {
         <Route path="/admin/orders" element={<AdminOrders />} />
         <Route path="/admin/gift-cards" element={<AdminGiftCards />} />
         <Route path="/admin/club" element={<AdminClub />} />
+        <Route path="/admin/giving" element={<AdminGiving />} />
         <Route path="/admin/shipping" element={<AdminShipping />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/product/:handle" element={<ProductDetail />} />
@@ -108,6 +111,7 @@ const AppInner = () => {
         <Route path="/giveaway" element={<Giveaway />} />
         <Route path="/win" element={<Giveaway />} />
         <Route path="/daily" element={<DailyScarves />} />
+        <Route path="/giving" element={<Giving />} />
         {/* old share links */}
         <Route path="/shop.html" element={<Navigate to="/shop" replace />} />
         <Route path="/decrypt-card" element={<DecryptCard />} />

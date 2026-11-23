@@ -43,6 +43,27 @@
       "when": 1795337375028,
       "tag": "0005_auto_stock_on_orders",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795428357635,
+      "tag": "0006_giving_project",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795428524201,
+      "tag": "0007_giving_count_all_items",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795428540532,
+      "tag": "0008_giving_brides_counter",
+      "breakpoints": true
     }
   ]
 }

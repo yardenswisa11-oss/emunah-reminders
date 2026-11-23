@@ -84,6 +84,10 @@ export default {
           DEFAULT: "hsl(var(--cream))",
           dark: "hsl(var(--cream-dark))",
         },
+        ivory: {
+          DEFAULT: "hsl(var(--ivory))",
+          foreground: "hsl(var(--ivory-foreground))",
+        },
         parchment: "hsl(var(--parchment))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

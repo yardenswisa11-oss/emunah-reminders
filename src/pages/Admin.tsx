@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Users, MessageSquareWarning, CheckCircle2, Loader2, ArrowRight, Smartphone, Sparkles } from "lucide-react";
+import { Users, MessageSquareWarning, CheckCircle2, Loader2, ArrowRight, Smartphone, Sparkles, Crown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
@@ -125,6 +125,10 @@ const Admin = () => {
           <Button onClick={() => navigate("/admin/club")} className="gap-2">
             <Sparkles className="h-4 w-4" />
             חברות מועדון
+          </Button>
+          <Button onClick={() => navigate("/admin/giving")} className="gap-2">
+            <Crown className="h-4 w-4" />
+            מיזם החסד
           </Button>
           <Button onClick={() => navigate("/admin/products")} className="gap-2">
             🧕 ניהול כיסויי ראש

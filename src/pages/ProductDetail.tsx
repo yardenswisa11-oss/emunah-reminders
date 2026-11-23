@@ -38,6 +38,7 @@ import { useWishlistStore } from "@/stores/wishlistStore";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { getPublicAppUrl } from "@/lib/share";
+import { givingLine, GIVING_PATH } from "@/lib/giving";
 
 const ProductDetail = () => {
   const { handle } = useParams<{ handle: string }>();
@@ -535,6 +536,13 @@ const ProductDetail = () => {
                     </>
                   )}
                 </Button>
+
+                <Link
+                  to={GIVING_PATH}
+                  className="block text-center font-shop-body text-sm text-gold/85 hover:text-gold transition-colors"
+                >
+                  {givingLine(product.productType)}
+                </Link>
 
                 {/* Trust */}
                 <div className="grid grid-cols-3 gap-2 pt-4">

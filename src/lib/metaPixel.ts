@@ -22,7 +22,7 @@ declare global {
 // Shop pages only — the reminders app, sign-in, admin and card-decrypt pages are never tracked.
 const SHOP_PATHS = [
   /^\/shop\/?$/, /^\/product\//, /^\/checkout\/?$/, /^\/order-success\/?$/, /^\/gift-card\/?$/,
-  /^\/club\/?$/, /^\/wishlist\/?$/, /^\/about\/?$/, /^\/daily\/?$/, /^\/giveaway\/?$/, /^\/win\/?$/,
+  /^\/club\/?$/, /^\/wishlist\/?$/, /^\/about\/?$/, /^\/daily\/?$/, /^\/giveaway\/?$/, /^\/giving\/?$/, /^\/win\/?$/,
   /^\/returns\/?$/, /^\/terms\/?$/, /^\/privacy\/?$/, /^\/accessibility\/?$/,
 ];
 export const isShopPath = (path: string) => SHOP_PATHS.some((r) => r.test(path));

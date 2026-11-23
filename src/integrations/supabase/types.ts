@@ -359,6 +359,39 @@ export type Database = {
         }
         Relationships: []
       }
+      giving_grants: {
+        Row: {
+          amount_spent: number
+          brides_count: number
+          created_at: string
+          grant_date: string
+          id: string
+          note: string | null
+          scarves_count: number
+          updated_at: string
+        }
+        Insert: {
+          amount_spent?: number
+          brides_count?: number
+          created_at?: string
+          grant_date?: string
+          id?: string
+          note?: string | null
+          scarves_count?: number
+          updated_at?: string
+        }
+        Update: {
+          amount_spent?: number
+          brides_count?: number
+          created_at?: string
+          grant_date?: string
+          id?: string
+          note?: string | null
+          scarves_count?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       gratitude_entries: {
         Row: {
           content: string
@@ -1326,6 +1359,19 @@ export type Database = {
           total_users: number
           users_last_30_days: number
           users_last_7_days: number
+        }[]
+      }
+      giving_brides_total: { Args: never; Returns: number }
+      giving_stats: {
+        Args: never
+        Returns: {
+          amount_raised: number
+          amount_spent: number
+          brides_count: number
+          grants_count: number
+          paid_orders: number
+          scarves_granted: number
+          scarves_sold: number
         }[]
       }
       has_role: {

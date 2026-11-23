@@ -23,3 +23,11 @@
 ## Meta Pixel (23.11.2026)
 - [x] Pixel 693522684966854 on shop pages: PageView, ViewContent, AddToCart, InitiateCheckout, Purchase (on order sent, real total, ILS — owner chose)
 - [x] Consent (owner chose): no banner; pixel off in EU/UK/CH/Canada/unknown and with GPC
+
+## Giving project "הכתר שלך – השמחה שלה" (23.11.2026)
+- [x] Cream & gold banner on shop home + button to /giving
+- [x] Line on product pages (5 ₪ per item)
+- [x] /giving page with the story, how it works, privacy
+- [x] Admin tracking: items sold (paid only), raised, spent, scarves/brides granted
+- [x] Volumizers count too (owner chose)
+- [x] Public brides counter on /giving, number only (owner chose)
