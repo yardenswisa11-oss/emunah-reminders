@@ -1,3 +1,4 @@
+import { Link } from "@/lib/router-compat";
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Sparkles, Gift, Loader2 } from "lucide-react";
@@ -120,6 +121,7 @@ export const NewsletterPopup = () => {
                 לא תודה, אמשיך לגלוש
               </button>
             </form>
+<Link to="/club" className="mt-2 block text-center text-sm text-gold underline">כבר חברה? כניסה לאזור האישי</Link>
           </div>
         ) : (
           <div className="relative text-center space-y-4 py-2">

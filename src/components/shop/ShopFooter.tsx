@@ -61,6 +61,7 @@ const ShopFooter = () => {
             {done ? (
               <ClubSignupResult verified={verified} alreadyMember={alreadyMember} />
             ) : (
+              <>
               <form onSubmit={subscribe} className="flex flex-col gap-3">
                 <input
                   type="email"
@@ -81,6 +82,8 @@ const ShopFooter = () => {
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "הצטרפי למועדון"}
                 </Button>
               </form>
+<Link to="/club" className="mt-2 block text-xs text-gold underline">כבר חברה? כניסה לאזור האישי</Link>
+              </>
             )}
           </div>
         </div>
