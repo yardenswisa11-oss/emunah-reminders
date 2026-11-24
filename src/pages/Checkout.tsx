@@ -185,10 +185,11 @@ const Checkout = () => {
     }
     setJoiningClub(true);
     try {
-      await register({ data: { mailingConsent: clubMailingConsent } });
+      const membership = await register({ data: { mailingConsent: clubMailingConsent } });
       if (!form.email) setForm((f) => ({ ...f, email: user.email ?? "" }));
       setIsClubMember(true);
-      toast.success("ברוכה הבאה למועדון! 10% הנחה הוחלו 🎉");
+      toast.success(membership.alreadyMember ? "את כבר רשומה במועדון 💛" : "ברוכה הבאה למועדון! 10% הנחה הוחלו 🎉");
+      if (membership.emailStatus === "failed") toast.error("ההצטרפות אושרה, אך מייל האישור לא נשלח כרגע. ננסה שוב בכניסה הבאה.");
     } catch (e) {
       toast.error("שגיאה בהצטרפות למועדון", { description: (e as Error).message });
     } finally {

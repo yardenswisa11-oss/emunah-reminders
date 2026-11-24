@@ -84,15 +84,16 @@ const VirtualTryOn = () => {
     }
     setJoining(true);
     try {
-      await register({ data: { mailingConsent: clubMailingConsent } });
+      const membership = await register({ data: { mailingConsent: clubMailingConsent } });
+      setIsMember(true);
+      toast.success(membership.alreadyMember ? "את כבר רשומה במועדון 💛" : "הצטרפת למועדון 💛 אפשר להתחיל למדוד");
+      if (membership.emailStatus === "failed") toast.error("ההצטרפות אושרה, אך מייל האישור לא נשלח כרגע. ננסה שוב בכניסה הבאה.");
     } catch {
       toast.error("ההצטרפות למועדון נכשלה, נסי שוב");
       return;
     } finally {
       setJoining(false);
     }
-    setIsMember(true);
-    toast.success("הצטרפת למועדון 💛 אפשר להתחיל למדוד");
   };
 
 

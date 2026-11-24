@@ -2,8 +2,8 @@
 
 ## Club confirmation and mailing consent
 - [x] Explicit mailing consent in all club registration forms, stored only for verified email
-- [x] Already-member notice after verified identity (no anonymous email lookup)
-- [ ] Membership confirmation is implemented with deduplication; delivery verification blocked by managed send API run_failed response on test emails
+- [x] Already-member notice and popup after verified identity (no anonymous email lookup); verified with owner's signed-in account
+- [x] Membership confirmation with deduplication verified: owner's send event and welcome_sent_at match 2026-11-24 18:03:55 UTC; repeat club access does not send again
 
 ## Email-only shop club registration
 - [x] Replace reminders signup with shop email-only registration in the club, popup, footer and checkout links

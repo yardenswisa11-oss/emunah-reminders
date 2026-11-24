@@ -76,7 +76,8 @@ const Club = () => {
       setRegistrationError("");
       try {
         const membership = await register({ data: { mailingConsent: mailing === "yes" ? true : mailing === "no" ? false : null } });
-        setMembershipNotice(membership.alreadyMember ? "את כבר במועדון 💛" : "הצטרפותך למועדון אושרה 💛");
+        setMembershipNotice(membership.alreadyMember ? "את כבר רשומה במועדון 💛" : "הצטרפותך למועדון אושרה 💛");
+        if (membership.alreadyMember) toast.success("את כבר רשומה במועדון 💛", { id: "club-already-member" });
         if (membership.emailStatus === "failed") toast.error("ההצטרפות אושרה, אך מייל האישור לא נשלח כרגע. ננסה שוב בכניסה הבאה.");
         // Active, non-expired codes
         const nowIso = new Date().toISOString();
