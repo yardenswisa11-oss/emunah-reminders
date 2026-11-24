@@ -1,11 +1,11 @@
-import { Bell, Smartphone, ArrowLeft } from "lucide-react";
+import { installRemindersApp } from "@/lib/installApp";
+import { Bell, Smartphone } from "lucide-react";
 
 export const RemindersAppBanner = () => {
   return (
-    <a
-      href="https://bemunashlema.co.il/"
-      target="_blank"
-      rel="noopener noreferrer"
+    <button
+      type="button"
+      onClick={() => void installRemindersApp()}
       dir="rtl"
       className="group relative block w-full overflow-hidden rounded-2xl border border-gold/30 bg-gradient-to-l from-gold/10 via-black to-gold/10 hover:shadow-gold-lg transition-all duration-500 mb-8"
     >
@@ -32,11 +32,11 @@ export const RemindersAppBanner = () => {
           </p>
         </div>
 
-        <div className="flex-shrink-0 hidden sm:flex items-center justify-center w-10 h-10 rounded-full border border-gold/40 text-gold group-hover:bg-gold/15 group-hover:scale-110 transition-all">
-          <ArrowLeft className="w-5 h-5" />
+        <div className="flex-shrink-0 flex items-center justify-center h-10 px-4 rounded-full bg-gradient-gold text-black border border-gold/40 text-gold group-hover:bg-gold/15 group-hover:scale-110 transition-all">
+          <span className="font-shop text-sm font-bold whitespace-nowrap px-1">התקנה</span>
         </div>
       </div>
-    </a>
+    </button>
   );
 };
 

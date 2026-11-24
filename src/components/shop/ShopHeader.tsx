@@ -1,3 +1,4 @@
+import { installRemindersApp } from "@/lib/installApp";
 import { Link, useNavigate } from "@/lib/router-compat";
 import { useState, useEffect } from "react";
 import { Instagram, Search, Heart, X, Menu, Crown, Sparkles, Tag, Layers, Home, Info, Heart as HeartIcon, Smartphone } from "lucide-react";
@@ -165,9 +166,9 @@ export const ShopHeader = () => {
                       </Link>
                     </SheetClose>
                     <SheetClose asChild>
-                      <Link to="/" className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors">
-                        <Smartphone className="h-4 w-4 text-gold" /> הורד את אפליקציית התזכורות של באמונה שלמה
-                      </Link>
+                      <button type="button" onClick={() => void installRemindersApp()} className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm text-right hover:bg-gold/10 hover:text-gold transition-colors">
+                        <Smartphone className="h-4 w-4 text-gold" /> התקיני את אפליקציית התזכורות של באמונה שלמה
+                      </button>
                     </SheetClose>
                     <span className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-gold/80">
                       <img src={brideIcon} alt="" width={32} height={32} className="h-8 w-8 object-contain" />
