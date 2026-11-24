@@ -6,11 +6,13 @@ import { Label } from "@/components/ui/label";
 import { requestClubAccess } from "@/lib/clubRegistration";
 import ClubMailingConsent from "./ClubMailingConsent";
 import { toast } from "sonner";
+import ClubSignupResult from "./ClubSignupResult";
 
 export default function ClubEmailRegistration() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [alreadyMember, setAlreadyMember] = useState(false);
+  const [verified, setVerified] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [mailingConsent, setMailingConsent] = useState(false);
@@ -22,6 +24,7 @@ export default function ClubEmailRegistration() {
     try {
       const result = await requestClubAccess(email, mailingConsent);
       setAlreadyMember(result === "already-member");
+      setVerified(result !== "verification-sent");
       if (result === "already-member") toast.success("את כבר חברת מועדון 💛");
       setSent(true);
     } catch (err) {
@@ -38,8 +41,7 @@ export default function ClubEmailRegistration() {
       {sent ? (
         <div className="space-y-4" role="status">
           <Mail className="mx-auto h-8 w-8 text-gold" />
-          <h2 className="text-xl font-bold text-foreground">{alreadyMember ? "את כבר חברת מועדון 💛" : "קישור אישור נשלח למייל שלך"}</h2>
-          <p className="text-muted-foreground">{alreadyMember ? "אין צורך להירשם שוב — ההטבות שלך כבר זמינות במועדון." : "לחצי על הקישור במייל להשלמת ההצטרפות או לכניסה לחשבון קיים. כדאי לבדוק גם בספאם ובקידומי מכירות."}</p>
+          <ClubSignupResult verified={verified} alreadyMember={alreadyMember} />
           <Button variant="outline" onClick={() => setSent(false)}>שליחה מחדש או שינוי מייל</Button>
         </div>
       ) : (

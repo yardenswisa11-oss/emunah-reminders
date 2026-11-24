@@ -1,5 +1,13 @@
 # Roadmap
 
+## Club registration consistency and personal coupons
+- [x] Diagnosed reported address: old verified auth account, no recent sign-in or club membership, OTP requests accepted but no email send events
+- [x] Unified signup surfaces: verification first, personal coupon only after confirmed membership; current verified users can join without another link
+- [x] Unique member-bound code enforced in live promo validation, order creation and order INSERT guard; shared WELCOME10 refused, anonymous legacy signup retired
+- [x] Verified member UI, same code across club/footer/popup, two distinct codes, forwarded code rejected (403), anonymous redemption refused; member row reads back in DB
+- [ ] Verify auth-link and confirmation email delivery for reported address after publishing signed auth email routes; current managed send has no delivery event
+- [ ] Verify admin UI readback with an authorized admin session; available owner's session has no admin role (permissions unchanged)
+
 ## Club confirmation and mailing consent
 - [x] Mandatory unchecked mailing consent in every signup form; verified false/null/legacy signup blocked and explicit approval succeeds, with existing-member access preserved
 - [x] Existing-member detection verified inside shop popup and footer with owner's verified account; no repeat OTP requests, unknown addresses remain behind email verification

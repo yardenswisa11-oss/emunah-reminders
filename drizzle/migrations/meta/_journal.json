@@ -85,6 +85,13 @@
       "when": 1795545272938,
       "tag": "0011_require_club_mailing_consent",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795545560702,
+      "tag": "0012_personal_club_coupons",
+      "breakpoints": true
     }
   ]
 }

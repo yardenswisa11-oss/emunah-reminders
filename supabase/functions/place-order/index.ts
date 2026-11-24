@@ -6,6 +6,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@3'
 import { computeOrderTotals, isLaunchCategory, isSaleTagged, launchUnitPrice, LAUNCH_PERCENT, SALE_PRICE, type PricedLine } from '../_shared/pricing.ts'
 import { sendCustomerConfirmation, sendOwnerCardEmail } from '../_shared/order-emails.ts'
+import { mayUseClubCoupon } from '../_shared/clubCoupon.ts'
 
 const digits = (max: number) => z.string().transform((s) => s.replace(/\D/g, '')).pipe(z.string().max(max))
 
@@ -116,6 +117,7 @@ Deno.serve(async (req) => {
     const code = body.discount_code.toUpperCase()
     const { data } = await supabase.from('discount_codes').select('*').eq('code', code).eq('active', true).maybeSingle()
     if (!data) return json({ error: 'קוד ההנחה לא קיים או לא פעיל' }, 409)
+    if (!mayUseClubCoupon(code, data.club_owner_email, verifiedEmail, isMember === true, email)) return json({ error: 'יש להתחבר למועדון ולהשתמש בקופון האישי שלך בלבד' }, 403)
     if (data.expires_at && new Date(data.expires_at) < new Date()) return json({ error: 'קוד ההנחה פג תוקף' }, 409)
     if (data.max_uses && data.used_count >= data.max_uses) return json({ error: 'קוד ההנחה מוצה' }, 409)
     if (data.first_order_only) {

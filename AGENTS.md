@@ -4,6 +4,8 @@
 - Club membership and explicit mailing consent are recorded atomically by the verified-account RPC; the authenticated server action sends a fixed confirmation template with subscriber-based deduplication — prevents anonymous membership enumeration and duplicate confirmation emails.
 - The legacy join RPC delegates to verified registration rather than inserting members directly — all entry paths share the same consent validation.
 - All shop email-entry forms use the shared access result to show existing membership only for the current verified email; other addresses require email verification — prevents duplicate signup prompts without exposing membership to anonymous visitors.
+- Club signup results share one verified-state view and personal coupon control; coupons are allocated through an owner-scoped RPC and checked in both promo validation and order creation, with an INSERT trigger as a backstop — forwarded codes cannot grant club benefits.
+- Auth emails use the scaffolded signed TanStack webhook under `/lovable/email/auth/`; the retired anonymous newsletter endpoint never registers members — verification and membership must use the same identity flow.
 
 - Shop home-page banners live as self-contained components in `src/components/shop/` and are mounted from `src/pages/Shop.tsx` — keeps the large Shop page readable and each banner editable in isolation.
 - Brand-specific colors (e.g. WhatsApp green) are added as HSL tokens in `src/index.css` + `tailwind.config.ts`, never hardcoded hex in components — keeps theming consistent.

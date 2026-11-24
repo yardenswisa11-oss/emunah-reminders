@@ -714,7 +714,7 @@ const Checkout = () => {
                           value={codeInput}
                           onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
                           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); applyCode(); } }}
-                          placeholder="WELCOME10 / GIFT-XXXX"
+                          placeholder="קופון אישי / GIFT-XXXX"
                           maxLength={50}
                           className="h-9 text-sm uppercase tracking-wider"
                         />

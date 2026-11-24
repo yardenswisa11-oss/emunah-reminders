@@ -10,6 +10,7 @@ import { requestClubAccess } from "@/lib/clubRegistration";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import ClubMailingConsent from "./ClubMailingConsent";
+import ClubSignupResult from "./ClubSignupResult";
 
 const INSTAGRAM_HANDLE = "b.emuna.shlema.store";
 const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}`;
@@ -19,6 +20,7 @@ const ShopFooter = () => {
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [alreadyMember, setAlreadyMember] = useState(false);
+  const [verified, setVerified] = useState(false);
   const [mailingConsent, setMailingConsent] = useState(false);
 
   const subscribe = async (e: React.FormEvent) => {
@@ -31,6 +33,7 @@ const ShopFooter = () => {
     try {
       const result = await requestClubAccess(email, mailingConsent);
       setAlreadyMember(result === "already-member");
+      setVerified(result !== "verification-sent");
       setDone(true);
       toast.success(result === "already-member" ? "את כבר חברת מועדון 💛" : "קישור אישור נשלח למייל — ללא סיסמה 💛");
     } catch (err) {
@@ -56,10 +59,7 @@ const ShopFooter = () => {
               </p>
             </div>
             {done ? (
-              <div className="flex items-center gap-3 justify-center md:justify-end text-gold font-shop-body">
-                <Check className="h-5 w-5" />
-                <span>{alreadyMember ? "את כבר חברת מועדון 💛" : "לחצי על הקישור במייל להשלמת ההצטרפות או לכניסה למועדון 💛"}</span>
-              </div>
+              <ClubSignupResult verified={verified} alreadyMember={alreadyMember} />
             ) : (
               <form onSubmit={subscribe} className="flex flex-col gap-3">
                 <input

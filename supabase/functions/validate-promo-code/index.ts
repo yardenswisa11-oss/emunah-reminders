@@ -1,6 +1,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@3'
+import { mayUseClubCoupon } from '../_shared/clubCoupon.ts'
 
 const BodySchema = z.object({
   code: z.string().trim().min(1).max(50),
@@ -58,6 +59,20 @@ Deno.serve(async (req) => {
       .eq('active', true)
       .maybeSingle()
     if (!dc) return ok({ valid: false, message: 'קוד לא קיים או לא פעיל' })
+    let verifiedEmail: string | null = null
+    let isMember = false
+    if (dc.club_owner_email || code === 'WELCOME10') {
+      const bearer = req.headers.get('Authorization')
+      if (bearer?.startsWith('Bearer ')) {
+        const { data: identity } = await supabase.auth.getUser(bearer.slice(7))
+        if (identity.user?.email_confirmed_at) verifiedEmail = identity.user.email?.toLowerCase() ?? null
+      }
+      if (verifiedEmail) {
+        const { data: member } = await supabase.rpc('is_club_member', { _email: verifiedEmail })
+        isMember = member === true
+      }
+    }
+    if (!mayUseClubCoupon(code, dc.club_owner_email, verifiedEmail, isMember, email)) return ok({ valid: false, message: 'יש להתחבר למועדון ולהשתמש בקופון האישי שלך בלבד' })
     if (dc.expires_at && new Date(dc.expires_at) < new Date()) {
       return ok({ valid: false, message: 'הקוד פג תוקף' })
     }
@@ -67,11 +82,12 @@ Deno.serve(async (req) => {
     if (dc.min_order_amount && subtotal < Number(dc.min_order_amount)) {
       return ok({ valid: false, message: `נדרשת הזמנה מעל ₪${Number(dc.min_order_amount).toFixed(0)}` })
     }
-    if (dc.first_order_only && email) {
+    const orderEmail = dc.club_owner_email ? verifiedEmail : email
+    if (dc.first_order_only && orderEmail) {
       const { count } = await supabase
         .from('orders')
         .select('id', { count: 'exact', head: true })
-        .ilike('customer_email', email)
+        .ilike('customer_email', orderEmail)
       if ((count ?? 0) > 0) {
         return ok({ valid: false, message: 'הקוד תקף רק להזמנה ראשונה' })
       }

@@ -5,15 +5,16 @@ import { toast } from "@/components/ui/sonner";
 import { requestClubAccess } from "@/lib/clubRegistration";
 import { Button } from "@/components/ui/button";
 import ClubMailingConsent from "./ClubMailingConsent";
+import ClubSignupResult from "./ClubSignupResult";
 
 const STORAGE_KEY = "newsletter_popup_v1";
-const DISCOUNT_CODE = "WELCOME10";
 
 export const NewsletterPopup = () => {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [alreadyMember, setAlreadyMember] = useState(false);
+  const [verified, setVerified] = useState(false);
   const [loading, setLoading] = useState(false);
   const [mailingConsent, setMailingConsent] = useState(false);
 
@@ -62,6 +63,7 @@ export const NewsletterPopup = () => {
     try {
       const result = await requestClubAccess(email, mailingConsent);
       setAlreadyMember(result === "already-member");
+      setVerified(result !== "verification-sent");
       if (result === "already-member") toast.success("את כבר חברת מועדון 💛");
       try { localStorage.setItem(STORAGE_KEY, "1"); } catch {}
       setSubmitted(true);
@@ -72,14 +74,6 @@ export const NewsletterPopup = () => {
     }
   };
 
-  const copyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(DISCOUNT_CODE);
-      toast.success("הקוד הועתק!");
-    } catch {
-      toast.error("לא הצלחנו להעתיק, העתיקי ידנית");
-    }
-  };
 
   return (
     <Dialog open={open} onOpenChange={(v) => { if (!v) close(); }}>
@@ -133,18 +127,9 @@ export const NewsletterPopup = () => {
               <Gift className="h-7 w-7 text-black" />
             </div>
             <DialogTitle className="font-shop text-2xl text-gold text-center">
-              {alreadyMember ? "את כבר חברת מועדון 💛" : "קישור אישור נשלח למייל 💛"}
+              מועדון באמונה שלמה
             </DialogTitle>
-            <DialogDescription className="font-shop-body text-warm-white/80 text-center">
-              {alreadyMember ? "אין צורך להירשם שוב — ההטבות שלך כבר זמינות במועדון." : "לחצי על הקישור במייל להשלמת ההצטרפות או לכניסה לחשבון קיים — ללא סיסמה וללא טופס נוסף. בדקי גם בספאם ובקידומי מכירות."}
-            </DialogDescription>
-            <button
-              onClick={copyCode}
-              className="w-full h-14 rounded-xl border-2 border-dashed border-gold bg-gold/10 text-gold font-shop font-extrabold text-2xl tracking-[0.3em] hover:bg-gold/20 transition-all"
-            >
-              {DISCOUNT_CODE}
-            </button>
-            <p className="text-xs text-warm-white/60 font-shop-body">לחצי כדי להעתיק את הקוד</p>
+            <ClubSignupResult verified={verified} alreadyMember={alreadyMember} />
             <button
               onClick={close}
               className="w-full h-11 rounded-full border border-gold/40 text-gold font-shop-body hover:bg-gold/10 transition-colors"

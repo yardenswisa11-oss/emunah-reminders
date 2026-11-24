@@ -5,6 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import ShopHeader from "@/components/shop/ShopHeader";
 import ClubEmailRegistration from "@/components/shop/ClubEmailRegistration";
 import ClubMailingConsent from "@/components/shop/ClubMailingConsent";
+import PersonalClubCoupon from "@/components/shop/PersonalClubCoupon";
 import { registerClub } from "@/lib/club.functions";
 import { useServerFn } from "@tanstack/react-start";
 import { Card } from "@/components/ui/card";
@@ -45,7 +46,6 @@ type Order = {
   created_at: string;
 };
 
-const WELCOME_CODE = "WELCOME10";
 
 const Club = () => {
   const { user, loading: authLoading } = useAuth();
@@ -53,6 +53,7 @@ const Club = () => {
   const [search] = useSearchParams();
   const mailing = search.get("mailing");
   const [codes, setCodes] = useState<DiscountCode[]>([]);
+  const [personalCoupon, setPersonalCoupon] = useState("");
   const [orders, setOrders] = useState<Order[]>([]);
   const [loadingData, setLoadingData] = useState(true);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
@@ -78,6 +79,7 @@ const Club = () => {
       setRegistrationError("");
       try {
         const membership = await register({ data: { mailingConsent: mailing === "yes" ? true : mailing === "no" ? false : null } });
+        setPersonalCoupon(membership.coupon);
         setMembershipNotice(membership.alreadyMember ? "את כבר רשומה במועדון 💛" : "הצטרפותך למועדון אושרה 💛");
         if (membership.alreadyMember) toast.success("את כבר רשומה במועדון 💛", { id: "club-already-member" });
         if (membership.emailStatus === "failed") toast.error("ההצטרפות אושרה, אך מייל האישור לא נשלח כרגע. ננסה שוב בכניסה הבאה.");
@@ -90,7 +92,7 @@ const Club = () => {
           .or(`expires_at.is.null,expires_at.gt.${nowIso}`)
           .order("created_at", { ascending: false })
           .limit(12);
-        setCodes((codesData as DiscountCode[]) || []);
+        setCodes(((codesData as DiscountCode[]) || []).filter((c) => c.code !== "WELCOME10" && c.code !== membership.coupon));
 
         // Personal recent orders (RLS already scopes to auth.uid())
         const { data: ordersData } = await supabase
@@ -210,18 +212,7 @@ const Club = () => {
                 </p>
               </div>
             </div>
-            <button
-              onClick={() => copy(WELCOME_CODE)}
-              aria-label="העתק קוד קופון WELCOME10"
-              className="flex items-center gap-2 h-12 px-5 rounded-full border-2 border-dashed border-gold bg-black/40 text-gold font-shop font-extrabold text-lg tracking-[0.25em] hover:bg-gold/10 transition-colors"
-            >
-              {copiedCode === WELCOME_CODE ? (
-                <Check className="h-4 w-4" />
-              ) : (
-                <Copy className="h-4 w-4" />
-              )}
-              {WELCOME_CODE}
-            </button>
+            <PersonalClubCoupon code={personalCoupon} />
           </div>
         </Card>
 

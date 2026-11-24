@@ -96,6 +96,7 @@ export type Database = {
         Row: {
           active: boolean
           amount_off: number | null
+          club_owner_email: string | null
           code: string
           created_at: string
           description: string | null
@@ -111,6 +112,7 @@ export type Database = {
         Insert: {
           active?: boolean
           amount_off?: number | null
+          club_owner_email?: string | null
           code: string
           created_at?: string
           description?: string | null
@@ -126,6 +128,7 @@ export type Database = {
         Update: {
           active?: boolean
           amount_off?: number | null
+          club_owner_email?: string | null
           code?: string
           created_at?: string
           description?: string | null
@@ -1344,6 +1347,7 @@ export type Database = {
       }
       am_i_club_member: { Args: never; Returns: boolean }
       current_verified_email: { Args: never; Returns: string }
+      ensure_my_club_coupon: { Args: never; Returns: string }
       get_bestsellers: {
         Args: { _limit?: number }
         Returns: {

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
+import { registerClub } from "./club.functions";
 
 export const clubEmailSchema = z.string().trim().email().max(255).transform((email) => email.toLowerCase());
 
@@ -13,6 +14,9 @@ export async function requestClubAccess(email: string, mailingConsent = false) {
     const { data: member, error: membershipError } = await supabase.rpc("am_i_club_member");
     if (membershipError) throw new Error("לא הצלחנו לבדוק את החברות במועדון. נסי שוב.");
     if (member === true) return "already-member" as const;
+    if (!mailingConsent) throw new Error("יש לאשר קבלת דיוורים כדי להצטרף למועדון.");
+    await registerClub({ data: { mailingConsent: true } });
+    return "joined-member" as const;
   }
   if (!mailingConsent) throw new Error("יש לאשר קבלת דיוורים כדי להצטרף למועדון.");
   const { error } = await supabase.auth.signInWithOtp({
