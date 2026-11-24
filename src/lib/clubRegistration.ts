@@ -23,7 +23,7 @@ export async function requestClubAccess(email: string, mailingConsent = false) {
   });
   if (error) {
     throw new Error(error.status === 429
-      ? "נשלחו בקשות רבות מדי. המתיני מעט ונסי שוב."
+      ? "אם כבר נרשמת למועדון, אין צורך להירשם שוב. לחצי על קישור האישור האחרון שקיבלת במייל כדי להיכנס. אם לא קיבלת קישור, המתיני מעט לפני בקשה נוספת."
       : "לא הצלחנו לשלוח את קישור האישור. נסי שוב בעוד רגע.");
   }
   return "verification-sent" as const;
