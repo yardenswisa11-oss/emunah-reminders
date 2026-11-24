@@ -12,6 +12,7 @@ import PromoPopup from "@/components/shop/PromoPopup";
 import VirtualTryOn from "@/components/shop/VirtualTryOn";
 import VirtualTryOnHeroBanner from "@/components/shop/VirtualTryOnHeroBanner";
 import PromoBanner from "@/components/shop/PromoBanner";
+import SnowEffect from "@/components/shop/SnowEffect";
 import CarouselRow from "@/components/shop/CarouselRow";
 
 import RemindersAppBanner from "@/components/shop/RemindersAppBanner";
@@ -182,6 +183,7 @@ const Shop = () => {
   return (
     <div className="min-h-screen bg-background font-shop-body">
       <ShopHeader />
+      <SnowEffect />
       <PromoBanner />
 
 
