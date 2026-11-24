@@ -339,7 +339,7 @@ const Shop = () => {
 
 
         {/* Giving project on mobile: first thing above the scarves for sale */}
-        <GivingBanner className="mb-10 md:hidden" />
+        <GivingBanner className="mb-10" />
 
         {/* Categories - Image Cards */}
         <div id="categories" className="mb-12">
@@ -526,8 +526,6 @@ const Shop = () => {
 
 
 
-        {/* Giving project: "הכתר שלך – השמחה שלה" */}
-        <GivingBanner className="mb-12 hidden md:block" />
 
         {/* Bestsellers gallery — populated automatically as stock decreases */}
         {(() => {
