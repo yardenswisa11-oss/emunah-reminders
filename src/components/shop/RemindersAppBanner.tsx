@@ -19,7 +19,7 @@ export const RemindersAppBanner = () => {
 
         <div className="flex-1 min-w-0 text-right">
           <div className="flex items-center gap-2 mb-0.5">
-            <span className="inline-flex items-center gap-1 rounded-full bg-gold/15 border border-gold/40 px-2.5 py-0.5 text-[10px] tracking-wider uppercase text-gold font-shop font-semibold">
+            <span className="inline-flex items-center gap-1 rounded-full bg-gold/20 border border-gold/60 px-2.5 py-0.5 text-[10px] tracking-wider uppercase text-gold-light font-shop font-bold">
               <Smartphone className="h-3 w-3" />
               אפליקציה חינם
             </span>
@@ -32,8 +32,8 @@ export const RemindersAppBanner = () => {
           </p>
         </div>
 
-        <div className="flex-shrink-0 flex items-center justify-center h-10 px-4 rounded-full bg-gradient-gold text-black border border-gold/40 text-gold group-hover:bg-gold/15 group-hover:scale-110 transition-all">
-          <span className="font-shop text-sm font-bold whitespace-nowrap px-1">התקנה</span>
+        <div className="flex-shrink-0 flex items-center justify-center h-10 px-4 rounded-full bg-gradient-gold text-black border border-gold-dark/60 shadow-gold group-hover:brightness-110 group-hover:scale-110 transition-all">
+          <span className="font-shop text-sm font-black text-black whitespace-nowrap px-1">התקנה</span>
         </div>
       </div>
     </button>

@@ -103,7 +103,7 @@ const InstallAppBanner = ({ className }: InstallAppBannerProps = {}) => {
             {deferredPrompt && !isIOS && (
               <button
                 onClick={handleInstall}
-                className="flex-shrink-0 inline-flex items-center gap-1.5 bg-gradient-to-b from-gold to-gold-deep text-navy-deep font-bold text-[13px] px-3.5 py-2 rounded-lg shadow-gold hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition"
+                className="flex-shrink-0 inline-flex items-center gap-1.5 bg-gradient-to-b from-gold to-gold-dark text-black font-bold text-[13px] px-3.5 py-2 rounded-lg shadow-gold hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition"
               >
                 <Download className="w-4 h-4" strokeWidth={2.5} />
                 התקנה

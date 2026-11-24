@@ -637,7 +637,7 @@ const Shop = () => {
                       </h3>
                     </div>
                     <div className="flex items-center gap-2 text-gold shrink-0">
-                      <span className="hidden sm:inline text-[11px] tracking-[0.2em] uppercase text-warm-white/60 group-open:text-gold">
+                      <span className="hidden sm:inline text-[11px] tracking-[0.2em] uppercase text-gold-light/90 font-bold group-open:text-gold">
                         גלי
                       </span>
                       <svg

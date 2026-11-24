@@ -91,7 +91,7 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
                     לבחירת מטפחות
                     <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span>
                   </button>
-                  <p className="hidden items-center gap-1.5 font-shop-body text-xs text-gold-light/75 md:flex">
+                  <p className="hidden items-center gap-1.5 font-shop-body text-xs text-gold-light md:flex">
                     <Gem className="h-3.5 w-3.5" strokeWidth={1.25} />
                     המחיר אחרי ההנחה מופיע על כל מטפחת
                   </p>

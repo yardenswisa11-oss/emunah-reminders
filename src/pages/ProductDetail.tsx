@@ -238,7 +238,7 @@ const ProductDetail = () => {
             {/* Title above the image */}
             <div className="mb-5 text-right space-y-1.5">
               {product.productType && product.productType.length > 0 && (
-                <p className="text-[11px] uppercase tracking-[0.25em] text-gold/80 font-shop font-semibold">
+                <p className="text-[11px] uppercase tracking-[0.25em] text-gold-light font-shop font-semibold">
                   {product.productType.join(" · ")}
                 </p>
               )}

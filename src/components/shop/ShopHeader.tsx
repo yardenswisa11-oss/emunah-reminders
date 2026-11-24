@@ -94,7 +94,7 @@ export const ShopHeader = () => {
           
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">אינסטגרם</a>
           <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">טיקטוק</a>
-          <span className="inline-flex items-center gap-1.5 text-gold/80 cursor-default">
+          <span className={`inline-flex items-center gap-1.5 cursor-default ${scrolled ? "text-gold-dark" : "text-gold"}`}>
             <img src={brideIcon} alt="" width={28} height={28} className="h-7 w-7 object-contain drop-shadow-sm" />
             בקרוב מארזים לכלות
           </span>
