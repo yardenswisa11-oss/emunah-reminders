@@ -1,7 +1,7 @@
 /**
  * Per-page head tags (title, description, Open Graph, Twitter, canonical).
  * Used from each route's `head()` so link previews and search engines get the
- * right text for that page straight from the server.
+ * right text for that page straight from the server (shop and reminders app each get their own).
  */
 export const SITE_CANONICAL_URL = "https://bemunashlema.co.il";
 export const DEFAULT_OG_IMAGE = "https://bemunashlema.co.il/shop-preview.jpg";
