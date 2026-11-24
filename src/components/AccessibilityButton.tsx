@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Accessibility, X, RotateCcw, Type, Minus, Plus, Link2, Contrast, Underline, Pause } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 
 type Settings = {
   fontScale: number; // 100, 110, 120, 130, 150

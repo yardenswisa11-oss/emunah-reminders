@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Bell, Sparkles, Clock, ArrowLeft } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useGender } from "@/hooks/useGender";

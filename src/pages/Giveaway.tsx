@@ -1,8 +1,7 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Music2, Share2, Instagram } from "lucide-react";
 import logoShop from "@/assets/logo-shop.png";
-import { SeoHelmet } from "@/components/SeoHelmet";
 import heroVideo from "@/assets/hero-video-light.mp4.asset.json";
 import heroPoster from "@/assets/hero-video-poster.jpg.asset.json";
 
@@ -33,11 +32,6 @@ const Giveaway = () => {
 
   return (
     <div dir="rtl" className="min-h-[100dvh] bg-black text-warm-white flex flex-col">
-      <SeoHelmet
-        title="מטפחת מעוצבת במתנה | הגרלת אוגוסט — באמונה שלמה"
-        description="הגרלת חודש אוגוסט: מחלקים מטפחת מעוצבת במתנה. ההשתתפות עד 31.8.2026 — משתפות את הסרטון בטיקטוק או באינסטגרם."
-        path="/giveaway"
-      />
       <header className="pt-5 pb-3 flex flex-col items-center gap-1.5">
         <img src={logoShop} alt="באמונה שלמה" className="h-14 md:h-20 w-auto" />
         <p className="font-shop-body text-sm md:text-base tracking-wide text-warm-white">

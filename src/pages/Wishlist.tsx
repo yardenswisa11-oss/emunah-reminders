@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import ShopHeader from "@/components/shop/ShopHeader";
-import { SeoHelmet } from "@/components/SeoHelmet";
 import ShopFooter from "@/components/shop/ShopFooter";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { useWishlistStore } from "@/stores/wishlistStore";
@@ -34,11 +33,6 @@ const Wishlist = () => {
 
   return (
     <div className="min-h-screen bg-background font-shop-body">
-      <SeoHelmet
-        title="מועדפים | באמונה שלמה"
-        description="המוצרים ששמרת לעצמך בחנות המטפחות של באמונה שלמה — מטפחות פרימיום בעבודת יד."
-        path="/wishlist"
-      />
       <ShopHeader />
       <main dir="rtl" className="max-w-7xl mx-auto px-4 py-12">
         <header className="text-center mb-10 space-y-3">

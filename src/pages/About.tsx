@@ -1,17 +1,11 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Crown, Heart, Sparkles, ShieldCheck, Truck, Award, Wand2 } from "lucide-react";
 import ShopHeader from "@/components/shop/ShopHeader";
 import ShopFooter from "@/components/shop/ShopFooter";
-import { SeoHelmet } from "@/components/SeoHelmet";
 
 const About = () => {
   return (
     <div className="min-h-screen bg-background font-shop-body">
-      <SeoHelmet
-        title="אודות | באמונה שלמה - מטפחות מעוצבות"
-        description="סיפור המותג באמונה שלמה - מטפחות וכיסויי ראש מעוצבים בעבודת יד, באיכות פרימיום ובאהבה לאישה היהודייה."
-        path="/about"
-      />
       <ShopHeader />
 
       {/* Hero */}

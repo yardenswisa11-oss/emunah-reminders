@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, Crown, Heart, ShieldCheck, ShoppingBag, Sparkles } from "lucide-react";
-import { SeoHelmet } from "@/components/SeoHelmet";
 import ShopHeader from "@/components/shop/ShopHeader";
 import ShopFooter from "@/components/shop/ShopFooter";
 import { GIVING_NAME, GIVING_PATH, GIVING_PER_SCARF } from "@/lib/giving";
@@ -39,11 +38,6 @@ const Giving = () => {
   const brides = useBridesTotal();
   return (
   <div dir="rtl" className="min-h-screen bg-black text-warm-white">
-    <SeoHelmet
-      title={`${GIVING_NAME} — מיזם החסד של באמונה שלמה`}
-      description={`מכל מטפחת שנרכשת בבאמונה שלמה, ${GIVING_PER_SCARF} ₪ מוקדשים למימון מטפחות חגיגיות לכלות שזקוקות לסיוע. כי לכל כלה מגיע להרגיש מלכה ביום המיוחד שלה 🤍`}
-      path={GIVING_PATH}
-    />
     <ShopHeader />
 
     <main>

@@ -486,7 +486,7 @@ const PersonalRemindersSection = () => {
               <div>
                 <Label>תיאור (לא חובה)</Label>
                 <Textarea
-                  value={form.description}
+                  value={form.description ?? ""}
                   onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                   placeholder="פרטים נוספים"
                   maxLength={1000}

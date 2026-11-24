@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { Play, Youtube, BookOpen, CalendarDays, BookMarked } from "lucide-react";
-import { SeoHelmet } from "@/components/SeoHelmet";
 import { getParashaDatesForYear } from "@/lib/parashaDates";
 import { HebrewCalendar, ParshaEvent, Locale, HDate } from "@hebcal/core";
 import TopNav from "@/components/TopNav";
@@ -129,11 +128,6 @@ const ParashaPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <SeoHelmet
-        title="פרשת השבוע | באמונה שלמה"
-        description="שיעור פרשת השבוע עם הרב מאיר אליהו — צפייה ישירה ורשימת תפוצה."
-        path="/parasha"
-      />
       <TopNav />
 
       <main dir="rtl" className="pt-6 pb-16 px-4">

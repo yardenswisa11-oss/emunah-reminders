@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowLeft, Crown } from "lucide-react";
 import { GIVING_NAME, GIVING_PATH, GIVING_PER_SCARF } from "@/lib/giving";
 

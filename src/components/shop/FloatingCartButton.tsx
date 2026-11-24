@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "@/lib/router-compat";
 import { ShoppingBag, X } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { calcPromo } from "@/lib/promo";

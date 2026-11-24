@@ -6,7 +6,7 @@
  * `giving_stats()` (admin only): only orders marked paid and not cancelled.
  */
 export const GIVING_NAME = "הכתר שלך – השמחה שלה";
-export const GIVING_PER_SCARF = 5;
+export const GIVING_PER_SCARF = 10;
 export const GIVING_PATH = "/giving";
 
 /** Volumizers count too, but their product page wording says "פריט" instead of "מטפחת". */

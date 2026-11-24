@@ -2,9 +2,9 @@ import { describe, it, expect } from "vitest";
 import { countGivingItems, givingRaised, GIVING_PER_SCARF } from "./giving";
 
 describe("giving project", () => {
-  it("sets aside 5 ₪ per item", () => {
-    expect(GIVING_PER_SCARF).toBe(5);
-    expect(givingRaised(3)).toBe(15);
+  it("sets aside 10 ₪ per item", () => {
+    expect(GIVING_PER_SCARF).toBe(10);
+    expect(givingRaised(3)).toBe(30);
   });
 
   it("counts only paid orders, never pending, failed, refunded or cancelled", () => {

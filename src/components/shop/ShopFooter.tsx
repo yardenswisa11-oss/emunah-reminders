@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Instagram, ShoppingBag, Gift, Sparkles, Loader2, Check, Mail } from "lucide-react";
 import { TikTokIcon, TIKTOK_URL, TIKTOK_HANDLE } from "@/components/shop/TikTokIcon";
 import { SHOP_EMAIL, SHOP_EMAIL_HREF } from "@/lib/contact";

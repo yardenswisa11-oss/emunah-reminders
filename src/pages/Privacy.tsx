@@ -1,15 +1,9 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
-import { SeoHelmet } from "@/components/SeoHelmet";
 
 const Privacy = () => {
   return (
     <div className="min-h-screen bg-background">
-      <SeoHelmet
-        title="מדיניות פרטיות | באמונה שלמה"
-        description="מדיניות הפרטיות של באמונה שלמה — כיצד אנו אוספים, שומרים ומגנים על המידע האישי שלך."
-        path="/privacy"
-      />
       <div className="container max-w-3xl mx-auto px-4 py-10" dir="rtl">
         <Link
           to="/"

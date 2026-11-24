@@ -1,6 +1,6 @@
 import { Sparkles, BookOpen, Moon, Droplet, ScrollText, Bell, Calendar, Star, HandCoins, BookMarked, Flame, ShoppingBag, Sun, BookOpenCheck, Trophy, Heart, BookHeart, Footprints, GraduationCap, MessageCircle, Clock } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { useAuth } from "@/hooks/useAuth";
 import { scrollToSectionAfterLayoutSettles, updateHashWithoutNativeScroll } from "@/lib/scrollToSection";
 

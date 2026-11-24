@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Loader2, ShoppingBag, Heart, Eye } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";

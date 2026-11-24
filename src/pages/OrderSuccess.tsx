@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import ShopHeader from "@/components/shop/ShopHeader";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Clock } from "lucide-react";

@@ -1,16 +1,10 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
-import { SeoHelmet } from "@/components/SeoHelmet";
 import { SHOP_EMAIL, SHOP_EMAIL_HREF } from "@/lib/contact";
 
 const Accessibility = () => {
   return (
     <div className="min-h-screen bg-background">
-      <SeoHelmet
-        title="הצהרת נגישות | באמונה שלמה"
-        description="הצהרת הנגישות של באמונה שלמה — המחויבות להנגשת השירות לכלל הציבור, כולל אנשים עם מוגבלויות."
-        path="/accessibility"
-      />
       <div className="container max-w-3xl mx-auto px-4 py-10" dir="rtl">
         <Link
           to="/"

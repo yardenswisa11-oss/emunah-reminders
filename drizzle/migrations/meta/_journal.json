@@ -64,6 +64,13 @@
       "when": 1795428540532,
       "tag": "0008_giving_brides_counter",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795508888828,
+      "tag": "0009_giving_10_per_item",
+      "breakpoints": true
     }
   ]
 }

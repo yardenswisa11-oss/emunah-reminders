@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { SeoHelmet } from "@/components/SeoHelmet";
-import { useLocation, useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import ShopFooter from "@/components/shop/ShopFooter";
 import Testimonials from "@/components/shop/Testimonials";
@@ -19,7 +18,7 @@ import RemindersAppBanner from "@/components/shop/RemindersAppBanner";
 import { DAILY_SCARVES_WHATSAPP_URL } from "@/components/shop/DailyScarvesBanner";
 import dailyScarvesModel from "@/assets/daily-scarves-model-small.jpg.asset.json";
 import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, Gift, Heart, Star } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import {
   ShopifyProduct,
   storefrontApiRequest,
@@ -182,12 +181,6 @@ const Shop = () => {
 
   return (
     <div className="min-h-screen bg-background font-shop-body">
-      <SeoHelmet
-        title="חנות מטפחות יוקרה | באמונה שלמה"
-        description="קולקציית מטפחות פרימיום בעבודת יד — תחרה, פייטים, נפחים ומטפחות משולבות. משלוח חינם מעל 450 ₪. כי המטפחת שלך היא הכתר שלך."
-        path="/shop"
-        image={heroBanner}
-      />
       <ShopHeader />
       <PromoBanner />
 
@@ -344,6 +337,9 @@ const Shop = () => {
         
 
 
+
+        {/* Giving project on mobile: first thing above the scarves for sale */}
+        <GivingBanner className="mb-10 md:hidden" />
 
         {/* Categories - Image Cards */}
         <div id="categories" className="mb-12">
@@ -531,7 +527,7 @@ const Shop = () => {
 
 
         {/* Giving project: "הכתר שלך – השמחה שלה" */}
-        <GivingBanner className="mb-12" />
+        <GivingBanner className="mb-12 hidden md:block" />
 
         {/* Bestsellers gallery — populated automatically as stock decreases */}
         {(() => {

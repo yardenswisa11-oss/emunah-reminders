@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { metaTrack } from "@/lib/metaPixel";
-import { SeoHelmet } from "@/components/SeoHelmet";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "@/lib/router-compat";
 
 import ShopFooter from "@/components/shop/ShopFooter";
 import ShopHeader from "@/components/shop/ShopHeader";
@@ -216,14 +215,6 @@ const ProductDetail = () => {
 
   return (
     <div className="min-h-screen bg-background font-shop-body">
-      <SeoHelmet
-        title={product ? `${product.title} | באמונה שלמה` : "מוצר | באמונה שלמה"}
-        description={productDesc || "מטפחת יוקרה מבית באמונה שלמה — עבודת יד, בדים נבחרים ועיטורים ייחודיים."}
-        path={`/product/${handle}`}
-        image={productImage}
-        type="product"
-        jsonLd={jsonLd || undefined}
-      />
       <ShopHeader />
       <main className="max-w-6xl mx-auto px-4 py-8 pb-28 md:pb-8" dir="rtl">
         <div className="flex items-center justify-start mb-6">
@@ -324,7 +315,7 @@ const ProductDetail = () => {
                           <img
                             src={currentImg.url}
                             alt={currentImg.altText || product.title}
-                            {...({ fetchpriority: "high" } as Record<string, string>)}
+                            fetchPriority="high"
                             className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                           />
                         </button>

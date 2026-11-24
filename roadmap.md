@@ -31,3 +31,10 @@
 - [x] Admin tracking: items sold (paid only), raised, spent, scarves/brides granted
 - [x] Volumizers count too (owner chose)
 - [x] Public brides counter on /giving, number only (owner chose)
+
+## Per-page link previews (24.11.2026)
+- [x] Upgrade site so /shop and the reminders app each show their own title/description when shared
+
+## Giving project update (24.11.2026)
+- [x] Mobile: giving banner moved above the scarves categories
+- [x] 10 ₪ per item (site text, admin totals)

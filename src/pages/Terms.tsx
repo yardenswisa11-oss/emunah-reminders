@@ -1,6 +1,5 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
-import { SeoHelmet } from "@/components/SeoHelmet";
 import { SHOP_EMAIL, SHOP_EMAIL_HREF } from "@/lib/contact";
 
 const Terms = () => {
@@ -11,11 +10,6 @@ const Terms = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <SeoHelmet
-        title="תקנון השימוש | באמונה שלמה"
-        description="תנאי השימוש באתר ובאפליקציה של באמונה שלמה — מטפחות מעוצבות, תוכן תורני ושירותי קהילה."
-        path="/terms"
-      />
       <div className="container max-w-3xl mx-auto px-4 py-10" dir="rtl">
         <Link
           to={fromGiveaway ? "/giveaway" : "/"}

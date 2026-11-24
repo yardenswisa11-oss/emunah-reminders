@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import ShopHeader from "@/components/shop/ShopHeader";
-import { SeoHelmet } from "@/components/SeoHelmet";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -156,11 +155,6 @@ const Club = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <SeoHelmet
-        title="מועדון לקוחות | באמונה שלמה"
-        description="הצטרפי למועדון הלקוחות של באמונה שלמה — הנחות בלעדיות, מדידה וירטואלית ומבצעים מיוחדים למשתמשות רשומות."
-        path="/club"
-      />
       <ShopHeader />
       <main dir="rtl" className="max-w-5xl mx-auto px-4 py-8">
         {/* Hero */}

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import FeedbackButton from "./FeedbackButton";
 import { Instagram } from "lucide-react";
 

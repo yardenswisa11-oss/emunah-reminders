@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Flame, ArrowLeft } from "lucide-react";
 
 // Permanent sale promo — highlighted, standalone (not next to launch promo).

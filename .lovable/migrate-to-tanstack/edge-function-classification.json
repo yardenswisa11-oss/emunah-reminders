@@ -1,0 +1,17 @@
+{"functions": [
+  {"name": "activate-gift-card", "classification": "internal-only", "signal": "called from src/pages/AdminGiftCards", "outcome": "left"},
+  {"name": "admin-api", "classification": "internal-only", "signal": "called from 2 src/ files", "outcome": "left"},
+  {"name": "auth-email-hook", "classification": "webhook receiver", "signal": "auth email hook called by the auth service, no src/ callers", "outcome": "left"},
+  {"name": "check-new-torah-lessons", "classification": "cron target", "signal": "referenced in supabase/migrations SQL", "outcome": "left"},
+  {"name": "create-gift-card", "classification": "internal-only", "signal": "called from src/pages/GiftCard", "outcome": "left"},
+  {"name": "halacha-chat", "classification": "internal-only", "signal": "called from 1 src/ file", "outcome": "left"},
+  {"name": "latest-torah-lesson", "classification": "unknown", "signal": "no internal call sites, no signature", "outcome": "left"},
+  {"name": "place-order", "classification": "internal-only", "signal": "called from src/pages/Checkout", "outcome": "left"},
+  {"name": "preview-transactional-email", "classification": "unknown", "signal": "no internal call sites; email tooling", "outcome": "left"},
+  {"name": "send-push-reminders", "classification": "cron target", "signal": "name/role is scheduled push sender, no src/ callers", "outcome": "left"},
+  {"name": "submit-inquiry", "classification": "internal-only", "signal": "called from 1 src/ file", "outcome": "left"},
+  {"name": "subscribe-newsletter", "classification": "internal-only", "signal": "called from 2 src/ files", "outcome": "left"},
+  {"name": "transcribe-miracle", "classification": "internal-only", "signal": "called from 1 src/ file", "outcome": "left"},
+  {"name": "validate-promo-code", "classification": "internal-only", "signal": "called from 2 src/ files", "outcome": "left"},
+  {"name": "virtual-tryon", "classification": "internal-only", "signal": "called from 1 src/ file", "outcome": "left"}
+]}

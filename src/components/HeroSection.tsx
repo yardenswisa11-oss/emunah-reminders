@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useAuth } from "@/hooks/useAuth";
 import { useGender } from "@/hooks/useGender";
 import { Bell, Check, Sparkles, Users, Signal, Wifi, BatteryFull } from "lucide-react";

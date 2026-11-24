@@ -1,19 +1,12 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowLeft } from "lucide-react";
 import logoShop from "@/assets/logo-shop.png";
-import { SeoHelmet } from "@/components/SeoHelmet";
 import DailyScarvesBanner, { DAILY_SCARVES_WHATSAPP_URL } from "@/components/shop/DailyScarvesBanner";
 import dailyScarvesModel from "@/assets/daily-scarves-model-small.jpg.asset.json";
 
 /** Stand-alone promo page for the everyday scarves (WhatsApp sales) — shareable at /daily. */
 const DailyScarves = () => (
   <div dir="rtl" className="min-h-[100dvh] bg-black text-warm-white flex flex-col">
-    <SeoHelmet
-      title="מטפחות יומיום עד 60 ₪ — 3 ב־120 ₪ | באמונה שלמה"
-      description="מטפחות יפות ונוחות לכל יום, במחירים של עד 60 ₪ בלבד — ובמבצע 3 ב־120 ₪. לצפייה בדגמים בוואטסאפ 💕"
-      path="/daily"
-      image={`https://bemunashlema.co.il${dailyScarvesModel.url}`}
-    />
 
     <header className="pt-5 pb-4 flex flex-col items-center gap-1.5">
       <Link to="/shop" aria-label="לחנות באמונה שלמה">
