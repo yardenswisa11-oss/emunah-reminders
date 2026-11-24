@@ -398,7 +398,7 @@ const Checkout = () => {
                   </div>
                 ) : (
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs text-warm-white/80">ההנחה ניתנת לחברות מועדון מחוברות לחשבון</p>
+                    <p className="text-xs text-warm-white/80">הצטרפי למועדון וקבלי קופון אישי במייל</p>
                     <Button asChild size="sm" className="bg-gradient-gold text-black font-bold whitespace-nowrap">
                       <Link to="/club">הצטרפות במייל</Link>
                     </Button>
@@ -407,17 +407,7 @@ const Checkout = () => {
               </Card>
             )}
 
-            {!user && (
-              <Card className="p-4 border-gold/30 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-sm">
-                  <UserCheck className="h-4 w-4 text-gold" />
-                  <span>כבר חברת מועדון? היכנסי לחשבון למילוי מהיר</span>
-                </div>
-                <Button asChild type="button" size="sm" variant="outline" className="border-gold/50 text-gold">
-                  <Link to="/club">כניסה במייל</Link>
-                </Button>
-              </Card>
-            )}
+
 
             <Card className="p-5 border-gold/30 space-y-4">
               <h2 className="font-shop text-lg font-bold text-gold">פרטי הלקוח</h2>

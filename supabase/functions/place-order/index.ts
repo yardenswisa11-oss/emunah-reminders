@@ -117,7 +117,12 @@ Deno.serve(async (req) => {
     const code = body.discount_code.toUpperCase()
     const { data } = await supabase.from('discount_codes').select('*').eq('code', code).eq('active', true).maybeSingle()
     if (!data) return json({ error: 'קוד ההנחה לא קיים או לא פעיל' }, 409)
-    if (!mayUseClubCoupon(code, data.club_owner_email, verifiedEmail, isMember === true, email)) return json({ error: 'יש להתחבר למועדון ולהשתמש בקופון האישי שלך בלבד' }, 403)
+    let ownerIsMember = false
+    if (data.club_owner_email) {
+      const { data: m } = await supabase.rpc('is_club_member', { _email: data.club_owner_email })
+      ownerIsMember = m === true
+    }
+    if (!mayUseClubCoupon(code, data.club_owner_email, ownerIsMember, email)) return json({ error: 'הקופון האישי תקף רק עם המייל שאיתו נרשמת למועדון' }, 403)
     if (data.expires_at && new Date(data.expires_at) < new Date()) return json({ error: 'קוד ההנחה פג תוקף' }, 409)
     if (data.max_uses && data.used_count >= data.max_uses) return json({ error: 'קוד ההנחה מוצה' }, 409)
     if (data.first_order_only) {

@@ -33,9 +33,9 @@ const ShopFooter = () => {
     try {
       const result = await requestClubAccess(email, mailingConsent);
       setAlreadyMember(result === "already-member");
-      setVerified(result !== "verification-sent");
+      setVerified(true);
       setDone(true);
-      toast.success(result === "already-member" ? "את כבר חברת מועדון 💛" : "קישור אישור נשלח למייל — ללא סיסמה 💛");
+      toast.success(result === "already-member" ? "את כבר חברת מועדון 💛" : "שלחנו לך מייל עם הקופון האישי 💛");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "ההרשמה נכשלה, נסי שוב");
     } finally {
@@ -82,7 +82,6 @@ const ShopFooter = () => {
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "הצטרפי למועדון"}
                 </Button>
               </form>
-<Link to="/club" className="mt-2 block text-xs text-gold underline">כבר חברה? כניסה לאזור האישי</Link>
               </>
             )}
           </div>

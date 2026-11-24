@@ -1,10 +1,7 @@
 # Project rules
 
-- Shop club signup and sign-in use the shared email-only Cloud Auth flow and return to the public `/club` page; complete membership only after verified identity, never reuse the reminders signup form — keeps shop registration separate without exposing private data.
-- Club membership and explicit mailing consent are recorded atomically by the verified-account RPC; the authenticated server action sends a fixed confirmation template with subscriber-based deduplication — prevents anonymous membership enumeration and duplicate confirmation emails.
+- Club signup is email + mandatory mailing consent via the public `joinClubByEmail` server fn calling service-role-only `join_club_by_email`; there is no personal area. The welcome email (sent once per subscriber) carries a personal CLUB- coupon that `mayUseClubCoupon` and the order trigger accept only when the order email equals the owner email — the coupon only ever reaches the owner's inbox, so it cannot be claimed for another address.
 - The legacy join RPC delegates to verified registration rather than inserting members directly — all entry paths share the same consent validation.
-- All shop email-entry forms use the shared access result to show existing membership only for the current verified email; other addresses require email verification — prevents duplicate signup prompts without exposing membership to anonymous visitors.
-- Club signup results share one verified-state view and personal coupon control; coupons are allocated through an owner-scoped RPC and checked in both promo validation and order creation, with an INSERT trigger as a backstop — forwarded codes cannot grant club benefits.
 - Auth emails use the scaffolded signed TanStack webhook under `/lovable/email/auth/`; the retired anonymous newsletter endpoint never registers members — verification and membership must use the same identity flow.
 
 - Shop home-page banners live as self-contained components in `src/components/shop/` and are mounted from `src/pages/Shop.tsx` — keeps the large Shop page readable and each banner editable in isolation.
@@ -12,7 +9,6 @@
 - Shop orders are created only by the `place-order` edge function, which recomputes prices from the DB via `supabase/functions/_shared/pricing.ts` (unit-tested in `src/lib/orderPricing.test.ts`); `src/lib/promo.ts` imports its promo constants/helpers from that module so display and charge can't drift — the browser total is display-only and clients cannot insert orders.
 - Gift cards start `pending` and become usable/emailed only via the admin-verified `activate-gift-card` function; transactional emails are sent only from server functions that read the order/card from the DB, never from client-supplied content.
 - Admin edge functions must verify the caller with `auth.getUser(token)` and `has_role(..., 'admin')`, never by decoding JWT claims or matching an email — unsigned claims are forgeable.
-- Club membership benefits (10% discount, saved checkout details, joining) apply only to the signed-in user's confirmed email (`current_verified_email()` / `am_i_club_member()`), enforced again in `place-order` — an email typed into a form proves nothing.
 - Admin screens decide access with `useIsAdmin` (user_roles), never by comparing the email.
 - The card decryption password lives only in the `CARD_DECRYPT_PASSWORD` secret; never hardcode it.
 - Stock is taken only inside `place-order` via the `reserve_order_stock` DB function (atomic, service-role only), and given back by the `orders_sync_stock` trigger on cancel/fail/refund/delete — the browser never changes stock, so two shoppers can't oversell.

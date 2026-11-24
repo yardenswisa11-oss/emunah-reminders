@@ -59,20 +59,12 @@ Deno.serve(async (req) => {
       .eq('active', true)
       .maybeSingle()
     if (!dc) return ok({ valid: false, message: 'קוד לא קיים או לא פעיל' })
-    let verifiedEmail: string | null = null
     let isMember = false
-    if (dc.club_owner_email || code === 'WELCOME10') {
-      const bearer = req.headers.get('Authorization')
-      if (bearer?.startsWith('Bearer ')) {
-        const { data: identity } = await supabase.auth.getUser(bearer.slice(7))
-        if (identity.user?.email_confirmed_at) verifiedEmail = identity.user.email?.toLowerCase() ?? null
-      }
-      if (verifiedEmail) {
-        const { data: member } = await supabase.rpc('is_club_member', { _email: verifiedEmail })
-        isMember = member === true
-      }
+    if (dc.club_owner_email) {
+      const { data: member } = await supabase.rpc('is_club_member', { _email: dc.club_owner_email })
+      isMember = member === true
     }
-    if (!mayUseClubCoupon(code, dc.club_owner_email, verifiedEmail, isMember, email)) return ok({ valid: false, message: 'יש להתחבר למועדון ולהשתמש בקופון האישי שלך בלבד' })
+    if (!mayUseClubCoupon(code, dc.club_owner_email, isMember, email)) return ok({ valid: false, message: 'הקופון האישי תקף רק עם המייל שאיתו נרשמת למועדון' })
     if (dc.expires_at && new Date(dc.expires_at) < new Date()) {
       return ok({ valid: false, message: 'הקוד פג תוקף' })
     }
@@ -82,7 +74,7 @@ Deno.serve(async (req) => {
     if (dc.min_order_amount && subtotal < Number(dc.min_order_amount)) {
       return ok({ valid: false, message: `נדרשת הזמנה מעל ₪${Number(dc.min_order_amount).toFixed(0)}` })
     }
-    const orderEmail = dc.club_owner_email ? verifiedEmail : email
+    const orderEmail = email
     if (dc.first_order_only && orderEmail) {
       const { count } = await supabase
         .from('orders')

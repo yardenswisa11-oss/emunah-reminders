@@ -64,7 +64,7 @@ export const NewsletterPopup = () => {
     try {
       const result = await requestClubAccess(email, mailingConsent);
       setAlreadyMember(result === "already-member");
-      setVerified(result !== "verification-sent");
+      setVerified(true);
       if (result === "already-member") toast.success("את כבר חברת מועדון 💛");
       try { localStorage.setItem(STORAGE_KEY, "1"); } catch {}
       setSubmitted(true);
@@ -121,7 +121,6 @@ export const NewsletterPopup = () => {
                 לא תודה, אמשיך לגלוש
               </button>
             </form>
-<Link to="/club" className="mt-2 block text-center text-sm text-gold underline">כבר חברה? כניסה לאזור האישי</Link>
           </div>
         ) : (
           <div className="relative text-center space-y-4 py-2">

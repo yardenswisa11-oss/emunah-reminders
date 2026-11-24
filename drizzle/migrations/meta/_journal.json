@@ -92,6 +92,13 @@
       "when": 1795545560702,
       "tag": "0012_personal_club_coupons",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795546998598,
+      "tag": "0013_join_club_by_email",
+      "breakpoints": true
     }
   ]
 }

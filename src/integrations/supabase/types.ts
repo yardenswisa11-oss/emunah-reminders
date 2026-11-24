@@ -1396,6 +1396,10 @@ export type Database = {
         Args: { _email: string; _source?: string }
         Returns: boolean
       }
+      join_club_by_email: {
+        Args: { _email: string; _mailing_consent: boolean }
+        Returns: Json
+      }
       light_hilula_candle: { Args: { _hilula_id: string }; Returns: number }
       live_prayer_count: { Args: { window_minutes?: number }; Returns: number }
       redeem_gift_card: {
