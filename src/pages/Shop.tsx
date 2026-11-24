@@ -26,7 +26,7 @@ import {
   STOREFRONT_PRODUCTS_QUERY,
 } from "@/lib/shopify";
 import heroBanner from "@/assets/hero-collection-banner.jpg";
-import heroVideo from "@/assets/hero-video-light.mp4.asset.json";
+import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import heroPoster from "@/assets/hero-video-poster.jpg.asset.json";
 import catLace from "@/assets/cat-lace.jpg";
 import catEvening from "@/assets/cat-evening.jpg";
