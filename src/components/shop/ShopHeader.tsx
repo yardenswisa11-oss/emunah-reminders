@@ -58,7 +58,7 @@ export const ShopHeader = () => {
       <button
         type="button"
         onClick={() => window.dispatchEvent(new Event("open-promo-popup"))}
-        className="block w-full bg-gradient-to-l from-gold-dark via-gold to-gold-dark py-1.5 md:py-2 px-2 text-center text-black font-shop-body leading-tight"
+        className="block w-full bg-gradient-gold py-1.5 md:py-2 px-2 text-center text-black font-shop-body leading-tight"
         aria-label="פרטי מבצע ההשקה"
       >
         <span className="sm:hidden text-[12px] font-extrabold">

@@ -132,8 +132,8 @@
     --popover: 0 0% 7%;
     --popover-foreground: 0 0% 100%;
 
-    /* Primary: vivid rich gold — bright and present, still deep enough to read as luxury */
-    --primary: 46 84% 52%;
+    /* Primary: rich metallic gold — warm amber body, not lemon yellow */
+    --primary: 40 72% 46%;
     --primary-foreground: 0 0% 5%;
 
     /* Secondary: deep onyx */
@@ -143,23 +143,23 @@
     --muted: 0 0% 12%;
     --muted-foreground: 0 0% 92%;
 
-    --accent: 42 68% 32%;
+    --accent: 36 58% 27%;
     --accent-foreground: 0 0% 6%;
 
     --destructive: 0 70% 50%;
     --destructive-foreground: 40 50% 98%;
 
-    --border: 42 42% 26%;
-    --input: 42 40% 22%;
-    --ring: 47 92% 60%;
+    --border: 38 32% 23%;
+    --input: 38 30% 19%;
+    --ring: 42 78% 54%;
 
     --radius: 0.875rem;
 
-    /* Rich live gold: vivid yellow-metal body, bright highlight, deep bronze for depth */
-    --gold: 46 86% 55%;
-    --gold-light: 48 90% 72%;
-    --gold-dark: 38 82% 30%;
-    --gold-bright: 50 96% 62%;
+    /* Metallic gold: warm amber body, champagne highlight, deep bronze for depth */
+    --gold: 41 76% 48%;
+    --gold-light: 44 58% 74%;
+    --gold-dark: 33 78% 25%;
+    --gold-bright: 45 74% 64%;
     --promo-highlight: 0 100% 65%;
     --payment-surface: oklch(0.99 0 0);
     --payment-ink: oklch(0.24 0 0);
@@ -171,8 +171,8 @@
     --navy: 0 0% 8%;
     --navy-deep: 0 0% 3%;
     --navy-light: 0 0% 14%;
-    --royal-purple: 40 72% 28%;
-    --royal-purple-light: 44 78% 42%;
+    --royal-purple: 34 62% 24%;
+    --royal-purple-light: 38 66% 38%;
     /* Burgundy wine — accent color that complements gold + black */
     --sapphire: 351 60% 30%;
     --sapphire-light: 351 55% 45%;
@@ -187,8 +187,8 @@
     --parchment: 0 0% 9%;
 
     /* Gradients */
-    --gradient-gold: linear-gradient(115deg, hsl(38 82% 30%) 0%, hsl(44 88% 52%) 22%, hsl(50 96% 74%) 48%, hsl(46 90% 55%) 68%, hsl(38 82% 30%) 100%);
-    --gradient-gold-soft: linear-gradient(115deg, hsl(48 90% 72%), hsl(46 86% 55%) 55%, hsl(38 82% 30%));
+    --gradient-gold: linear-gradient(115deg, hsl(32 76% 22%) 0%, hsl(38 74% 40%) 14%, hsl(43 70% 58%) 30%, hsl(47 52% 80%) 44%, hsl(43 74% 55%) 58%, hsl(38 76% 38%) 76%, hsl(32 78% 20%) 100%);
+    --gradient-gold-soft: linear-gradient(115deg, hsl(44 58% 76%), hsl(41 74% 48%) 55%, hsl(34 76% 24%));
     --gradient-night: linear-gradient(180deg, hsl(0 0% 2%), hsl(0 0% 6%) 50%, hsl(0 0% 10%));
     --gradient-royal: linear-gradient(135deg, hsl(0 0% 6%), hsl(351 70% 18%));
     --gradient-sapphire: linear-gradient(135deg, hsl(351 70% 18%), hsl(351 55% 45%));
@@ -205,12 +205,12 @@
 
     --sidebar-background: 230 60% 9%;
     --sidebar-foreground: 40 50% 98%;
-    --sidebar-primary: 46 84% 50%;
+    --sidebar-primary: 40 72% 46%;
     --sidebar-primary-foreground: 40 50% 98%;
     --sidebar-accent: 225 55% 20%;
     --sidebar-accent-foreground: 40 50% 98%;
     --sidebar-border: 225 35% 25%;
-    --sidebar-ring: 46 84% 50%;
+    --sidebar-ring: 40 72% 46%;
   }
 
 @layer base {
@@ -232,10 +232,10 @@
   body {
     @apply bg-background text-foreground font-body;
     background-image: 
-      radial-gradient(ellipse at top, hsl(40 55% 50% / 0.10), transparent 60%),
+      radial-gradient(ellipse at top, hsl(38 48% 42% / 0.10), transparent 60%),
       radial-gradient(ellipse 60% 50% at 15% 40%, hsl(var(--sapphire) / 0.14), transparent 70%),
       radial-gradient(ellipse 60% 50% at 85% 70%, hsl(var(--sapphire-glow) / 0.10), transparent 70%),
-      radial-gradient(ellipse at bottom, hsl(40 55% 50% / 0.06), transparent 60%);
+      radial-gradient(ellipse at bottom, hsl(38 48% 42% / 0.06), transparent 60%);
     background-color: hsl(0 0% 3%);
     background-attachment: fixed;
     color-scheme: dark;
@@ -276,7 +276,7 @@
 
   .text-gradient-divine {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(48 92% 66%), hsl(40 88% 46%) 40%, hsl(48 92% 66%));
+    background-image: linear-gradient(135deg, hsl(46 58% 78%), hsl(38 74% 42%) 40%, hsl(46 58% 78%));
   }
 
   .bg-gradient-gold {
@@ -337,7 +337,7 @@
   }
 
   .glow-gold {
-    box-shadow: 0 0 30px hsl(40 60% 52% / 0.3), 0 0 60px hsl(38 65% 48% / 0.15);
+    box-shadow: 0 0 30px hsl(38 55% 44% / 0.3), 0 0 60px hsl(34 60% 40% / 0.15);
   }
 
   /* Decorative gold border with corner ornaments */
@@ -422,8 +422,8 @@
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px hsl(40 60% 52% / 0.3), 0 0 40px hsl(38 65% 48% / 0.15); }
-  50% { box-shadow: 0 0 40px hsl(40 60% 52% / 0.5), 0 0 80px hsl(38 65% 48% / 0.25); }
+  0%, 100% { box-shadow: 0 0 20px hsl(38 55% 44% / 0.3), 0 0 40px hsl(34 60% 40% / 0.15); }
+  50% { box-shadow: 0 0 40px hsl(38 55% 44% / 0.5), 0 0 80px hsl(34 60% 40% / 0.25); }
 }
 
 @keyframes divine-rotate {
@@ -461,7 +461,7 @@
 .a11y-highlight-links button {
   outline: 2px solid hsl(var(--gold, 40 65% 52%)) !important;
   outline-offset: 2px;
-  background-color: hsl(40 60% 50% / 0.18) !important;
+  background-color: hsl(38 55% 45% / 0.16) !important;
 }
 .a11y-underline-links a {
   text-decoration: underline !important;

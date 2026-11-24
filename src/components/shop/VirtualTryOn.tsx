@@ -264,7 +264,7 @@ const VirtualTryOn = () => {
         <button
           onClick={() => setOpen(true)}
           aria-label="מדידה וירטואלית AI"
-          className="w-full flex items-center justify-center gap-2 bg-gradient-to-l from-gold via-yellow-300 to-gold text-black border-t-2 border-yellow-200/70 shadow-[0_-4px_20px_-4px_hsl(var(--gold)/0.5)] px-4 py-2.5 font-shop font-black hover:brightness-110 active:brightness-95 transition"
+          className="w-full flex items-center justify-center gap-2 bg-gradient-gold text-black border-t-2 border-gold-light/60 shadow-[0_-4px_20px_-4px_hsl(var(--gold)/0.5)] px-4 py-2.5 font-shop font-black hover:brightness-110 active:brightness-95 transition"
         >
           <Sparkles className="h-4 w-4 shrink-0" />
           <span className="text-xs sm:text-sm leading-tight whitespace-nowrap">

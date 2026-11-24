@@ -57,7 +57,7 @@ const VirtualTryOnHeroBanner = () => {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className="w-full h-full bg-gradient-to-br from-gold via-yellow-300 to-gold flex items-center justify-center">
+                <div className="w-full h-full bg-gradient-gold flex items-center justify-center">
                   <Wand2 className="h-10 w-10 text-black" strokeWidth={2.5} />
                 </div>
               )}
@@ -72,14 +72,14 @@ const VirtualTryOnHeroBanner = () => {
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/50 text-gold text-[10px] sm:text-xs tracking-[0.15em] mb-1.5">
               <Crown className="h-3 w-3" /> בלעדי · ראשונים בישראל
             </div>
-            <h2 className="font-shop text-lg sm:text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-l from-gold via-yellow-200 to-gold leading-tight">
+            <h2 className="font-shop text-lg sm:text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-gold leading-tight">
               מדידה וירטואלית AI
             </h2>
             <p className="mt-1 text-warm-white/85 text-[11px] sm:text-sm md:text-base leading-snug">
               צלמי את עצמך, בחרי מטפחת — וקבלי תוך שניות תצוגה איך היא נראית עלייך.
             </p>
             <p className="mt-1 text-gold/90 text-[10px] sm:text-xs">לחברות מועדון · מדידה אחת ביום</p>
-            <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-l from-gold to-yellow-300 text-black font-shop font-black px-3.5 py-1.5 sm:px-6 sm:py-3 text-xs sm:text-base shadow-gold">
+            <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gradient-gold text-black font-shop font-black px-3.5 py-1.5 sm:px-6 sm:py-3 text-xs sm:text-base shadow-gold">
               <Sparkles className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
               נסי עכשיו
             </span>
