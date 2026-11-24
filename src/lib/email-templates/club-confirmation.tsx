@@ -1,17 +1,24 @@
-import { Html, Head, Preview, Body, Container, Heading, Text, Button, Hr } from "@react-email/components";
+import { Html, Head, Preview, Body, Container, Section, Heading, Text } from "@react-email/components";
 import type { TemplateEntry } from "./registry";
 
-function ClubConfirmation({ mailingConsent = false }: { mailingConsent?: boolean }) {
-  return <Html lang="he" dir="rtl"><Head /><Preview>הצטרפותך למועדון באמונה שלמה אושרה</Preview>
-    <Body style={{ backgroundColor: "#ffffff", fontFamily: "Arial, sans-serif" }}>
-      <Container style={{ maxWidth: "560px", padding: "32px 24px", textAlign: "right", color: "#171717" }}>
-        <Text style={{ color: "#956b20", fontSize: "20px", fontWeight: "bold" }}>באמונה שלמה</Text>
-        <Heading>הצטרפותך למועדון אושרה</Heading>
-        <Text>ברוכה הבאה למועדון הלקוחות של באמונה שלמה. המייל שלך אומת וההצטרפות הושלמה בהצלחה.</Text>
-        <Text>{mailingConsent ? "אישרת לקבל דיוורים לחברות המועדון." : "לא נרשמה הסכמה לקבלת דיוורים לחברות המועדון."}</Text>
-        <Button href="https://bemunashlema.co.il/club" style={{ backgroundColor: "#956b20", color: "#ffffff", padding: "14px 24px", borderRadius: "6px" }}>לאזור האישי במועדון</Button>
-        <Hr style={{ borderColor: "#e4d8bd", marginTop: "28px" }} />
-        <Text>הודעה זו נשלחה בעקבות הצטרפותך למועדון.</Text>
+// Warm welcome only — intentionally no links or buttons.
+function ClubConfirmation(_props: { mailingConsent?: boolean }) {
+  return <Html lang="he" dir="rtl"><Head /><Preview>ברוכה הבאה למשפחת באמונה שלמה 💛</Preview>
+    <Body style={main}>
+      <Container style={card}>
+        <Section style={{ padding: "36px 32px 8px", textAlign: "center" }}>
+          <Text style={pill}>באמונה שלמה</Text>
+        </Section>
+        <Section style={{ padding: "18px 32px 28px", textAlign: "center" }}>
+          <Heading style={h1}>ברוכה הבאה למשפחה 💛</Heading>
+          <Text style={lead}>
+            תודה שהצטרפת למועדון הלקוחות של <strong>באמונה שלמה</strong>.
+            <br />
+            שמחות שאת איתנו! את בין הראשונות לדעת על השקות, מבצעים וקולקציות חדשות.
+          </Text>
+          <Text style={lead}>מאחלות לך הרבה שמחה, אמונה וברכה 🤍</Text>
+          <Text style={footer}>באמונה שלמה</Text>
+        </Section>
       </Container>
     </Body>
   </Html>;
@@ -19,7 +26,16 @@ function ClubConfirmation({ mailingConsent = false }: { mailingConsent?: boolean
 
 export const template = {
   component: ClubConfirmation,
-  subject: "הצטרפותך למועדון באמונה שלמה אושרה",
-  displayName: "אישור הצטרפות למועדון החנות",
+  subject: "ברוכה הבאה למשפחת באמונה שלמה ✨",
+  displayName: "ברוכה הבאה למועדון",
   previewData: { mailingConsent: true },
 } satisfies TemplateEntry;
+
+const gold = "#d4af37";
+const cream = "#f5efe6";
+const main = { backgroundColor: "#ffffff", fontFamily: "Arial, sans-serif", padding: "32px 12px" };
+const card = { maxWidth: "600px", margin: "0 auto", backgroundColor: "#0a0a0a", border: "1px solid rgba(212,175,55,0.3)", borderRadius: "18px" };
+const pill = { display: "inline-block", margin: 0, padding: "12px 18px", borderRadius: "999px", backgroundColor: gold, color: "#0a0a0a", fontWeight: 800, fontSize: "14px" };
+const h1 = { margin: "8px 0 10px", color: gold, fontSize: "28px" };
+const lead = { margin: "0 0 16px", color: cream, fontSize: "15px", lineHeight: "1.7" };
+const footer = { color: gold, fontSize: "13px", margin: "12px 0 0" };
