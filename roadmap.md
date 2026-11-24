@@ -1,5 +1,9 @@
 # Roadmap
 
+## Email-only shop club registration
+- [x] Replace reminders signup with shop email-only registration in the club, popup, footer and checkout links
+- [x] Verify real email request is accepted and verified account completes membership; inbox link delivery itself was not inspected
+
 ## Security fixes (chosen by owner)
 - [x] Gift cards: created unpaid, emailed only after admin confirms payment; balance drops on use
 - [x] Emails: order/gift card emails only for real orders/cards in the database; email sending line locked to the server

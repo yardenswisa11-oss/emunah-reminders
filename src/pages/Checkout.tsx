@@ -175,7 +175,7 @@ const Checkout = () => {
 
   const handleJoinClub = async () => {
     if (!user?.email) {
-      navigate(`/auth?redirect=${encodeURIComponent("/checkout")}`);
+      navigate("/club");
       return;
     }
     setJoiningClub(true);
@@ -391,7 +391,7 @@ const Checkout = () => {
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-xs text-warm-white/80">ההנחה ניתנת לחברות מועדון מחוברות לחשבון</p>
                     <Button asChild size="sm" className="bg-gradient-gold text-black font-bold whitespace-nowrap">
-                      <Link to={`/auth?redirect=${encodeURIComponent("/checkout")}`}>כניסה / הרשמה</Link>
+                      <Link to="/club">הצטרפות במייל</Link>
                     </Button>
                   </div>
                 )}
@@ -405,7 +405,7 @@ const Checkout = () => {
                   <span>כבר חברת מועדון? היכנסי לחשבון למילוי מהיר</span>
                 </div>
                 <Button asChild type="button" size="sm" variant="outline" className="border-gold/50 text-gold">
-                  <Link to={`/auth?redirect=${encodeURIComponent("/checkout")}`}>כניסה</Link>
+                  <Link to="/club">כניסה במייל</Link>
                 </Button>
               </Card>
             )}

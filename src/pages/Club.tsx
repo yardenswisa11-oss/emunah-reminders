@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "@/lib/router-compat";
+import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import ShopHeader from "@/components/shop/ShopHeader";
+import ClubEmailRegistration from "@/components/shop/ClubEmailRegistration";
+import { completeClubRegistration } from "@/lib/clubRegistration";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,11 +47,11 @@ const WELCOME_CODE = "WELCOME10";
 
 const Club = () => {
   const { user, loading: authLoading } = useAuth();
-  const navigate = useNavigate();
   const [codes, setCodes] = useState<DiscountCode[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [loadingData, setLoadingData] = useState(true);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
+  const [registrationError, setRegistrationError] = useState("");
 
   // Gift card balance lookup
   const [giftInput, setGiftInput] = useState("");
@@ -63,13 +65,12 @@ const Club = () => {
 
   useEffect(() => {
     if (authLoading) return;
-    if (!user) {
-      navigate("/auth?redirect=/club");
-      return;
-    }
+    if (!user) return;
     (async () => {
       setLoadingData(true);
+      setRegistrationError("");
       try {
+        await completeClubRegistration();
         // Active, non-expired codes
         const nowIso = new Date().toISOString();
         const { data: codesData } = await supabase
@@ -88,11 +89,13 @@ const Club = () => {
           .order("created_at", { ascending: false })
           .limit(5);
         setOrders((ordersData as Order[]) || []);
+      } catch (err) {
+        setRegistrationError(err instanceof Error ? err.message : "לא הצלחנו להשלים את ההצטרפות, נסי שוב.");
       } finally {
         setLoadingData(false);
       }
     })();
-  }, [user, authLoading, navigate]);
+  }, [user, authLoading]);
 
   const copy = async (code: string) => {
     try {
@@ -149,7 +152,9 @@ const Club = () => {
     );
   }
 
-  if (!user) return null;
+  if (!user) return <div className="min-h-screen bg-background"><ShopHeader /><ClubEmailRegistration /></div>;
+
+  if (registrationError) return <div className="min-h-screen bg-background"><ShopHeader /><main dir="rtl" className="mx-auto max-w-md px-5 py-16 text-center"><p role="alert" className="text-destructive">{registrationError}</p><Button variant="outline" className="mt-4" onClick={() => window.location.reload()}>נסי שוב</Button></main></div>;
 
   const displayName = user.user_metadata?.first_name || user.email?.split("@")[0] || "חברה יקרה";
 

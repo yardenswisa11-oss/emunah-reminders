@@ -6,7 +6,8 @@ import { useState } from "react";
 import logoShop from "@/assets/logo-shop.png";
 import FeedbackButton from "@/components/FeedbackButton";
 import PaymentMethods from "@/components/shop/PaymentMethods";
-import { supabase } from "@/integrations/supabase/client";
+import { requestClubAccess } from "@/lib/clubRegistration";
+import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
 const INSTAGRAM_HANDLE = "b.emuna.shlema.store";
@@ -25,16 +26,11 @@ const ShopFooter = () => {
     }
     setLoading(true);
     try {
-      const { data, error } = await supabase.functions.invoke("subscribe-newsletter", {
-        body: { email: email.trim(), source: "footer" },
-      });
-      if (error) throw error;
-      if (!data?.ok) throw new Error(data?.error || "שגיאה");
+      await requestClubAccess(email);
       setDone(true);
-      toast.success(data.alreadySubscribed ? "את כבר במועדון 💛" : "ברוכה הבאה! נשלח מייל עם הקוד");
+      toast.success("קישור אישור נשלח למייל — ללא סיסמה 💛");
     } catch (err) {
-      console.error(err);
-      toast.error("ההרשמה נכשלה, נסי שוב");
+      toast.error(err instanceof Error ? err.message : "ההרשמה נכשלה, נסי שוב");
     } finally {
       setLoading(false);
     }
@@ -58,12 +54,13 @@ const ShopFooter = () => {
             {done ? (
               <div className="flex items-center gap-3 justify-center md:justify-end text-gold font-shop-body">
                 <Check className="h-5 w-5" />
-                <span>תודה! בדקי את המייל שלך 💛</span>
+                <span>לחצי על הקישור במייל להשלמת ההצטרפות 💛</span>
               </div>
             ) : (
               <form onSubmit={subscribe} className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="email"
+                  aria-label="המייל שלך"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -71,13 +68,13 @@ const ShopFooter = () => {
                   maxLength={255}
                   className="flex-1 h-12 rounded-full border border-gold/40 bg-black/60 px-5 text-warm-white placeholder:text-warm-white/40 font-shop-body text-center focus:outline-hidden focus:border-gold"
                 />
-                <button
+                <Button
                   type="submit"
                   disabled={loading}
                   className="h-12 px-6 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "הצטרפי למועדון"}
-                </button>
+                </Button>
               </form>
             )}
           </div>

@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Sparkles, Gift, Loader2 } from "lucide-react";
 import { toast } from "@/components/ui/sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { requestClubAccess } from "@/lib/clubRegistration";
+import { Button } from "@/components/ui/button";
 
 const STORAGE_KEY = "newsletter_popup_v1";
 const DISCOUNT_CODE = "WELCOME10";
@@ -55,17 +56,11 @@ export const NewsletterPopup = () => {
     }
     setLoading(true);
     try {
-      const { data, error } = await supabase.functions.invoke("subscribe-newsletter", {
-        body: { email: email.trim(), source: "popup" },
-      });
-      if (error) throw error;
-      if (!data?.ok) throw new Error(data?.error || "שגיאה");
+      await requestClubAccess(email);
       try { localStorage.setItem(STORAGE_KEY, "1"); } catch {}
       setSubmitted(true);
-      if (data.alreadySubscribed) toast.success("את כבר רשומה אצלנו — הנה הקוד שלך");
-    } catch (err: any) {
-      console.error(err);
-      toast.error("ההרשמה נכשלה, נסי שוב");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "ההרשמה נכשלה, נסי שוב");
     } finally {
       setLoading(false);
     }
@@ -102,18 +97,20 @@ export const NewsletterPopup = () => {
               <input
                 type="email"
                 required
+                maxLength={255}
+                aria-label="המייל שלך"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="המייל שלך"
                 className="w-full h-12 rounded-full border border-gold/40 bg-black/60 px-5 text-warm-white placeholder:text-warm-white/40 font-shop-body text-center focus:outline-hidden focus:border-gold"
               />
-              <button
+              <Button
                 type="submit"
                 disabled={loading}
                 className="w-full h-12 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg transition-all disabled:opacity-60 flex items-center justify-center gap-2"
               >
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "קבלי את הקוד שלי"}
-              </button>
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "הצטרפי במייל וקבלי את הקוד"}
+              </Button>
               <button
                 type="button"
                 onClick={close}
@@ -129,10 +126,10 @@ export const NewsletterPopup = () => {
               <Gift className="h-7 w-7 text-black" />
             </div>
             <DialogTitle className="font-shop text-2xl text-gold text-center">
-              ברוכה הבאה! 💛
+              קישור אישור נשלח למייל 💛
             </DialogTitle>
             <DialogDescription className="font-shop-body text-warm-white/80 text-center">
-              הנה קוד ההנחה שלך לרכישה הראשונה:
+              לחצי על הקישור במייל להשלמת ההצטרפות למועדון — ללא סיסמה וללא טופס נוסף. בדקי גם בספאם ובקידומי מכירות.
             </DialogDescription>
             <button
               onClick={copyCode}
@@ -141,12 +138,6 @@ export const NewsletterPopup = () => {
               {DISCOUNT_CODE}
             </button>
             <p className="text-xs text-warm-white/60 font-shop-body">לחצי כדי להעתיק את הקוד</p>
-            <a
-              href="/auth?redirect=/club"
-              className="block w-full h-12 rounded-full bg-gradient-gold text-black font-shop font-bold leading-[3rem] text-center shadow-gold hover:shadow-gold-lg transition-all"
-            >
-              צרי חשבון למועדון ✨
-            </a>
             <button
               onClick={close}
               className="w-full h-11 rounded-full border border-gold/40 text-gold font-shop-body hover:bg-gold/10 transition-colors"
