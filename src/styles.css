@@ -132,8 +132,8 @@
     --popover: 0 0% 7%;
     --popover-foreground: 0 0% 100%;
 
-    /* Primary: rich royal gold */
-    --primary: 40 65% 48%;
+    /* Primary: muted champagne gold with an antique-bronze base */
+    --primary: 42 46% 55%;
     --primary-foreground: 0 0% 6%;
 
     /* Secondary: deep onyx */
@@ -143,23 +143,23 @@
     --muted: 0 0% 12%;
     --muted-foreground: 0 0% 92%;
 
-    --accent: 36 60% 40%;
+    --accent: 38 44% 38%;
     --accent-foreground: 0 0% 6%;
 
     --destructive: 0 70% 50%;
     --destructive-foreground: 40 50% 98%;
 
-    --border: 40 35% 22%;
-    --input: 40 35% 20%;
-    --ring: 40 65% 48%;
+    --border: 40 30% 25%;
+    --input: 40 30% 23%;
+    --ring: 43 48% 60%;
 
     --radius: 0.875rem;
 
-    /* Luxe gold + onyx — refined luxurious gold (less yellow, more amber/bronze) */
-    --gold: 40 65% 52%;
-    --gold-light: 42 55% 65%;
-    --gold-dark: 36 70% 38%;
-    --gold-bright: 44 65% 58%;
+    /* Champagne, pale gold and bronze — softer and more jewellery-like than yellow gold */
+    --gold: 43 46% 58%;
+    --gold-light: 46 50% 76%;
+    --gold-dark: 34 46% 32%;
+    --gold-bright: 45 55% 68%;
     --promo-highlight: 0 100% 65%;
     --payment-surface: oklch(0.99 0 0);
     --payment-ink: oklch(0.24 0 0);
@@ -187,20 +187,20 @@
     --parchment: 0 0% 9%;
 
     /* Gradients */
-    --gradient-gold: linear-gradient(135deg, hsl(44 60% 62%), hsl(40 65% 50%) 50%, hsl(34 70% 34%));
-    --gradient-gold-soft: linear-gradient(135deg, hsl(42 55% 62%), hsl(38 60% 48%));
+    --gradient-gold: linear-gradient(115deg, hsl(34 46% 32%) 0%, hsl(41 48% 52%) 22%, hsl(47 56% 76%) 48%, hsl(42 48% 58%) 68%, hsl(34 46% 32%) 100%);
+    --gradient-gold-soft: linear-gradient(115deg, hsl(46 50% 76%), hsl(43 46% 58%) 55%, hsl(34 46% 32%));
     --gradient-night: linear-gradient(180deg, hsl(0 0% 2%), hsl(0 0% 6%) 50%, hsl(0 0% 10%));
     --gradient-royal: linear-gradient(135deg, hsl(0 0% 6%), hsl(351 70% 18%));
     --gradient-sapphire: linear-gradient(135deg, hsl(351 70% 18%), hsl(351 55% 45%));
-    --gradient-sapphire-gold: linear-gradient(135deg, hsl(351 60% 30%), hsl(40 65% 55%));
-    --gradient-divine: radial-gradient(ellipse at center, hsl(40 65% 55% / 0.22), transparent 70%);
+    --gradient-sapphire-gold: linear-gradient(135deg, hsl(351 60% 30%), hsl(var(--gold)));
+    --gradient-divine: radial-gradient(ellipse at center, hsl(var(--gold) / 0.20), transparent 70%);
     --gradient-parchment: linear-gradient(180deg, hsl(0 0% 7%), hsl(0 0% 4%));
 
     /* Sophisticated shadows */
-    --shadow-gold: 0 4px 24px -4px hsl(38 65% 48% / 0.35), 0 2px 8px -2px hsl(35 70% 32% / 0.2);
-    --shadow-gold-lg: 0 20px 60px -15px hsl(38 65% 48% / 0.45), 0 8px 24px -8px hsl(35 70% 32% / 0.3);
+    --shadow-gold: 0 4px 24px -4px hsl(var(--gold) / 0.30), 0 2px 8px -2px hsl(var(--gold-dark) / 0.22);
+    --shadow-gold-lg: 0 20px 60px -15px hsl(var(--gold) / 0.38), 0 8px 24px -8px hsl(var(--gold-dark) / 0.30);
     --shadow-sapphire: 0 4px 24px -4px hsl(351 60% 30% / 0.45), 0 2px 8px -2px hsl(351 70% 20% / 0.25);
-    --shadow-divine: 0 0 40px hsl(40 60% 52% / 0.3), 0 0 80px hsl(38 65% 48% / 0.15);
+    --shadow-divine: 0 0 40px hsl(var(--gold) / 0.25), 0 0 80px hsl(var(--gold-dark) / 0.15);
     --shadow-elegant: 0 10px 40px -12px hsl(225 55% 16% / 0.25);
 
     --sidebar-background: 230 60% 9%;

@@ -1,9 +1,9 @@
-import { Crown, Sparkles, Star } from "lucide-react";
+import { Crown, Gem, Sparkles } from "lucide-react";
 import { LAUNCH_PERCENT } from "@/lib/promo";
 
 const LAUNCH_LINES = ["משולבות", "עיצוב מיוחד", "פרימיום"];
 
-// Launch promo banner — flat % off the launch categories. Highlighted at the top of the shop.
+// Launch promo banner — a compact, jewellery-inspired champagne-gold design.
 export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
   const scrollToProducts = () => {
     const el = document.getElementById("products") || document.getElementById("shop-products");
@@ -12,73 +12,92 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
   };
 
   return (
-    <div dir="rtl" className={`relative overflow-hidden bg-black ${compact ? "py-3" : "py-3 md:py-10"}`}>
-      <div className="relative max-w-6xl mx-auto px-4">
-        <div className="relative overflow-hidden rounded-[2rem] p-[1.5px] bg-gradient-gold shadow-gold-lg">
-          <div className="relative overflow-hidden rounded-[calc(2rem-1.5px)] bg-black">
-            {/* glows + pattern */}
-            <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-gold/20 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-promo-highlight/20 blur-3xl" />
-            <div
-              className="pointer-events-none absolute inset-0 opacity-[0.07]"
-              style={{ backgroundImage: "radial-gradient(hsl(var(--gold)) 1px, transparent 1px)", backgroundSize: "18px 18px" }}
-            />
-            <div className="pointer-events-none absolute inset-0 -translate-x-full animate-[promoShimmer_4s_ease-in-out_infinite] bg-gradient-to-l from-transparent via-gold/15 to-transparent" />
+    <section
+      dir="rtl"
+      aria-label="מבצע השקה"
+      className={`relative isolate overflow-hidden bg-navy-deep ${compact ? "py-2" : "py-3 md:py-8"}`}
+    >
+      <div className="pointer-events-none absolute inset-0 bg-divine-glow opacity-70" />
+      <div className="relative mx-auto max-w-6xl px-3 md:px-4">
+        <div className="relative overflow-hidden rounded-[1.75rem] bg-gradient-gold p-px shadow-gold-lg">
+          <div className="relative overflow-hidden rounded-[calc(1.75rem-1px)] border border-gold-light/20 bg-navy-deep">
+            {/* Fine inner frame and jewellery-like corner details */}
+            <div className="pointer-events-none absolute inset-1.5 rounded-[1.45rem] border border-gold/20 md:inset-2" />
+            <div className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-gold-light/70 md:h-8 md:w-8" />
+            <div className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-gold-light/70 md:h-8 md:w-8" />
+            <div className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-gold-light/70 md:h-8 md:w-8" />
+            <div className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-gold-light/70 md:h-8 md:w-8" />
 
-            <div className="relative grid grid-cols-[auto_1fr] items-center gap-3 md:gap-10 px-3 py-4 md:px-12 md:py-10">
-              {/* Seal */}
-              <div className="mx-auto relative h-24 w-24 md:h-52 md:w-52">
-                <div className="absolute inset-0 rounded-full border border-dashed border-gold/60 animate-[spin_30s_linear_infinite]" />
-                <div className="absolute inset-1.5 md:inset-3 rounded-full bg-gradient-gold p-[2px] shadow-gold-lg">
-                  <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-black">
-                    <Crown className="hidden md:block h-6 w-6 text-gold mb-1" />
-                    <span className="font-shop font-black leading-none text-promo-highlight text-3xl md:text-7xl drop-shadow-[0_0_18px_hsl(var(--promo-highlight)/0.55)]">
+            <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-gold/15 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 left-1/4 h-56 w-56 rounded-full bg-gold-dark/20 blur-3xl" />
+            <div
+              className="pointer-events-none absolute inset-0 opacity-[0.055]"
+              style={{
+                backgroundImage: "repeating-linear-gradient(115deg, hsl(var(--gold)) 0, hsl(var(--gold)) 1px, transparent 1px, transparent 12px)",
+              }}
+            />
+            <div className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 animate-[promoShimmer_7s_ease-in-out_infinite] bg-gradient-to-l from-transparent via-gold-light/10 to-transparent" />
+
+            <div className="relative grid grid-cols-[5.75rem_1fr] items-center gap-3 px-5 py-5 md:grid-cols-[13rem_1fr] md:gap-10 md:px-14 md:py-9">
+              {/* Medallion */}
+              <div className="relative mx-auto flex h-[5.5rem] w-[5.5rem] items-center justify-center md:h-48 md:w-48">
+                <div className="absolute inset-0 rounded-full border border-gold/40" />
+                <div className="absolute inset-1 rounded-full border border-dashed border-gold-light/35 md:inset-2" />
+                <div className="absolute inset-2 rounded-full bg-gradient-gold p-px shadow-gold md:inset-4">
+                  <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-full border border-gold-light/25 bg-navy-deep">
+                    <div className="absolute inset-0 bg-divine-glow opacity-80" />
+                    <Crown className="relative mb-0.5 hidden h-5 w-5 text-gold-light md:block" strokeWidth={1.25} />
+                    <span className="relative font-display text-[2rem] font-bold leading-none text-promo-highlight drop-shadow-[0_0_16px_hsl(var(--promo-highlight)/0.4)] md:text-7xl">
                       {LAUNCH_PERCENT}%
                     </span>
-                    <span className="font-shop text-[10px] md:text-sm tracking-[0.3em] text-gold">הנחה</span>
+                    <span className="relative mt-1 font-shop text-[8px] font-medium tracking-[0.28em] text-gold-light md:text-xs">הנחה</span>
                   </div>
                 </div>
-                <Star className="absolute top-2 left-4 h-4 w-4 fill-gold text-gold animate-pulse" />
-                <Sparkles className="absolute bottom-3 right-2 h-5 w-5 text-gold-light animate-pulse" />
+                <Gem className="absolute -right-0.5 top-1/2 h-3 w-3 -translate-y-1/2 fill-navy-deep text-gold-light md:-right-1 md:h-5 md:w-5" strokeWidth={1.25} />
+                <Gem className="absolute -left-0.5 top-1/2 h-3 w-3 -translate-y-1/2 fill-navy-deep text-gold-light md:-left-1 md:h-5 md:w-5" strokeWidth={1.25} />
               </div>
 
-              {/* Text */}
-              <div className="text-right">
-                <div className="hidden md:flex items-center justify-start gap-3 mb-3">
-                  <span className="h-px w-8 bg-gradient-to-l from-gold to-transparent" />
-                  <span className="font-shop text-xs md:text-sm tracking-[0.35em] text-gold">מבצע השקה</span>
-                  <span className="h-px w-8 bg-gradient-to-r from-gold to-transparent" />
+              {/* Editorial copy */}
+              <div className="min-w-0 text-right">
+                <div className="mb-1.5 flex items-center gap-2 md:mb-3 md:gap-3">
+                  <span className="h-px w-5 bg-gradient-to-l from-gold-light to-transparent md:w-10" />
+                  <span className="font-shop text-[9px] font-medium tracking-[0.22em] text-gold-light md:text-xs md:tracking-[0.35em]">מבצע השקה</span>
+                  <Sparkles className="h-3 w-3 text-gold-light md:h-4 md:w-4" strokeWidth={1.25} />
                 </div>
-                <h2 className="font-shop text-lg md:text-5xl font-extrabold leading-tight text-warm-white">
-                  לרגל ההשקה{" "}
-                  <span className="bg-gradient-gold bg-clip-text text-transparent">מתחדשות בסטייל</span>
+
+                <h2 className="font-display text-[1.65rem] font-bold leading-[1.05] text-warm-white md:text-5xl">
+                  לרגל ההשקה
+                  <span className="mt-0.5 block bg-gradient-gold bg-clip-text text-transparent md:mt-1">מתחדשות בסטייל</span>
                 </h2>
-                <p className="mt-1 md:mt-3 font-shop-body text-xs md:text-base text-warm-white/80">
-                  <span className="font-bold text-promo-highlight">{LAUNCH_PERCENT}% הנחה</span> על כל המטפחות בקולקציות:
+
+                <p className="mt-2 font-shop-body text-[11px] leading-relaxed text-warm-white/75 md:mt-3 md:text-base">
+                  על כל המטפחות בקולקציות הנבחרות
                 </p>
 
-                <div className="hidden md:flex mt-4 flex-wrap justify-start gap-2">
+                <div className="mt-2 hidden flex-wrap gap-2 md:mt-4 md:flex">
                   {LAUNCH_LINES.map((name) => (
-                    <span key={name} className="rounded-full border border-gold/50 bg-gold/10 px-4 py-1.5 font-shop text-sm text-gold-light">
-                      ✦ {name}
+                    <span key={name} className="rounded-full border border-gold/35 bg-gold/[0.06] px-4 py-1.5 font-shop text-sm text-gold-light">
+                      {name}
                     </span>
                   ))}
                 </div>
 
-                <div className="mt-2 md:mt-6 flex flex-row items-center gap-3">
+                <div className="mt-3 flex items-center gap-3 md:mt-5">
                   <button
                     type="button"
                     onClick={scrollToProducts}
-                    className="group h-9 md:h-12 px-5 md:px-9 text-sm md:text-base rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg hover:scale-[1.03] transition-all"
+                    className="group inline-flex h-9 items-center gap-2 rounded-full bg-gradient-gold px-4 font-shop text-xs font-bold text-primary-foreground shadow-gold transition-all hover:scale-[1.02] hover:shadow-gold-lg md:h-11 md:px-7 md:text-sm"
                   >
-                    לבחירת מטפחות <span className="inline-block transition-transform group-hover:-translate-x-1">←</span>
+                    לבחירת מטפחות
+                    <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span>
                   </button>
-                  <p className="hidden md:inline-flex items-center gap-1 text-xs text-gold/90 font-shop-body">
-                    <Sparkles className="h-3 w-3" />
-                    המחיר אחרי ההנחה כבר מופיע על כל מטפחת
+                  <p className="hidden items-center gap-1.5 font-shop-body text-xs text-gold-light/75 md:flex">
+                    <Gem className="h-3.5 w-3.5" strokeWidth={1.25} />
+                    המחיר אחרי ההנחה מופיע על כל מטפחת
                   </p>
                 </div>
-                <p className="mt-2 text-[10px] md:text-xs text-warm-white/50 font-shop-body">
+
+                <p className="mt-2 font-shop-body text-[8px] text-warm-white/45 md:text-[10px]">
                   * החנות רשאית להפסיק את המבצע בכל עת.
                 </p>
               </div>
@@ -87,8 +106,8 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
         </div>
       </div>
 
-      <style>{`@keyframes promoShimmer{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}`}</style>
-    </div>
+      <style>{`@keyframes promoShimmer{0%,20%{transform:translateX(0)}70%,100%{transform:translateX(300%)}}`}</style>
+    </section>
   );
 };
 
