@@ -122,7 +122,7 @@ const PersonalPrayer = () => {
 
   return (
     <section id="personal-prayer" className="mx-auto max-w-2xl px-4 py-8">
-      <div className="rounded-2xl border border-rose-400/30 bg-gradient-to-br from-rose-950/40 to-navy-deep p-5 backdrop-blur-sm">
+      <div className="rounded-2xl border border-rose-400/30 bg-gradient-to-br from-rose-950/40 to-navy-deep p-5 backdrop-blur-xs">
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
             <Heart className="w-5 h-5 text-rose-300" />

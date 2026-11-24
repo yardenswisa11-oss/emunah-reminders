@@ -119,7 +119,7 @@ const Testimonials = () => {
                 key={i}
                 className="pl-2 md:pl-4 basis-full sm:basis-1/2 lg:basis-1/3"
               >
-                <article className="h-full rounded-2xl border border-gold/25 bg-gradient-to-br from-black/80 to-black/40 backdrop-blur p-6 flex flex-col shadow-[0_10px_40px_-15px_rgba(0,0,0,0.6)] hover:border-gold/50 transition-colors">
+                <article className="h-full rounded-2xl border border-gold/25 bg-gradient-to-br from-black/80 to-black/40 backdrop-blur-sm p-6 flex flex-col shadow-[0_10px_40px_-15px_rgba(0,0,0,0.6)] hover:border-gold/50 transition-colors">
                   <Quote className="h-7 w-7 text-gold/60 mb-3" />
                   <Stars n={r.rating} />
                   <p className="mt-3 text-warm-white/90 leading-relaxed text-[15px] flex-1">

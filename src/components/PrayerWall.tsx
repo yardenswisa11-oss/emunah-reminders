@@ -370,7 +370,7 @@ const PrayerWall = () => {
             return (
               <li
                 key={p.id}
-                className="rounded-xl border border-gold/25 bg-navy-deep/80 p-4 backdrop-blur-sm"
+                className="rounded-xl border border-gold/25 bg-navy-deep/80 p-4 backdrop-blur-xs"
               >
                 <div className="flex items-start justify-between gap-3 mb-1">
                   <div className="flex-1 min-w-0">

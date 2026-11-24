@@ -147,7 +147,7 @@ const Giveaway = () => {
       </main>
 
       {/* Sticky mobile CTA */}
-      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-gold/20 bg-black/85 backdrop-blur px-4 py-3 grid grid-cols-2 gap-2">
+      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-gold/20 bg-black/85 backdrop-blur-sm px-4 py-3 grid grid-cols-2 gap-2">
         <button
           onClick={() => share(TIKTOK_VIDEO_URL)}
           className="py-3 rounded-full bg-gradient-gold text-black font-shop font-bold text-sm shadow-gold flex items-center justify-center gap-1.5"

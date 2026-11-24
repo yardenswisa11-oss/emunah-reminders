@@ -235,7 +235,7 @@ const Shop = () => {
                 <p className="mt-2 text-lg text-gold font-shop font-semibold tracking-wide">
                   כי המטפחת שלך היא הכתר שלך
                 </p>
-                <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mt-4 mb-4 backdrop-blur">
+                <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mt-4 mb-4 backdrop-blur-sm">
                   <Crown className="h-3.5 w-3.5 text-gold" />
                   <span className="text-[11px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
                     קולקציה חדשה
@@ -249,7 +249,7 @@ const Shop = () => {
                     <Sparkles className="h-4 w-4" />
                     גלי את הקולקציה
                   </a>
-                  <a href="#categories" className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/50 backdrop-blur px-7 py-3 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all">
+                  <a href="#categories" className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/50 backdrop-blur-sm px-7 py-3 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all">
                     קטגוריות
                   </a>
                 </div>
@@ -263,7 +263,7 @@ const Shop = () => {
           <div className="grid grid-cols-12 gap-10 items-center">
             {/* Text column (left in RTL visual = order-2) */}
             <div className="col-span-7 order-2 text-right">
-              <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/40 px-4 py-1.5 backdrop-blur">
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/40 px-4 py-1.5 backdrop-blur-sm">
                 <Crown className="h-3.5 w-3.5 text-gold" />
                 <span className="text-[11px] tracking-[0.3em] uppercase text-gold font-shop font-semibold">
                   קולקציה חדשה
@@ -285,7 +285,7 @@ const Shop = () => {
                   <Sparkles className="h-4 w-4" />
                   גלי את הקולקציה
                 </a>
-                <a href="#categories" className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/40 backdrop-blur px-8 py-3.5 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all">
+                <a href="#categories" className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/40 backdrop-blur-sm px-8 py-3.5 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all">
                   קטגוריות
                 </a>
               </div>
@@ -322,7 +322,7 @@ const Shop = () => {
 
         {/* Trust strip */}
 
-        <div className="relative border-t border-gold/15 bg-black/60 backdrop-blur">
+        <div className="relative border-t border-gold/15 bg-black/60 backdrop-blur-sm">
           <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 px-4 py-5 text-center">
             {[
               { icon: Truck, label: "📦 משלוח חינם מעל 450 ₪" },
@@ -475,7 +475,7 @@ const Shop = () => {
           <div className="absolute -top-16 -left-16 h-48 w-48 rounded-full bg-gold/20 blur-3xl" />
           <div className="relative p-7 md:p-10 flex flex-col md:flex-row-reverse items-center md:justify-between gap-6 min-h-[220px] md:min-h-[280px]">
             <div className="flex flex-col items-center md:items-end text-center md:text-right gap-3 flex-1">
-              <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/60 px-3 py-1 backdrop-blur">
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/60 px-3 py-1 backdrop-blur-sm">
                 <Gift className="h-3.5 w-3.5 text-gold" />
                 <span className="text-[10px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
                   המתנה המושלמת
@@ -582,7 +582,7 @@ const Shop = () => {
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
-              className="rounded-full border border-gold/30 bg-black/60 px-4 py-2 text-sm text-warm-white font-shop-body focus:outline-none focus:border-gold transition-colors"
+              className="rounded-full border border-gold/30 bg-black/60 px-4 py-2 text-sm text-warm-white font-shop-body focus:outline-hidden focus:border-gold transition-colors"
             >
               <option value="featured">מומלצים</option>
               <option value="price-asc">מחיר: מהנמוך לגבוה</option>
@@ -703,7 +703,7 @@ const Shop = () => {
           <div className="absolute inset-0 bg-black/70 md:bg-gradient-to-r md:from-black/70 md:via-black/30 md:to-transparent" />
           <div className="absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-gold/20 blur-3xl" />
           <div className="relative p-6 md:p-10 flex flex-col items-end md:items-start text-right md:text-left gap-3 min-h-[240px] md:min-h-[260px]" dir="rtl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/60 px-3 py-1 backdrop-blur">
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/60 px-3 py-1 backdrop-blur-sm">
               <Crown className="h-3.5 w-3.5 text-gold" />
               <span className="text-[10px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
                 מועדון לקוחות VIP

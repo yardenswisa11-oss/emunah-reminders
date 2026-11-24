@@ -21,7 +21,7 @@ const KisuiRoshBanner = ({ showImage = true }: { showImage?: boolean }) => {
 
           {/* Text side */}
           <div className="p-6 sm:p-10 text-right text-warm-white flex flex-col justify-center" dir="rtl">
-            <div className="inline-flex w-fit items-center gap-2 mb-4 px-3 py-1 rounded-full bg-gold/20 border border-gold/40 backdrop-blur-sm">
+            <div className="inline-flex w-fit items-center gap-2 mb-4 px-3 py-1 rounded-full bg-gold/20 border border-gold/40 backdrop-blur-xs">
               <Crown className="h-4 w-4 text-gold" />
               <span className="text-xs font-medium text-gold">מצוות כיסוי ראש</span>
             </div>

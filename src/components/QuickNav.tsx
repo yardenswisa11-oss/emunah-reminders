@@ -83,7 +83,7 @@ const QuickNav = () => {
                   key={item.id}
                   onClick={(e) => handleClick(e, item)}
                   disabled={item.comingSoon}
-                  className={`group relative flex flex-col items-center justify-center gap-2.5 p-3 rounded-xl border border-gold/20 bg-card/60 backdrop-blur-sm transition-all duration-300 active:scale-95 ${
+                  className={`group relative flex flex-col items-center justify-center gap-2.5 p-3 rounded-xl border border-gold/20 bg-card/60 backdrop-blur-xs transition-all duration-300 active:scale-95 ${
                     item.comingSoon
                       ? "opacity-60 cursor-not-allowed"
                       : "hover:border-gold hover:bg-card hover:shadow-gold hover:-translate-y-1"
@@ -100,7 +100,7 @@ const QuickNav = () => {
                     {item.label}
                   </span>
                   {item.comingSoon && (
-                    <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold text-navy-deep shadow whitespace-nowrap">
+                    <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold text-navy-deep shadow-sm whitespace-nowrap">
                       בקרוב
                     </span>
                   )}

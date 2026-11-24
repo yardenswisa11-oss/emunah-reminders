@@ -183,7 +183,7 @@ const CandleLighting = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Candle lighting */}
                 {data.candles && (
-                  <div className="relative p-5 rounded-xl border border-gold/30 bg-card/70 backdrop-blur-sm shadow-gold">
+                  <div className="relative p-5 rounded-xl border border-gold/30 bg-card/70 backdrop-blur-xs shadow-gold">
                     <div className="flex items-center gap-3 mb-2">
                       <div className="w-10 h-10 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold">
                         <Flame className="w-5 h-5 text-navy-deep" />
@@ -205,7 +205,7 @@ const CandleLighting = () => {
 
                 {/* Havdalah */}
                 {data.havdalah && (
-                  <div className="relative p-5 rounded-xl border border-gold/30 bg-card/70 backdrop-blur-sm shadow-gold">
+                  <div className="relative p-5 rounded-xl border border-gold/30 bg-card/70 backdrop-blur-xs shadow-gold">
                     <div className="flex items-center gap-3 mb-2">
                       <div className="w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-navy-deep flex items-center justify-center shadow-gold border border-gold/40">
                         <Sparkles className="w-5 h-5 text-gold" />

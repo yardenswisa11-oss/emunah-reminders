@@ -195,7 +195,7 @@ const MiraclesBook = () => {
   const renderMiracle = (m: Miracle, owned: boolean) => {
     const ScopeIcon = scopeLabel[m.scope].icon;
     return (
-      <Card key={m.id} className="p-4 space-y-2 bg-card/60 backdrop-blur border-primary/10">
+      <Card key={m.id} className="p-4 space-y-2 bg-card/60 backdrop-blur-sm border-primary/10">
         <div className="flex items-start justify-between gap-2">
           <h4 className="font-semibold text-foreground flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-amber-500" />

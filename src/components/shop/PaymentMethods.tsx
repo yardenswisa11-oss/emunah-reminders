@@ -8,7 +8,7 @@ const methods = [
   {
     label: "ויזה / מאסטרקארד",
     badge: (
-      <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white text-slate-900 font-bold text-xs shadow-sm">
+      <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white text-slate-900 font-bold text-xs shadow-xs">
         <CreditCard className="h-4 w-4 text-slate-700" />
         <span className="tracking-tight">VISA</span>
         <span className="text-orange-500">●</span>

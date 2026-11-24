@@ -27,7 +27,7 @@ const TYING_PROMPTS: Record<TyingKey, string> = {
   classic: "Tie the scarf in a classic modest Jewish style: smoothly wrapped around the head, fully covering the hair, with a clean knot at the back of the head and the ends tucked in neatly.",
   turban: "Wrap the scarf as an elegant turban: tightly twisted around the head, crossed at the front, with the ends tucked in so no fabric hangs down.",
   bow: "Tie the scarf with a decorative bow on the side (or top) of the head — the bow should be neat, symmetrical and clearly visible, while the rest of the hair is fully covered.",
-  volume: "Wrap the scarf with high volume / puff on the top-back of the head (popular Israeli 'nefach' style), creating a tall rounded silhouette, ends tied at the nape.",
+  volume: "Wrap the scarf with high volume / puff on the top-back of the head (popular Israeli 'nefach' style), creating a tall rounded-sm silhouette, ends tied at the nape.",
   tails: "Create a simple Israeli falling-ends wrap. Cover the hair with ONE scarf layer and make ONE small knot centered at the nape. From that single knot, show EXACTLY TWO narrow fabric ends only: one end falls vertically over the viewer's left shoulder and one end falls vertically over the viewer's right shoulder. Both ends begin behind the ears, remain below the jaw, and hang down with gravity to chest level. The face, cheeks, chin and neck front stay completely clear. Do not wrap either end around the face or neck. Do not add bows, loops, side knots, turban folds, floating fabric, wide wings, extra tails, duplicated fabric, a second scarf, a second head, or a second face.",
   "side-knot": "Tie the scarf with a romantic knot on one side of the head, ends slightly visible, hair fully covered, soft draping around the face.",
 };

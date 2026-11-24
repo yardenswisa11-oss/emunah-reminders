@@ -192,7 +192,7 @@ const NotificationsBell = () => {
             {unread > 0 && (
               <button
                 onClick={markAllRead}
-                className="text-[11px] text-gold/80 hover:text-gold flex items-center gap-1 px-2 py-1 rounded hover:bg-gold/10"
+                className="text-[11px] text-gold/80 hover:text-gold flex items-center gap-1 px-2 py-1 rounded-sm hover:bg-gold/10"
               >
                 <Check className="w-3 h-3" />
                 סמן הכל כנקרא
@@ -201,7 +201,7 @@ const NotificationsBell = () => {
             {items.length > 0 && (
               <button
                 onClick={removeAll}
-                className="text-[11px] text-red-300 hover:text-red-200 flex items-center gap-1 px-2 py-1 rounded hover:bg-red-500/10"
+                className="text-[11px] text-red-300 hover:text-red-200 flex items-center gap-1 px-2 py-1 rounded-sm hover:bg-red-500/10"
               >
                 <Trash2 className="w-3 h-3" />
                 נקה

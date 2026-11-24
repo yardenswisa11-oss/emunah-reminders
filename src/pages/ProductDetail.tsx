@@ -329,7 +329,7 @@ const ProductDetail = () => {
                           />
                         </button>
 
-                        <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-black/60 backdrop-blur px-3 py-1 text-[10px] text-warm-white border border-gold/30 pointer-events-none">
+                        <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-black/60 backdrop-blur-sm px-3 py-1 text-[10px] text-warm-white border border-gold/30 pointer-events-none">
                           <ZoomIn className="h-3 w-3 text-gold" /> לחצי להגדלה
                         </span>
                         {images.length > 1 && (
@@ -338,7 +338,7 @@ const ProductDetail = () => {
                               type="button"
                               onClick={prevImg}
                               aria-label="תמונה קודמת"
-                              className="absolute top-1/2 -translate-y-1/2 right-3 h-10 w-10 rounded-full bg-black/60 backdrop-blur border border-gold/40 text-gold hover:bg-gold hover:text-black transition-all flex items-center justify-center"
+                              className="absolute top-1/2 -translate-y-1/2 right-3 h-10 w-10 rounded-full bg-black/60 backdrop-blur-sm border border-gold/40 text-gold hover:bg-gold hover:text-black transition-all flex items-center justify-center"
                             >
                               <ArrowRight className="h-5 w-5" />
                             </button>
@@ -346,7 +346,7 @@ const ProductDetail = () => {
                               type="button"
                               onClick={nextImg}
                               aria-label="תמונה הבאה"
-                              className="absolute top-1/2 -translate-y-1/2 left-3 h-10 w-10 rounded-full bg-black/60 backdrop-blur border border-gold/40 text-gold hover:bg-gold hover:text-black transition-all flex items-center justify-center"
+                              className="absolute top-1/2 -translate-y-1/2 left-3 h-10 w-10 rounded-full bg-black/60 backdrop-blur-sm border border-gold/40 text-gold hover:bg-gold hover:text-black transition-all flex items-center justify-center"
                             >
                               <ArrowLeft className="h-5 w-5" />
                             </button>
@@ -636,7 +636,7 @@ const ProductDetail = () => {
 
       {/* Sticky mobile add-to-cart bar */}
       {product && variant && (
-        <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-gold/30 bg-black/95 backdrop-blur px-4 py-3 flex items-center gap-3" dir="rtl">
+        <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-gold/30 bg-black/95 backdrop-blur-sm px-4 py-3 flex items-center gap-3" dir="rtl">
           <div className="flex-1 min-w-0">
             <p className="text-[11px] text-warm-white/70 truncate">{product.title}</p>
             {(() => {

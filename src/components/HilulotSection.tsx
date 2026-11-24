@@ -81,7 +81,7 @@ const MiniCandle = () => (
         animation: "miniFlameFlicker 1.1s ease-in-out infinite alternate",
       }}
     />
-    <span className="absolute inset-x-0 bottom-0 h-4 rounded-sm bg-gradient-to-b from-amber-50 to-amber-200" />
+    <span className="absolute inset-x-0 bottom-0 h-4 rounded-xs bg-gradient-to-b from-amber-50 to-amber-200" />
     <style>{`@keyframes miniFlameFlicker {0%{transform:translateX(-50%) scaleY(1);opacity:.9}50%{transform:translateX(-48%) scaleY(.92);opacity:.85}100%{transform:translateX(-52%) scaleY(1.08);opacity:1}}`}</style>
   </span>
 );

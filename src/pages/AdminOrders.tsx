@@ -225,7 +225,7 @@ const AdminOrders = () => {
                           {o.order_items.map((it, idx) => (
                             <div key={idx} className="flex items-center gap-2 text-sm bg-background rounded-md p-2">
                               {it.image_url && (
-                                <img src={it.image_url} alt={it.title} className="w-12 h-12 rounded object-cover" />
+                                <img src={it.image_url} alt={it.title} className="w-12 h-12 rounded-sm object-cover" />
                               )}
                               <div className="flex-1 min-w-0">
                                 <p className="font-semibold truncate">{it.title}</p>

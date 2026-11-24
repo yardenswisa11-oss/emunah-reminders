@@ -71,7 +71,7 @@ const RemindersHighlightBanner = () => {
             {SAMPLE_NOTIFICATIONS.map((n, i) => (
               <div
                 key={i}
-                className="flex items-start gap-2.5 rounded-2xl bg-white/[0.08] p-2.5 backdrop-blur-sm ring-1 ring-white/10"
+                className="flex items-start gap-2.5 rounded-2xl bg-white/[0.08] p-2.5 backdrop-blur-xs ring-1 ring-white/10"
                 style={{
                   animation: `fadeSlideIn 0.5s ease-out ${i * 0.15}s both`,
                 }}

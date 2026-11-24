@@ -134,7 +134,7 @@ const MainMenu = () => {
                   {item.label}
                 </span>
                 {item.comingSoon && (
-                  <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold text-navy-deep shadow whitespace-nowrap">
+                  <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold text-navy-deep shadow-sm whitespace-nowrap">
                     בקרוב
                   </span>
                 )}

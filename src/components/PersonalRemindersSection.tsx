@@ -425,7 +425,7 @@ const PersonalRemindersSection = () => {
                         r.is_active ? "bg-gradient-gold justify-end" : "bg-muted justify-start"
                       }`}
                     >
-                      <span className="w-4 h-4 rounded-full bg-background shadow" />
+                      <span className="w-4 h-4 rounded-full bg-background shadow-sm" />
                     </button>
                   </div>
                   {r.description && (

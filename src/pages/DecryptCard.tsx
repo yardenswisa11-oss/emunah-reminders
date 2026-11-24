@@ -144,7 +144,7 @@ export default function DecryptCard() {
                 </div>
               ))}
             </div>
-            <div className="text-xs bg-amber-50 border-r-4 border-amber-500 p-3 rounded text-amber-900">
+            <div className="text-xs bg-amber-50 border-r-4 border-amber-500 p-3 rounded-sm text-amber-900">
               ⚠️ אחרי הסליקה, סגרי את החלון ומחקי את המייל.
             </div>
             <Button variant="outline" className="w-full" onClick={() => { setData(null); setPassword(""); }}>

@@ -971,7 +971,7 @@ const AdminProducts = () => {
                             <Badge className={`absolute top-1 right-1 text-[10px] ${i === 0 ? "bg-gold text-black" : "bg-black/70 text-gold"}`}>
                               {i === 0 ? "★ ראשית" : `#${i + 1}`}
                             </Badge>
-                            <div className="absolute inset-x-0 bottom-0 bg-black/80 backdrop-blur-sm p-1 flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition">
+                            <div className="absolute inset-x-0 bottom-0 bg-black/80 backdrop-blur-xs p-1 flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition">
                               {i !== 0 && (
                                 <Button
                                   type="button"
@@ -1069,7 +1069,7 @@ const AdminProducts = () => {
                             type="color"
                             value={colorVal || "#000000"}
                             onChange={(e) => setColor(e.target.value)}
-                            className="h-9 w-9 rounded border border-gold/30 bg-transparent cursor-pointer shrink-0"
+                            className="h-9 w-9 rounded-sm border border-gold/30 bg-transparent cursor-pointer shrink-0"
                             title="בחרי צבע"
                           />
                           <Input
@@ -1215,7 +1215,7 @@ const AdminProducts = () => {
                           <PopoverTrigger asChild>
                             <button
                               type="button"
-                              className="relative shrink-0 rounded overflow-hidden border border-gold/30 hover:border-gold transition"
+                              className="relative shrink-0 rounded-sm overflow-hidden border border-gold/30 hover:border-gold transition"
                               aria-label="הציגי תמונה"
                             >
                               <img src={img.url} alt={p.title} className="w-20 h-20 object-cover" />
@@ -1239,7 +1239,7 @@ const AdminProducts = () => {
                                     key={idx}
                                     src={im.url}
                                     alt=""
-                                    className="w-full aspect-square object-cover rounded border border-gold/20"
+                                    className="w-full aspect-square object-cover rounded-sm border border-gold/20"
                                   />
                                 ))}
                               </div>
@@ -1247,7 +1247,7 @@ const AdminProducts = () => {
                           </PopoverContent>
                         </Popover>
                       ) : (
-                        <div className="w-20 h-20 rounded bg-secondary/30 flex items-center justify-center">
+                        <div className="w-20 h-20 rounded-sm bg-secondary/30 flex items-center justify-center">
                           <ShoppingBag className="h-5 w-5 text-muted-foreground" />
                         </div>
                       )}
@@ -1417,7 +1417,7 @@ const AdminProducts = () => {
                           type="button"
                           onClick={(e) => e.stopPropagation()}
                           onPointerDown={(e) => e.stopPropagation()}
-                          className="relative shrink-0 rounded overflow-hidden border border-gold/30 hover:border-gold transition cursor-zoom-in"
+                          className="relative shrink-0 rounded-sm overflow-hidden border border-gold/30 hover:border-gold transition cursor-zoom-in"
                           aria-label="הציגי תמונה"
                         >
                           <img src={img.url} alt={p.title} className="w-20 h-20 object-cover" />
@@ -1444,7 +1444,7 @@ const AdminProducts = () => {
                                   key={idx}
                                   src={im.url}
                                   alt=""
-                                  className="w-full aspect-square object-cover rounded border border-gold/20"
+                                  className="w-full aspect-square object-cover rounded-sm border border-gold/20"
                                 />
                               ))}
                           </div>
@@ -1452,7 +1452,7 @@ const AdminProducts = () => {
                       </PopoverContent>
                     </Popover>
                   ) : (
-                    <div className="w-20 h-20 rounded bg-secondary/30 flex items-center justify-center">
+                    <div className="w-20 h-20 rounded-sm bg-secondary/30 flex items-center justify-center">
                       <ShoppingBag className="h-7 w-7 text-muted-foreground" />
                     </div>
                   )}
@@ -1545,9 +1545,9 @@ const AdminProducts = () => {
                 return (
                   <Card key={p.id} className="p-3 flex items-center gap-3">
                     {img ? (
-                      <img src={img} alt={p.title} className="w-14 h-14 rounded object-cover" />
+                      <img src={img} alt={p.title} className="w-14 h-14 rounded-sm object-cover" />
                     ) : (
-                      <div className="w-14 h-14 rounded bg-muted flex items-center justify-center">
+                      <div className="w-14 h-14 rounded-sm bg-muted flex items-center justify-center">
                         <Package className="h-5 w-5 text-muted-foreground" />
                       </div>
                     )}

@@ -61,10 +61,10 @@ export const ShopHeader = () => {
         aria-label="פרטי מבצע ההשקה"
       >
         <span className="sm:hidden text-[12px] font-extrabold">
-          👑 מבצע השקה: <span className="inline-block rounded px-1.5 py-0.5 bg-background text-promo-highlight font-extrabold">20% הנחה</span> · לחצי לפרטים
+          👑 מבצע השקה: <span className="inline-block rounded-sm px-1.5 py-0.5 bg-background text-promo-highlight font-extrabold">20% הנחה</span> · לחצי לפרטים
         </span>
         <span className="hidden sm:inline text-sm font-extrabold">
-          👑 מבצע השקה: <span className="inline-block rounded px-1.5 py-0.5 bg-background text-promo-highlight font-extrabold">20% הנחה</span> על מטפחות משולבות, בעיצוב מיוחד ופרימיום
+          👑 מבצע השקה: <span className="inline-block rounded-sm px-1.5 py-0.5 bg-background text-promo-highlight font-extrabold">20% הנחה</span> על מטפחות משולבות, בעיצוב מיוחד ופרימיום
         </span>
         <span className="hidden sm:inline text-[11px] md:text-xs font-bold"> | 📦 משלוח חינם מעל 450 ₪</span>
       </button>
@@ -94,7 +94,7 @@ export const ShopHeader = () => {
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">אינסטגרם</a>
           <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">טיקטוק</a>
           <span className="inline-flex items-center gap-1.5 text-gold/80 cursor-default">
-            <img src={brideIcon} alt="" width={28} height={28} className="h-7 w-7 object-contain drop-shadow" />
+            <img src={brideIcon} alt="" width={28} height={28} className="h-7 w-7 object-contain drop-shadow-sm" />
             בקרוב מארזים לכלות
           </span>
         </nav>
@@ -235,7 +235,7 @@ export const ShopHeader = () => {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="חפשי מטפחת, צבע, סגנון..."
-              className="flex-1 h-12 rounded-full border border-gold/30 bg-black/60 px-5 text-warm-white placeholder:text-warm-white/40 font-shop-body focus:outline-none focus:border-gold transition-colors"
+              className="flex-1 h-12 rounded-full border border-gold/30 bg-black/60 px-5 text-warm-white placeholder:text-warm-white/40 font-shop-body focus:outline-hidden focus:border-gold transition-colors"
             />
             <button
               type="submit"

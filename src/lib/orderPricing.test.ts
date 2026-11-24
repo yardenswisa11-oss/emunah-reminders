@@ -16,7 +16,7 @@ describe("server order pricing", () => {
     expect(t.total).toBe(155);
   });
 
-  it("20% launch price is rounded to a whole shekel", () => {
+  it("20% launch price is rounded-sm to a whole shekel", () => {
     expect(launchUnitPrice(189)).toBe(151);
     expect(computeOrderTotals({ ...base, lines: scarves(2, 189) }).promoDiscount).toBe(76);
   });

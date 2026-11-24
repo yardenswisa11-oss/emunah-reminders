@@ -1,0 +1,25 @@
+{
+  "customizations": [
+    { "token": "luxe black + gold HSL palette (:root shadcn tokens)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--gold / --gold-light / --gold-dark / --gold-bright", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--promo-highlight", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--whatsapp / --whatsapp-foreground", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--navy family", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--royal-purple family", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--sapphire family", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--cream / --ivory / --warm-white / --parchment", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "gradient tokens (--gradient-*)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "shadow tokens (--shadow-*)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "sidebar tokens", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "color utilities from tailwind.config.ts (gold, whatsapp, navy, royal, sapphire, cream, ivory, parchment, promo-highlight)", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "font families (heading, display, body, shop, shop-body)", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "radius scale", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "container (centered, 2rem, 1400px)", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "animations (accordion, fade-in-up, float, gradient-shift)", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "base layer (RTL html, body background glow, headings font, Samsung night-mode guard)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "custom utilities (text-gradient-*, bg-gradient-*, shadow-*, glow-gold, border-ornate, divider-ornate, font-display, texture-parchment)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "keyframes + animate-pulse-glow / animate-shimmer-text", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "accessibility menu classes (a11y-*)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "side dock visibility rules", "source": "src/index.css", "reappliedIn": "src/styles.css" }
+  ]
+}

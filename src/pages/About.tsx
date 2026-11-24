@@ -19,7 +19,7 @@ const About = () => {
         <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
         <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
         <div className="relative max-w-4xl mx-auto px-4 py-20 md:py-28 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mb-6 backdrop-blur">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mb-6 backdrop-blur-sm">
             <Crown className="h-3.5 w-3.5 text-gold" />
             <span className="text-[11px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
               סיפור המותג

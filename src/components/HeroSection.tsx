@@ -93,7 +93,7 @@ const HeroSection = () => {
 
       <div className="relative z-10 mx-auto max-w-4xl">
         {/* תג עליון */}
-        <div className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-black/40 px-4 py-1.5 backdrop-blur">
+        <div className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-black/40 px-4 py-1.5 backdrop-blur-sm">
           <Sparkles className="h-3.5 w-3.5 text-gold-bright" />
           <span className="text-[11px] font-semibold tracking-wider text-gold-bright">
             תזכורות קדושות ישר לטלפון
@@ -222,7 +222,7 @@ const HeroSection = () => {
           {OUTCOMES.map((o, i) => (
             <li
               key={i}
-              className="flex items-center gap-3 rounded-2xl border border-gold/20 bg-white/[0.04] px-4 py-3 backdrop-blur"
+              className="flex items-center gap-3 rounded-2xl border border-gold/20 bg-white/[0.04] px-4 py-3 backdrop-blur-sm"
             >
               <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold/20 text-gold-bright">
                 <Check className="h-4 w-4" strokeWidth={3} />

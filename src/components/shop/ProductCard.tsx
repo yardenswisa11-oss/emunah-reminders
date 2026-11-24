@@ -185,7 +185,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
           <Button
             size="sm"
             variant="outline"
-            className="h-9 w-9 p-0 border-gold/60 bg-black/70 text-gold backdrop-blur"
+            className="h-9 w-9 p-0 border-gold/60 bg-black/70 text-gold backdrop-blur-sm"
             aria-label="צפי במוצר"
           >
             <Eye className="h-4 w-4" />
@@ -218,7 +218,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
               {colors.slice(0, 5).map((c) => (
                 <span
                   key={c}
-                  className="h-4 w-4 rounded-full border border-white/20 shadow-sm"
+                  className="h-4 w-4 rounded-full border border-white/20 shadow-xs"
                   style={{ backgroundColor: c }}
                   title={c}
                 />

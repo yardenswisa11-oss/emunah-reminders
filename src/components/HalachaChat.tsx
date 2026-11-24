@@ -211,7 +211,7 @@ const HalachaChat = () => {
       {open && (
         <div className="fixed inset-0 z-[80] flex items-end sm:items-center sm:justify-end sm:p-5">
           <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-fade-in"
+            className="absolute inset-0 bg-black/60 backdrop-blur-xs animate-fade-in"
             onClick={() => setOpen(false)}
           />
           <div className="relative w-full sm:w-[420px] sm:max-w-[420px] h-[85vh] sm:h-[640px] sm:max-h-[85vh] bg-card sm:rounded-2xl rounded-t-2xl border border-primary/30 shadow-divine flex flex-col overflow-hidden animate-fade-in-up">
@@ -298,7 +298,7 @@ const HalachaChat = () => {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={`שאלי את ${RABBI_NAME}...`}
                   disabled={loading}
-                  className="flex-1 bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary disabled:opacity-60"
+                  className="flex-1 bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/40 focus:border-primary disabled:opacity-60"
                   dir="rtl"
                 />
                 <button

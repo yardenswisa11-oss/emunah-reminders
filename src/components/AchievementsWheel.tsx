@@ -292,9 +292,9 @@ const CrownSVG = ({ display, highlightIdx, winnerIdx }: CrownProps) => {
             <stop offset="100%" stopColor="#0d4d2a" />
           </radialGradient>
           <filter id="gemGlow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feGaussianBlur stdDeviation="4" result="blur-sm" />
             <feMerge>
-              <feMergeNode in="blur" />
+              <feMergeNode in="blur-sm" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>

@@ -105,7 +105,7 @@ export const NewsletterPopup = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="המייל שלך"
-                className="w-full h-12 rounded-full border border-gold/40 bg-black/60 px-5 text-warm-white placeholder:text-warm-white/40 font-shop-body text-center focus:outline-none focus:border-gold"
+                className="w-full h-12 rounded-full border border-gold/40 bg-black/60 px-5 text-warm-white placeholder:text-warm-white/40 font-shop-body text-center focus:outline-hidden focus:border-gold"
               />
               <button
                 type="submit"

@@ -42,7 +42,7 @@ const DigitalTimePicker = ({ value, onChange }: DigitalTimePickerProps) => {
             if (!isNaN(v)) set(v, m);
           }}
           onClick={(e) => e.stopPropagation()}
-          className="w-10 text-center bg-transparent font-mono text-2xl font-bold tabular-nums text-gold tracking-wider focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+          className="w-10 text-center bg-transparent font-mono text-2xl font-bold tabular-nums text-gold tracking-wider focus:outline-hidden [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
           style={{ textShadow: "0 0 8px hsl(var(--primary) / 0.6)" }}
         />
         <button
@@ -77,7 +77,7 @@ const DigitalTimePicker = ({ value, onChange }: DigitalTimePickerProps) => {
             if (!isNaN(v)) set(h, v);
           }}
           onClick={(e) => e.stopPropagation()}
-          className="w-10 text-center bg-transparent font-mono text-2xl font-bold tabular-nums text-gold tracking-wider focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+          className="w-10 text-center bg-transparent font-mono text-2xl font-bold tabular-nums text-gold tracking-wider focus:outline-hidden [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
           style={{ textShadow: "0 0 8px hsl(var(--primary) / 0.6)" }}
         />
         <button

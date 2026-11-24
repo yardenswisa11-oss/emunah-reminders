@@ -140,7 +140,7 @@ const ParashaPage = () => {
         <div className="max-w-6xl mx-auto">
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-black/40 px-4 py-1.5 mb-4 backdrop-blur">
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-black/40 px-4 py-1.5 mb-4 backdrop-blur-sm">
               <BookOpen className="h-3.5 w-3.5 text-gold-bright" />
               <span className="text-[11px] font-semibold tracking-wider text-gold-bright">
                 פרשת השבוע — שיעור עם הרב מאיר אליהו
