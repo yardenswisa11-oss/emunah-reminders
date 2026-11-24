@@ -18,6 +18,7 @@ const ShopFooter = () => {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+  const [alreadyMember, setAlreadyMember] = useState(false);
   const [mailingConsent, setMailingConsent] = useState(false);
 
   const subscribe = async (e: React.FormEvent) => {
@@ -28,9 +29,10 @@ const ShopFooter = () => {
     }
     setLoading(true);
     try {
-      await requestClubAccess(email, mailingConsent);
+      const result = await requestClubAccess(email, mailingConsent);
+      setAlreadyMember(result === "already-member");
       setDone(true);
-      toast.success("קישור אישור נשלח למייל — ללא סיסמה 💛");
+      toast.success(result === "already-member" ? "את כבר חברת מועדון 💛" : "קישור אישור נשלח למייל — ללא סיסמה 💛");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "ההרשמה נכשלה, נסי שוב");
     } finally {
@@ -56,7 +58,7 @@ const ShopFooter = () => {
             {done ? (
               <div className="flex items-center gap-3 justify-center md:justify-end text-gold font-shop-body">
                 <Check className="h-5 w-5" />
-                <span>לחצי על הקישור במייל להשלמת ההצטרפות 💛</span>
+                <span>{alreadyMember ? "את כבר חברת מועדון 💛" : "לחצי על הקישור במייל להשלמת ההצטרפות או לכניסה למועדון 💛"}</span>
               </div>
             ) : (
               <form onSubmit={subscribe} className="flex flex-col gap-3">

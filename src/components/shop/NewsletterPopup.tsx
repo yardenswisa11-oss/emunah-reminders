@@ -13,12 +13,14 @@ export const NewsletterPopup = () => {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [alreadyMember, setAlreadyMember] = useState(false);
   const [loading, setLoading] = useState(false);
   const [mailingConsent, setMailingConsent] = useState(false);
 
   useEffect(() => {
     const openHandler = () => {
       setSubmitted(false);
+      setAlreadyMember(false);
       setOpen(true);
     };
     window.addEventListener("open-newsletter-popup", openHandler);
@@ -58,7 +60,9 @@ export const NewsletterPopup = () => {
     }
     setLoading(true);
     try {
-      await requestClubAccess(email, mailingConsent);
+      const result = await requestClubAccess(email, mailingConsent);
+      setAlreadyMember(result === "already-member");
+      if (result === "already-member") toast.success("את כבר חברת מועדון 💛");
       try { localStorage.setItem(STORAGE_KEY, "1"); } catch {}
       setSubmitted(true);
     } catch (err) {
@@ -129,10 +133,10 @@ export const NewsletterPopup = () => {
               <Gift className="h-7 w-7 text-black" />
             </div>
             <DialogTitle className="font-shop text-2xl text-gold text-center">
-              קישור אישור נשלח למייל 💛
+              {alreadyMember ? "את כבר חברת מועדון 💛" : "קישור אישור נשלח למייל 💛"}
             </DialogTitle>
             <DialogDescription className="font-shop-body text-warm-white/80 text-center">
-              לחצי על הקישור במייל להשלמת ההצטרפות למועדון — ללא סיסמה וללא טופס נוסף. בדקי גם בספאם ובקידומי מכירות.
+              {alreadyMember ? "אין צורך להירשם שוב — ההטבות שלך כבר זמינות במועדון." : "לחצי על הקישור במייל להשלמת ההצטרפות או לכניסה לחשבון קיים — ללא סיסמה וללא טופס נוסף. בדקי גם בספאם ובקידומי מכירות."}
             </DialogDescription>
             <button
               onClick={copyCode}

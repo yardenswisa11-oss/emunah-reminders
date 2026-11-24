@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Club confirmation and mailing consent
+- [x] Existing-member detection verified inside shop popup and footer with owner's verified account; no repeat OTP requests, unknown addresses remain behind email verification
 - [x] Explicit mailing consent in all club registration forms, stored only for verified email
 - [x] Already-member notice and popup after verified identity (no anonymous email lookup); verified with owner's signed-in account
 - [x] Membership confirmation with deduplication verified: owner's send event and welcome_sent_at match 2026-11-24 18:03:55 UTC; repeat club access does not send again
