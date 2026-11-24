@@ -113,7 +113,7 @@ export const NewsletterPopup = () => {
               <ClubMailingConsent id="popup-club-mailing" checked={mailingConsent} onChange={setMailingConsent} />
               <Button
                 type="submit"
-                disabled={loading}
+                disabled={loading || !mailingConsent}
                 className="w-full h-12 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg transition-all disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "הצטרפי במייל וקבלי את הקוד"}

@@ -82,6 +82,7 @@ const VirtualTryOn = () => {
       toast.error("יש להתחבר לחשבון כדי להצטרף למועדון");
       return;
     }
+    if (!clubMailingConsent) { toast.error("יש לאשר קבלת דיוורים כדי להצטרף למועדון."); return; }
     setJoining(true);
     try {
       const membership = await register({ data: { mailingConsent: clubMailingConsent } });
@@ -308,7 +309,7 @@ const VirtualTryOn = () => {
                   <ClubMailingConsent id="tryon-club-mailing" checked={clubMailingConsent} onChange={setClubMailingConsent} />
                   <Button
                     onClick={joinClub}
-                    disabled={joining}
+                    disabled={joining || !clubMailingConsent}
                     size="sm"
                     className="mt-2 bg-gradient-gold text-black font-shop font-bold"
                   >

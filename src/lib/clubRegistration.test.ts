@@ -6,8 +6,8 @@ import { requestClubAccess } from "./clubRegistration";
 describe("email-only shop club registration", () => {
   beforeEach(() => { vi.resetAllMocks(); mocks.user.mockResolvedValue({ data: { user: null } }); mocks.otp.mockResolvedValue({ error: null }); mocks.rpc.mockResolvedValue({ error: null }); });
   it("registers with only email and returns to the shop club, not reminders signup", async () => {
-    await requestClubAccess("  Customer@example.com ");
-    expect(mocks.otp).toHaveBeenCalledWith({ email: "customer@example.com", options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/club?mailing=no` } });
+    await requestClubAccess("  Customer@example.com ", true);
+    expect(mocks.otp).toHaveBeenCalledWith({ email: "customer@example.com", options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/club?mailing=yes` } });
     expect(mocks.rpc).not.toHaveBeenCalled();
   });
   it("rejects invalid email without contacting auth", async () => {
@@ -27,13 +27,17 @@ describe("email-only shop club registration", () => {
   });
   it("never looks up membership for someone else's typed email", async () => {
     mocks.user.mockResolvedValue({ data: { user: { email: "owner@example.com", email_confirmed_at: "2026-11-24T18:00:00Z" } } });
-    expect(await requestClubAccess("customer@example.com")).toBe("verification-sent");
+    expect(await requestClubAccess("customer@example.com", true)).toBe("verification-sent");
     expect(mocks.rpc).not.toHaveBeenCalled();
     expect(mocks.otp).toHaveBeenCalledTimes(1);
   });
   it("requires verification when the current email is unconfirmed", async () => {
     mocks.user.mockResolvedValue({ data: { user: { email: "customer@example.com", email_confirmed_at: null } } });
-    expect(await requestClubAccess("customer@example.com")).toBe("verification-sent");
+    expect(await requestClubAccess("customer@example.com", true)).toBe("verification-sent");
     expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+  it("requires explicit true mailing consent before a new signup request", async () => {
+    await expect(requestClubAccess("customer@example.com", false)).rejects.toThrow();
+    expect(mocks.otp).not.toHaveBeenCalled();
   });
 });

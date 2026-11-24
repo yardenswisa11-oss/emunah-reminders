@@ -11,7 +11,7 @@ export const registerClub = createServerFn({ method: "POST" })
     if (userError || !verified.user?.email || !verified.user.email_confirmed_at) throw new Error("יש לאשר את המייל לפני הצטרפות למועדון.");
     const email = verified.user.email.toLowerCase();
     const { data: joined, error } = await context.supabase.rpc("register_verified_club", data.mailingConsent === null ? {} : { _mailing_consent: data.mailingConsent });
-    if (error) throw new Error("לא הצלחנו להשלים את ההצטרפות למועדון.");
+    if (error) throw new Error(error.message.includes("CLUB_MAILING_CONSENT_REQUIRED") ? "יש לאשר קבלת דיוורים כדי להצטרף למועדון." : "לא הצלחנו להשלים את ההצטרפות למועדון.");
     const membership = clubMembershipSchema.parse(joined);
     const emailStatus = await confirmMembershipEmail(membership, async () => {
       const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");

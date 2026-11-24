@@ -2,6 +2,7 @@
 
 - Shop club signup and sign-in use the shared email-only Cloud Auth flow and return to the public `/club` page; complete membership only after verified identity, never reuse the reminders signup form — keeps shop registration separate without exposing private data.
 - Club membership and explicit mailing consent are recorded atomically by the verified-account RPC; the authenticated server action sends a fixed confirmation template with subscriber-based deduplication — prevents anonymous membership enumeration and duplicate confirmation emails.
+- The legacy join RPC delegates to verified registration rather than inserting members directly — all entry paths share the same consent validation.
 - All shop email-entry forms use the shared access result to show existing membership only for the current verified email; other addresses require email verification — prevents duplicate signup prompts without exposing membership to anonymous visitors.
 
 - Shop home-page banners live as self-contained components in `src/components/shop/` and are mounted from `src/pages/Shop.tsx` — keeps the large Shop page readable and each banner editable in isolation.

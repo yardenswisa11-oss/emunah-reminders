@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Club confirmation and mailing consent
+- [x] Mandatory unchecked mailing consent in every signup form; verified false/null/legacy signup blocked and explicit approval succeeds, with existing-member access preserved
 - [x] Existing-member detection verified inside shop popup and footer with owner's verified account; no repeat OTP requests, unknown addresses remain behind email verification
 - [x] Explicit mailing consent in all club registration forms, stored only for verified email
 - [x] Already-member notice and popup after verified identity (no anonymous email lookup); verified with owner's signed-in account

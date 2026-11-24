@@ -14,6 +14,7 @@ export async function requestClubAccess(email: string, mailingConsent = false) {
     if (membershipError) throw new Error("לא הצלחנו לבדוק את החברות במועדון. נסי שוב.");
     if (member === true) return "already-member" as const;
   }
+  if (!mailingConsent) throw new Error("יש לאשר קבלת דיוורים כדי להצטרף למועדון.");
   const { error } = await supabase.auth.signInWithOtp({
     email: parsed.data,
     options: {

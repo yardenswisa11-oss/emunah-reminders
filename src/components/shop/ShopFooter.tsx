@@ -75,7 +75,7 @@ const ShopFooter = () => {
                 <ClubMailingConsent id="footer-club-mailing" checked={mailingConsent} onChange={setMailingConsent} />
                 <Button
                   type="submit"
-                  disabled={loading}
+                  disabled={loading || !mailingConsent}
                   className="h-12 px-6 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "הצטרפי למועדון"}

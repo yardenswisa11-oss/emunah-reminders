@@ -183,6 +183,7 @@ const Checkout = () => {
       navigate("/club");
       return;
     }
+    if (!clubMailingConsent) { toast.error("יש לאשר קבלת דיוורים כדי להצטרף למועדון."); return; }
     setJoiningClub(true);
     try {
       const membership = await register({ data: { mailingConsent: clubMailingConsent } });
@@ -387,7 +388,7 @@ const Checkout = () => {
                     <Button
                       type="button"
                       onClick={handleJoinClub}
-                      disabled={joiningClub}
+                      disabled={joiningClub || !clubMailingConsent}
                       size="sm"
                       className="bg-gradient-gold text-black font-bold whitespace-nowrap"
                     >

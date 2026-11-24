@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import ShopHeader from "@/components/shop/ShopHeader";
 import ClubEmailRegistration from "@/components/shop/ClubEmailRegistration";
+import ClubMailingConsent from "@/components/shop/ClubMailingConsent";
 import { registerClub } from "@/lib/club.functions";
 import { useServerFn } from "@tanstack/react-start";
 import { Card } from "@/components/ui/card";
@@ -57,6 +58,7 @@ const Club = () => {
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [registrationError, setRegistrationError] = useState("");
   const [membershipNotice, setMembershipNotice] = useState("");
+  const [requiredMailingConsent, setRequiredMailingConsent] = useState(false);
 
   // Gift card balance lookup
   const [giftInput, setGiftInput] = useState("");
@@ -162,7 +164,7 @@ const Club = () => {
 
   if (!user) return <div className="min-h-screen bg-background"><ShopHeader /><ClubEmailRegistration /></div>;
 
-  if (registrationError) return <div className="min-h-screen bg-background"><ShopHeader /><main dir="rtl" className="mx-auto max-w-md px-5 py-16 text-center"><p role="alert" className="text-destructive">{registrationError}</p><Button variant="outline" className="mt-4" onClick={() => window.location.reload()}>נסי שוב</Button></main></div>;
+  if (registrationError) return <div className="min-h-screen bg-background"><ShopHeader /><main dir="rtl" className="mx-auto max-w-md px-5 py-16 text-center"><p role="alert" className="text-destructive">{registrationError}</p>{registrationError === "יש לאשר קבלת דיוורים כדי להצטרף למועדון." ? <div className="mt-5 space-y-4"><ClubMailingConsent id="verified-club-mailing" checked={requiredMailingConsent} onChange={setRequiredMailingConsent} /><Button disabled={!requiredMailingConsent} onClick={() => window.location.assign("/club?mailing=yes")}>השלמת ההצטרפות למועדון</Button></div> : <Button variant="outline" className="mt-4" onClick={() => window.location.reload()}>נסי שוב</Button>}</main></div>;
 
   const displayName = user.user_metadata?.first_name || user.email?.split("@")[0] || "חברה יקרה";
 

@@ -49,7 +49,7 @@ export default function ClubEmailRegistration() {
             <Label htmlFor="club-email">המייל שלך</Label>
             <Input id="club-email" type="email" autoComplete="email" dir="ltr" required maxLength={255} value={email} onChange={(event) => setEmail(event.target.value)} />
             <ClubMailingConsent id="club-mailing" checked={mailingConsent} onChange={setMailingConsent} />
-            <Button type="submit" disabled={loading} className="w-full h-12 bg-gradient-gold text-primary-foreground font-bold">
+            <Button type="submit" disabled={loading || !mailingConsent} className="w-full h-12 bg-gradient-gold text-primary-foreground font-bold">
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "הצטרפי / היכנסי למועדון"}
             </Button>
             <p className="text-sm text-muted-foreground text-center">נשלח לך קישור אישור למייל.</p>
