@@ -78,6 +78,9 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
                     המחיר אחרי ההנחה כבר מופיע על כל מטפחת
                   </p>
                 </div>
+                <p className="mt-2 text-[10px] md:text-xs text-warm-white/50 font-shop-body">
+                  * החנות רשאית להפסיק את המבצע בכל עת.
+                </p>
               </div>
             </div>
           </div>

@@ -86,6 +86,9 @@ export const PromoPopup = () => {
           >
             אולי אחר כך
           </button>
+          <p className="text-[10px] text-warm-white/40 font-shop-body">
+            * החנות רשאית להפסיק את המבצע בכל עת.
+          </p>
         </div>
       </DialogContent>
     </Dialog>
