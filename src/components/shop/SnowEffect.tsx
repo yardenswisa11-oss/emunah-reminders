@@ -1,13 +1,16 @@
 import { useEffect, useRef } from "react";
 
-// Light, decorative falling snow (canvas). Click-through, paused when tab hidden, off for reduced-motion.
+// Decorative snow stops before the shopping categories enter the viewport.
 export const SnowEffect = () => {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const c = ref.current!;
-    const ctx = c.getContext("2d")!;
+    const c = ref.current;
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    if (!ctx) return;
     let w = 0, h = 0, raf = 0;
+    let running = false;
     const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
     resize();
     const count = w < 768 ? 45 : 90;
@@ -16,6 +19,7 @@ export const SnowEffect = () => {
       s: Math.random() * 0.8 + 0.4, d: Math.random() * Math.PI * 2, gold: Math.random() < 0.25,
     }));
     const tick = () => {
+      if (!running) return;
       ctx.clearRect(0, 0, w, h);
       for (const f of flakes) {
         f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.5;
@@ -27,11 +31,31 @@ export const SnowEffect = () => {
       }
       raf = requestAnimationFrame(tick);
     };
-    tick();
-    const vis = () => { cancelAnimationFrame(raf); if (!document.hidden) tick(); };
-    window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", vis);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); document.removeEventListener("visibilitychange", vis); };
+    const update = () => {
+      const shopping = document.getElementById("categories");
+      const reachedShopping = shopping ? shopping.getBoundingClientRect().top <= h : false;
+      const shouldRun = !document.hidden && !reachedShopping;
+      c.hidden = !shouldRun;
+      if (shouldRun === running) return;
+      running = shouldRun;
+      if (running) tick();
+      else {
+        cancelAnimationFrame(raf);
+        ctx.clearRect(0, 0, w, h);
+      }
+    };
+    const onResize = () => { resize(); update(); };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", onResize);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      running = false;
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", update);
+    };
   }, []);
   return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-[60]" />;
 };
