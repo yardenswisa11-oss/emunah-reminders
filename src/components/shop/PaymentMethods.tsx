@@ -1,60 +1,46 @@
-import { CreditCard, Lock } from "lucide-react";
-
-/**
- * Brand-styled payment badges shown on checkout & shop pages.
- * Informational only — payment is coordinated after the order is placed.
- */
-const methods = [
-  {
-    label: "ויזה / מאסטרקארד",
-    badge: (
-      <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white text-slate-900 font-bold text-xs shadow-xs">
-        <CreditCard className="h-4 w-4 text-slate-700" />
-        <span className="tracking-tight">VISA</span>
-        <span className="text-orange-500">●</span>
-        <span className="text-red-500 -mr-1">●</span>
-        <span className="text-slate-700 text-[10px] mr-0.5">Mastercard</span>
-      </div>
-    ),
-  },
-];
-
+import { CreditCard } from "lucide-react";
 
 type Props = {
   variant?: "full" | "compact";
   className?: string;
 };
 
-const PaymentMethods = ({ variant = "full", className = "" }: Props) => {
-  if (variant === "compact") {
-    return (
-      <div className={`flex flex-wrap items-center gap-2 ${className}`} dir="rtl">
-        {methods.map((m) => (
-          <div key={m.label} title={m.label}>{m.badge}</div>
-        ))}
+/** Payment brands are informational, not security or compliance certifications. */
+const PaymentMethods = ({ variant = "full", className = "" }: Props) => (
+  <section
+    aria-label="אמצעי תשלום"
+    dir="rtl"
+    className={`${variant === "full" ? "border-y border-gold/25 bg-card/50 py-5 px-4" : "text-center"} ${className}`}
+  >
+    <div className={`mb-4 flex items-center gap-2 text-gold ${variant === "compact" ? "justify-center" : ""}`}>
+      <CreditCard className="h-4 w-4" aria-hidden="true" />
+      <h3 className="font-shop-body text-sm font-medium">אפשר לשלם בכרטיס אשראי</h3>
+    </div>
+    <div className={`flex flex-wrap items-center gap-3 ${variant === "compact" ? "justify-center" : ""}`} dir="ltr">
+      <div aria-label="Visa" role="img" className="payment-brand flex h-12 w-24 items-center justify-center rounded-md border border-gold/20 bg-payment-surface">
+        <span className="text-payment-visa text-2xl font-black italic">VISA</span>
       </div>
-    );
-  }
-
-  return (
-    <div className={`rounded-xl border border-gold/30 bg-black/40 p-4 ${className}`} dir="rtl">
-      <div className="flex items-center gap-2 mb-3">
-        <Lock className="h-4 w-4 text-gold" />
-        <h3 className="font-shop text-sm font-bold text-warm-white">
-          אמצעי תשלום מאובטחים
-        </h3>
+      <div aria-label="Mastercard" role="img" className="payment-brand flex h-12 w-24 flex-col items-center justify-center rounded-md border border-gold/20 bg-payment-surface">
+        <svg viewBox="0 0 64 38" className="h-7 w-12" aria-hidden="true">
+          <circle cx="23" cy="19" r="18" className="fill-payment-mastercard-red" />
+          <circle cx="41" cy="19" r="18" className="fill-payment-mastercard-orange" fillOpacity="0.9" />
+        </svg>
+        <span className="text-payment-ink text-[9px] font-semibold leading-none">mastercard</span>
       </div>
-      <div className="flex flex-wrap items-center gap-2">
-        {methods.map((m) => (
-          <div key={m.label} title={m.label}>{m.badge}</div>
-        ))}
+      <div aria-label="ישראכרט" role="img" className="payment-brand flex h-12 w-24 flex-col items-center justify-center rounded-md border border-gold/20 bg-payment-surface" dir="rtl">
+        <span className="text-payment-visa font-body text-lg font-bold leading-tight">ישראכרט</span>
+        <span className="text-payment-ink text-[9px] leading-tight">סליקה ידנית</span>
       </div>
-      <p className="text-[11px] text-warm-white/60 mt-3 leading-relaxed">
+    </div>
+    <p className="mt-3 font-shop-body text-xs leading-relaxed text-foreground/70">
+      סליקה ידנית באמצעות ישראכרט · התשלום מתואם לאחר שליחת ההזמנה
+    </p>
+    {variant === "full" && (
+      <p className="mt-2 text-[11px] leading-relaxed text-foreground/60">
         📦 משלוח חינם בקניה מעל 450 ₪ לכל הארץ. ניצור איתך קשר לתיאום תשלום ומשלוח לאחר השליחה.
       </p>
-
-    </div>
-  );
-};
+    )}
+  </section>
+);
 
 export default PaymentMethods;

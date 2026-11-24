@@ -56,6 +56,11 @@
   --color-gold-dark: hsl(var(--gold-dark));
   --color-gold-bright: hsl(var(--gold-bright));
   --color-promo-highlight: hsl(var(--promo-highlight));
+  --color-payment-surface: var(--payment-surface);
+  --color-payment-ink: var(--payment-ink);
+  --color-payment-visa: var(--payment-visa);
+  --color-payment-mastercard-red: var(--payment-mastercard-red);
+  --color-payment-mastercard-orange: var(--payment-mastercard-orange);
   --color-whatsapp: hsl(var(--whatsapp));
   --color-whatsapp-foreground: hsl(var(--whatsapp-foreground));
   --color-navy: hsl(var(--navy));
@@ -156,6 +161,11 @@
     --gold-dark: 36 70% 38%;
     --gold-bright: 44 65% 58%;
     --promo-highlight: 0 100% 65%;
+    --payment-surface: oklch(0.99 0 0);
+    --payment-ink: oklch(0.24 0 0);
+    --payment-visa: oklch(0.36 0.12 265);
+    --payment-mastercard-red: oklch(0.57 0.23 27);
+    --payment-mastercard-orange: oklch(0.77 0.17 65);
     --whatsapp: 142 70% 41%;
     --whatsapp-foreground: 0 0% 100%;
     --navy: 0 0% 8%;

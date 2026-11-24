@@ -5,6 +5,7 @@ import { SHOP_EMAIL, SHOP_EMAIL_HREF } from "@/lib/contact";
 import { useState } from "react";
 import logoShop from "@/assets/logo-shop.png";
 import FeedbackButton from "@/components/FeedbackButton";
+import PaymentMethods from "@/components/shop/PaymentMethods";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -167,7 +168,9 @@ const ShopFooter = () => {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-gold/15 text-center text-xs text-warm-white/60">
+        <PaymentMethods variant="compact" className="mt-10 border-t border-gold/20 pt-6" />
+
+        <div className="mt-6 pt-6 border-t border-gold/15 text-center text-xs text-warm-white/60">
           © {new Date().getFullYear()} באמונה שלמה · כל הזכויות שמורות | ט.ל.ח
         </div>
       </div>
