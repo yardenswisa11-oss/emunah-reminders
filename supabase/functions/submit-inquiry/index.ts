@@ -4,10 +4,11 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@3'
 import { escapeHtml, OWNER_EMAIL, sendEmail, SITE_URL } from '../_shared/order-emails.ts'
+import { isValidInquiryPhone } from '../_shared/inquiryValidation.ts'
 
 const BodySchema = z.object({
   message: z.string().trim().min(3).max(2000),
-  phone: z.string().trim().max(30).optional().or(z.literal('')),
+  phone: z.string().trim().max(30).refine(isValidInquiryPhone, 'מספר הטלפון לא תקין').optional(),
   email: z.string().trim().email().max(255).optional().or(z.literal('')),
   name: z.string().trim().max(120).optional().or(z.literal('')),
   page_url: z.string().trim().max(500).optional(),
@@ -25,7 +26,10 @@ Deno.serve(async (req) => {
     if (!parsed.success) return json({ error: 'נתונים לא תקינים', details: parsed.error.flatten().fieldErrors }, 400)
     const body = parsed.data
 
-    const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+    const url = Deno.env.get('SUPABASE_URL')
+    const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+    if (!url || !key) return json({ error: 'Server configuration missing' }, 500)
+    const admin = createClient(url, key)
 
     // Signed-in customer: attach her account (optional — guests can send too).
     let userId: string | null = null

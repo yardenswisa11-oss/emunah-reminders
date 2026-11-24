@@ -1,5 +1,5 @@
 import { useState, forwardRef, useImperativeHandle } from "react";
-import { z } from "zod";
+import { feedbackSchema } from "@/lib/feedbackValidation";
 import { MessageSquareWarning, Send, LifeBuoy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -42,27 +42,6 @@ const COPY: Record<FeedbackVariant, {
   },
 };
 
-const feedbackSchema = z.object({
-  message: z
-    .string()
-    .trim()
-    .min(3, { message: "אנא תאר את הפנייה (לפחות 3 תווים)" })
-    .max(2000, { message: "התיאור ארוך מדי" }),
-  phone: z
-    .string()
-    .trim()
-    .max(30, { message: "מספר טלפון ארוך מדי" })
-    .optional()
-    .or(z.literal("")),
-  email: z
-    .string()
-    .trim()
-    .email({ message: "כתובת מייל לא תקינה" })
-    .max(255)
-    .optional()
-    .or(z.literal("")),
-});
-
 export type FeedbackButtonHandle = { open: () => void };
 
 interface FeedbackButtonProps {
@@ -79,30 +58,35 @@ const FeedbackButton = forwardRef<FeedbackButtonHandle, FeedbackButtonProps>(
   const [open, setOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState("");
+  const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [phoneError, setPhoneError] = useState("");
+
+  const validatePhone = (value: string) => {
+    const result = feedbackSchema.shape.phone.safeParse(value);
+    setPhoneError(result.success ? "" : result.error.errors[0]?.message ?? "מספר הטלפון לא תקין");
+  };
 
   useImperativeHandle(ref, () => ({ open: () => setOpen(true) }), []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = feedbackSchema.safeParse({ message, phone, email });
+    const parsed = feedbackSchema.safeParse({ name, message, phone, email });
+    validatePhone(phone);
     if (!parsed.success) {
       const first = parsed.error.errors[0]?.message ?? "טופס לא תקין";
       toast({ title: "שגיאה", description: first, variant: "destructive" });
       return;
     }
     setSubmitting(true);
-    const fullName = [profile?.first_name, profile?.last_name]
-      .filter(Boolean)
-      .join(" ");
     const submittedEmail = parsed.data.email?.trim() || "";
     const submittedPhone = parsed.data.phone?.trim() || "";
     // Saved and emailed to the shop owner by the server.
     const { data, error } = await supabase.functions.invoke("submit-inquiry", {
       body: {
         kind: variant,
-        name: fullName,
+        name: parsed.data.name || "",
         email: submittedEmail,
         phone: submittedPhone,
         message: parsed.data.message,
@@ -126,7 +110,9 @@ const FeedbackButton = forwardRef<FeedbackButtonHandle, FeedbackButtonProps>(
       description: "הפנייה התקבלה ונבדוק אותה בהקדם",
     });
     setMessage("");
+    setName("");
     setPhone("");
+    setPhoneError("");
     setEmail("");
     setOpen(false);
   };
@@ -155,6 +141,17 @@ const FeedbackButton = forwardRef<FeedbackButtonHandle, FeedbackButtonProps>(
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-3" dir="rtl">
           <div>
+            <Label htmlFor="fb-name">שם (לא חובה)</Label>
+            <Input
+              id="fb-name"
+              autoComplete="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              maxLength={120}
+              placeholder={[profile?.first_name, profile?.last_name].filter(Boolean).join(" ") || "השם שלך"}
+            />
+          </div>
+          <div>
             <Label htmlFor="fb-message">{copy.label}</Label>
             <Textarea
               id="fb-message"
@@ -172,11 +169,19 @@ const FeedbackButton = forwardRef<FeedbackButtonHandle, FeedbackButtonProps>(
               id="fb-phone"
               type="tel"
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              onChange={(e) => {
+                setPhone(e.target.value);
+                if (phoneError) validatePhone(e.target.value);
+              }}
+              onBlur={() => validatePhone(phone)}
+              autoComplete="tel"
+              aria-invalid={!!phoneError}
+              aria-describedby={phoneError ? "fb-phone-error" : undefined}
               maxLength={30}
               placeholder="לדוגמה: 050-1234567"
               dir="ltr"
             />
+            {phoneError && <p id="fb-phone-error" role="alert" className="mt-1 text-sm text-destructive">{phoneError}</p>}
           </div>
           <div>
             <Label htmlFor="fb-email">מייל (לא חובה)</Label>

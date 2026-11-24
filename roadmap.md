@@ -1,5 +1,9 @@
 # Roadmap
 
+## Inquiry contact fields
+- [x] Add an editable name and shared phone validation to support/error inquiry forms
+- [x] Verified invalid phones blocked in form and server (400); entered name and phone saved, owner email sent, success notice shown; mobile checked
+
 ## Club registration consistency and personal coupons
 - [x] Diagnosed reported address: old verified auth account, no recent sign-in or club membership, OTP requests accepted but no email send events
 - [x] Unified signup surfaces: verification first, personal coupon only after confirmed membership; current verified users can join without another link
