@@ -1,6 +1,7 @@
 # Project rules
 
 - Shop club signup and sign-in use the shared email-only Cloud Auth flow and return to the public `/club` page; complete membership only after verified identity, never reuse the reminders signup form — keeps shop registration separate without exposing private data.
+- Club membership and explicit mailing consent are recorded atomically by the verified-account RPC; the authenticated server action sends a fixed confirmation template with subscriber-based deduplication — prevents anonymous membership enumeration and duplicate confirmation emails.
 
 - Shop home-page banners live as self-contained components in `src/components/shop/` and are mounted from `src/pages/Shop.tsx` — keeps the large Shop page readable and each banner editable in isolation.
 - Brand-specific colors (e.g. WhatsApp green) are added as HSL tokens in `src/index.css` + `tailwind.config.ts`, never hardcoded hex in components — keeps theming consistent.

@@ -1,5 +1,10 @@
 # Roadmap
 
+## Club confirmation and mailing consent
+- [x] Explicit mailing consent in all club registration forms, stored only for verified email
+- [x] Already-member notice after verified identity (no anonymous email lookup)
+- [ ] Membership confirmation is implemented with deduplication; delivery verification blocked by managed send API run_failed response on test emails
+
 ## Email-only shop club registration
 - [x] Replace reminders signup with shop email-only registration in the club, popup, footer and checkout links
 - [x] Verify real email request is accepted and verified account completes membership; inbox link delivery itself was not inspected

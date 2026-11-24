@@ -78,7 +78,11 @@
     "embla-carousel-autoplay": "^8.6.0",
     "next-themes": "^0.3.0",
     "zod": "^3.25.76",
-    "zustand": "^5.0.12"
+    "zustand": "^5.0.12",
+    "@lovable.dev/email-js": "0.8.0",
+    "@lovable.dev/webhooks-js": "0.0.3",
+    "@react-email/components": "^1.0.12",
+    "@react-email/render": "^2.0.10"
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
@@ -109,5 +113,10 @@
     "drizzle-orm": "0.x",
     "postgres": "^3.4.9"
   },
-  "version": "0.0.0"
+  "version": "0.0.0",
+  "pnpm": {
+    "overrides": {
+      "entities": "4.5.0"
+    }
+  }
 }

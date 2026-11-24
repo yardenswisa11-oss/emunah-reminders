@@ -15,6 +15,9 @@ import PaymentMethods from "@/components/shop/PaymentMethods";
 import { ArrowRight, Loader2, ShieldCheck, ShoppingBag, Sparkles, Tag, Gift, X, Check, Crown, UserCheck, Lock, Minus, Plus, Trash2 } from "lucide-react";
 import { calcPromo, getCartUnitPrice, PROMO_LABEL, CLUB_PERCENT, LAUNCH_PERCENT } from "@/lib/promo";
 import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
+import { registerClub } from "@/lib/club.functions";
+import ClubMailingConsent from "@/components/shop/ClubMailingConsent";
 
 type AppliedCode = {
   code: string;
@@ -38,6 +41,8 @@ const Checkout = () => {
   const [giftCard, setGiftCard] = useState<AppliedCode | null>(null);
   const [isClubMember, setIsClubMember] = useState(false);
   const [joiningClub, setJoiningClub] = useState(false);
+  const register = useServerFn(registerClub);
+  const [clubMailingConsent, setClubMailingConsent] = useState(false);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -180,8 +185,7 @@ const Checkout = () => {
     }
     setJoiningClub(true);
     try {
-      const { error } = await supabase.rpc("join_club", { _email: user.email, _source: "checkout" });
-      if (error) throw error;
+      await register({ data: { mailingConsent: clubMailingConsent } });
       if (!form.email) setForm((f) => ({ ...f, email: user.email ?? "" }));
       setIsClubMember(true);
       toast.success("ברוכה הבאה למועדון! 10% הנחה הוחלו 🎉");
@@ -375,6 +379,8 @@ const Checkout = () => {
                   <p className="font-bold text-gold text-sm">הצטרפי למועדון וקבלי 10% הנחה על ההזמנה!</p>
                 </div>
                 {user ? (
+                  <div className="space-y-3">
+                  <ClubMailingConsent id="checkout-club-mailing" checked={clubMailingConsent} onChange={setClubMailingConsent} />
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-xs text-warm-white/80" dir="ltr">{user.email}</p>
                     <Button
@@ -386,6 +392,7 @@ const Checkout = () => {
                     >
                       {joiningClub ? <Loader2 className="h-4 w-4 animate-spin" /> : "הצטרפי 10% הנחה"}
                     </Button>
+                  </div>
                   </div>
                 ) : (
                   <div className="flex items-center justify-between gap-2">

@@ -71,6 +71,13 @@
       "when": 1795508888828,
       "tag": "0009_giving_10_per_item",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795544067410,
+      "tag": "0010_club_mailing_consent",
+      "breakpoints": true
     }
   ]
 }

@@ -9,6 +9,7 @@ import PaymentMethods from "@/components/shop/PaymentMethods";
 import { requestClubAccess } from "@/lib/clubRegistration";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import ClubMailingConsent from "./ClubMailingConsent";
 
 const INSTAGRAM_HANDLE = "b.emuna.shlema.store";
 const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}`;
@@ -17,6 +18,7 @@ const ShopFooter = () => {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+  const [mailingConsent, setMailingConsent] = useState(false);
 
   const subscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,7 +28,7 @@ const ShopFooter = () => {
     }
     setLoading(true);
     try {
-      await requestClubAccess(email);
+      await requestClubAccess(email, mailingConsent);
       setDone(true);
       toast.success("קישור אישור נשלח למייל — ללא סיסמה 💛");
     } catch (err) {
@@ -57,7 +59,7 @@ const ShopFooter = () => {
                 <span>לחצי על הקישור במייל להשלמת ההצטרפות 💛</span>
               </div>
             ) : (
-              <form onSubmit={subscribe} className="flex flex-col sm:flex-row gap-2">
+              <form onSubmit={subscribe} className="flex flex-col gap-3">
                 <input
                   type="email"
                   aria-label="המייל שלך"
@@ -68,6 +70,7 @@ const ShopFooter = () => {
                   maxLength={255}
                   className="flex-1 h-12 rounded-full border border-gold/40 bg-black/60 px-5 text-warm-white placeholder:text-warm-white/40 font-shop-body text-center focus:outline-hidden focus:border-gold"
                 />
+                <ClubMailingConsent id="footer-club-mailing" checked={mailingConsent} onChange={setMailingConsent} />
                 <Button
                   type="submit"
                   disabled={loading}

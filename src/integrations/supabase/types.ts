@@ -487,6 +487,8 @@ export type Database = {
       }
       newsletter_subscribers: {
         Row: {
+          club_mailing_consent_at: string | null
+          club_mailing_consent_version: string | null
           created_at: string
           email: string
           id: string
@@ -496,6 +498,8 @@ export type Database = {
           welcome_sent_at: string | null
         }
         Insert: {
+          club_mailing_consent_at?: string | null
+          club_mailing_consent_version?: string | null
           created_at?: string
           email: string
           id?: string
@@ -505,6 +509,8 @@ export type Database = {
           welcome_sent_at?: string | null
         }
         Update: {
+          club_mailing_consent_at?: string | null
+          club_mailing_consent_version?: string | null
           created_at?: string
           email?: string
           id?: string
@@ -1391,6 +1397,10 @@ export type Database = {
       redeem_gift_card: {
         Args: { _amount: number; _code: string }
         Returns: boolean
+      }
+      register_verified_club: {
+        Args: { _mailing_consent?: boolean }
+        Returns: Json
       }
       reserve_order_stock: { Args: { _order_id: string }; Returns: boolean }
       restore_gift_card: {

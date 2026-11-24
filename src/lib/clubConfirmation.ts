@@ -1,0 +1,23 @@
+import { z } from "zod";
+
+export const clubMembershipSchema = z.object({
+  id: z.string().uuid(), alreadyMember: z.boolean(), mailingConsent: z.boolean(), welcomeSent: z.boolean(),
+});
+export type ClubMembership = z.infer<typeof clubMembershipSchema>;
+
+export async function confirmMembershipEmail(
+  membership: ClubMembership,
+  send: () => Promise<{ sent: boolean }>,
+  markSent: () => Promise<void>,
+) {
+  if (membership.welcomeSent) return "already-sent" as const;
+  try {
+    const result = await send();
+    if (!result.sent) return "suppressed" as const;
+    await markSent();
+    return "sent" as const;
+  } catch (error) {
+    console.error("Club confirmation send failed", error instanceof Error ? error.message : "Unknown sending failure");
+    return "failed" as const;
+  }
+}

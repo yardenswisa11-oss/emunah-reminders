@@ -4,19 +4,21 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { requestClubAccess } from "@/lib/clubRegistration";
+import ClubMailingConsent from "./ClubMailingConsent";
 
 export default function ClubEmailRegistration() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [mailingConsent, setMailingConsent] = useState(false);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setLoading(true);
     setError("");
     try {
-      await requestClubAccess(email);
+      await requestClubAccess(email, mailingConsent);
       setSent(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "השליחה נכשלה, נסי שוב.");
@@ -42,6 +44,7 @@ export default function ClubEmailRegistration() {
           <form onSubmit={submit} className="space-y-4 text-right">
             <Label htmlFor="club-email">המייל שלך</Label>
             <Input id="club-email" type="email" autoComplete="email" dir="ltr" required maxLength={255} value={email} onChange={(event) => setEmail(event.target.value)} />
+            <ClubMailingConsent id="club-mailing" checked={mailingConsent} onChange={setMailingConsent} />
             <Button type="submit" disabled={loading} className="w-full h-12 bg-gradient-gold text-primary-foreground font-bold">
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "הצטרפי / היכנסי למועדון"}
             </Button>

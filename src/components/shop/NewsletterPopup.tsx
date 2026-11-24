@@ -4,6 +4,7 @@ import { Sparkles, Gift, Loader2 } from "lucide-react";
 import { toast } from "@/components/ui/sonner";
 import { requestClubAccess } from "@/lib/clubRegistration";
 import { Button } from "@/components/ui/button";
+import ClubMailingConsent from "./ClubMailingConsent";
 
 const STORAGE_KEY = "newsletter_popup_v1";
 const DISCOUNT_CODE = "WELCOME10";
@@ -13,6 +14,7 @@ export const NewsletterPopup = () => {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [mailingConsent, setMailingConsent] = useState(false);
 
   useEffect(() => {
     const openHandler = () => {
@@ -56,7 +58,7 @@ export const NewsletterPopup = () => {
     }
     setLoading(true);
     try {
-      await requestClubAccess(email);
+      await requestClubAccess(email, mailingConsent);
       try { localStorage.setItem(STORAGE_KEY, "1"); } catch {}
       setSubmitted(true);
     } catch (err) {
@@ -104,6 +106,7 @@ export const NewsletterPopup = () => {
                 placeholder="המייל שלך"
                 className="w-full h-12 rounded-full border border-gold/40 bg-black/60 px-5 text-warm-white placeholder:text-warm-white/40 font-shop-body text-center focus:outline-hidden focus:border-gold"
               />
+              <ClubMailingConsent id="popup-club-mailing" checked={mailingConsent} onChange={setMailingConsent} />
               <Button
                 type="submit"
                 disabled={loading}

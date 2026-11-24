@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link } from "@/lib/router-compat";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import ShopHeader from "@/components/shop/ShopHeader";
 import ClubEmailRegistration from "@/components/shop/ClubEmailRegistration";
-import { completeClubRegistration } from "@/lib/clubRegistration";
+import { registerClub } from "@/lib/club.functions";
+import { useServerFn } from "@tanstack/react-start";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -47,11 +48,15 @@ const WELCOME_CODE = "WELCOME10";
 
 const Club = () => {
   const { user, loading: authLoading } = useAuth();
+  const register = useServerFn(registerClub);
+  const [search] = useSearchParams();
+  const mailing = search.get("mailing");
   const [codes, setCodes] = useState<DiscountCode[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [loadingData, setLoadingData] = useState(true);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [registrationError, setRegistrationError] = useState("");
+  const [membershipNotice, setMembershipNotice] = useState("");
 
   // Gift card balance lookup
   const [giftInput, setGiftInput] = useState("");
@@ -70,7 +75,9 @@ const Club = () => {
       setLoadingData(true);
       setRegistrationError("");
       try {
-        await completeClubRegistration();
+        const membership = await register({ data: { mailingConsent: mailing === "yes" ? true : mailing === "no" ? false : null } });
+        setMembershipNotice(membership.alreadyMember ? "את כבר במועדון 💛" : "הצטרפותך למועדון אושרה 💛");
+        if (membership.emailStatus === "failed") toast.error("ההצטרפות אושרה, אך מייל האישור לא נשלח כרגע. ננסה שוב בכניסה הבאה.");
         // Active, non-expired codes
         const nowIso = new Date().toISOString();
         const { data: codesData } = await supabase
@@ -95,7 +102,7 @@ const Club = () => {
         setLoadingData(false);
       }
     })();
-  }, [user, authLoading]);
+  }, [user, authLoading, register, mailing]);
 
   const copy = async (code: string) => {
     try {
@@ -162,6 +169,7 @@ const Club = () => {
     <div className="min-h-screen bg-background">
       <ShopHeader />
       <main dir="rtl" className="max-w-5xl mx-auto px-4 py-8">
+        {membershipNotice && <p role="status" className="text-gold font-bold mb-4">{membershipNotice}</p>}
         {/* Hero */}
         <section className="relative overflow-hidden rounded-3xl border border-gold/40 bg-gradient-to-br from-black via-navy-deep to-black p-8 md:p-12 mb-8">
           <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-gold/20 blur-3xl" />
