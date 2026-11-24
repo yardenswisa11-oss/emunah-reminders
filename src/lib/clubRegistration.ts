@@ -33,3 +33,17 @@ export async function requestClubAccess(email: string, mailingConsent = false) {
   }
   return "verification-sent" as const;
 }
+// Existing-member login: email link only, no consent needed; membership is checked after verification.
+export async function requestClubLogin(email: string) {
+  const parsed = clubEmailSchema.safeParse(email);
+  if (!parsed.success) throw new Error("נא להזין כתובת מייל תקינה");
+  const { error } = await supabase.auth.signInWithOtp({
+    email: parsed.data,
+    options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/club` },
+  });
+  if (error) {
+    if (error.status === 429) throw new Error("כבר שלחנו לך קישור כניסה. לחצי על הקישור האחרון במייל, או המתיני מעט ונסי שוב.");
+    throw new Error("לא מצאנו חשבון עם המייל הזה. אפשר להצטרף למועדון בלשונית ההצטרפות.");
+  }
+  return "login-sent" as const;
+}

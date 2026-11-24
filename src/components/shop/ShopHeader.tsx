@@ -90,7 +90,7 @@ export const ShopHeader = () => {
           <Link to="/about" className="hover:text-gold transition-colors">אודות</Link>
           <Link to="/wishlist" className="hover:text-gold transition-colors">מועדפים</Link>
           <Link to="/gift-card" className="hover:text-gold transition-colors">גיפטקארד</Link>
-          <Link to="/club" className="hover:text-gold transition-colors inline-flex items-center gap-1"><Crown className="h-3.5 w-3.5" />מועדון</Link>
+          <Link to="/club" className="hover:text-gold transition-colors inline-flex items-center gap-1"><Crown className="h-3.5 w-3.5" />מועדון / אזור אישי</Link>
           
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">אינסטגרם</a>
           <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">טיקטוק</a>
@@ -162,7 +162,7 @@ export const ShopHeader = () => {
                     </SheetClose>
                     <SheetClose asChild>
                       <Link to="/club" className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors">
-                        <Crown className="h-4 w-4 text-gold" /> מועדון לקוחות
+                        <Crown className="h-4 w-4 text-gold" /> מועדון / כניסה לאזור האישי
                       </Link>
                     </SheetClose>
                     <SheetClose asChild>
