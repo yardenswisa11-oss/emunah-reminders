@@ -393,7 +393,7 @@ const Shop = () => {
                     2+1 מתנה
                   </span>
                   <p className="font-shop-body text-[11px] sm:text-xs md:text-base text-warm-white/80">
-                    קוני 2 — ומקבלת מטפחת יום אחת <span className="font-bold text-gold">במתנה</span> 💛
+                    קני 2 — ומקבלת מטפחת יום אחת <span className="font-bold text-gold">במתנה</span> 💛
                   </p>
                   <span className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-4 py-2 md:px-7 md:py-2.5 text-xs md:text-base font-shop font-bold text-whatsapp-foreground shadow-lg shadow-whatsapp/30 ring-1 ring-gold/40 transition-transform duration-300 group-hover:scale-105">
                     לצפייה בדגמים בוואטסאפ

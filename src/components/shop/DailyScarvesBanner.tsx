@@ -60,7 +60,7 @@ const DailyScarvesBanner = ({ className = "mb-12", headingLevel = "h2" }: Props)
           </span>
 
           <p className="font-shop-body text-sm md:text-base lg:text-lg leading-relaxed text-warm-white/80">
-            קוני 2 מטפחות — ומקבלת מטפחת יום אחת <span className="font-bold text-gold">במתנה</span> 💛
+            קני 2 מטפחות — ומקבלת מטפחת יום אחת <span className="font-bold text-gold">במתנה</span> 💛
           </p>
 
           <a
