@@ -18,8 +18,7 @@ type Stat = { affiliate_id: string; visits: number; unique_visitors: number; add
 const SITE = "https://bemunashlema.co.il/shop";
 const CHANNELS: Record<string, { label: string; source: string; medium: string }> = {
   influencer: { label: "משפיענית", source: "influencer", medium: "affiliate" },
-  facebook: { label: "פייסבוק ממומן", source: "facebook", medium: "paid_social" },
-  instagram: { label: "אינסטגרם ממומן", source: "instagram", medium: "paid_social" },
+  facebook: { label: "פייסבוק ואינסטגרם ממומן", source: "facebook", medium: "paid_social" },
   google: { label: "גוגל ממומן", source: "google", medium: "cpc" },
   other: { label: "אחר", source: "other", medium: "referral" },
 };
@@ -27,6 +26,13 @@ const linkFor = (a: Affiliate) => {
   const c = CHANNELS[a.channel] ?? CHANNELS["other"]!;
   return `${SITE}?ref=${a.slug}&utm_source=${c.source}&utm_medium=${c.medium}&utm_campaign=${a.slug}`;
 };
+const GOOGLE_CATS = [
+  { key: "evening", label: "מטפחות משולבות" },
+  { key: "special", label: "מטפחות בעיצוב מיוחד" },
+  { key: "premium", label: "מטפחות פרימיום" },
+  { key: "volume", label: "נפחים" },
+];
+const catLink = (a: Affiliate, cat: string) => `${linkFor(a)}-${cat}&utm_content=${cat}&cat=${cat}`;
 const ils = (n: number) => `₪${(Math.round(Number(n) * 100) / 100).toLocaleString("he-IL")}`;
 const pct = (a: number, b: number) => (b > 0 ? `${((a / b) * 100).toFixed(1)}%` : "—");
 const toSlug = (s: string) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
@@ -51,7 +57,7 @@ const AdminAffiliates = () => {
       supabase.rpc("affiliate_stats"),
     ]);
     if (error) toast({ title: "שגיאה בטעינת נתונים", description: error.message, variant: "destructive" });
-    setList(a ?? []);
+    setList((a ?? []).filter((x) => x.channel !== "instagram"));
     setStats(Object.fromEntries(((s ?? []) as Stat[]).map((r) => [r.affiliate_id, r])));
     setLoading(false);
   };
@@ -114,6 +120,14 @@ const AdminAffiliates = () => {
                   <div className="flex items-center gap-2 text-sm">פעיל <Switch checked={a.active} onCheckedChange={(c) => update(a.id, { active: c })} /></div>
                 </div>
                 <div className="flex gap-2"><Input dir="ltr" readOnly value={link} className="text-xs" /><Button size="sm" variant="outline" onClick={() => copy(link)}><Copy className="h-4 w-4" /></Button></div>
+                {a.channel === "google" && (
+                  <div className="space-y-2">
+                    <p className="text-sm font-bold">קישור נפרד לכל קטגוריה:</p>
+                    {GOOGLE_CATS.map((c) => { const l = catLink(a, c.key); return (
+                      <div key={c.key} className="flex items-center gap-2"><span className="w-40 text-sm shrink-0">{c.label}</span><Input dir="ltr" readOnly value={l} className="text-xs" /><Button size="sm" variant="outline" onClick={() => copy(l)}><Copy className="h-4 w-4" /></Button></div>
+                    ); })}
+                  </div>
+                )}
                 <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 text-center text-sm">
                   {[
                     ["כניסות", v], ["מבקרות", s?.unique_visitors ?? 0], ["הוספות לסל", cart], ["רכישות", buy],

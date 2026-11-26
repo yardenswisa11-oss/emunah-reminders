@@ -13,7 +13,7 @@ export function refFromSearch(search: string): string | null {
   const ref = p.get("ref")?.trim().toLowerCase();
   if (ref && SLUG.test(ref)) return ref;
   if (p.get("gclid") || p.get("gbraid") || p.get("wbraid")) return "google-ads";
-  if (p.get("fbclid")) return p.get("utm_source")?.toLowerCase().includes("ig") ? "instagram-ads" : "facebook-ads";
+  if (p.get("fbclid")) return "facebook-ads";
   return null;
 }
 
