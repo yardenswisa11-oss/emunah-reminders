@@ -61,3 +61,7 @@
 ## Giving project update (24.11.2026)
 - [x] Mobile: giving banner moved above the scarves categories
 - [x] 10 ₪ per item (site text, admin totals)
+
+## Paid-ad links: everyday scarves (26.11.2026)
+- [x] "מטפחות יום" campaign link added next to "כל המטפחות" and "נפחים" — opens /daily, keeps the affiliate id
+- [x] Verified visit is recorded on /daily through the link; consent still decides whether the visitor is remembered

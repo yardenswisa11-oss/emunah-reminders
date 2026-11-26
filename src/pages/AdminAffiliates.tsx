@@ -117,7 +117,7 @@ const AdminAffiliates = () => {
                 <div className="flex gap-2"><Input dir="ltr" readOnly value={link} className="text-xs" /><Button size="sm" variant="outline" onClick={() => copy(link)}><Copy className="h-4 w-4" /></Button></div>
                 {a.channel === "google" && (
                   <div className="space-y-2">
-                    <p className="text-sm font-bold">קישורים למטפחות ולנפחים:</p>
+                    <p className="text-sm font-bold">קישורים לפי קטגוריה:</p>
                     {GOOGLE_SHOP_TARGETS.map((c) => { const l = catLink(a, c.key); return (
                       <div key={c.key} className="flex items-center gap-2"><span className="w-40 text-sm shrink-0">{c.label}</span><Input dir="ltr" readOnly value={l} className="text-xs" /><Button size="sm" variant="outline" onClick={() => copy(l)}><Copy className="h-4 w-4" /></Button></div>
                     ); })}

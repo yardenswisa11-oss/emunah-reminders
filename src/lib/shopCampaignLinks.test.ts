@@ -15,8 +15,8 @@ describe("combined scarf campaign", () => {
     expect(isScarfProduct(undefined)).toBe(false);
   });
 
-  it("offers one combined scarf target and a separate volumizer target", () => {
-    expect(GOOGLE_SHOP_TARGETS.map((target) => target.key)).toEqual(["scarves", "volume"]);
+  it("offers one combined scarf target, a volumizer target and an everyday-scarves target", () => {
+    expect(GOOGLE_SHOP_TARGETS.map((target) => target.key)).toEqual(["scarves", "volume", "daily"]);
   });
 
   it("opens the combined collection without changing paid-ad attribution", () => {
@@ -25,5 +25,20 @@ describe("combined scarf campaign", () => {
     expect(url.searchParams.get("ref")).toBe("google-ads");
     expect(url.searchParams.get("utm_source")).toBe("google");
     expect(url.searchParams.get("utm_campaign")).toBe("google-ads-scarves");
+  });
+
+  it("sends the everyday-scarves link to /daily and keeps the affiliate id", () => {
+    const url = new URL(shopCampaignLink("https://bemunashlema.co.il/shop?ref=noa&utm_source=google&utm_medium=cpc&utm_campaign=noa", "daily"));
+    expect(url.pathname).toBe("/daily");
+    expect(url.searchParams.get("ref")).toBe("noa");
+    expect(url.searchParams.get("utm_campaign")).toBe("noa-daily");
+    expect(url.searchParams.get("utm_content")).toBe("daily");
+    expect(url.searchParams.get("cat")).toBeNull();
+  });
+
+  it("keeps volumizer shoppers on the shop with the right category", () => {
+    const url = new URL(shopCampaignLink("https://bemunashlema.co.il/shop?ref=noa&utm_source=google&utm_medium=cpc&utm_campaign=noa", "volume"));
+    expect(url.pathname).toBe("/shop");
+    expect(url.searchParams.get("cat")).toBe("volume");
   });
 });
