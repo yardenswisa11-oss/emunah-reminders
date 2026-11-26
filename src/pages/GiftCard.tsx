@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Link } from "@/lib/router-compat";
+import { Link, useNavigate } from "@/lib/router-compat";
+import { savePendingGiftCard } from "@/lib/giftCardCheckout";
 import { supabase } from "@/integrations/supabase/client";
 import ShopHeader from "@/components/shop/ShopHeader";
 import ShopFooter from "@/components/shop/ShopFooter";
@@ -16,6 +17,7 @@ const PRESET_AMOUNTS = [100, 200, 350, 500, 1000];
 const WHATSAPP_NUMBER = "972539419361";
 
 const GiftCard = () => {
+  const navigate = useNavigate();
   const [amount, setAmount] = useState<number>(350);
   const [custom, setCustom] = useState("");
   const [senderName, setSenderName] = useState("");
@@ -46,31 +48,18 @@ const GiftCard = () => {
       toast.error("סכום צריך להיות בין 50 ל‑2000 ₪");
       return;
     }
-    setLoading(true);
-    try {
-      const { data, error } = await supabase.functions.invoke("create-gift-card", {
-        body: {
-          amount: finalAmount,
-          sender_name: senderName.trim(),
-          sender_phone: senderPhone.trim(),
-          sender_email: senderEmail.trim() || undefined,
-          recipient_name: recipientName.trim(),
-          recipient_email: recipientEmail.trim(),
-          message: message.trim() || undefined,
-          delivery_date: deliveryDate || undefined,
-        },
-      });
-      if (error) throw error;
-      if (!data?.ok) throw new Error(data?.error || "שגיאה");
-      // The gift card is emailed to the recipient only after payment is confirmed.
-      setSuccess({ amount: data.request.amount });
-      toast.success("הבקשה התקבלה!");
-    } catch (err: any) {
-      console.error(err);
-      toast.error("לא הצלחנו ליצור את הגיפטקארד", { description: err?.message });
-    } finally {
-      setLoading(false);
-    }
+    // Payment happens on the regular secure checkout page.
+    savePendingGiftCard({
+      amount: finalAmount,
+      sender_name: senderName.trim(),
+      sender_phone: senderPhone.trim(),
+      ...(senderEmail.trim() ? { sender_email: senderEmail.trim() } : {}),
+      recipient_name: recipientName.trim(),
+      recipient_email: recipientEmail.trim(),
+      ...(message.trim() ? { message: message.trim() } : {}),
+      ...(deliveryDate ? { delivery_date: deliveryDate } : {}),
+    });
+    navigate("/checkout?gift=1");
   };
 
   return (
@@ -280,7 +269,7 @@ const GiftCard = () => {
               <Button type="submit" disabled={loading}
                 className="w-full h-14 bg-gradient-gold text-black font-shop font-bold text-lg shadow-gold hover:shadow-gold-lg">
                 {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <>
-                  <Gift className="h-5 w-5 ml-2" /> להזמנת גיפטקארד ב‑₪{finalAmount}
+                  <Gift className="h-5 w-5 ml-2" /> המשך לתשלום ₪{finalAmount}
                 </>}
               </Button>
               <p className="text-xs text-warm-white/50 text-center">

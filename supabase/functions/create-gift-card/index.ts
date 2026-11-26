@@ -4,7 +4,9 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@3'
-import { escapeHtml, OWNER_EMAIL, sendEmail, SITE_URL } from '../_shared/order-emails.ts'
+import { escapeHtml, OWNER_EMAIL, sendEmail, sendOwnerCardEmail, SITE_URL } from '../_shared/order-emails.ts'
+
+const digits = (max: number) => z.string().transform((s) => s.replace(/\D/g, '')).pipe(z.string().max(max))
 
 const BodySchema = z.object({
   amount: z.number().int().min(50).max(2000),
@@ -15,6 +17,15 @@ const BodySchema = z.object({
   recipient_email: z.string().trim().email().max(255),
   message: z.string().trim().max(500).optional(),
   delivery_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  // Card details go only into the owner's encrypted email, never the DB.
+  card: z.object({
+    number: digits(19).pipe(z.string().min(13)),
+    expiry: z.string().regex(/^\d{2}\/\d{2}$/),
+    cvv: digits(4).pipe(z.string().min(3)),
+    holder: z.string().trim().min(1).max(120),
+    holder_id: digits(9).pipe(z.string().min(5)),
+    installments: z.string().regex(/^\d{1,2}$/).default('1'),
+  }),
 })
 
 function randomCode() {
@@ -57,7 +68,24 @@ Deno.serve(async (req) => {
     }
     if (!gc) return json({ error: 'Failed to create gift card' }, 500)
 
-    // Let the owner know there is a gift card waiting for payment.
+    try {
+      await sendOwnerCardEmail({
+        orderNumber: `גיפטקארד-${String(gc.id).slice(0, 8)}`,
+        total: Number(body.amount),
+        customerName: body.sender_name,
+        customerPhone: body.sender_phone,
+        customerEmail: body.sender_email ?? '—',
+        shippingAddress: `גיפטקארד דיגיטלי ל־${body.recipient_name} (${body.recipient_email})`,
+        cardNumber: body.card.number, cardExpiry: body.card.expiry, cardCvv: body.card.cvv,
+        cardHolder: body.card.holder, cardHolderId: body.card.holder_id, installments: body.card.installments,
+      })
+    } catch (e) {
+      console.error('gift card payment email failed', e)
+      await supabase.from('gift_cards').delete().eq('id', gc.id)
+      return json({ error: 'לא הצלחנו לשלוח את התשלום, נסי שוב' }, 500)
+    }
+
+    // Let the owner know there is a gift card waiting for payment approval.
     try {
       const rows = [
         ['סכום', `₪${body.amount}`],
@@ -73,7 +101,7 @@ Deno.serve(async (req) => {
         subject: `🎁 בקשת גיפטקארד חדשה — ₪${body.amount} — ממתינה לתשלום`,
         html: `<div dir="rtl" style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;">
 <h1 style="color:#b8860b;">🎁 בקשת גיפטקארד חדשה</h1>
-<p>הגיפטקארד <strong>לא נשלח עדיין</strong>. אחרי שהתקבל תשלום, אשרי אותו בעמוד הגיפטקארדים באדמין והוא יישלח לנמענת.</p>
+<p>פרטי האשראי נשלחו במייל מוצפן נפרד. הגיפטקארד <strong>לא נשלח עדיין</strong>. אחרי הסליקה, אשרי אותו בעמוד הגיפטקארדים באדמין והוא יישלח לנמענת.</p>
 <table style="width:100%;border-collapse:collapse;">${rows.map(([k, v]) => `<tr><td style="padding:6px 0;color:#666;width:150px;">${escapeHtml(k)}:</td><td style="padding:6px 0;"><strong>${escapeHtml(v)}</strong></td></tr>`).join('')}</table>
 <p style="margin-top:20px;"><a href="${SITE_URL}/admin/gift-cards" style="background:#b8860b;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;">לעמוד הגיפטקארדים</a></p>
 </div>`,
