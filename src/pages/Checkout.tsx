@@ -34,7 +34,7 @@ type AppliedCode = {
 
 const Checkout = () => {
   const [params] = useSearchParams();
-  if (params.get("gift") === "1") return <GiftCardCheckout />;
+  if (/^"?1"?$/.test(params.get("gift") ?? "")) return <GiftCardCheckout />;
   return <CartCheckout />;
 };
 
