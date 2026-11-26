@@ -1,0 +1,29 @@
+import { describe, expect, it } from "vitest";
+import { GOOGLE_SHOP_TARGETS, isScarfProduct, shopCampaignLink } from "./shopCampaignLinks";
+
+describe("combined scarf campaign", () => {
+  it("includes premium, combined and special-design scarves but not volumizers", () => {
+    const products = [
+      { id: "premium", types: ["מטפחות פרימיום"] },
+      { id: "combined", types: ["מטפחות משולבות"] },
+      { id: "special", types: ["מטפחות בעיצוב מיוחד"] },
+      { id: "volume", types: ["נפחים"] },
+      { id: "none", types: [] },
+    ];
+    expect(products.filter((p) => isScarfProduct(p.types)).map((p) => p.id))
+      .toEqual(["premium", "combined", "special"]);
+    expect(isScarfProduct(undefined)).toBe(false);
+  });
+
+  it("offers one combined scarf target and a separate volumizer target", () => {
+    expect(GOOGLE_SHOP_TARGETS.map((target) => target.key)).toEqual(["scarves", "volume"]);
+  });
+
+  it("opens the combined collection without changing paid-ad attribution", () => {
+    const url = new URL(shopCampaignLink("https://bemunashlema.co.il/shop?ref=google-ads&utm_source=google&utm_medium=cpc&utm_campaign=google-ads", "scarves"));
+    expect(url.searchParams.get("cat")).toBe("scarves");
+    expect(url.searchParams.get("ref")).toBe("google-ads");
+    expect(url.searchParams.get("utm_source")).toBe("google");
+    expect(url.searchParams.get("utm_campaign")).toBe("google-ads-scarves");
+  });
+});

@@ -35,6 +35,7 @@ import catSpecialDesignAsset from "@/assets/cat-special-design.jpeg.asset.json";
 import giftcardBg from "@/assets/giftcard-bg.jpg.asset.json";
 import loyaltyBg from "@/assets/loyalty-bg.jpg.asset.json";
 import logoShop from "@/assets/logo-shop.png";
+import { isScarfProduct } from "@/lib/shopCampaignLinks";
 
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "name";
@@ -142,6 +143,8 @@ const Shop = () => {
     let list = [...products];
     if (activeCat === "new") {
       list = list.filter((p) => p.node.tags?.some((t) => ["new", "חדש"].includes(t)));
+    } else if (activeCat === "scarves") {
+      list = list.filter((p) => isScarfProduct(p.node.productType));
     } else if (activeCat !== "all") {
       const staticCat = staticCategories.find((s) => s.key === activeCat);
       if (staticCat) {
@@ -568,6 +571,7 @@ const Shop = () => {
         {/* Toolbar */}
         <div id="products" className="scroll-mt-28 md:scroll-mt-32 flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-gold/15 pb-4">
           <p className="text-sm text-warm-white/70 font-shop-body">
+            {activeCat === "scarves" && <span className="ml-2 text-gold">כל המטפחות ·</span>}
             {loading ? "טוען..." : `${filtered.length} ${filtered.length === 1 ? "מוצר" : "מוצרים"}`}
             {searchQ && (
               <span className="mr-2 text-gold">· חיפוש: "{searchQ}"</span>

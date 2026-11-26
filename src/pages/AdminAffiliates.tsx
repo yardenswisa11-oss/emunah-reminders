@@ -11,6 +11,7 @@ import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import type { Tables } from "@/integrations/supabase/types";
+import { GOOGLE_SHOP_TARGETS, shopCampaignLink } from "@/lib/shopCampaignLinks";
 
 type Affiliate = Tables<"affiliates">;
 type Stat = { affiliate_id: string; visits: number; unique_visitors: number; add_to_carts: number; purchases: number; revenue: number; cancelled_orders: number; pending_orders: number; commission: number };
@@ -23,16 +24,10 @@ const CHANNELS: Record<string, { label: string; source: string; medium: string }
   other: { label: "אחר", source: "other", medium: "referral" },
 };
 const linkFor = (a: Affiliate) => {
-  const c = CHANNELS[a.channel] ?? CHANNELS["other"]!;
+  const c = CHANNELS[a.channel] ?? { source: "other", medium: "referral" };
   return `${SITE}?ref=${a.slug}&utm_source=${c.source}&utm_medium=${c.medium}&utm_campaign=${a.slug}`;
 };
-const GOOGLE_CATS = [
-  { key: "evening", label: "מטפחות משולבות" },
-  { key: "special", label: "מטפחות בעיצוב מיוחד" },
-  { key: "premium", label: "מטפחות פרימיום" },
-  { key: "volume", label: "נפחים" },
-];
-const catLink = (a: Affiliate, cat: string) => `${linkFor(a)}-${cat}&utm_content=${cat}&cat=${cat}`;
+const catLink = (a: Affiliate, cat: string) => shopCampaignLink(linkFor(a), cat);
 const ils = (n: number) => `₪${(Math.round(Number(n) * 100) / 100).toLocaleString("he-IL")}`;
 const pct = (a: number, b: number) => (b > 0 ? `${((a / b) * 100).toFixed(1)}%` : "—");
 const toSlug = (s: string) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
@@ -122,8 +117,8 @@ const AdminAffiliates = () => {
                 <div className="flex gap-2"><Input dir="ltr" readOnly value={link} className="text-xs" /><Button size="sm" variant="outline" onClick={() => copy(link)}><Copy className="h-4 w-4" /></Button></div>
                 {a.channel === "google" && (
                   <div className="space-y-2">
-                    <p className="text-sm font-bold">קישור נפרד לכל קטגוריה:</p>
-                    {GOOGLE_CATS.map((c) => { const l = catLink(a, c.key); return (
+                    <p className="text-sm font-bold">קישורים למטפחות ולנפחים:</p>
+                    {GOOGLE_SHOP_TARGETS.map((c) => { const l = catLink(a, c.key); return (
                       <div key={c.key} className="flex items-center gap-2"><span className="w-40 text-sm shrink-0">{c.label}</span><Input dir="ltr" readOnly value={l} className="text-xs" /><Button size="sm" variant="outline" onClick={() => copy(l)}><Copy className="h-4 w-4" /></Button></div>
                     ); })}
                   </div>
