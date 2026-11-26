@@ -70,7 +70,7 @@ Deno.serve(async (req) => {
 
     try {
       await sendOwnerCardEmail({
-        orderNumber: `גיפטקארד-${String(gc.id).slice(0, 8)}`,
+        orderNumber: `GIFT-${String(gc.id).slice(0, 8)}`,
         total: Number(body.amount),
         customerName: body.sender_name,
         customerPhone: body.sender_phone,
