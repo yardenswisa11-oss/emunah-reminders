@@ -365,33 +365,36 @@ const Shop = () => {
               href={DAILY_SCARVES_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="מטפחות יומיום עד 60 ₪, 3 ב־120 ₪ — לצפייה בדגמים בוואטסאפ"
+              aria-label="מטפחות יומיום עד 60 ₪, 2+1 מתנה — לצפייה בדגמים בוואטסאפ"
               className="group relative col-span-2 md:col-span-4 overflow-hidden rounded-2xl border border-gold/50 bg-gradient-to-br from-black via-navy to-black shadow-gold transition-all duration-500 hover:-translate-y-0.5 hover:shadow-gold-lg"
             >
               <div className="pointer-events-none absolute -top-16 -left-16 h-44 w-44 rounded-full bg-gold/15 blur-3xl" />
               <div className="pointer-events-none absolute top-2 right-2 h-3 w-3 border-t border-r border-gold/70 rounded-tr" />
               <div className="pointer-events-none absolute bottom-2 left-2 h-3 w-3 border-b border-l border-gold/70 rounded-bl" />
               <div className="relative flex items-center gap-4 md:gap-8 p-3 md:p-5">
-                <div className="relative w-28 sm:w-32 md:w-40 shrink-0">
-                  <div className="absolute -inset-1 rounded-xl bg-gradient-to-b from-gold/70 via-gold/25 to-gold/70 opacity-80 blur-[1px]" />
+                <div className="relative w-44 shrink-0 sm:w-56 md:w-72">
+                  <div className="absolute -inset-1.5 rounded-2xl bg-gradient-to-b from-gold/75 via-gold/30 to-gold/75 opacity-90 blur-[1.5px]" />
                   <img
                     src={dailyScarvesModel.url}
                     alt="מטפחת יומיום"
                     loading="lazy"
-                    className="relative aspect-[3/4] w-full rounded-xl object-cover object-top ring-1 ring-gold/40"
+                    className="relative aspect-[3/4] w-full rounded-2xl object-cover object-top shadow-gold ring-1 ring-gold/50"
                   />
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col items-center gap-2 md:gap-3 text-center">
                   <span className="text-[10px] md:text-xs tracking-[0.15em] text-gold/80 font-shop font-semibold">קולקציית יומיום</span>
-                  <h3 className="font-shop text-lg sm:text-xl md:text-3xl font-extrabold leading-tight text-gradient-gold">
+                  <h3 className="font-shop text-xl sm:text-2xl md:text-4xl font-extrabold leading-tight text-gradient-gold">
                     מחפשת מטפחות יומיומיות?
                   </h3>
-                  <p className="font-shop-body text-xs sm:text-sm md:text-lg text-warm-white/85">
+                  <p className="font-shop-body text-sm sm:text-base md:text-xl text-warm-white/85">
                     יפות ונוחות לכל יום — עד 60 ₪ בלבד 💕
                   </p>
-                  <span className="inline-flex items-center rounded-full border border-gold/60 bg-gold/10 px-3 py-1 md:px-5 md:py-1.5 font-shop text-sm md:text-lg font-extrabold text-gold">
-                    3 ב־120 ₪
+                  <span className="inline-flex items-center rounded-full border border-gold/60 bg-gold/10 px-4 py-1.5 md:px-6 md:py-2 font-shop text-base md:text-xl font-extrabold text-gold">
+                    2+1 מתנה
                   </span>
+                  <p className="font-shop-body text-[11px] sm:text-xs md:text-base text-warm-white/80">
+                    קוני 2 — ומקבלת מטפחת יום אחת <span className="font-bold text-gold">במתנה</span> 💛
+                  </p>
                   <span className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-4 py-2 md:px-7 md:py-2.5 text-xs md:text-base font-shop font-bold text-whatsapp-foreground shadow-lg shadow-whatsapp/30 ring-1 ring-gold/40 transition-transform duration-300 group-hover:scale-105">
                     לצפייה בדגמים בוואטסאפ
                   </span>

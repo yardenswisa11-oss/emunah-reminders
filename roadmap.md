@@ -65,3 +65,7 @@
 ## Paid-ad links: everyday scarves (26.11.2026)
 - [x] "מטפחות יום" campaign link added next to "כל המטפחות" and "נפחים" — opens /daily, keeps the affiliate id
 - [x] Verified visit is recorded on /daily through the link; consent still decides whether the visitor is remembered
+
+## Daily scarves banner
+- [x] Enlarged the model photo in the /daily hero and the shop home card so it reads as the star of the banner
+- [x] Replaced the "3 ב־120 ₪" claim with "2+1 מתנה" (buy 2, get one everyday scarf free) in banner, shop card, and /daily page title and description

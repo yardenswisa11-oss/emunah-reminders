@@ -6,8 +6,9 @@ import DailyScarves from "@/pages/DailyScarves";
 export const Route = createFileRoute("/daily")({
   head: () => {
     const h = seoHead({
-      title: "מטפחות יומיום עד 60 ₪ — 3 ב־120 ₪ | באמונה שלמה",
-      description: "מטפחות יפות ונוחות לכל יום, במחירים של עד 60 ₪ בלבד — ובמבצע 3 ב־120 ₪. לצפייה בדגמים בוואטסאפ 💕",
+      title: "מטפחות יומיום עד 60 ₪ — 2+1 מתנה | באמונה שלמה",
+      description:
+        "מטפחות יפות ונוחות לכל יום, במחירים של עד 60 ₪ בלבד — ובמבצע 2+1 מתנה: קוני 2 ומקבלת מטפחת יום אחת במתנה. לצפייה בדגמים בוואטסאפ 💕",
       path: "/daily",
       image: `https://bemunashlema.co.il${dailyScarvesModel.url}`,
     });
