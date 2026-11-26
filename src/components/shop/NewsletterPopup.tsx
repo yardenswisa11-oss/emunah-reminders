@@ -29,15 +29,18 @@ export const NewsletterPopup = () => {
 
     // Wait until the promo popup is closed so the two never open together.
     let t: ReturnType<typeof setTimeout> | undefined;
+    // Never auto-open during gift-card or checkout flows.
+    const blocked = () => /^\/(gift|checkout)/.test(window.location.pathname);
+    const show = () => { if (!blocked()) setOpen(true); };
     const afterPromo = () => {
       if (t) clearTimeout(t);
-      t = setTimeout(() => setOpen(true), 15000);
+      t = setTimeout(show, 15000);
     };
     try {
       const seen = localStorage.getItem(STORAGE_KEY);
       const promoAlreadyShown = sessionStorage.getItem("promo_popup_shown_v1");
       if (!seen) {
-        if (promoAlreadyShown) t = setTimeout(() => setOpen(true), 8000);
+        if (promoAlreadyShown) t = setTimeout(show, 8000);
         else window.addEventListener("promo-popup-closed", afterPromo, { once: true });
       }
     } catch {}
