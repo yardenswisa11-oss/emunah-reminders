@@ -99,6 +99,13 @@
       "when": 1795546998598,
       "tag": "0013_join_club_by_email",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795695689017,
+      "tag": "0014_affiliates_tracking",
+      "breakpoints": true
     }
   ]
 }

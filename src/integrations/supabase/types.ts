@@ -14,6 +14,74 @@ export type Database = {
   }
   public: {
     Tables: {
+      affiliate_events: {
+        Row: {
+          affiliate_id: string
+          created_at: string
+          event_type: string
+          id: string
+          visitor_id: string | null
+        }
+        Insert: {
+          affiliate_id: string
+          created_at?: string
+          event_type: string
+          id?: string
+          visitor_id?: string | null
+        }
+        Update: {
+          affiliate_id?: string
+          created_at?: string
+          event_type?: string
+          id?: string
+          visitor_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "affiliate_events_affiliate_id_fkey"
+            columns: ["affiliate_id"]
+            isOneToOne: false
+            referencedRelation: "affiliates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      affiliates: {
+        Row: {
+          active: boolean
+          channel: string
+          commission_percent: number
+          created_at: string
+          id: string
+          name: string
+          notes: string | null
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          channel?: string
+          commission_percent?: number
+          created_at?: string
+          id?: string
+          name: string
+          notes?: string | null
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          channel?: string
+          commission_percent?: number
+          created_at?: string
+          id?: string
+          name?: string
+          notes?: string | null
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       category_images: {
         Row: {
           image_url: string
@@ -587,6 +655,7 @@ export type Database = {
       }
       orders: {
         Row: {
+          affiliate_id: string | null
           created_at: string
           customer_email: string
           customer_name: string
@@ -613,6 +682,7 @@ export type Database = {
           user_id: string | null
         }
         Insert: {
+          affiliate_id?: string | null
           created_at?: string
           customer_email: string
           customer_name: string
@@ -639,6 +709,7 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
+          affiliate_id?: string | null
           created_at?: string
           customer_email?: string
           customer_name?: string
@@ -664,7 +735,15 @@ export type Database = {
           updated_at?: string
           user_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "orders_affiliate_id_fkey"
+            columns: ["affiliate_id"]
+            isOneToOne: false
+            referencedRelation: "affiliates"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       personal_miracles: {
         Row: {
@@ -1345,6 +1424,20 @@ export type Database = {
           user_id: string
         }[]
       }
+      affiliate_stats: {
+        Args: never
+        Returns: {
+          add_to_carts: number
+          affiliate_id: string
+          cancelled_orders: number
+          commission: number
+          pending_orders: number
+          purchases: number
+          revenue: number
+          unique_visitors: number
+          visits: number
+        }[]
+      }
       am_i_club_member: { Args: never; Returns: boolean }
       current_verified_email: { Args: never; Returns: string }
       ensure_my_club_coupon: { Args: never; Returns: string }
@@ -1422,6 +1515,10 @@ export type Database = {
           last_active_date: string
           longest_streak: number
         }[]
+      }
+      track_affiliate_event: {
+        Args: { _event: string; _slug: string; _visitor: string }
+        Returns: boolean
       }
     }
     Enums: {

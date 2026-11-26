@@ -32,6 +32,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WinRouteImport } from './routes/win'
 import { Route as WishlistRouteImport } from './routes/wishlist'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminAffiliatesRouteImport } from './routes/admin/affiliates'
 import { Route as AdminCategoriesRouteImport } from './routes/admin/categories'
 import { Route as AdminClubRouteImport } from './routes/admin/club'
 import { Route as AdminGiftCardsRouteImport } from './routes/admin/gift-cards'
@@ -161,6 +162,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/admin/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminAffiliatesRoute = AdminAffiliatesRouteImport.update({
+  id: '/admin/affiliates',
+  path: '/admin/affiliates',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminCategoriesRoute = AdminCategoriesRouteImport.update({
   id: '/admin/categories',
   path: '/admin/categories',
@@ -251,6 +257,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/win': typeof WinRoute
   '/wishlist': typeof WishlistRoute
+  '/admin/affiliates': typeof AdminAffiliatesRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/club': typeof AdminClubRoute
   '/admin/gift-cards': typeof AdminGiftCardsRoute
@@ -289,6 +296,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/win': typeof WinRoute
   '/wishlist': typeof WishlistRoute
+  '/admin/affiliates': typeof AdminAffiliatesRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/club': typeof AdminClubRoute
   '/admin/gift-cards': typeof AdminGiftCardsRoute
@@ -328,6 +336,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/win': typeof WinRoute
   '/wishlist': typeof WishlistRoute
+  '/admin/affiliates': typeof AdminAffiliatesRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/club': typeof AdminClubRoute
   '/admin/gift-cards': typeof AdminGiftCardsRoute
@@ -368,6 +377,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/win'
     | '/wishlist'
+    | '/admin/affiliates'
     | '/admin/categories'
     | '/admin/club'
     | '/admin/gift-cards'
@@ -406,6 +416,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/win'
     | '/wishlist'
+    | '/admin/affiliates'
     | '/admin/categories'
     | '/admin/club'
     | '/admin/gift-cards'
@@ -444,6 +455,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/win'
     | '/wishlist'
+    | '/admin/affiliates'
     | '/admin/categories'
     | '/admin/club'
     | '/admin/gift-cards'
@@ -483,6 +495,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   WinRoute: typeof WinRoute
   WishlistRoute: typeof WishlistRoute
+  AdminAffiliatesRoute: typeof AdminAffiliatesRoute
   AdminCategoriesRoute: typeof AdminCategoriesRoute
   AdminClubRoute: typeof AdminClubRoute
   AdminGiftCardsRoute: typeof AdminGiftCardsRoute
@@ -662,6 +675,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/affiliates': {
+      id: '/admin/affiliates'
+      path: '/admin/affiliates'
+      fullPath: '/admin/affiliates'
+      preLoaderRoute: typeof AdminAffiliatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/categories': {
       id: '/admin/categories'
       path: '/admin/categories'
@@ -779,6 +799,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   WinRoute: WinRoute,
   WishlistRoute: WishlistRoute,
+  AdminAffiliatesRoute: AdminAffiliatesRoute,
   AdminCategoriesRoute: AdminCategoriesRoute,
   AdminClubRoute: AdminClubRoute,
   AdminGiftCardsRoute: AdminGiftCardsRoute,

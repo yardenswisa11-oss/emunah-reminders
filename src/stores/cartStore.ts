@@ -5,6 +5,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { toast } from "sonner";
 import { metaTrack } from "@/lib/metaPixel";
+import { trackAffiliateAddToCart } from "@/lib/affiliate";
 import { getCartUnitPrice } from "@/lib/promo";
 import { ShopifyProduct } from "@/lib/shopify";
 
@@ -109,6 +110,7 @@ export const useCartStore = create<CartStore>()(
           currency: "ILS",
           num_items: item.quantity,
         });
+        trackAffiliateAddToCart();
         return true;
       },
 

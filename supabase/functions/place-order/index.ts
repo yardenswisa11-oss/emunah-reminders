@@ -28,6 +28,7 @@ const BodySchema = z.object({
   delivery_preference: z.enum(['courier', 'registered_mail']).default('courier'),
   discount_code: z.string().trim().max(50).optional(),
   gift_card_code: z.string().trim().max(50).optional(),
+  affiliate_ref: z.string().trim().toLowerCase().regex(/^[a-z0-9-]{2,40}$/).optional(),
   card: z.object({
     number: digits(19).pipe(z.string().min(13)),
     expiry: z.string().regex(/^\d{2}\/\d{2}$/),
@@ -174,7 +175,14 @@ Deno.serve(async (req) => {
     c.notes || null,
   ].filter(Boolean).join('\n')
 
+  let affiliateId: string | null = null
+  if (body.affiliate_ref) {
+    const { data: aff } = await supabase.from('affiliates').select('id').eq('slug', body.affiliate_ref).eq('active', true).maybeSingle()
+    affiliateId = aff?.id ?? null
+  }
+
   const { data: order, error: orderErr } = await supabase.from('orders').insert({
+    affiliate_id: affiliateId,
     user_id: userId,
     customer_name: c.name,
     customer_email: c.email,

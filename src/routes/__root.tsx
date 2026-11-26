@@ -13,6 +13,7 @@ import { useEffect, useLayoutEffect, type ReactNode } from "react";
 import AccessibilityButton from "@/components/AccessibilityButton";
 import GenderSelectDialog from "@/components/GenderSelectDialog";
 import MetaPixelRoutes from "@/components/MetaPixelRoutes";
+import AffiliateRoutes from "@/components/AffiliateRoutes";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
 import FloatingCartButton from "@/components/shop/FloatingCartButton";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -148,6 +149,7 @@ const AppInner = () => {
     <>
       <ScrollToTopOnRouteChange />
       <MetaPixelRoutes />
+      <AffiliateRoutes />
       <Outlet />
       <ScrollToTopButton />
       <AccessibilityButton />

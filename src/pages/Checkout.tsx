@@ -1,3 +1,4 @@
+import { currentAffiliateRef } from "@/lib/affiliate";
 import { useEffect, useRef, useState } from "react";
 import { metaTrack, metaPurchase } from "@/lib/metaPixel";
 import { Link, useNavigate } from "@/lib/router-compat";
@@ -283,6 +284,7 @@ const Checkout = () => {
           delivery_preference: deliveryPreference,
           discount_code: discount?.code,
           gift_card_code: giftCard?.code,
+          affiliate_ref: currentAffiliateRef() ?? undefined,
           card: {
             number: cardDigits,
             expiry: card.expiry,

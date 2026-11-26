@@ -130,6 +130,9 @@ const Admin = () => {
             <Crown className="h-4 w-4" />
             מיזם החסד
           </Button>
+          <Button onClick={() => navigate("/admin/affiliates")} className="gap-2">
+            📣 משפיעניות ושיווק שותפים
+          </Button>
           <Button onClick={() => navigate("/admin/products")} className="gap-2">
             🧕 ניהול כיסויי ראש
           </Button>
