@@ -15,7 +15,7 @@ import PromoBanner from "@/components/shop/PromoBanner";
 import SnowEffect from "@/components/shop/SnowEffect";
 import CarouselRow from "@/components/shop/CarouselRow";
 
-import RemindersAppBanner from "@/components/shop/RemindersAppBanner";
+import ShopBenefits from "@/components/shop/ShopBenefits";
 import { DAILY_SCARVES_WHATSAPP_URL } from "@/components/shop/DailyScarvesBanner";
 import dailyScarvesModel from "@/assets/daily-scarves-model-small.jpg.asset.json";
 import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, Gift, Heart, Star } from "lucide-react";
@@ -569,7 +569,7 @@ const Shop = () => {
           );
         })()}
 
-        <RemindersAppBanner />
+        <ShopBenefits />
 
         {/* Toolbar */}
         <div id="products" className="scroll-mt-28 md:scroll-mt-32 flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-gold/15 pb-4">

@@ -1,6 +1,7 @@
 // Order email builders + sender, used only by the place-order server
 // function so emails go out only for orders that exist in the database.
 import { sendLovableEmail } from 'npm:@lovable.dev/email-js'
+import { remindersAppGift } from './reminders-app-gift.ts'
 
 export const OWNER_EMAIL = 'bemunashlemastore@gmail.com'
 export const SENDER_DOMAIN = 'notify.bemunashlema.co.il'
@@ -144,6 +145,7 @@ export async function sendCustomerConfirmation(p: {
   const { orderNumber, customerName, customerEmail, customerPhone, shippingAddress,
     subtotal, shipping, discount, giftAmount, total, installments, items } = p
   const shippingLabel = 'שליח עד הבית'
+  const appGift = remindersAppGift(SITE_URL)
   const itemsHtml = items.map((it) => {
     const qty = Number(it.quantity ?? 1)
     const price = Number(it.price ?? 0)
@@ -209,8 +211,10 @@ export async function sendCustomerConfirmation(p: {
         ✨ עוד רגע קט נעדכן אותך על סטטוס הסליקה והמשלוח. אם יש שאלה — אנחנו כאן במייל חוזר.
       </div>
 
+      ${appGift.html}
+
       <p style="text-align:center;margin:28px 0 8px;">
-        <a href="${SITE_URL}" style="background:#b8860b;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block;">
+        <a href="${SITE_URL}/shop" style="background:#b8860b;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block;">
           חזרה לחנות
         </a>
       </p>
@@ -237,6 +241,8 @@ ${giftAmount > 0 ? `שובר: -₪${giftAmount.toFixed(2)}\n` : ''}סה"כ: ₪$
 משלוח אל:
 ${customerName} · ${customerPhone}
 ${shippingAddress}
+
+${appGift.text}
 
 ${SITE_NAME} · ${SITE_URL}`
 

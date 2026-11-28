@@ -1,6 +1,7 @@
 // Gift card email, sent only by the admin "confirm payment" action for a
 // gift card that exists in the database.
 import { escapeHtml as esc, sendEmail, SITE_NAME, SITE_URL } from './order-emails.ts'
+import { remindersAppGift } from './reminders-app-gift.ts'
 
 const LOGO_URL = `${SITE_URL}/__l5e/assets-v1/fa772b18-4829-4d58-a1f6-50a96803ef2c/logo-shop.png`
 
@@ -75,6 +76,8 @@ function buildHtml(p: {
     </ol>
   </div>
 
+  ${remindersAppGift(SITE_URL).html}
+
   <p style="text-align:center;margin:28px 0 8px;">
     <a href="${SITE_URL}/shop" style="display:inline-block;background:linear-gradient(135deg,#d4af37,#b8860b);color:#111;padding:14px 34px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px;">לחנות עכשיו ✨</a>
   </p>
@@ -100,7 +103,7 @@ export async function sendGiftCardEmails(gc: {
       code: gc.code, amount: Number(gc.amount), senderName: gc.sender_name,
       recipientName: gc.recipient_name, message: gc.message || undefined, forRecipient,
     }),
-    text: `גיפטקארד ${SITE_NAME}\nקוד: ${gc.code}\nערך: ₪${gc.amount}\nלכבוד: ${gc.recipient_name}\nמאת: ${gc.sender_name}${gc.message ? `\nברכה: ${gc.message}` : ''}\n\nלחנות: ${SITE_URL}/shop`,
+    text: `גיפטקארד ${SITE_NAME}\nקוד: ${gc.code}\nערך: ₪${gc.amount}\nלכבוד: ${gc.recipient_name}\nמאת: ${gc.sender_name}${gc.message ? `\nברכה: ${gc.message}` : ''}\n\nלחנות: ${SITE_URL}/shop\n\n${remindersAppGift(SITE_URL).text}`,
     label: 'gift-card',
     messageId: `giftcard-${gc.code}-${forRecipient ? 'r' : 's'}-${Date.now()}`,
   })

@@ -69,3 +69,8 @@
 ## Daily scarves banner
 - [x] Enlarged the model photo in the /daily hero and the shop home card so it reads as the star of the banner
 - [x] Replaced the "3 ב־120 ₪" claim with "2+1 מתנה" (buy 2, get one everyday scarf free) in banner, shop card, and /daily page title and description
+
+## Shop benefits and post-purchase app gift
+- [x] Remove shop app installation buttons and replace app banner with six icon-led reasons to buy
+- [x] Include free reminders app link in customer order confirmation and activated gift-card emails
+- [x] Verified shop on mobile/desktop, menu without installation CTA, app destination, and three intercepted email payloads; no real emails/payments sent, five tests passed (existing desktop hero hydration warning remains outside this change)
