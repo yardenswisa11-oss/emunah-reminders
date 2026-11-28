@@ -1,4 +1,5 @@
 import { installRemindersApp } from "@/lib/installApp";
+import InstallGuideDialog from "@/components/shop/InstallGuideDialog";
 import { Link, useNavigate } from "@/lib/router-compat";
 import { useState, useEffect } from "react";
 import { Instagram, Search, Heart, X, Menu, Crown, Sparkles, Tag, Layers, Home, Info, Heart as HeartIcon, Smartphone } from "lucide-react";
@@ -35,6 +36,7 @@ export const ShopHeader = () => {
   }, []);
   const navigate = useNavigate();
   const [searchOpen, setSearchOpen] = useState(false);
+  const [installGuide, setInstallGuide] = useState(false);
   const [q, setQ] = useState("");
 
   const submit = (e: React.FormEvent) => {
@@ -166,7 +168,7 @@ export const ShopHeader = () => {
                       </Link>
                     </SheetClose>
                     <SheetClose asChild>
-                      <button type="button" onClick={() => void installRemindersApp()} className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm text-right hover:bg-gold/10 hover:text-gold transition-colors">
+                      <button type="button" onClick={() => void installRemindersApp().then((r) => { if (r === "manual") setTimeout(() => setInstallGuide(true), 300); })} className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm text-right hover:bg-gold/10 hover:text-gold transition-colors">
                         <Smartphone className="h-4 w-4 text-gold" /> התקיני את אפליקציית התזכורות של באמונה שלמה
                       </button>
                     </SheetClose>
@@ -247,6 +249,7 @@ export const ShopHeader = () => {
           </form>
         </div>
       )}
+      <InstallGuideDialog open={installGuide} onOpenChange={setInstallGuide} />
     </header>
   );
 };

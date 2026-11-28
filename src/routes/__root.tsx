@@ -78,6 +78,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/favicon.png" },
     ],
     scripts: [
+      // Capture the install prompt before the app loads so the download button can open it directly
+      { children: "window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bipEvent=e;window.dispatchEvent(new Event('bip-ready'));});" },
       { children: CONSENT_DEFAULTS },
       { children: GTM_SNIPPET },
       { type: "application/ld+json", children: ORGANIZATION_JSON_LD },

@@ -1,42 +1,51 @@
+import { useState } from "react";
 import { installRemindersApp } from "@/lib/installApp";
-import { Bell, Smartphone } from "lucide-react";
+import { Bell, Download, Sparkles, Check } from "lucide-react";
+import InstallGuideDialog from "./InstallGuideDialog";
+
+const perks = ["תזכורות לתפילה ולימוד", "ספירת העומר וראש חודש", "זמני הדלקת נרות"];
 
 export const RemindersAppBanner = () => {
+  const [guide, setGuide] = useState(false);
+  const install = async () => {
+    if ((await installRemindersApp()) === "manual") setGuide(true);
+  };
   return (
-    <button
-      type="button"
-      onClick={() => void installRemindersApp()}
-      dir="rtl"
-      className="group relative block w-full overflow-hidden rounded-2xl border border-gold/30 bg-gradient-to-l from-gold/10 via-black to-gold/10 hover:shadow-gold-lg transition-all duration-500 mb-8"
-    >
-      <div className="pointer-events-none absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle_at_top_right,hsl(var(--gold))_0%,transparent_60%)]" />
-      <div className="pointer-events-none absolute -top-px inset-x-0 h-px bg-gradient-to-l from-transparent via-gold/70 to-transparent" />
-
-      <div className="relative flex items-center gap-4 p-4 md:p-5">
-        <div className="flex-shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-xl bg-gradient-to-br from-gold/25 to-gold/5 border border-gold/40 flex items-center justify-center shadow-inner">
-          <Bell className="w-6 h-6 md:w-7 md:h-7 text-gold" strokeWidth={2} />
+    <section dir="rtl" className="relative mb-10 overflow-hidden rounded-3xl border border-gold/40 bg-gradient-to-br from-black via-gold/10 to-black shadow-gold-lg">
+      <div className="pointer-events-none absolute inset-0 opacity-[0.12] bg-[radial-gradient(circle_at_top_right,hsl(var(--gold))_0%,transparent_55%)]" />
+      <div className="pointer-events-none absolute -top-px inset-x-0 h-px bg-gradient-to-l from-transparent via-gold to-transparent" />
+      <div className="relative flex flex-col items-center gap-6 p-6 md:flex-row md:p-10">
+        <div className="flex h-24 w-24 flex-shrink-0 items-center justify-center rounded-3xl border border-gold/50 bg-gradient-to-br from-gold/30 to-gold/5 shadow-gold md:h-32 md:w-32">
+          <Bell className="h-12 w-12 text-gold md:h-16 md:w-16" strokeWidth={1.75} />
         </div>
-
-        <div className="flex-1 min-w-0 text-right">
-          <div className="flex items-center gap-2 mb-0.5">
-            <span className="inline-flex items-center gap-1 rounded-full bg-gold/20 border border-gold/60 px-2.5 py-0.5 text-[10px] tracking-wider uppercase text-gold-light font-shop font-bold">
-              <Smartphone className="h-3 w-3" />
-              אפליקציה חינם
-            </span>
-          </div>
-          <h3 className="font-shop text-base md:text-lg font-bold text-warm-white leading-tight">
-            הורידי את אפליקציית התזכורות של באמונה שלמה
-          </h3>
-          <p className="text-xs md:text-sm text-warm-white/70 mt-0.5 leading-snug font-shop-body">
-            תזכורות יומיות ללימוד, תפילה, ספירת העומר, ראש חודש ועוד — ישירות לטלפון שלך
+        <div className="flex-1 text-center md:text-right">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-gold/20 px-3 py-1 text-xs font-bold text-gold-light font-shop">
+            <Sparkles className="h-3.5 w-3.5" /> מתנה מאיתנו — בחינם לגמרי
+          </span>
+          <h2 className="mt-3 font-shop text-2xl font-black leading-tight text-warm-white md:text-4xl">
+            אתן מקבלות <span className="text-gold">אפליקציה דתית</span> בחינם
+          </h2>
+          <p className="mt-2 font-shop-body text-sm text-warm-white/75 md:text-base">
+            אפליקציית התזכורות של באמונה שלמה — שומרת לך על הרגעים החשובים, ישר בטלפון.
           </p>
+          <ul className="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
+            {perks.map((p) => (
+              <li key={p} className="inline-flex items-center gap-1 rounded-full border border-gold/25 px-3 py-1 text-xs text-warm-white/85 font-shop-body">
+                <Check className="h-3.5 w-3.5 text-gold" /> {p}
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <div className="flex-shrink-0 flex items-center justify-center h-10 px-4 rounded-full bg-gradient-gold text-black border border-gold-dark/60 shadow-gold group-hover:brightness-110 group-hover:scale-110 transition-all">
-          <span className="font-shop text-sm font-black text-black whitespace-nowrap px-1">התקנה</span>
-        </div>
+        <button
+          type="button"
+          onClick={() => void install()}
+          className="inline-flex flex-shrink-0 items-center gap-2 rounded-full border border-gold-dark/60 bg-gradient-gold px-8 py-4 font-shop text-lg font-black text-black shadow-gold transition hover:scale-105 hover:brightness-110"
+        >
+          <Download className="h-5 w-5" strokeWidth={2.5} /> הורידי עכשיו
+        </button>
       </div>
-    </button>
+      <InstallGuideDialog open={guide} onOpenChange={setGuide} />
+    </section>
   );
 };
 

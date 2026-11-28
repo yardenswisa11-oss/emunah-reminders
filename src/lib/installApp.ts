@@ -1,35 +1,37 @@
 import { toast } from "sonner";
 
 type BIPEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
-let deferred: BIPEvent | null = null;
+type W = Window & { __bipEvent?: BIPEvent | null };
 
 if (typeof window !== "undefined") {
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
-    deferred = e as BIPEvent;
+    (window as W).__bipEvent = e as BIPEvent;
   });
 }
 
-// Installs the reminders app (manifest start_url "/") without leaving the current page.
-export async function installRemindersApp() {
+export const isIOSDevice = () => typeof navigator !== "undefined" && /iPad|iPhone|iPod/.test(navigator.userAgent);
+export const canInstallDirectly = () => typeof window !== "undefined" && !!(window as W).__bipEvent;
+
+/** Opens the real install dialog. Returns "manual" when the browser needs the short guide instead. */
+export async function installRemindersApp(): Promise<"installed" | "dismissed" | "already" | "manual"> {
   const standalone =
     window.matchMedia("(display-mode: standalone)").matches || (navigator as any).standalone === true;
   if (standalone) {
     toast.success("האפליקציה כבר מותקנת אצלך 🤍");
-    return;
+    return "already";
   }
-  if (deferred) {
-    await deferred.prompt();
-    const { outcome } = await deferred.userChoice;
-    deferred = null;
-    if (outcome === "accepted") toast.success("האפליקציה הותקנה! תמצאי אותה במסך הבית 🤍");
-    return;
+  const w = window as W;
+  const ev = w.__bipEvent;
+  if (ev) {
+    await ev.prompt();
+    const { outcome } = await ev.userChoice;
+    w.__bipEvent = null;
+    if (outcome === "accepted") {
+      toast.success("האפליקציה הותקנה! תמצאי אותה במסך הבית 🤍");
+      return "installed";
+    }
+    return "dismissed";
   }
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-  toast.info(
-    isIOS
-      ? "להתקנה: לחצי על כפתור השיתוף ⬆️ בתחתית Safari ואז על \"הוסף למסך הבית\""
-      : "להתקנה: פתחי את תפריט הדפדפן (⋮) ובחרי \"התקן אפליקציה\" או \"הוסף למסך הבית\"",
-    { duration: 9000 },
-  );
+  return "manual";
 }
