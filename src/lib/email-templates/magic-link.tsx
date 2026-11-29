@@ -14,11 +14,13 @@ import {
 interface MagicLinkEmailProps {
   siteName: string
   confirmationUrl: string
+  token?: string
 }
 
 export const MagicLinkEmail = ({
   siteName,
   confirmationUrl,
+  token,
 }: MagicLinkEmailProps) => (
   <Html lang="he" dir="rtl">
     <Head />
@@ -27,13 +29,16 @@ export const MagicLinkEmail = ({
       <Container style={container}>
         <Heading style={h1}>אישור המייל וכניסה</Heading>
         <Text style={text}>
-          לחצי על הכפתור כדי לאמת את המייל ולהיכנס אל {siteName}. אם ביקשת להצטרף למועדון, ההצטרפות תושלם לאחר האימות ותוכלי לראות את הקופון האישי באזור המועדון.
+          {token ? 'הזיני את הקוד הבא במסך שבו ביקשת אותו. אין צורך לצאת מהקופה.' : `לחצי על הכפתור כדי לאמת את המייל ולהיכנס אל ${siteName}.`}
         </Text>
+        {token && <Text dir="ltr" style={{ ...h1, textAlign: 'center' }}> {token} </Text>}
+        {!token && (
         <Button className="dm-btn" style={button} href={confirmationUrl}>
           אישור המייל וכניסה
         </Button>
+        )}
         <Text style={footer}>
-          אם לא ביקשת קישור זה, אפשר להתעלם מההודעה.
+          אם לא ביקשת אימות זה, אפשר להתעלם מההודעה.
         </Text>
       </Container>
     </Body>

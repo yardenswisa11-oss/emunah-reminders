@@ -17,6 +17,7 @@ interface SignupEmailProps {
   siteUrl: string
   recipient: string
   confirmationUrl: string
+  token?: string
 }
 
 export const SignupEmail = ({
@@ -24,6 +25,7 @@ export const SignupEmail = ({
   siteUrl,
   recipient,
   confirmationUrl,
+  token,
 }: SignupEmailProps) => (
   <Html lang="he" dir="rtl">
     <Head />
@@ -39,15 +41,18 @@ export const SignupEmail = ({
           !
         </Text>
         <Text style={text}>
-          לחצי על הכפתור לאימות הכתובת (
+          {token ? 'הזיני את הקוד במסך שבו ביקשת אותו כדי לאמת את הכתובת (' : 'לחצי על הכפתור לאימות הכתובת ('}
           <Link href={`mailto:${recipient}`} style={link}>
             {recipient}
           </Link>
-          ). אם ביקשת להצטרף למועדון, ההצטרפות תושלם לאחר האימות והקופון האישי יופיע באזור המועדון.
+          ).
         </Text>
+        {token && <Text dir="ltr" style={{ ...h1, textAlign: 'center' }}>{token}</Text>}
+        {!token && (
         <Button className="dm-btn" style={button} href={confirmationUrl}>
           אישור המייל
         </Button>
+        )}
         <Text style={footer}>
           אם לא ביקשת להירשם, אפשר להתעלם מההודעה.
         </Text>

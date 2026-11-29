@@ -86,3 +86,8 @@
 ## Checkout club wording and existing-member access
 - [x] Replace club coupon promise with first-purchase discount wording in checkout and its signup destination
 - [x] Verified existing-member email entry with a real product in the cart on desktop/mobile, invalid-email feedback, shared customer email, and 18 registration/coupon/pricing tests; email-link delivery and inbox return were not exercised
+
+## Inline club verification code
+- [x] Replace checkout access link with hosted email code request and inline code verification; show codes in both existing-account and first-verification emails
+- [x] Verified code request, invalid-code rejection, resend clearing, same-screen checkout and mobile/desktop layout with intercepted auth responses; 23 tests passed and both email templates render codes
+- [ ] Verify real inbox code delivery and successful member identification after publishing the updated signed auth email templates

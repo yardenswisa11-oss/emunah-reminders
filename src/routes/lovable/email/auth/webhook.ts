@@ -7,6 +7,7 @@ import { MagicLinkEmail } from '@/lib/email-templates/magic-link'
 import { RecoveryEmail } from '@/lib/email-templates/recovery'
 import { EmailChangeEmail } from '@/lib/email-templates/email-change'
 import { ReauthenticationEmail } from '@/lib/email-templates/reauthentication'
+import { checkoutEmailToken } from '@/lib/checkoutAuthEmail'
 
 // Configuration
 const SITE_NAME = "באמונה שלמה"
@@ -35,6 +36,7 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
                   siteUrl: SITE_URL,
                   recipient: data.email,
                   confirmationUrl: data.url,
+                  token: checkoutEmailToken(data.url, data.token),
                 }),
             },
             invite: {
@@ -47,11 +49,12 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
                 }),
             },
             magiclink: {
-              subject: 'קישור אישור וכניסה — באמונה שלמה',
+              subject: 'קוד אימות — באמונה שלמה',
               render: (data) =>
                 React.createElement(MagicLinkEmail, {
                   siteName: SITE_NAME,
                   confirmationUrl: data.url,
+                  token: checkoutEmailToken(data.url, data.token),
                 }),
             },
             recovery: {
