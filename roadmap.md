@@ -1,9 +1,10 @@
 # Roadmap
 
 ## Hosted payment link checkout
+- [x] Owner-requested no-card checkout now visible for shop and gift cards; required name/email/phone fields mounted, submission disabled pending provider. 35 tests passed; desktop/mobile verified with real scarf cart and gift draft, no overflow/page errors and no order/gift creation requests even after forced form submission
 - [x] Prepare reusable name/email/required-phone fields, validated no-card contact and payment-email contracts, and an unsent registered customer email template; leave live checkout and order functions unchanged
 - [x] 36 preparation/pricing/club/app-gift tests passed; real scarf added to cart and existing checkout confirmed on desktop/mobile without overflow or page errors; unsent email rendered without a fabricated payment link; no order/payment/email submitted
-- [ ] Replace in-shop card entry with customer name, email and required phone; retain shipping details needed for physical orders — waiting for owner's hosted payment URL
+- [x] Replace in-shop card entry with customer name, email and required phone; retain shipping details needed for physical orders
 - [ ] Send the owner's payment link automatically to the purchaser after order creation, including gift-card purchases; preserve server-calculated totals and unpaid status until verified payment — waiting for the URL and provider capabilities
 - [ ] Verify order creation, customer email link, total matching and pending-payment readback end-to-end after the payment destination is supplied
 

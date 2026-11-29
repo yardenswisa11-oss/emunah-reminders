@@ -1,6 +1,5 @@
-import { currentAffiliateRef } from "@/lib/affiliate";
 import { useEffect, useRef, useState } from "react";
-import { metaTrack, metaPurchase } from "@/lib/metaPixel";
+import { metaTrack } from "@/lib/metaPixel";
 import { Link, useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useCartStore } from "@/stores/cartStore";
@@ -12,8 +11,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import ShopHeader from "@/components/shop/ShopHeader";
 import hfdLogo from "@/assets/hfd-logo.png.asset.json";
-import PaymentMethods from "@/components/shop/PaymentMethods";
-import SecureCardFields from "@/components/shop/SecureCardFields";
+import HostedPaymentContactFields from "@/components/shop/HostedPaymentContactFields";
+import { canSubmitCheckout } from "@/lib/checkoutAvailability";
 import GiftCardCheckout from "@/components/shop/GiftCardCheckout";
 import { useSearchParams } from "@/lib/router-compat";
 import { ArrowRight, Loader2, ShieldCheck, ShoppingBag, Sparkles, Tag, Gift, X, Check, Crown, UserCheck, Lock, Minus, Plus, Trash2 } from "lucide-react";
@@ -43,12 +42,10 @@ const Checkout = () => {
 };
 
 const CartCheckout = () => {
-  const { items, clearCart, removeItem, updateQuantity } = useCartStore();
+  const { items, removeItem, updateQuantity } = useCartStore();
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [submitting, setSubmitting] = useState(false);
   const [shipping, setShipping] = useState({ flat_rate: 25, free_shipping_threshold: 450 as number | null });
-  const [deliveryPreference, setDeliveryPreference] = useState<"registered_mail" | "courier">("courier");
   const [codeInput, setCodeInput] = useState("");
   const [validatingCode, setValidatingCode] = useState(false);
   const [discount, setDiscount] = useState<AppliedCode | null>(null);
@@ -69,14 +66,6 @@ const CartCheckout = () => {
     city: "",
     zip: "",
     notes: "",
-  });
-  const [card, setCard] = useState({
-    number: "",
-    expiry: "",
-    cvv: "",
-    holder: "",
-    holderId: "",
-    installments: "1",
   });
 
   useEffect(() => {
@@ -271,95 +260,11 @@ const CartCheckout = () => {
     }
   };
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (items.length === 0) return;
-    if (checkingClub || clubCheckError) {
-      toast.error(clubCheckError || "בדיקת ההנחה עדיין מתבצעת. המתיני רגע ונסי שוב.");
+    if (!canSubmitCheckout()) {
+      toast.info("הזמנות ייפתחו לאחר חיבור התשלום. הפרטים לא נשלחו.");
       return;
-    }
-    if (!form.name || !form.email || !form.address || !form.city) {
-      toast.error("נא למלא את כל פרטי המשלוח");
-      return;
-    }
-    const cardDigits = card.number.replace(/\D/g, "");
-    const cvvDigits = card.cvv.replace(/\D/g, "");
-    const idDigits = card.holderId.replace(/\D/g, "");
-    if (cardDigits.length < 13 || cardDigits.length > 19) {
-      toast.error("מספר כרטיס לא תקין");
-      return;
-    }
-    if (!/^\d{2}\/\d{2}$/.test(card.expiry)) {
-      toast.error("תוקף כרטיס צריך להיות בפורמט MM/YY");
-      return;
-    }
-    if (cvvDigits.length < 3) {
-      toast.error("קוד CVV לא תקין");
-      return;
-    }
-    if (!card.holder.trim()) {
-      toast.error("נא להזין שם בעל הכרטיס");
-      return;
-    }
-    if (idDigits.length < 5) {
-      toast.error("נא להזין תעודת זהות של בעל הכרטיס");
-      return;
-    }
-    setSubmitting(true);
-    try {
-      // The server recalculates every price, discount and shipping fee from
-      // the store's data, saves the order and sends the emails.
-      const { data, error } = await supabase.functions.invoke("place-order", {
-        body: {
-          items: items.map((i) => ({
-            product_id: i.product.node.id,
-            variant_id: i.variantId,
-            quantity: i.quantity,
-          })),
-          customer: {
-            name: form.name,
-            email: form.email,
-            phone: form.phone,
-            address: form.address,
-            city: form.city,
-            zip: form.zip,
-            notes: form.notes,
-          },
-          delivery_preference: deliveryPreference,
-          expected_club_discount: clubDiscount,
-          discount_code: discount?.code,
-          gift_card_code: giftCard?.code,
-          affiliate_ref: currentAffiliateRef() ?? undefined,
-          card: {
-            number: cardDigits,
-            expiry: card.expiry,
-            cvv: cvvDigits,
-            holder: card.holder.trim(),
-            holder_id: idDigits,
-            installments: card.installments,
-          },
-        },
-      });
-      if (error || !data?.ok) {
-        let message = data?.error as string | undefined;
-        const ctx = (error as any)?.context;
-        if (!message && ctx && typeof ctx.json === "function") {
-          try { message = (await ctx.json())?.error; } catch { /* ignore */ }
-        }
-        toast.error("שגיאה ביצירת ההזמנה", { description: message || "נא לנסות שוב או ליצור קשר." });
-        setClubCheckVersion((version) => version + 1);
-        return;
-      }
-
-      metaPurchase(data.order_number, Number(data.total) || 0, items.reduce((n, i) => n + i.quantity, 0));
-      clearCart();
-      navigate(`/order-success?order=${data.order_number}&status=pending`);
-      return;
-
-    } catch (err) {
-      toast.error("שגיאה ביצירת ההזמנה", { description: (err as Error).message });
-    } finally {
-      setSubmitting(false);
     }
   };
 
@@ -393,21 +298,9 @@ const CartCheckout = () => {
         </div>
         <h1 className="font-shop text-3xl font-bold text-warm-white mb-4">קופה</h1>
 
-        {/* Trust bar */}
-        <div className="mb-6 rounded-xl border border-gold/30 bg-gradient-to-l from-gold/10 via-black/40 to-black/40 p-3 sm:p-4">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 px-2.5 py-1">
-              <Lock className="h-3.5 w-3.5 text-emerald-400" />
-              <span className="text-[11px] font-bold text-emerald-300">חיבור מאובטח SSL 256-bit</span>
-            </div>
-            <span className="text-[11px] text-warm-white/60">https://bemunashlema.co.il</span>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-warm-white/80">
-            <div className="flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-gold shrink-0" /><span>הצפנת AES-256</span></div>
-            <div className="flex items-center gap-1.5"><Lock className="h-3.5 w-3.5 text-gold shrink-0" /><span>תואם תקן PCI-DSS</span></div>
-            <div className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-gold shrink-0" /><span>ללא שמירת פרטי אשראי</span></div>
-            <div className="flex items-center gap-1.5"><UserCheck className="h-3.5 w-3.5 text-gold shrink-0" /><span>אחריות מלאה ללקוחה</span></div>
-          </div>
+        <div role="status" className="mb-6 flex items-start gap-3 border-y border-border py-4 text-muted-foreground">
+          <Lock className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+          <p className="text-sm">ההזמנות ייפתחו בקרוב. התשלום עדיין אינו זמין ואין צורך להזין פרטי אשראי באתר.</p>
         </div>
 
         <form onSubmit={submit} className="max-w-3xl mx-auto space-y-6">
@@ -470,28 +363,10 @@ const CartCheckout = () => {
 
             <Card className="p-5 border-gold/30 space-y-4">
               <h2 className="font-shop text-lg font-bold text-gold">פרטי הלקוח</h2>
-              <div className="grid sm:grid-cols-2 gap-3">
-                <div>
-                  <Label>שם מלא *</Label>
-                  <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
-                </div>
-                <div>
-                  <Label>טלפון</Label>
-                  <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} dir="ltr" />
-                </div>
-                <div className="sm:col-span-2">
-                  <Label>אימייל *</Label>
-                  <Input
-                    type="email"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    dir="ltr"
-                    required
-                  />
-                  {checkingClub && <p role="status" className="mt-1 text-xs text-muted-foreground">בודקת זכאות להנחת מועדון…</p>}
-                  {clubCheckError && <div className="mt-1 flex items-center gap-2"><p role="alert" className="text-xs text-destructive">{clubCheckError}</p><Button type="button" size="sm" variant="ghost" onClick={() => setClubCheckVersion((version) => version + 1)}>נסי שוב</Button></div>}
-                </div>
-              </div>
+              <HostedPaymentContactFields value={form} onChange={(contact) => setForm((current) => ({ ...current, ...contact }))} />
+              {checkingClub && <p role="status" className="text-xs text-muted-foreground">בודקת זכאות להנחת מועדון…</p>}
+              {clubCheckError && <div className="flex items-center gap-2"><p role="alert" className="text-xs text-destructive">{clubCheckError}</p><Button type="button" size="sm" variant="ghost" onClick={() => setClubCheckVersion((version) => version + 1)}>נסי שוב</Button></div>}
+
             </Card>
 
             <Card className="p-5 border-gold/30 space-y-4">
@@ -618,14 +493,6 @@ const CartCheckout = () => {
             </div>
           </Card>
 
-          <div className="space-y-4">
-
-            <SecureCardFields card={card} setCard={setCard} />
-
-            <PaymentMethods />
-          </div>
-
-
           {/* Totals + submit — appears at end after payment */}
           <div>
             <Card className="p-5 border-gold/30 space-y-4">
@@ -734,24 +601,18 @@ const CartCheckout = () => {
 
               <Button
                 type="submit"
-                disabled={submitting || checkingClub || Boolean(clubCheckError)}
+                disabled={!canSubmitCheckout() || checkingClub || Boolean(clubCheckError)}
                 size="lg"
                 className="w-full bg-gradient-gold text-black font-bold shadow-gold-lg"
               >
-                {submitting ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <>
-                    <Lock className="h-4 w-4 ml-2" />
-                    שליחת הזמנה מאובטחת
-                  </>
-                )}
+                <Lock className="h-4 w-4 ml-2" />
+                הזמנות ייפתחו בקרוב
               </Button>
 
               <div className="rounded-lg bg-black/40 border border-gold/20 p-3 space-y-2">
                 <div className="flex items-center gap-2 text-[11px] text-warm-white/90">
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                  <span>העסקה מאובטחת בהצפנת SSL 256-bit</span>
+                  <span>ללא הזנת פרטי אשראי באתר</span>
                 </div>
                 <div className="flex items-center gap-2 text-[11px] text-warm-white/90">
                   <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />

@@ -9,7 +9,7 @@ interface Props {
   idPrefix?: string;
 }
 
-/** Ready for the hosted-payment checkout; intentionally not mounted yet. */
+/** Shared contact fields for shop orders and gift-card checkout. */
 export default function HostedPaymentContactFields({ value, onChange, disabled = false, idPrefix = "hosted-payment" }: Props) {
   return (
     <div className="grid gap-3 sm:grid-cols-2" dir="rtl">
