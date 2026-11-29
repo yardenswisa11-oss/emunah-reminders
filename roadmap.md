@@ -1,5 +1,10 @@
 # Roadmap
 
+## Hosted payment link checkout
+- [ ] Replace in-shop card entry with customer name, email and required phone; retain shipping details needed for physical orders — waiting for owner's hosted payment URL
+- [ ] Send the owner's payment link automatically to the purchaser after order creation, including gift-card purchases; preserve server-calculated totals and unpaid status until verified payment — waiting for the URL and provider capabilities
+- [ ] Verify order creation, customer email link, total matching and pending-payment readback end-to-end after the payment destination is supplied
+
 ## Inquiry contact fields
 - [x] Add an editable name and shared phone validation to support/error inquiry forms
 - [x] Verified invalid phones blocked in form and server (400); entered name and phone saved, owner email sent, success notice shown; mobile checked
