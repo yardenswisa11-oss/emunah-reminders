@@ -3,7 +3,7 @@ import { joinClubByEmail } from "./clubJoin.functions";
 
 export const clubEmailSchema = z.string().trim().email().max(255).transform((email) => email.toLowerCase());
 
-// Joins with email + mandatory mailing consent; the welcome email carries the member's personal coupon.
+// Joins with email + mandatory mailing consent; the welcome email contains no coupon code.
 export async function requestClubAccess(email: string, mailingConsent = false) {
   const parsed = clubEmailSchema.safeParse(email);
   if (!parsed.success) throw new Error("נא להזין כתובת מייל תקינה");

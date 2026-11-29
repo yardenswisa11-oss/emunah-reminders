@@ -1,6 +1,6 @@
 # Project rules
 
-- Club signup is email + mandatory mailing consent via the public `joinClubByEmail` server fn calling service-role-only `join_club_by_email`; there is no personal area. The welcome email (sent once per subscriber) carries a personal CLUB- coupon that `mayUseClubCoupon` and the order trigger accept only when the order email equals the owner email — the coupon only ever reaches the owner's inbox, so it cannot be claimed for another address.
+- Club signup uses the public `joinClubByEmail` server fn calling service-role-only `join_club_by_email`; its welcome template consumes no coupon data — keeps welcome delivery independent of legacy coupon generation. Existing personal coupon validation in `mayUseClubCoupon` and the order trigger remains email-owner-bound for safe legacy redemption.
 - The legacy join RPC delegates to verified registration rather than inserting members directly — all entry paths share the same consent validation.
 - Auth emails use the scaffolded signed TanStack webhook under `/lovable/email/auth/`; the retired anonymous newsletter endpoint never registers members — verification and membership must use the same identity flow.
 

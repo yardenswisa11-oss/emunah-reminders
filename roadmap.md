@@ -74,3 +74,7 @@
 - [x] Remove shop app installation buttons and replace app banner with six icon-led reasons to buy
 - [x] Include free reminders app link in customer order confirmation and activated gift-card emails
 - [x] Verified shop on mobile/desktop, menu without installation CTA, app destination, and three intercepted email payloads; no real emails/payments sent, five tests passed (existing desktop hero hydration warning remains outside this change)
+
+## Club welcome without coupon
+- [x] Remove coupon from welcome template and public signup email data; leave checkout discounts unchanged
+- [x] Render registered template with legacy coupon input to confirm it is ignored; 17 membership and pricing tests passed, no real email sent

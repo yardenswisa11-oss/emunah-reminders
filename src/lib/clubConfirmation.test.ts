@@ -1,8 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
-import { confirmMembershipEmail } from "./clubConfirmation";
+import { clubMembershipSchema, confirmMembershipEmail } from "./clubConfirmation";
 
 const membership = { id: "2c6c136a-d68d-4e72-a128-72bbb22a0013", alreadyMember: false, mailingConsent: true, welcomeSent: false };
 describe("club confirmation emails", () => {
+  it("discards legacy coupon data from the welcome membership payload", () => {
+    const parsed = clubMembershipSchema.parse({ ...membership, coupon: "CLUB-1A2B3C4D" });
+    expect(parsed).toEqual(membership);
+    expect(parsed).not.toHaveProperty("coupon");
+  });
   it("sends confirmation after completed registration and records success", async () => {
     const send = vi.fn().mockResolvedValue({ sent: true });
     const mark = vi.fn().mockResolvedValue(undefined);
