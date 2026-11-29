@@ -203,7 +203,7 @@ const AdminClub = () => {
         fmtDate(m.unsubscribed_at),
       ]),
     ];
-    const csv = "\uFEFF" + rows.map((r) => r.join(",")).join("\n");
+    const csv = "\uFEFF" + rows.map((r) => r.map((c) => { const v = /^[=+\-@\t\r]/.test(String(c ?? "")) ? `'${c}` : String(c ?? ""); return `"${v.replace(/"/g, '""')}"`; }).join(",")).join("\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
     const a = document.createElement("a");
     a.href = url;
