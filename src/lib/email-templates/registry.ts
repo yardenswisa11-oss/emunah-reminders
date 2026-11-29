@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import { template as clubConfirmation } from './club-confirmation'
+import { template as hostedPaymentRequest } from './hosted-payment-request'
 
 export interface TemplateEntry {
   component: ComponentType<any>
@@ -20,6 +21,7 @@ export interface TemplateEntry {
  */
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'club-confirmation': clubConfirmation,
+  'hosted-payment-request': hostedPaymentRequest,
   // Add templates here as they are created, e.g.:
   // 'welcome': welcomeTemplate,
 }
