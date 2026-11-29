@@ -120,6 +120,13 @@
       "when": 1795951954034,
       "tag": "0016_lock_prayer_count_and_streaks",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795954800306,
+      "tag": "0017_first_purchase_club_discount",
+      "breakpoints": true
     }
   ]
 }

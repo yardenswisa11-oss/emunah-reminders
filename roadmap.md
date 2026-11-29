@@ -90,4 +90,10 @@
 ## Inline club verification code
 - [x] Replace checkout access link with hosted email code request and inline code verification; show codes in both existing-account and first-verification emails
 - [x] Verified code request, invalid-code rejection, resend clearing, same-screen checkout and mobile/desktop layout with intercepted auth responses; 23 tests passed and both email templates render codes
-- [ ] Verify real inbox code delivery and successful member identification after publishing the updated signed auth email templates
+- [x] Inbox-code flow superseded by the owner's email-only discount request; no checkout code or login link remains
+
+## Email-only first-purchase club discount
+- [x] Replace inline OTP with rate-limited email-only promotion eligibility, without exposing saved customer details or granting a session
+- [x] Enforce 10% on first purchase only in place-order and an email-locked order trigger; pending orders reserve eligibility, cancelled/failed/refunded orders release it, no-stacking unchanged
+- [x] Verified real cart on desktop/mobile: eligible existing email receives 10%, member with an existing order and unknown email receive none, private fields stay empty, no code or login; live order server rejects stale discount (409) before creating an order or sending emails
+- [x] 21 tests passed; rollback order-insertion integration test retained but skipped because sandbox lacks required order access; concurrent submissions and a real payment were not exercised

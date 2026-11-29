@@ -23,6 +23,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { registerClub } from "@/lib/club.functions";
 import ClubMailingConsent from "@/components/shop/ClubMailingConsent";
 import CheckoutClubAccess from "@/components/shop/CheckoutClubAccess";
+import { checkFirstPurchaseClubDiscount } from "@/lib/clubDiscount.functions";
+import { clubDiscountEmailSchema } from "@/lib/clubDiscount";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 type AppliedCode = {
@@ -51,7 +53,11 @@ const CartCheckout = () => {
   const [validatingCode, setValidatingCode] = useState(false);
   const [discount, setDiscount] = useState<AppliedCode | null>(null);
   const [giftCard, setGiftCard] = useState<AppliedCode | null>(null);
-  const [isClubMember, setIsClubMember] = useState(false);
+  const checkClubDiscount = useServerFn(checkFirstPurchaseClubDiscount);
+  const [eligibleClubEmail, setEligibleClubEmail] = useState("");
+  const [checkedClubEmail, setCheckedClubEmail] = useState("");
+  const [clubCheckError, setClubCheckError] = useState("");
+  const [clubCheckVersion, setClubCheckVersion] = useState(0);
   const [joiningClub, setJoiningClub] = useState(false);
   const register = useServerFn(registerClub);
   const [clubMailingConsent, setClubMailingConsent] = useState(false);
@@ -103,12 +109,36 @@ const CartCheckout = () => {
     })();
   }, [user]);
 
-  // Club membership is recognised only for a signed-in customer with a
-  // confirmed email (the server applies the same rule when placing the order).
+  const normalizedEmail = form.email.trim().toLowerCase();
+  const isClubMember = normalizedEmail !== "" && eligibleClubEmail === normalizedEmail;
+  const clubChecked = normalizedEmail !== "" && checkedClubEmail === normalizedEmail;
+  const checkingClub = clubDiscountEmailSchema.safeParse(form.email).success && !clubChecked && !clubCheckError;
+
+  useEffect(() => {
+    let cancelled = false;
+    setEligibleClubEmail("");
+    setCheckedClubEmail("");
+    setClubCheckError("");
+    const parsedEmail = clubDiscountEmailSchema.safeParse(form.email);
+    if (!parsedEmail.success) return;
+    const timer = setTimeout(async () => {
+      try {
+        const result = await checkClubDiscount({ data: { email: parsedEmail.data } });
+        if (cancelled) return;
+        setEligibleClubEmail(result.eligible ? parsedEmail.data : "");
+        setCheckedClubEmail(parsedEmail.data);
+      } catch (error) {
+        if (!cancelled) setClubCheckError(error instanceof Error ? error.message : "לא ניתן לבדוק את ההנחה כרגע.");
+      }
+    }, 600);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [form.email, clubCheckVersion, checkClubDiscount]);
+
+  // Saved customer details still require the customer's own verified session.
+  // Entering a member email is only promotion eligibility, never sign-in.
   useEffect(() => {
     const myEmail = user?.email?.trim().toLowerCase();
     if (!myEmail) {
-      setIsClubMember(false);
       return;
     }
     let cancelled = false;
@@ -116,7 +146,6 @@ const CartCheckout = () => {
       const { data } = await supabase.rpc("am_i_club_member");
       if (cancelled) return;
       const isMember = Boolean(data);
-      setIsClubMember(isMember);
       if (!isMember) return;
 
       // Auto-fill from this member's own most recent order
@@ -200,8 +229,8 @@ const CartCheckout = () => {
     try {
       const membership = await register({ data: { mailingConsent: clubMailingConsent } });
       if (!form.email) setForm((f) => ({ ...f, email: user.email ?? "" }));
-      setIsClubMember(true);
-      toast.success(membership.alreadyMember ? "את כבר רשומה במועדון 💛" : "ברוכה הבאה למועדון! 10% הנחה הוחלו 🎉");
+      setClubCheckVersion((version) => version + 1);
+      toast.success(membership.alreadyMember ? "את כבר רשומה במועדון 💛" : "ברוכה הבאה למועדון! ההנחה לקנייה הראשונה תיבדק אוטומטית 🎉");
       if (membership.emailStatus === "failed") toast.error("ההצטרפות אושרה, אך מייל האישור לא נשלח כרגע. ננסה שוב בכניסה הבאה.");
     } catch (e) {
       toast.error("שגיאה בהצטרפות למועדון", { description: (e as Error).message });
@@ -245,6 +274,10 @@ const CartCheckout = () => {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (items.length === 0) return;
+    if (checkingClub || clubCheckError) {
+      toast.error(clubCheckError || "בדיקת ההנחה עדיין מתבצעת. המתיני רגע ונסי שוב.");
+      return;
+    }
     if (!form.name || !form.email || !form.address || !form.city) {
       toast.error("נא למלא את כל פרטי המשלוח");
       return;
@@ -293,6 +326,7 @@ const CartCheckout = () => {
             notes: form.notes,
           },
           delivery_preference: deliveryPreference,
+          expected_club_discount: clubDiscount,
           discount_code: discount?.code,
           gift_card_code: giftCard?.code,
           affiliate_ref: currentAffiliateRef() ?? undefined,
@@ -313,6 +347,7 @@ const CartCheckout = () => {
           try { message = (await ctx.json())?.error; } catch { /* ignore */ }
         }
         toast.error("שגיאה ביצירת ההזמנה", { description: message || "נא לנסות שוב או ליצור קשר." });
+        setClubCheckVersion((version) => version + 1);
         return;
       }
 
@@ -384,7 +419,7 @@ const CartCheckout = () => {
                 <Crown className="h-6 w-6 text-gold shrink-0" />
                 <div className="flex-1">
                   <p className="font-bold text-gold text-sm">חברת מועדון מזוהה ✨</p>
-                  <p className="text-xs text-warm-white/80">{CLUB_PERCENT}% הנחה על מוצרים שאינם במבצע ההשקה — ללא כפל הנחות</p>
+                  <p className="text-xs text-warm-white/80">{CLUB_PERCENT}% הנחה לקנייה הראשונה על מוצרים שאינם במבצע ההשקה — ללא כפל הנחות</p>
                 </div>
               </Card>
             ) : (
@@ -424,7 +459,7 @@ const CartCheckout = () => {
                       </div>
                     </TabsContent>
                     <TabsContent value="member">
-                      <CheckoutClubAccess email={form.email} onEmailChange={(email) => setForm((current) => ({ ...current, email }))} />
+                      <CheckoutClubAccess email={form.email} onEmailChange={(email) => setForm((current) => ({ ...current, email }))} checking={checkingClub} checked={clubChecked} error={clubCheckError} />
                     </TabsContent>
                   </Tabs>
                 )}
@@ -453,6 +488,8 @@ const CartCheckout = () => {
                     dir="ltr"
                     required
                   />
+                  {checkingClub && <p role="status" className="mt-1 text-xs text-muted-foreground">בודקת זכאות להנחת מועדון…</p>}
+                  {clubCheckError && <div className="mt-1 flex items-center gap-2"><p role="alert" className="text-xs text-destructive">{clubCheckError}</p><Button type="button" size="sm" variant="ghost" onClick={() => setClubCheckVersion((version) => version + 1)}>נסי שוב</Button></div>}
                 </div>
               </div>
             </Card>
@@ -669,7 +706,7 @@ const CartCheckout = () => {
 
                 {clubDiscount > 0 && (
                   <div className="flex justify-between text-gold">
-                    <span className="flex items-center gap-1"><Crown className="h-3 w-3" /> חברת מועדון ({CLUB_PERCENT}%)</span>
+                    <span className="flex items-center gap-1"><Crown className="h-3 w-3" /> הנחת מועדון לקנייה הראשונה ({CLUB_PERCENT}%)</span>
                     <span>-₪{clubDiscount.toFixed(0)}</span>
                   </div>
                 )}
@@ -697,7 +734,7 @@ const CartCheckout = () => {
 
               <Button
                 type="submit"
-                disabled={submitting}
+                disabled={submitting || checkingClub || Boolean(clubCheckError)}
                 size="lg"
                 className="w-full bg-gradient-gold text-black font-bold shadow-gold-lg"
               >

@@ -63,6 +63,7 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export function computeOrderTotals(input: {
   lines: PricedLine[];
+  /** Active member AND no previous non-void order, checked by the order server. */
   isClubMember: boolean;
   discountCode: DiscountCodeRule | null;
   giftCardBalance: number;

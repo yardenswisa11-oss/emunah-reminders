@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { computeOrderTotals, isLaunchCategory, launchUnitPrice, type PricedLine } from "../../supabase/functions/_shared/pricing";
+import { mayReceiveFirstClubDiscount } from "./clubDiscount";
 
 const ship = { flat_rate: 35, free_shipping_threshold: 450 };
 const base = { isClubMember: false, discountCode: null, giftCardBalance: 0, shipping: ship };
@@ -9,6 +10,17 @@ const scarves = (n: number, price = 150): PricedLine[] => [{ unitPrice: price, q
 const other = (n: number, price = 150): PricedLine[] => [{ unitPrice: price, quantity: n, isSale: false, isLaunch: false }];
 
 describe("server order pricing", () => {
+  it("gives exactly 10% on a member's first purchase without a coupon", () => {
+    const totals = computeOrderTotals({ ...base, lines: other(1, 100), isClubMember: mayReceiveFirstClubDiscount(true, false) });
+    expect(totals.clubDiscount).toBe(10);
+    expect(totals.total).toBe(125);
+  });
+
+  it("gives no club discount on a member's second purchase", () => {
+    const totals = computeOrderTotals({ ...base, lines: other(1, 100), isClubMember: mayReceiveFirstClubDiscount(true, true) });
+    expect(totals.clubDiscount).toBe(0);
+    expect(totals.total).toBe(135);
+  });
   it("launch scarf gets 20% off, plus ₪35 shipping", () => {
     const t = computeOrderTotals({ ...base, lines: scarves(1, 150) });
     expect(t.promoDiscount).toBe(30);

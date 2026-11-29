@@ -26,6 +26,7 @@ const BodySchema = z.object({
     notes: z.string().trim().max(1000).optional().default(''),
   }),
   delivery_preference: z.enum(['courier', 'registered_mail']).default('courier'),
+  expected_club_discount: z.number().finite().nonnegative().optional(),
   discount_code: z.string().trim().max(50).optional(),
   gift_card_code: z.string().trim().max(50).optional(),
   affiliate_ref: z.string().trim().toLowerCase().regex(/^[a-z0-9-]{2,40}$/).optional(),
@@ -53,16 +54,17 @@ Deno.serve(async (req) => {
   const body = parsed.data
   const email = body.customer.email.toLowerCase()
 
-  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+  const supabaseUrl = Deno.env.get('SUPABASE_URL')
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+  if (!supabaseUrl || !serviceKey) return json({ error: 'התשלום אינו זמין כרגע' }, 503)
+  const supabase = createClient(supabaseUrl, serviceKey)
 
   // Optional signed-in customer (verified, not decoded).
   let userId: string | null = null
-  let verifiedEmail: string | null = null
   const auth = req.headers.get('Authorization')
   if (auth?.startsWith('Bearer ')) {
     const { data } = await supabase.auth.getUser(auth.slice(7))
     userId = data?.user?.id ?? null
-    if (data?.user?.email && data.user.email_confirmed_at) verifiedEmail = data.user.email.toLowerCase()
   }
 
   // ---- Load products from the database ----
@@ -105,13 +107,13 @@ Deno.serve(async (req) => {
   }
 
   // ---- Club, discount code, gift card, shipping ----
-  const [{ data: isMember }, { data: ship }] = await Promise.all([
-    // Club 10% only for a signed-in customer with a confirmed email
-    verifiedEmail
-      ? supabase.rpc('is_club_member', { _email: verifiedEmail })
-      : Promise.resolve({ data: false }),
+  const [{ data: isMember, error: clubError }, { data: ship }] = await Promise.all([
+    // Email-only promotion eligibility, not authentication. Pending orders
+    // reserve the first-purchase benefit; cancelled/failed/refunded ones do not.
+    supabase.rpc('first_purchase_club_eligible', { _email: email }),
     supabase.from('shipping_settings').select('flat_rate, free_shipping_threshold').limit(1).maybeSingle(),
   ])
+  if (clubError) return json({ error: 'לא ניתן לבדוק את הנחת המועדון כרגע' }, 503)
 
   let dc: any = null
   if (body.discount_code) {
@@ -156,6 +158,9 @@ Deno.serve(async (req) => {
   if (dc && !totals.codeApplies) {
     return json({ error: `קוד ההנחה דורש הזמנה מעל ₪${Number(dc.min_order_amount).toFixed(0)}` }, 409)
   }
+  if (body.expected_club_discount != null && Math.abs(body.expected_club_discount - totals.clubDiscount) > 0.01) {
+    return json({ error: 'הזכאות להנחת המועדון השתנתה. בדקי את הסכום המעודכן לפני שליחת ההזמנה.', refresh_club_discount: true }, 409)
+  }
 
   // ---- Take the gift card amount first (atomic) ----
   if (gc && totals.giftAmount > 0) {
@@ -170,7 +175,7 @@ Deno.serve(async (req) => {
   const shippingAddressText = `${c.address}, ${c.city}${c.zip ? ` (${c.zip})` : ''}`
   const notes = [
     totals.promoDiscount > 0 ? `מבצע השקה ${LAUNCH_PERCENT}% — ${totals.quantity} פריטים, הנחה ₪${totals.promoDiscount.toFixed(0)}` : null,
-    totals.clubDiscount > 0 ? `הנחת חברת מועדון 10% — ₪${totals.clubDiscount.toFixed(0)}` : null,
+    totals.clubDiscount > 0 ? `הנחת מועדון 10% לקנייה הראשונה — ₪${totals.clubDiscount.toFixed(0)}` : null,
     `תשלומים: ${body.card.installments}`,
     c.notes || null,
   ].filter(Boolean).join('\n')
@@ -194,6 +199,7 @@ Deno.serve(async (req) => {
     delivery_preference: body.delivery_preference,
     discount_code: totals.clubDiscount > 0 ? (dc?.code ?? 'CLUB10') : (dc?.code ?? null),
     discount_amount: totals.codeDiscount + totals.clubDiscount,
+    club_discount_amount: totals.clubDiscount,
     gift_card_code: gc?.code ?? null,
     gift_card_amount: totals.giftAmount,
     notes,
@@ -201,6 +207,9 @@ Deno.serve(async (req) => {
   if (orderErr || !order) {
     console.error('order insert failed', orderErr)
     await restoreGift()
+    if (orderErr?.message?.includes('CLUB_FIRST_PURCHASE_ONLY')) {
+      return json({ error: 'הנחת המועדון תקפה לקנייה הראשונה בלבד. עדכני את הסכום ונסי שוב.', refresh_club_discount: true }, 409)
+    }
     return json({ error: 'יצירת ההזמנה נכשלה' }, 500)
   }
 

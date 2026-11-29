@@ -106,6 +106,24 @@ export type Database = {
         }
         Relationships: []
       }
+      club_discount_request_limits: {
+        Row: {
+          bucket: string
+          requests: number
+          window_start: string
+        }
+        Insert: {
+          bucket: string
+          requests?: number
+          window_start?: string
+        }
+        Update: {
+          bucket?: string
+          requests?: number
+          window_start?: string
+        }
+        Relationships: []
+      }
       daily_mission_completions: {
         Row: {
           created_at: string
@@ -656,6 +674,7 @@ export type Database = {
       orders: {
         Row: {
           affiliate_id: string | null
+          club_discount_amount: number
           created_at: string
           customer_email: string
           customer_name: string
@@ -683,6 +702,7 @@ export type Database = {
         }
         Insert: {
           affiliate_id?: string | null
+          club_discount_amount?: number
           created_at?: string
           customer_email: string
           customer_name: string
@@ -710,6 +730,7 @@ export type Database = {
         }
         Update: {
           affiliate_id?: string | null
+          club_discount_amount?: number
           created_at?: string
           customer_email?: string
           customer_name?: string
@@ -1439,8 +1460,16 @@ export type Database = {
         }[]
       }
       am_i_club_member: { Args: never; Returns: boolean }
+      check_club_discount_request_limit: {
+        Args: { _bucket: string }
+        Returns: boolean
+      }
       current_verified_email: { Args: never; Returns: string }
       ensure_my_club_coupon: { Args: never; Returns: string }
+      first_purchase_club_eligible: {
+        Args: { _email: string }
+        Returns: boolean
+      }
       get_bestsellers: {
         Args: { _limit?: number }
         Returns: {
