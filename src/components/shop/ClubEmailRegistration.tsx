@@ -43,7 +43,7 @@ export default function ClubEmailRegistration() {
         </div>
       ) : (
         <>
-          <p className="text-muted-foreground mb-7">הצטרפי במייל וקבלי קופון אישי של 10% הנחה להזמנה הראשונה.</p>
+          <p className="text-muted-foreground mb-7">הצטרפי במייל וקבלי 10% הנחה לקנייה הראשונה — ללא כפל הנחות.</p>
           <form onSubmit={submit} className="space-y-4 text-right">
             <Label htmlFor="club-email">המייל שלך</Label>
             <Input id="club-email" type="email" autoComplete="email" dir="ltr" required maxLength={255} value={email} onChange={(event) => setEmail(event.target.value)} />

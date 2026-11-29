@@ -82,3 +82,7 @@
 ## Removed club membership signup feedback
 - [x] Check active subscriber state before welcome sending or signup success; preserve the anonymous resubscription block
 - [x] Verified real removed address submission displays an error and keeps the form open; membership stays removed, no welcome resent; 12 tests passed
+
+## Checkout club wording and existing-member access
+- [x] Replace club coupon promise with first-purchase discount wording in checkout and its signup destination
+- [x] Verified existing-member email entry with a real product in the cart on desktop/mobile, invalid-email feedback, shared customer email, and 18 registration/coupon/pricing tests; email-link delivery and inbox return were not exercised

@@ -22,6 +22,8 @@ import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { registerClub } from "@/lib/club.functions";
 import ClubMailingConsent from "@/components/shop/ClubMailingConsent";
+import CheckoutClubAccess from "@/components/shop/CheckoutClubAccess";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 type AppliedCode = {
   code: string;
@@ -389,7 +391,7 @@ const CartCheckout = () => {
               <Card className="p-4 border-gold/50 bg-gradient-to-l from-gold/10 to-transparent space-y-3">
                 <div className="flex items-center gap-2">
                   <Crown className="h-5 w-5 text-gold" />
-                  <p className="font-bold text-gold text-sm">הצטרפי למועדון וקבלי 10% הנחה על ההזמנה!</p>
+                  <p className="font-bold text-gold text-sm">הצטרפי למועדון וקבלי 10% הנחה לקנייה הראשונה!</p>
                 </div>
                 {user ? (
                   <div className="space-y-3">
@@ -408,12 +410,23 @@ const CartCheckout = () => {
                   </div>
                   </div>
                 ) : (
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs text-warm-white/80">הצטרפי למועדון וקבלי קופון אישי במייל</p>
-                    <Button asChild size="sm" className="bg-gradient-gold text-black font-bold whitespace-nowrap">
-                      <Link to="/club">הצטרפות במייל</Link>
-                    </Button>
-                  </div>
+                  <Tabs defaultValue="join" dir="rtl" className="space-y-3">
+                    <TabsList className="h-auto w-full flex-wrap">
+                      <TabsTrigger value="join" className="flex-1">הצטרפות למועדון</TabsTrigger>
+                      <TabsTrigger value="member" className="flex-1">אני כבר חברת מועדון</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="join">
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <p className="text-xs text-muted-foreground">10% הנחה לקנייה הראשונה — ללא כפל הנחות</p>
+                        <Button asChild size="sm" className="bg-gradient-gold text-primary-foreground font-bold whitespace-nowrap">
+                          <Link to="/club">הצטרפות במייל</Link>
+                        </Button>
+                      </div>
+                    </TabsContent>
+                    <TabsContent value="member">
+                      <CheckoutClubAccess email={form.email} onEmailChange={(email) => setForm((current) => ({ ...current, email }))} />
+                    </TabsContent>
+                  </Tabs>
                 )}
               </Card>
             )}
