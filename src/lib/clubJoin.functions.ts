@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { clubMembershipSchema, confirmMembershipEmail } from "./clubConfirmation";
+import { clubMembershipSchema, confirmMembershipEmail, requireActiveClubMembership } from "./clubConfirmation";
 
 // Public: the welcome is sent once per email, without a coupon code.
 export const joinClubByEmail = createServerFn({ method: "POST" })
@@ -10,6 +10,11 @@ export const joinClubByEmail = createServerFn({ method: "POST" })
     const { data: joined, error } = await supabaseAdmin.rpc("join_club_by_email", { _email: data.email, _mailing_consent: true });
     if (error) throw new Error("לא הצלחנו להשלים את ההצטרפות למועדון. נסי שוב.");
     const membership = clubMembershipSchema.parse(joined);
+    // The anonymous RPC intentionally does not restore opted-out subscribers.
+    const { data: subscriber, error: subscriberError } = await supabaseAdmin
+      .from("newsletter_subscribers").select("unsubscribed_at").eq("id", membership.id).single();
+    if (subscriberError) throw new Error("לא הצלחנו להשלים את ההצטרפות למועדון. נסי שוב.");
+    requireActiveClubMembership(subscriber);
     const emailStatus = await confirmMembershipEmail(membership, async () => {
       const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
       return sendTemplateEmail("club-confirmation", data.email, {

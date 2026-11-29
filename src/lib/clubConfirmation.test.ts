@@ -1,8 +1,17 @@
 import { describe, expect, it, vi } from "vitest";
-import { clubMembershipSchema, confirmMembershipEmail } from "./clubConfirmation";
+import { clubMembershipSchema, confirmMembershipEmail, requireActiveClubMembership } from "./clubConfirmation";
 
 const membership = { id: "2c6c136a-d68d-4e72-a128-72bbb22a0013", alreadyMember: false, mailingConsent: true, welcomeSent: false };
 describe("club confirmation emails", () => {
+  it("rejects removed subscribers before signup success or welcome sending", () => {
+    expect(() => requireActiveClubMembership({ unsubscribed_at: "2026-11-29T11:44:10.322Z" })).toThrow();
+  });
+  it("rejects missing membership records", () => {
+    expect(() => requireActiveClubMembership(null)).toThrow();
+  });
+  it("allows an active membership", () => {
+    expect(() => requireActiveClubMembership({ unsubscribed_at: null })).not.toThrow();
+  });
   it("discards legacy coupon data from the welcome membership payload", () => {
     const parsed = clubMembershipSchema.parse({ ...membership, coupon: "CLUB-1A2B3C4D" });
     expect(parsed).toEqual(membership);

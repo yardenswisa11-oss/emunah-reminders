@@ -78,3 +78,7 @@
 ## Club welcome without coupon
 - [x] Remove coupon from welcome template and public signup email data; leave checkout discounts unchanged
 - [x] Render registered template with legacy coupon input to confirm it is ignored; 17 membership and pricing tests passed, no real email sent
+
+## Removed club membership signup feedback
+- [x] Check active subscriber state before welcome sending or signup success; preserve the anonymous resubscription block
+- [x] Verified real removed address submission displays an error and keeps the form open; membership stays removed, no welcome resent; 12 tests passed

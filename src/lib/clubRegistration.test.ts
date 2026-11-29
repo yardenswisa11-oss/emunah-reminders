@@ -13,6 +13,10 @@ describe("club signup by email", () => {
     mocks.join.mockResolvedValue({ alreadyMember: true });
     expect(await requestClubAccess("customer@example.com", true)).toBe("already-member");
   });
+  it("does not report a removed member as successfully rejoined", async () => {
+    mocks.join.mockRejectedValue(new Error("Club signup unavailable"));
+    await expect(requestClubAccess("info.easytosign@gmail.com", true)).rejects.toThrow();
+  });
   it("requires mailing consent", async () => {
     await expect(requestClubAccess("customer@example.com", false)).rejects.toThrow();
     expect(mocks.join).not.toHaveBeenCalled();
