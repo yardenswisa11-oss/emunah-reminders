@@ -20,7 +20,7 @@ import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import type { Tables } from "@/integrations/supabase/types";
-import { GIVING_NAME, GIVING_PER_SCARF } from "@/lib/giving";
+import { GIVING_NAME, GIVING_PER_ORDER } from "@/lib/giving";
 
 type Grant = Tables<"giving_grants">;
 type Stats = {
@@ -199,14 +199,14 @@ const AdminGiving = () => {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
           <Card className="p-4 border-gold/30 bg-gradient-parchment">
-            <p className="text-xs text-muted-foreground">פריטים שנמכרו ושולמו</p>
-            <p className="text-2xl font-bold">{stats?.scarves_sold ?? 0}</p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">ב־{stats?.paid_orders ?? 0} הזמנות</p>
+            <p className="text-xs text-muted-foreground">קניות ששולמו</p>
+            <p className="text-2xl font-bold">{stats?.paid_orders ?? 0}</p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">{stats?.scarves_sold ?? 0} פריטים בסך הכול</p>
           </Card>
           <Card className="p-4 border-gold/30 bg-gradient-parchment">
             <p className="text-xs text-muted-foreground">סכום שנצבר</p>
             <p className="text-2xl font-bold">{ils(stats?.amount_raised ?? 0)}</p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">{GIVING_PER_SCARF} ₪ לכל פריט</p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">{GIVING_PER_ORDER} ₪ לכל קנייה</p>
           </Card>
           <Card className="p-4 border-gold/30 bg-gradient-parchment">
             <p className="text-xs text-muted-foreground">סכום שנוצל</p>
@@ -226,7 +226,7 @@ const AdminGiving = () => {
           <Info className="h-4 w-4 shrink-0 mt-0.5 text-gold" />
           <p>
             המספר הכולל של הכלות מוצג לגולשות בעמוד המיזם (רק המספר, בלי שום פרט אחר).{" "}
-            נספרים כל הפריטים (מטפחות וגם נפחים) בהזמנות שסימנת "שולמה" בניהול ההזמנות. הזמנה שתסמני כבוטלה, נכשלה או הוחזרה
+            נספרת כל קנייה (לא משנה כמה פריטים יש בה) מבין ההזמנות שסימנת "שולמה" בניהול ההזמנות. הזמנה שתסמני כבוטלה, נכשלה או הוחזרה
             יורדת מהספירה אוטומטית.
             {pendingOrders > 0 && (
               <span className="font-semibold text-foreground">

@@ -127,6 +127,13 @@
       "when": 1795954800306,
       "tag": "0017_first_purchase_club_discount",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796039539820,
+      "tag": "0018_giving_per_order",
+      "breakpoints": true
     }
   ]
 }

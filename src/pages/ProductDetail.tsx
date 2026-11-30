@@ -532,7 +532,7 @@ const ProductDetail = () => {
                   to={GIVING_PATH}
                   className="block text-center font-shop-body text-sm text-gold/85 hover:text-gold transition-colors"
                 >
-                  {givingLine(product.productType)}
+                  {givingLine()}
                 </Link>
 
                 {/* Trust */}

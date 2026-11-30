@@ -4,18 +4,18 @@ import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, Crown, Heart, ShieldCheck, ShoppingBag, Sparkles } from "lucide-react";
 import ShopHeader from "@/components/shop/ShopHeader";
 import ShopFooter from "@/components/shop/ShopFooter";
-import { GIVING_NAME, GIVING_PATH, GIVING_PER_SCARF } from "@/lib/giving";
+import { GIVING_NAME, GIVING_PATH, GIVING_PER_ORDER } from "@/lib/giving";
 
 const STEPS = [
   {
     icon: ShoppingBag,
     title: "את בוחרת מטפחת שאת אוהבת",
-    text: "כל פריט שנרכש באתר — מטפחות וגם נפחים, מכל דגם, בכל מחיר ובכל מבצע — הוא חלק מהמיזם.",
+    text: "כל קנייה באתר — מטפחות וגם נפחים, מכל דגם, בכל מחיר ובכל מבצע — היא חלק מהמיזם.",
   },
   {
     icon: Heart,
-    title: `${GIVING_PER_SCARF} ₪ מוקדשים לכלה`,
-    text: `מכל פריט אנחנו מפרישות ${GIVING_PER_SCARF} ₪ לקרן המיזם. הסכום על חשבוננו — בלי שום תוספת למחיר שלך.`,
+    title: `${GIVING_PER_ORDER} ₪ מוקדשים לכלה`,
+    text: `מכל קנייה אנחנו מפרישות ${GIVING_PER_ORDER} ₪ לקרן המיזם. הסכום על חשבוננו — בלי שום תוספת למחיר שלך.`,
   },
   {
     icon: Crown,
@@ -118,7 +118,7 @@ const Giving = () => {
               <h3 className="font-shop text-xl font-bold">על חשבוננו, תמיד</h3>
             </div>
             <p className="font-shop-body text-sm md:text-base leading-relaxed text-warm-white/80">
-              {GIVING_PER_SCARF} ₪ מכל פריט שנרכש מוקדשים למיזם בלי קשר למחיר, למבצע או להנחה — והם אינם מתווספים למחיר שלך.
+              {GIVING_PER_ORDER} ₪ מכל קנייה מוקדשים למיזם בלי קשר למחיר, למבצע או להנחה — והם אינם מתווספים למחיר שלך.
               נספרות רק רכישות ששולמו בפועל; הזמנה שבוטלה או הוחזרה אינה נספרת.
             </p>
           </div>

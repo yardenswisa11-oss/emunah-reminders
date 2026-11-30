@@ -1,8 +1,8 @@
 import { HeartHandshake, ScanFace, Truck, ShieldCheck, Bell, MessageCircle } from "lucide-react";
-import { GIVING_PER_SCARF } from "@/lib/giving";
+import { GIVING_PER_ORDER } from "@/lib/giving";
 
 const benefits = [
-  { icon: HeartHandshake, title: "קנייה שעושה טוב", detail: `${GIVING_PER_SCARF} ₪ מכל פריט מוקדשים לשמח כלה — ללא תוספת לתשלום שלך.` },
+  { icon: HeartHandshake, title: "קנייה שעושה טוב", detail: `${GIVING_PER_ORDER} ₪ מכל קנייה מוקדשים לשמח כלה — ללא תוספת לתשלום שלך.` },
   { icon: ScanFace, title: "מדידה וירטואלית", detail: "ראי איך המטפחת נראית עלייך לפני הקנייה. לחברות מועדון, פעם ביום." },
   { icon: Truck, title: "משלוח מהיר עד הבית", detail: "המטפחות בדרך אלייך עם שליח עד הבית." },
   { icon: ShieldCheck, title: "תשלום בקישור", detail: "ללא הזנת פרטי אשראי באתר — התשלום בקישור ייפתח בקרוב." },

@@ -1,6 +1,6 @@
 import { Link } from "@/lib/router-compat";
 import { ArrowLeft, Crown } from "lucide-react";
-import { GIVING_NAME, GIVING_PATH, GIVING_PER_SCARF } from "@/lib/giving";
+import { GIVING_NAME, GIVING_PATH, GIVING_PER_ORDER } from "@/lib/giving";
 
 type Props = { className?: string };
 
@@ -38,7 +38,7 @@ const GivingBanner = ({ className = "mt-20" }: Props) => (
       <div className="h-px w-20 bg-gradient-to-r from-transparent via-gold to-transparent" />
 
       <p className="max-w-2xl font-shop-body text-base md:text-lg leading-relaxed text-ivory-foreground/85">
-        מכל מטפחת שנרכשת באתר, אנחנו מקדישות {GIVING_PER_SCARF} ₪ למימון מטפחות חגיגיות לכלות שזקוקות לסיוע —
+        מכל קנייה באתר, אנחנו מקדישות {GIVING_PER_ORDER} ₪ למימון מטפחות חגיגיות לכלות שזקוקות לסיוע —
         בלי קשר למחיר או למבצע, ובלי שום תוספת תשלום ממך.
       </p>
 
