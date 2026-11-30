@@ -52,7 +52,7 @@ const DailyScarvesBanner = ({ className = "mb-12", headingLevel = "h2" }: Props)
           </Heading>
 
           <p className="font-shop-body text-base md:text-lg lg:text-xl leading-relaxed text-warm-white/85">
-            מטפחות יפות ונוחות לכל יום, במחירים של עד 60 ₪ בלבד! 💕
+            מטפחות יפות ונוחות לכל יום, במחירים של עד 70 ₪ בלבד! 💕
           </p>
 
           <span className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gold/10 px-6 py-2.5 font-shop text-lg md:text-2xl font-extrabold text-gold shadow-gold">
