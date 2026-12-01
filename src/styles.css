@@ -61,6 +61,8 @@
   --color-payment-visa: var(--payment-visa);
   --color-payment-mastercard-red: var(--payment-mastercard-red);
   --color-payment-mastercard-orange: var(--payment-mastercard-orange);
+  --color-payment-amex: var(--payment-amex);
+  --color-payment-bit: var(--payment-bit);
   --color-whatsapp: hsl(var(--whatsapp));
   --color-whatsapp-foreground: hsl(var(--whatsapp-foreground));
   --color-navy: hsl(var(--navy));
@@ -166,6 +168,8 @@
     --payment-visa: oklch(0.36 0.12 265);
     --payment-mastercard-red: oklch(0.57 0.23 27);
     --payment-mastercard-orange: oklch(0.77 0.17 65);
+    --payment-amex: oklch(0.52 0.15 250);
+    --payment-bit: oklch(0.42 0.08 205);
     --whatsapp: 142 70% 41%;
     --whatsapp-foreground: 0 0% 100%;
     --navy: 0 0% 8%;
