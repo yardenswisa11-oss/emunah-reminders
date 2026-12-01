@@ -31,7 +31,7 @@ const GivingBanner = ({ className = "mt-20" }: Props) => (
 
       <h2 className="font-shop text-2xl md:text-4xl lg:text-5xl font-extrabold leading-tight">
         <span aria-hidden="true">👑 </span>
-        <span className="text-gradient-gold">״הכתר שלך – השמחה שלה״</span>
+        <span className="text-gold-dark">״הכתר שלך – השמחה שלה״</span>
         <span aria-hidden="true"> 🤍</span>
       </h2>
 

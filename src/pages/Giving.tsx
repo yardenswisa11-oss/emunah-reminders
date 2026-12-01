@@ -54,7 +54,7 @@ const Giving = () => {
           </span>
           <h1 className="font-shop text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
             <span aria-hidden="true">👑 </span>
-            <span className="text-gradient-gold">״הכתר שלך – השמחה שלה״</span>
+            <span className="text-gold-dark">״הכתר שלך – השמחה שלה״</span>
             <span aria-hidden="true"> 🤍</span>
           </h1>
           <div className="h-px w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
