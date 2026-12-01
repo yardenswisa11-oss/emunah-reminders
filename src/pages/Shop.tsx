@@ -51,10 +51,13 @@ type SortKey = "featured" | "price-asc" | "price-desc" | "name";
 const Shop = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
   const [loading, setLoading] = useState(true);
-  // Decided before first paint so a phone never downloads the desktop video (and vice versa)
-  const [isDesktop, setIsDesktop] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches);
+  // Unknown on the server and on the first browser pass (so both produce the same page);
+  // decided right after, so a phone never downloads the desktop video (and vice versa).
+  // Until then the cover photo fills the video's place.
+  const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
   useEffect(() => {
     const mql = window.matchMedia("(min-width: 768px)");
+    setIsDesktop(mql.matches);
     const onChange = () => setIsDesktop(mql.matches);
     mql.addEventListener("change", onChange);
     return () => mql.removeEventListener("change", onChange);
@@ -210,7 +213,15 @@ const Shop = () => {
 
         {/* ============ MOBILE HERO (portrait video + overlay text) ============ */}
         <div className="md:hidden relative w-full overflow-hidden" style={{ aspectRatio: "1080 / 1662" }}>
-          {!isDesktop && (
+          <img
+            src={heroPoster.url}
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            className="absolute left-0 w-full object-cover"
+            style={{ height: `${(1920 / 1662) * 100}%`, top: `${-(206 / 1662) * 100}%` }}
+          />
+          {isDesktop === false && (
             <video
               src={heroVideo.url}
               poster={heroPoster.url}
@@ -296,7 +307,15 @@ const Shop = () => {
                 {/* Decorative gold glow */}
                 <div className="absolute -inset-4 rounded-[2rem] bg-gradient-gold opacity-30 blur-2xl" />
                 <div className="relative overflow-hidden rounded-[1.5rem] ring-1 ring-gold/40 shadow-gold-lg" style={{ aspectRatio: "1080 / 1662" }}>
-                  {isDesktop && (
+                  <img
+                    src={heroPoster.url}
+                    alt=""
+                    aria-hidden="true"
+                    decoding="async"
+                    className="absolute left-0 w-full object-cover"
+                    style={{ height: `${(1920 / 1662) * 100}%`, top: `${-(206 / 1662) * 100}%` }}
+                  />
+                  {isDesktop === true && (
                     <video
                       src={heroVideo.url}
                       poster={heroPoster.url}
