@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { metaTrack } from "@/lib/metaPixel";
+import { metaTrack, metaPurchase } from "@/lib/metaPixel";
+import { currentAffiliateRef } from "@/lib/affiliate";
+import { hostedPaymentContactSchema } from "@/lib/hostedPayment";
+import { customerToOwnerLink } from "../../supabase/functions/_shared/whatsappLinks";
 import { Link, useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useCartStore } from "@/stores/cartStore";
@@ -42,7 +45,8 @@ const Checkout = () => {
 };
 
 const CartCheckout = () => {
-  const { items, removeItem, updateQuantity } = useCartStore();
+  const { items, clearCart, removeItem, updateQuantity } = useCartStore();
+  const [submitting, setSubmitting] = useState(false);
   const { user } = useAuth();
   const navigate = useNavigate();
   const [shipping, setShipping] = useState({ flat_rate: 25, free_shipping_threshold: 450 as number | null });
@@ -260,11 +264,60 @@ const CartCheckout = () => {
     }
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canSubmitCheckout()) {
-      toast.info("הזמנות ייפתחו לאחר חיבור התשלום. הפרטים לא נשלחו.");
+    if (!canSubmitCheckout("order") || items.length === 0 || submitting) return;
+    if (checkingClub || clubCheckError) {
+      toast.error(clubCheckError || "בדיקת ההנחה עדיין מתבצעת. המתיני רגע ונסי שוב.");
       return;
+    }
+    const contact = hostedPaymentContactSchema.safeParse(form);
+    if (!contact.success) {
+      toast.error(contact.error.issues[0]?.message ?? "נא למלא שם, מייל וטלפון");
+      return;
+    }
+    if (!form.address.trim() || !form.city.trim()) {
+      toast.error("נא למלא את כל פרטי המשלוח");
+      return;
+    }
+    setSubmitting(true);
+    try {
+      // The server recalculates every price, discount and shipping fee from
+      // the store's data, saves the unpaid order and notifies the owner.
+      const { data, error } = await supabase.functions.invoke("place-order", {
+        body: {
+          items: items.map((i) => ({ product_id: i.product.node.id, variant_id: i.variantId, quantity: i.quantity })),
+          customer: { ...contact.data, address: form.address, city: form.city, zip: form.zip, notes: form.notes },
+          expected_club_discount: clubDiscount,
+          discount_code: discount?.code,
+          gift_card_code: giftCard?.code,
+          affiliate_ref: currentAffiliateRef() ?? undefined,
+        },
+      });
+      if (error || !data?.ok) {
+        let message = data?.error as string | undefined;
+        const ctx = (error as any)?.context;
+        if (!message && ctx && typeof ctx.json === "function") {
+          try { message = (await ctx.json())?.error; } catch { /* ignore */ }
+        }
+        toast.error("שגיאה ביצירת ההזמנה", { description: message || "נא לנסות שוב או ליצור קשר." });
+        setClubCheckVersion((version) => version + 1);
+        return;
+      }
+      const orderNumber = String(data.order_number);
+      const whatsappUrl = customerToOwnerLink({
+        orderNumber, customerName: contact.data.name, customerPhone: contact.data.phone, total: Number(data.total) || 0,
+        address: `${form.address}, ${form.city}`,
+        items: items.map((i) => ({ title: i.product.node.title, variantTitle: i.variantTitle, quantity: i.quantity })),
+      });
+      try { sessionStorage.setItem("order_whatsapp", JSON.stringify({ n: orderNumber, url: whatsappUrl })); } catch { /* ignore */ }
+      metaPurchase(data.order_number, Number(data.total) || 0, items.reduce((n, i) => n + i.quantity, 0));
+      clearCart();
+      navigate(`/order-success?n=${orderNumber}&pending=1`);
+    } catch (err) {
+      toast.error("שגיאה ביצירת ההזמנה", { description: (err as Error).message });
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -300,7 +353,7 @@ const CartCheckout = () => {
 
         <div role="status" className="mb-6 flex items-start gap-3 border-y border-border py-4 text-muted-foreground">
           <Lock className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-          <p className="text-sm">ההזמנות ייפתחו בקרוב. התשלום עדיין אינו זמין ואין צורך להזין פרטי אשראי באתר.</p>
+          <p className="text-sm">אין צורך להזין פרטי אשראי באתר. אחרי שליחת ההזמנה נשלח לך בווצאפ קישור לתשלום מאובטח.</p>
         </div>
 
         <form onSubmit={submit} className="max-w-3xl mx-auto space-y-6">
@@ -601,12 +654,12 @@ const CartCheckout = () => {
 
               <Button
                 type="submit"
-                disabled={!canSubmitCheckout() || checkingClub || Boolean(clubCheckError)}
+                disabled={submitting || checkingClub || Boolean(clubCheckError)}
                 size="lg"
                 className="w-full bg-gradient-gold text-black font-bold shadow-gold-lg"
               >
-                <Lock className="h-4 w-4 ml-2" />
-                הזמנות ייפתחו בקרוב
+                {submitting ? <Loader2 className="h-4 w-4 ml-2 animate-spin" /> : <Lock className="h-4 w-4 ml-2" />}
+                {submitting ? "שולחת את ההזמנה..." : "שליחת הזמנה וקבלת קישור לתשלום"}
               </Button>
 
               <div className="rounded-lg bg-black/40 border border-gold/20 p-3 space-y-2">

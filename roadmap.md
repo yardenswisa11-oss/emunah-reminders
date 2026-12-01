@@ -5,8 +5,8 @@
 - [x] Prepare reusable name/email/required-phone fields, validated no-card contact and payment-email contracts, and an unsent registered customer email template; leave live checkout and order functions unchanged
 - [x] 36 preparation/pricing/club/app-gift tests passed; real scarf added to cart and existing checkout confirmed on desktop/mobile without overflow or page errors; unsent email rendered without a fabricated payment link; no order/payment/email submitted
 - [x] Replace in-shop card entry with customer name, email and required phone; retain shipping details needed for physical orders
-- [ ] Send the owner's payment link automatically to the purchaser after order creation, including gift-card purchases; preserve server-calculated totals and unpaid status until verified payment — waiting for the URL and provider capabilities
-- [ ] Verify order creation, customer email link, total matching and pending-payment readback end-to-end after the payment destination is supplied
+- [x] Superseded by owner's choice: shop orders open, saved unpaid; owner gets an email with a WhatsApp button to the customer, and the order-received screen offers the customer a ready WhatsApp message to the owner (0539419361); owner sends the payment link manually
+- [ ] Gift-card purchases stay closed until the owner asks to open them with the same flow
 
 ## Inquiry contact fields
 - [x] Add an editable name and shared phone validation to support/error inquiry forms

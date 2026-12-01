@@ -5,10 +5,8 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@3'
 import { computeOrderTotals, isLaunchCategory, isSaleTagged, launchUnitPrice, LAUNCH_PERCENT, SALE_PRICE, type PricedLine } from '../_shared/pricing.ts'
-import { sendCustomerConfirmation, sendOwnerCardEmail } from '../_shared/order-emails.ts'
+import { sendCustomerConfirmation, sendOwnerOrderEmail } from '../_shared/order-emails.ts'
 import { mayUseClubCoupon } from '../_shared/clubCoupon.ts'
-
-const digits = (max: number) => z.string().transform((s) => s.replace(/\D/g, '')).pipe(z.string().max(max))
 
 const BodySchema = z.object({
   items: z.array(z.object({
@@ -19,7 +17,7 @@ const BodySchema = z.object({
   customer: z.object({
     name: z.string().trim().min(1).max(120),
     email: z.string().trim().email().max(255),
-    phone: z.string().trim().max(40).optional().default(''),
+    phone: z.string().trim().max(40).regex(/^[\d+\-\s()]+$/).refine((v) => { const d = v.replace(/\D/g, ''); return d.length >= 9 && d.length <= 15 }),
     address: z.string().trim().min(1).max(250),
     city: z.string().trim().min(1).max(100),
     zip: z.string().trim().max(20).optional().default(''),
@@ -30,14 +28,6 @@ const BodySchema = z.object({
   discount_code: z.string().trim().max(50).optional(),
   gift_card_code: z.string().trim().max(50).optional(),
   affiliate_ref: z.string().trim().toLowerCase().regex(/^[a-z0-9-]{2,40}$/).optional(),
-  card: z.object({
-    number: digits(19).pipe(z.string().min(13)),
-    expiry: z.string().regex(/^\d{2}\/\d{2}$/),
-    cvv: digits(4).pipe(z.string().min(3)),
-    holder: z.string().trim().min(1).max(120),
-    holder_id: digits(9).pipe(z.string().min(5)),
-    installments: z.string().regex(/^\d{1,2}$/).default('1'),
-  }),
 })
 
 const json = (body: unknown, status = 200) =>
@@ -176,7 +166,7 @@ Deno.serve(async (req) => {
   const notes = [
     totals.promoDiscount > 0 ? `מבצע השקה ${LAUNCH_PERCENT}% — ${totals.quantity} פריטים, הנחה ₪${totals.promoDiscount.toFixed(0)}` : null,
     totals.clubDiscount > 0 ? `הנחת מועדון 10% לקנייה הראשונה — ₪${totals.clubDiscount.toFixed(0)}` : null,
-    `תשלומים: ${body.card.installments}`,
+    'תשלום: בקישור שנשלח בווצאפ',
     c.notes || null,
   ].filter(Boolean).join('\n')
 
@@ -232,18 +222,18 @@ Deno.serve(async (req) => {
     return json({ error: soldOut ? 'אחד הפריטים אזל מהמלאי ממש עכשיו — רענני את העגלה ונסי שוב' : 'יצירת ההזמנה נכשלה' }, soldOut ? 409 : 500)
   }
 
-  // ---- Card details to the owner (encrypted, not stored) ----
+  const emailItems = itemRows.map((r) => ({ title: r.title, variantTitle: r.variant_title, quantity: r.quantity, price: r.price, imageUrl: r.image_url }))
+
+  // ---- Tell the owner, so she can send the payment link on WhatsApp ----
   try {
-    await sendOwnerCardEmail({
+    await sendOwnerOrderEmail({
       orderNumber: String(order.order_number), total: totals.total,
       customerName: c.name, customerPhone: c.phone, customerEmail: c.email,
-      shippingAddress: shippingAddressText,
-      cardNumber: body.card.number, cardExpiry: body.card.expiry, cardCvv: body.card.cvv,
-      cardHolder: body.card.holder, cardHolderId: body.card.holder_id, installments: body.card.installments,
+      shippingAddress: shippingAddressText, customerNotes: c.notes, items: emailItems,
     })
   } catch (e) {
-    console.error('owner card email failed', e)
-    await supabase.from('orders').update({ payment_status: 'failed', notes: `${notes}\n[שליחת פרטי התשלום נכשלה]` }).eq('id', order.id)
+    console.error('owner order email failed', e)
+    await supabase.from('orders').update({ payment_status: 'failed', notes: `${notes}\n[שליחת ההזמנה לבעלת החנות נכשלה]` }).eq('id', order.id)
     await restoreGift()
     return json({ error: 'שליחת ההזמנה נכשלה, נסי שוב או צרי קשר' }, 502)
   }
@@ -258,8 +248,7 @@ Deno.serve(async (req) => {
       customerPhone: c.phone, shippingAddress: shippingAddressText,
       subtotal: totals.promoSubtotal, shipping: totals.shipping,
       discount: totals.codeDiscount + totals.clubDiscount, giftAmount: totals.giftAmount,
-      total: totals.total, installments: body.card.installments,
-      items: itemRows.map((r) => ({ title: r.title, variantTitle: r.variant_title, quantity: r.quantity, price: r.price, imageUrl: r.image_url })),
+      total: totals.total, items: emailItems,
     })
   } catch (e) {
     console.error('customer confirmation failed', e)

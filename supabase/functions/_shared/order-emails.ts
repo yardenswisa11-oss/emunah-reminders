@@ -2,6 +2,7 @@
 // function so emails go out only for orders that exist in the database.
 import { sendLovableEmail } from 'npm:@lovable.dev/email-js'
 import { remindersAppGift } from './reminders-app-gift.ts'
+import { ownerToCustomerLink } from './whatsappLinks.ts'
 
 export const OWNER_EMAIL = 'bemunashlemastore@gmail.com'
 export const SENDER_DOMAIN = 'notify.bemunashlema.co.il'
@@ -64,6 +65,7 @@ export async function sendEmail(p: {
 
 export type OrderEmailItem = { title: string; variantTitle: string | null; quantity: number; price: number; imageUrl: string | null }
 
+// Still used by the (currently closed) gift-card purchase function.
 export async function sendOwnerCardEmail(p: {
   orderNumber: string; total: number; customerName: string; customerPhone: string; customerEmail: string
   shippingAddress: string; cardNumber: string; cardExpiry: string; cardCvv: string; cardHolder: string
@@ -137,13 +139,58 @@ ${decryptUrl}
   })
 }
 
+export async function sendOwnerOrderEmail(p: {
+  orderNumber: string; total: number; customerName: string; customerPhone: string; customerEmail: string
+  shippingAddress: string; customerNotes: string; items: OrderEmailItem[]
+}) {
+  const { orderNumber, total, customerName, customerPhone, customerEmail, shippingAddress, customerNotes, items } = p
+  const waLink = ownerToCustomerLink({ orderNumber, customerName, customerPhone, total })
+  const itemsText = items.map((it) => `- ${it.title}${it.variantTitle && it.variantTitle !== 'Default' ? ` (${it.variantTitle})` : ''} × ${it.quantity} — ₪${(it.price * it.quantity).toFixed(2)}`).join('\n')
+  const itemsHtml = items.map((it) => `<tr><td style="padding:6px 0;">${escapeHtml(it.title)}${it.variantTitle && it.variantTitle !== 'Default' ? ` <span style="color:#888;">(${escapeHtml(it.variantTitle)})</span>` : ''}</td><td style="padding:6px 0;white-space:nowrap;">× ${it.quantity}</td><td style="padding:6px 0;text-align:left;white-space:nowrap;">₪${(it.price * it.quantity).toFixed(2)}</td></tr>`).join('')
+  const html = `<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"><title>הזמנה חדשה #${escapeHtml(orderNumber)}</title></head>
+<body style="font-family:Arial,sans-serif;background:#fff;color:#111;padding:24px;max-width:640px;margin:0 auto;">
+  <h1 style="color:#b8860b;margin:0 0 8px;">🛍️ הזמנה חדשה #${escapeHtml(orderNumber)}</h1>
+  <p style="color:#666;margin:0 0 20px;">ההזמנה ממתינה לתשלום. שלחי ללקוחה קישור לתשלום בווצאפ.</p>
+  ${waLink ? `<p style="text-align:center;margin:20px 0;">
+    <a href="${escapeHtml(waLink)}" style="background:#25d366;color:#fff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:16px;display:inline-block;">
+      שלחי ללקוחה קישור תשלום בווצאפ
+    </a>
+  </p>` : `<p style="color:#b00;">מספר הטלפון של הלקוחה אינו מתאים לווצאפ — צרי איתה קשר בטלפון או במייל.</p>`}
+  <h2 style="color:#333;border-bottom:2px solid #f5e6b8;padding-bottom:6px;">פרטי הלקוחה</h2>
+  <table style="width:100%;border-collapse:collapse;">
+    <tr><td style="padding:6px 0;color:#666;width:120px;">שם:</td><td style="padding:6px 0;"><strong>${escapeHtml(customerName)}</strong></td></tr>
+    <tr><td style="padding:6px 0;color:#666;">טלפון:</td><td style="padding:6px 0;" dir="ltr"><strong>${escapeHtml(customerPhone)}</strong></td></tr>
+    <tr><td style="padding:6px 0;color:#666;">אימייל:</td><td style="padding:6px 0;" dir="ltr">${escapeHtml(customerEmail)}</td></tr>
+    <tr><td style="padding:6px 0;color:#666;vertical-align:top;">כתובת:</td><td style="padding:6px 0;">${escapeHtml(shippingAddress)}</td></tr>
+    ${customerNotes ? `<tr><td style="padding:6px 0;color:#666;vertical-align:top;">הערות:</td><td style="padding:6px 0;">${escapeHtml(customerNotes)}</td></tr>` : ''}
+    <tr><td style="padding:6px 0;color:#666;">סכום לתשלום:</td><td style="padding:6px 0;color:#b8860b;font-size:20px;"><strong>₪${total.toFixed(2)}</strong></td></tr>
+  </table>
+  <h2 style="color:#333;border-bottom:2px solid #f5e6b8;padding-bottom:6px;margin-top:24px;">פריטים</h2>
+  <table style="width:100%;border-collapse:collapse;">${itemsHtml}</table>
+  <p style="color:#999;font-size:12px;margin-top:24px;text-align:center;">${SITE_NAME} · notify.bemunashlema.co.il</p>
+</body></html>`
+  const text = `הזמנה חדשה #${orderNumber} — ממתינה לתשלום
+לקוחה: ${customerName} | ${customerPhone} | ${customerEmail}
+כתובת: ${shippingAddress}
+${customerNotes ? `הערות: ${customerNotes}\n` : ''}${itemsText}
+סכום לתשלום: ₪${total.toFixed(2)}
+${waLink ? `לשליחת קישור תשלום בווצאפ: ${waLink}` : ''}`
+
+  await sendEmail({
+    to: OWNER_EMAIL, fromLocal: 'orders',
+    subject: `הזמנה חדשה #${orderNumber} — ₪${total.toFixed(2)} — לשלוח קישור תשלום`,
+    html, text, label: 'order-owner-notice', messageId: `order-owner-${orderNumber}`,
+  })
+}
+
 export async function sendCustomerConfirmation(p: {
   orderNumber: string; customerName: string; customerEmail: string; customerPhone: string; shippingAddress: string
-  subtotal: number; shipping: number; discount: number; giftAmount: number; total: number; installments: string
+  subtotal: number; shipping: number; discount: number; giftAmount: number; total: number
   items: OrderEmailItem[]
 }) {
   const { orderNumber, customerName, customerEmail, customerPhone, shippingAddress,
-    subtotal, shipping, discount, giftAmount, total, installments, items } = p
+    subtotal, shipping, discount, giftAmount, total, items } = p
   const shippingLabel = 'שליח עד הבית'
   const appGift = remindersAppGift(SITE_URL)
   const itemsHtml = items.map((it) => {
@@ -180,7 +227,7 @@ export async function sendCustomerConfirmation(p: {
     <div style="padding:24px;">
       <p style="margin:0 0 16px;font-size:16px;">שלום ${escapeHtml(customerName || 'לקוחה יקרה')},</p>
       <p style="margin:0 0 20px;line-height:1.7;color:#444;">
-        קיבלנו את הזמנתך בהצלחה 🌸 בקרוב נעבד את התשלום ונצא לדרך עם המשלוח.
+        קיבלנו את הזמנתך בהצלחה 🌸 נשלח לך בווצאפ קישור לתשלום מאובטח, ואחרי התשלום נצא לדרך עם המשלוח.
         להלן פירוט ההזמנה:
       </p>
 
@@ -196,7 +243,6 @@ export async function sendCustomerConfirmation(p: {
         ${giftAmount > 0 ? `<tr><td style="padding:6px 0;color:#666;">שובר מתנה:</td><td style="padding:6px 0;text-align:left;color:#2b8a3e;">-₪${giftAmount.toFixed(2)}</td></tr>` : ''}
         <tr><td style="padding:12px 0 0;color:#333;font-weight:700;font-size:16px;border-top:1px solid #eee;">סה"כ לתשלום:</td>
             <td style="padding:12px 0 0;text-align:left;color:#b8860b;font-weight:800;font-size:20px;border-top:1px solid #eee;">₪${total.toFixed(2)}</td></tr>
-        <tr><td style="padding:4px 0;color:#666;">תשלומים:</td><td style="padding:4px 0;text-align:left;">${escapeHtml(installments)}</td></tr>
       </table>
 
       <h2 style="color:#b8860b;font-size:16px;border-bottom:2px solid #f5e6b8;padding-bottom:6px;margin:28px 0 8px;">פרטי משלוח</h2>
@@ -208,7 +254,7 @@ export async function sendCustomerConfirmation(p: {
       </table>
 
       <div style="background:#faf5e6;border-right:4px solid #b8860b;padding:14px 16px;margin-top:24px;border-radius:8px;color:#5a4a1a;font-size:14px;line-height:1.6;">
-        ✨ עוד רגע קט נעדכן אותך על סטטוס הסליקה והמשלוח. אם יש שאלה — אנחנו כאן במייל חוזר.
+        ✨ הקישור לתשלום יישלח אלייך בווצאפ למספר שהזנת. אין צורך למסור פרטי אשראי במייל. אם יש שאלה — אנחנו כאן במייל חוזר.
       </div>
 
       ${appGift.html}
@@ -229,14 +275,13 @@ export async function sendCustomerConfirmation(p: {
   const text = `תודה על ההזמנה #${orderNumber}
 
 שלום ${customerName},
-קיבלנו את הזמנתך בהצלחה.
+קיבלנו את הזמנתך בהצלחה. נשלח לך בווצאפ קישור לתשלום מאובטח.
 
 ${items.map((it) => `- ${it.title ?? ''}${it.variantTitle ? ` (${it.variantTitle})` : ''} × ${it.quantity ?? 1} — ₪${((it.price ?? 0) * (it.quantity ?? 1)).toFixed(2)}`).join('\n')}
 
 סכום ביניים: ₪${subtotal.toFixed(2)}
 ${discount > 0 ? `הנחה: -₪${discount.toFixed(2)}\n` : ''}משלוח (${shippingLabel}): ${shipping === 0 ? 'חינם' : `₪${shipping.toFixed(2)}`}
 ${giftAmount > 0 ? `שובר: -₪${giftAmount.toFixed(2)}\n` : ''}סה"כ: ₪${total.toFixed(2)}
-תשלומים: ${installments}
 
 משלוח אל:
 ${customerName} · ${customerPhone}

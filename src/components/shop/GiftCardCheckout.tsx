@@ -17,7 +17,7 @@ export default function GiftCardCheckout() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canSubmitCheckout()) {
+    if (!canSubmitCheckout("gift_card")) {
       toast.info("הזמנות ייפתחו לאחר חיבור התשלום. הפרטים לא נשלחו.");
       return;
     }
@@ -59,7 +59,7 @@ export default function GiftCardCheckout() {
             </Card>
             <p role="status" className="text-sm text-muted-foreground">ההזמנות ייפתחו בקרוב. התשלום עדיין אינו זמין ואין צורך להזין פרטי אשראי באתר.</p>
 
-            <Button type="submit" disabled={!canSubmitCheckout()} className="w-full h-12 bg-gradient-gold text-black font-bold text-base">
+            <Button type="submit" disabled={!canSubmitCheckout("gift_card")} className="w-full h-12 bg-gradient-gold text-black font-bold text-base">
               <Lock className="h-4 w-4 ml-2" />הזמנות ייפתחו בקרוב
             </Button>
             <p className="flex items-center justify-center gap-1.5 text-xs text-warm-white/60">
