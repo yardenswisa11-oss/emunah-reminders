@@ -1,5 +1,9 @@
 # Roadmap
 
+## Color selection and quick purchase
+- [ ] Show available variants after add-to-cart and quick-purchase clicks, requiring explicit selection
+- [ ] Direct checkout with a separate purchase draft, preserving the shopping cart; verify desktop/mobile and tests
+
 ## Hosted payment link checkout
 - [x] Owner-requested no-card checkout now visible for shop and gift cards; required name/email/phone fields mounted, submission disabled pending provider. 35 tests passed; desktop/mobile verified with real scarf cart and gift draft, no overflow/page errors and no order/gift creation requests even after forced form submission
 - [x] Prepare reusable name/email/required-phone fields, validated no-card contact and payment-email contracts, and an unsent registered customer email template; leave live checkout and order functions unchanged
