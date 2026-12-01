@@ -1,8 +1,8 @@
 # Roadmap
 
 ## Color selection and quick purchase
-- [ ] Show available variants after add-to-cart and quick-purchase clicks, requiring explicit selection
-- [ ] Direct checkout with a separate purchase draft, preserving the shopping cart; verify desktop/mobile and tests
+- [x] Product cards and product pages show available colors after add-to-cart and quick-purchase clicks; explicit selection required, promotional popups do not interrupt selection
+- [x] Direct checkout uses a separate session draft and preserves the cart; 17 tests passed and real product/color flows verified on desktop/mobile, including refresh and return to normal checkout; no order submitted
 
 ## Hosted payment link checkout
 - [x] Owner-requested no-card checkout now visible for shop and gift cards; required name/email/phone fields mounted, submission disabled pending provider. 35 tests passed; desktop/mobile verified with real scarf cart and gift draft, no overflow/page errors and no order/gift creation requests even after forced form submission

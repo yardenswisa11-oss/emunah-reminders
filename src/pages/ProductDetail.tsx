@@ -4,7 +4,8 @@ import { Link, useParams } from "@/lib/router-compat";
 
 import ShopFooter from "@/components/shop/ShopFooter";
 import ShopHeader from "@/components/shop/ShopHeader";
-import { getEffectivePrice, getDisplayPrice } from "@/lib/promo";
+import { getDisplayPrice } from "@/lib/promo";
+import { ProductPurchaseDialog } from "@/components/shop/ProductPurchaseDialog";
 import { PriceTag } from "@/components/shop/PriceTag";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,6 +29,7 @@ import {
   Minus,
   Star,
   ZoomIn,
+  Zap,
 } from "lucide-react";
 
 import { storefrontApiRequest, PRODUCT_BY_HANDLE_QUERY, STOREFRONT_PRODUCTS_QUERY, ShopifyProduct, findVariantImageIndex } from "@/lib/shopify";
@@ -52,7 +54,8 @@ const ProductDetail = () => {
   // True when the chosen color has no photo of its own — show a note instead of another color's photo.
   const [missingVariantImage, setMissingVariantImage] = useState(false);
 
-  const addItem = useCartStore((s) => s.addItem);
+  const [purchaseMode, setPurchaseMode] = useState<"cart" | "quick" | null>(null);
+  const soldOut = !product?.variants?.edges?.some((edge: { node: { availableForSale: boolean } }) => edge.node.availableForSale);
   const isLoading = useCartStore((s) => s.isLoading);
   const toggleWish = useWishlistStore((s) => s.toggle);
   const inWish = useWishlistStore((s) => (product ? s.ids.includes(product.id) : false));
@@ -183,20 +186,7 @@ const ProductDetail = () => {
     };
   }, [product, variant, images]);
 
-  const handleAdd = async () => {
-    if (!variant || !product) return;
-    const rawPrice = parseFloat(variant.price.amount);
-    const effective = getEffectivePrice(rawPrice, product.productType);
-    const ok = await addItem({
-      product: { node: product },
-      variantId: variant.id,
-      variantTitle: variant.title,
-      price: { ...variant.price, amount: effective.toString() },
-      quantity: qty,
-      selectedOptions: variant.selectedOptions || [],
-    });
-    if (ok) toast.success("נוסף לעגלה", { position: "top-center" });
-  };
+  const handleAdd = () => setPurchaseMode("cart");
 
   const handleShare = async () => {
     const url = getPublicAppUrl(window.location.pathname + window.location.search);
@@ -512,13 +502,13 @@ const ProductDetail = () => {
 
                 <Button
                   onClick={handleAdd}
-                  disabled={isLoading || !variant?.availableForSale}
+                  disabled={isLoading || soldOut}
                   size="lg"
                   className="w-full h-14 bg-gradient-gold text-black font-shop font-bold text-base shadow-gold hover:shadow-gold-lg"
                 >
                   {isLoading ? (
                     <Loader2 className="w-5 h-5 animate-spin" />
-                  ) : !variant?.availableForSale ? (
+                  ) : soldOut ? (
                     "אזל מהמלאי"
                   ) : (
                     <>
@@ -526,6 +516,11 @@ const ProductDetail = () => {
                       הוסיפי לעגלה
                     </>
                   )}
+                </Button>
+
+                <Button type="button" onClick={() => setPurchaseMode("quick")} disabled={isLoading || soldOut}
+                  size="lg" variant="outline" className="w-full h-12 border-gold/50 text-gold font-shop font-bold">
+                  <Zap className="h-5 w-5" /> רכישה מהירה
                 </Button>
 
                 <Link
@@ -627,8 +622,8 @@ const ProductDetail = () => {
 
       {/* Sticky mobile add-to-cart bar */}
       {product && variant && (
-        <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-gold/30 bg-black/95 backdrop-blur-sm px-4 py-3 flex items-center gap-3" dir="rtl">
-          <div className="flex-1 min-w-0">
+        <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-gold/30 bg-background/95 backdrop-blur-sm px-3 py-3 grid grid-cols-2 gap-2" dir="rtl">
+          <div className="col-span-2 flex justify-between items-center gap-2 min-w-0">
             <p className="text-[11px] text-warm-white/70 truncate">{product.title}</p>
             {(() => {
               return <PriceTag adminPrice={parseFloat(variant.price.amount)} productType={product.productType} size="lg" />;
@@ -636,12 +631,12 @@ const ProductDetail = () => {
           </div>
           <Button
             onClick={handleAdd}
-            disabled={isLoading || !variant?.availableForSale}
-            className="h-12 px-5 bg-gradient-gold text-black font-shop font-bold shadow-gold"
+            disabled={isLoading || soldOut}
+            className="h-12 px-2 bg-gradient-gold text-primary-foreground font-shop font-bold shadow-gold"
           >
             {isLoading ? (
               <Loader2 className="w-5 h-5 animate-spin" />
-            ) : !variant?.availableForSale ? (
+            ) : soldOut ? (
               "אזל מהמלאי"
             ) : (
               <>
@@ -650,11 +645,16 @@ const ProductDetail = () => {
               </>
             )}
           </Button>
+          <Button type="button" variant="outline" onClick={() => setPurchaseMode("quick")} disabled={isLoading || soldOut}
+            className="h-12 px-2 border-gold/50 text-gold font-shop font-bold">
+            <Zap className="h-4 w-4" /> רכישה מהירה
+          </Button>
         </div>
       )}
 
 
       {/* Lightbox / Zoom */}
+      {product && purchaseMode && <ProductPurchaseDialog product={{ node: product }} mode={purchaseMode} quantity={qty} onClose={() => setPurchaseMode(null)} />}
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
         <DialogContent className="max-w-5xl p-0 bg-black border-gold/30">
           <DialogTitle className="sr-only">{currentImg?.altText || product?.title || "תצוגת תמונה"}</DialogTitle>

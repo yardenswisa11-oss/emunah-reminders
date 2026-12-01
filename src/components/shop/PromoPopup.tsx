@@ -20,6 +20,8 @@ export const PromoPopup = () => {
     try {
       if (!sessionStorage.getItem(SESSION_KEY)) {
         t = setTimeout(() => {
+          // Never interrupt a shopper who is choosing a color or using another dialog.
+          if (document.querySelector('[role="dialog"][data-state="open"]')) return;
           setOpen(true);
           try { sessionStorage.setItem(SESSION_KEY, "1"); } catch {}
         }, 2500);

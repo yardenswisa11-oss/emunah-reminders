@@ -22,4 +22,4 @@ export const useQuickPurchaseStore = create<{
       return next ? { ...next, lineId: null } : item;
     }) });
   },
-}), { name: "shop-quick-purchase", storage: createJSONStorage(() => sessionStorage), partialize: (state) => ({ items: state.items }) }));
+}), { name: "shop-quick-purchase", storage: createJSONStorage(() => sessionStorage), skipHydration: true, partialize: (state) => ({ items: state.items }) }));

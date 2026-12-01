@@ -31,7 +31,9 @@ export const NewsletterPopup = () => {
     let t: ReturnType<typeof setTimeout> | undefined;
     // Never auto-open during gift-card or checkout flows.
     const blocked = () => /^\/(gift|checkout)/.test(window.location.pathname);
-    const show = () => { if (!blocked()) setOpen(true); };
+    const show = () => {
+      if (!blocked() && !document.querySelector('[role="dialog"][data-state="open"]')) setOpen(true);
+    };
     const afterPromo = () => {
       if (t) clearTimeout(t);
       t = setTimeout(show, 15000);

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
-import { Loader2, ShoppingBag, Heart, Eye } from "lucide-react";
+import { Loader2, ShoppingBag, Heart, Eye, Zap } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { ShopifyProduct } from "@/lib/shopify";
-import { getEffectivePrice } from "@/lib/promo";
+import { ProductPurchaseDialog } from "./ProductPurchaseDialog";
 import { PriceTag } from "./PriceTag";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -27,15 +27,12 @@ function getVariantColors(product: ShopifyProduct) {
 }
 
 export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
-  const addItem = useCartStore((s) => s.addItem);
+  const [purchaseMode, setPurchaseMode] = useState<"cart" | "quick" | null>(null);
   const isLoading = useCartStore((s) => s.isLoading);
   const toggleWish = useWishlistStore((s) => s.toggle);
   const inWish = useWishlistStore((s) => s.ids.includes(product.node.id));
 
   const node = product.node;
-  const variant =
-    node.variants.edges.find((v) => v.node.availableForSale)?.node ||
-    node.variants.edges[0]?.node;
   const image = node.images.edges[0]?.node;
   const image2 = node.images.edges[1]?.node;
   // Only mark the whole product as sold out when EVERY variant is unavailable.
@@ -43,20 +40,10 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
     && node.variants.edges.every((v) => !v.node.availableForSale);
   const isNew = node.tags?.includes("new") || node.tags?.includes("חדש");
 
-  const handleAdd = async (e: React.MouseEvent) => {
+  const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (!variant) return;
-    const rawPrice = parseFloat(variant.price.amount);
-    const effective = getEffectivePrice(rawPrice, node.productType);
-    const ok = await addItem({
-      product,
-      variantId: variant.id,
-      variantTitle: variant.title,
-      price: { ...variant.price, amount: effective.toString() },
-      quantity: 1,
-      selectedOptions: variant.selectedOptions || [],
-    });
-    if (ok) toast.success("נוסף לעגלה", { description: node.title, position: "top-center" });
+    e.stopPropagation();
+    setPurchaseMode("cart");
   };
 
   const handleWish = (e: React.MouseEvent) => {
@@ -83,6 +70,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
   }, []);
 
   return (
+    <>
     <Link
       ref={cardRef}
       to={`/product/${node.handle}`}
@@ -195,6 +183,11 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
 
       {/* Info */}
       <div className="p-4 text-right space-y-1.5">
+        <Button type="button" variant="outline" disabled={soldOut || isLoading}
+          onClick={(e) => { e.preventDefault(); e.stopPropagation(); setPurchaseMode("quick"); }}
+          className="w-full min-h-10 border-gold/50 text-gold font-shop font-bold whitespace-normal">
+          <Zap className="h-4 w-4 shrink-0" /> רכישה מהירה
+        </Button>
         {node.productType && node.productType.length > 0 && (
           <p className="text-[10px] uppercase tracking-[0.2em] text-gold-light font-shop-body">
             {node.productType.join(" · ")}
@@ -235,5 +228,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
       <div className="pointer-events-none absolute -right-px -top-px h-12 w-12 border-r-2 border-t-2 border-gold/0 rounded-tr-2xl transition-all duration-500 group-hover:border-gold/80" />
       <div className="pointer-events-none absolute -bottom-px -left-px h-12 w-12 border-b-2 border-l-2 border-gold/0 rounded-bl-2xl transition-all duration-500 group-hover:border-gold/80" />
     </Link>
+    {purchaseMode && <ProductPurchaseDialog product={product} mode={purchaseMode} onClose={() => setPurchaseMode(null)} />}
+    </>
   );
 };

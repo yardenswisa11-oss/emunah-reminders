@@ -7,6 +7,7 @@ import { customerToOwnerLink } from "../../supabase/functions/_shared/whatsappLi
 import { Link, useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useCartStore } from "@/stores/cartStore";
+import { useQuickPurchaseStore } from "@/stores/quickPurchaseStore";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -46,7 +47,13 @@ const Checkout = () => {
 };
 
 const CartCheckout = () => {
-  const { items, clearCart, removeItem, updateQuantity } = useCartStore();
+  const [params] = useSearchParams();
+  const quick = /^"?1"?$/.test(params.get("quick") ?? "");
+  const cart = useCartStore();
+  const quickPurchase = useQuickPurchaseStore();
+  const { items, removeItem, updateQuantity } = quick ? quickPurchase : cart;
+  const clearCart = quick ? quickPurchase.clear : cart.clearCart;
+  useEffect(() => { void useQuickPurchaseStore.persist.rehydrate(); }, []);
   const [submitting, setSubmitting] = useState(false);
   const { user } = useAuth();
   const navigate = useNavigate();
