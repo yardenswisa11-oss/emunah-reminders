@@ -1,0 +1,161 @@
+import { createFileRoute, getRouteApi, notFound, type ErrorComponentProps } from "@tanstack/react-router";
+import { ChevronLeft } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { Link } from "@/lib/router-compat";
+import { seoHead, SITE_CANONICAL_URL } from "@/lib/seo";
+import { STOREFRONT_PRODUCTS_QUERY, storefrontApiRequest, type ShopifyProduct } from "@/lib/shopify";
+import { SHOP_CATEGORIES, findShopCategory, productInCategory, shopCategoryPath } from "@/lib/shopCategories";
+import ShopHeader from "@/components/shop/ShopHeader";
+import ShopFooter from "@/components/shop/ShopFooter";
+import NewsletterPopup from "@/components/shop/NewsletterPopup";
+import PromoPopup from "@/components/shop/PromoPopup";
+import { ProductCard } from "@/components/shop/ProductCard";
+
+export const Route = createFileRoute("/shop_/$category")({
+  // Products are loaded on the server so Google and link previews see the full category.
+  loader: async ({ params }) => {
+    const category = findShopCategory(params.category);
+    if (!category) throw notFound();
+    const [productsRes, overrideRes] = await Promise.all([
+      storefrontApiRequest(STOREFRONT_PRODUCTS_QUERY, { first: 200 }),
+      supabase.from("category_images").select("label").eq("key", category.key).maybeSingle(),
+    ]);
+    const all: ShopifyProduct[] = productsRes?.data?.products?.edges ?? [];
+    return {
+      key: category.key,
+      label: overrideRes.data?.label || category.label,
+      products: all.filter((p) => productInCategory(p.node.productType, category)),
+    };
+  },
+  head: ({ params, loaderData }) => {
+    const category = findShopCategory(params.category);
+    const path = shopCategoryPath(params.category);
+    if (!category || !loaderData) {
+      return seoHead({
+        title: "קטגוריה | באמונה שלמה",
+        description: "חנות המטפחות של באמונה שלמה.",
+        path,
+        noIndex: true,
+      });
+    }
+    return seoHead({
+      title: category.seoTitle,
+      description: category.seoDescription,
+      path,
+      jsonLd: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "חנות", item: `${SITE_CANONICAL_URL}/shop` },
+          { "@type": "ListItem", position: 2, name: loaderData.label, item: `${SITE_CANONICAL_URL}${path}` },
+        ],
+      },
+    });
+  },
+  component: CategoryPage,
+  notFoundComponent: CategoryNotFound,
+  errorComponent: CategoryError,
+});
+
+const routeApi = getRouteApi("/shop_/$category");
+
+function CategoryPage() {
+  const { key, label, products } = routeApi.useLoaderData();
+  const category = findShopCategory(key);
+  const others = SHOP_CATEGORIES.filter((c) => c.key !== key);
+
+  return (
+    <div className="min-h-screen bg-background font-shop-body">
+      <ShopHeader />
+      <main dir="rtl" className="max-w-7xl mx-auto px-4 py-8 md:py-12">
+        <nav aria-label="מיקום באתר" className="mb-5 flex items-center gap-1.5 text-xs md:text-sm text-warm-white/60">
+          <Link to="/shop" className="hover:text-gold transition-colors">חנות</Link>
+          <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="text-gold">{label}</span>
+        </nav>
+
+        <header className="mb-8 border-b border-gold/15 pb-6 text-right">
+          <h1 className="font-shop text-3xl md:text-5xl font-extrabold text-gradient-gold leading-tight">{label}</h1>
+          {category && (
+            <p className="mt-3 max-w-2xl text-sm md:text-base text-warm-white/80 leading-relaxed">{category.intro}</p>
+          )}
+          <p className="mt-3 text-xs md:text-sm text-warm-white/60">
+            {products.length} {products.length === 1 ? "מוצר" : "מוצרים"}
+          </p>
+        </header>
+
+        {products.length === 0 ? (
+          <div className="py-16 text-center space-y-4">
+            <h2 className="font-shop text-xl font-bold text-warm-white">עוד רגע יעלו לכאן דגמים חדשים</h2>
+            <Link
+              to="/shop"
+              className="inline-flex items-center rounded-full bg-gradient-gold px-6 py-2.5 text-sm font-shop font-bold text-black shadow-gold"
+            >
+              לכל החנות
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
+            {products.map((p) => (
+              <ProductCard key={p.node.id} product={p} />
+            ))}
+          </div>
+        )}
+
+        <section aria-labelledby="more-categories" className="mt-14 border-t border-gold/15 pt-8">
+          <h2 id="more-categories" className="font-shop text-xl md:text-2xl font-bold text-gold mb-4">
+            קטגוריות נוספות
+          </h2>
+          <div className="flex flex-wrap gap-2.5">
+            {others.map((c) => (
+              <Link
+                key={c.key}
+                to={shopCategoryPath(c.key)}
+                className="rounded-full border border-gold/40 px-5 py-2.5 text-sm font-shop font-bold text-gold transition-colors hover:bg-gold/10"
+              >
+                {c.label}
+              </Link>
+            ))}
+            <Link
+              to="/daily"
+              className="rounded-full border border-gold/40 px-5 py-2.5 text-sm font-shop font-bold text-gold transition-colors hover:bg-gold/10"
+            >
+              מטפחות יומיום
+            </Link>
+            <Link
+              to="/shop"
+              className="rounded-full bg-gradient-gold px-5 py-2.5 text-sm font-shop font-bold text-black shadow-gold"
+            >
+              לכל החנות
+            </Link>
+          </div>
+        </section>
+      </main>
+      <ShopFooter />
+      <NewsletterPopup />
+      <PromoPopup />
+    </div>
+  );
+}
+
+function CategoryMessage({ title }: { title: string }) {
+  return (
+    <div dir="rtl" className="min-h-screen bg-background font-shop-body flex flex-col items-center justify-center gap-5 px-4 text-center">
+      <h1 className="font-shop text-2xl md:text-3xl font-bold text-warm-white">{title}</h1>
+      <Link
+        to="/shop"
+        className="inline-flex items-center rounded-full bg-gradient-gold px-6 py-2.5 text-sm font-shop font-bold text-black shadow-gold"
+      >
+        חזרה לחנות
+      </Link>
+    </div>
+  );
+}
+
+function CategoryNotFound() {
+  return <CategoryMessage title="הקטגוריה לא נמצאה" />;
+}
+
+function CategoryError({ error }: ErrorComponentProps) {
+  console.error(error);
+  return <CategoryMessage title="לא הצלחנו לטעון את הקטגוריה, נסי שוב בעוד רגע" />;
+}

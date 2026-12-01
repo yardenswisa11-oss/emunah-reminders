@@ -43,6 +43,7 @@ import { Route as AdminProductsRouteImport } from './routes/admin/products'
 import { Route as AdminShippingRouteImport } from './routes/admin/shipping'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as ProductHandleRouteImport } from './routes/product/$handle'
+import { Route as ShopCategoryRouteImport } from './routes/shop_.$category'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -217,6 +218,11 @@ const ProductHandleRoute = ProductHandleRouteImport.update({
   path: '/product/$handle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopCategoryRoute = ShopCategoryRouteImport.update({
+  id: '/shop_/$category',
+  path: '/shop/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -268,6 +274,7 @@ export interface FileRoutesByFullPath {
   '/admin/shipping': typeof AdminShippingRoute
   '/admin/users': typeof AdminUsersRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/shop/$category': typeof ShopCategoryRoute
   '/admin/': typeof AdminIndexRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -307,6 +314,7 @@ export interface FileRoutesByTo {
   '/admin/shipping': typeof AdminShippingRoute
   '/admin/users': typeof AdminUsersRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/shop/$category': typeof ShopCategoryRoute
   '/admin': typeof AdminIndexRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -347,6 +355,7 @@ export interface FileRoutesById {
   '/admin/shipping': typeof AdminShippingRoute
   '/admin/users': typeof AdminUsersRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/shop_/$category': typeof ShopCategoryRoute
   '/admin/': typeof AdminIndexRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -388,6 +397,7 @@ export interface FileRouteTypes {
     | '/admin/shipping'
     | '/admin/users'
     | '/product/$handle'
+    | '/shop/$category'
     | '/admin/'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -427,6 +437,7 @@ export interface FileRouteTypes {
     | '/admin/shipping'
     | '/admin/users'
     | '/product/$handle'
+    | '/shop/$category'
     | '/admin'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -466,6 +477,7 @@ export interface FileRouteTypes {
     | '/admin/shipping'
     | '/admin/users'
     | '/product/$handle'
+    | '/shop_/$category'
     | '/admin/'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -506,6 +518,7 @@ export interface RootRouteChildren {
   AdminShippingRoute: typeof AdminShippingRoute
   AdminUsersRoute: typeof AdminUsersRoute
   ProductHandleRoute: typeof ProductHandleRoute
+  ShopCategoryRoute: typeof ShopCategoryRoute
   AdminIndexRoute: typeof AdminIndexRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -752,6 +765,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductHandleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop_/$category': {
+      id: '/shop_/$category'
+      path: '/shop/$category'
+      fullPath: '/shop/$category'
+      preLoaderRoute: typeof ShopCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
       path: '/lovable/email/auth/preview'
@@ -810,6 +830,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminShippingRoute: AdminShippingRoute,
   AdminUsersRoute: AdminUsersRoute,
   ProductHandleRoute: ProductHandleRoute,
+  ShopCategoryRoute: ShopCategoryRoute,
   AdminIndexRoute: AdminIndexRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,

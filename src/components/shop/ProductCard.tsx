@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useHydrated } from "@tanstack/react-router";
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Loader2, ShoppingBag, Heart, Eye, Zap } from "lucide-react";
@@ -30,7 +31,9 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
   const [purchaseMode, setPurchaseMode] = useState<"cart" | "quick" | null>(null);
   const isLoading = useCartStore((s) => s.isLoading);
   const toggleWish = useWishlistStore((s) => s.toggle);
-  const inWish = useWishlistStore((s) => s.ids.includes(product.node.id));
+  // The saved favourites live on this device, so they show only once the page is live
+  const hydrated = useHydrated();
+  const inWish = useWishlistStore((s) => s.ids.includes(product.node.id)) && hydrated;
 
   const node = product.node;
   const image = node.images.edges[0]?.node;

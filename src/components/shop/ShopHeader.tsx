@@ -9,6 +9,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose 
 import logoShop from "@/assets/logo-shop.png";
 import brideIcon from "@/assets/bride-icon.png";
 
+import { findShopCategory, shopCategoryPath } from "@/lib/shopCategories";
 import { TikTokIcon, TIKTOK_URL } from "@/components/shop/TikTokIcon";
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 
@@ -130,7 +131,7 @@ export const ShopHeader = () => {
                       ) : (
                         <SheetClose asChild key={c.key}>
                           <Link
-                            to={`/shop?cat=${c.key}`}
+                            to={findShopCategory(c.key) ? shopCategoryPath(c.key) : `/shop?cat=${c.key}`}
                             className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-shop-body text-warm-white hover:bg-gold/10 hover:text-gold transition-colors border border-transparent hover:border-gold/30"
                           >
                             <c.icon className="h-4 w-4 text-gold" />

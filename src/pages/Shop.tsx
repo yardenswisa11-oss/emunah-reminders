@@ -36,6 +36,14 @@ import giftcardBg from "@/assets/giftcard-bg.jpg.asset.json";
 import loyaltyBg from "@/assets/loyalty-bg.jpg.asset.json";
 import logoShop from "@/assets/logo-shop.png";
 import { isScarfProduct } from "@/lib/shopCampaignLinks";
+import { SHOP_CATEGORIES, productInCategory, shopCategoryPath } from "@/lib/shopCategories";
+
+const CATEGORY_IMAGES: Record<string, string> = {
+  evening: catEvening,
+  special: catSpecialDesignAsset.url,
+  premium: catLace,
+  volume: catShabbat,
+};
 
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "name";
@@ -123,21 +131,14 @@ const Shop = () => {
 
   // קטגוריות קבועות - יוצגו תמיד גם ללא מוצרים משוייכים
   const staticCategories = useMemo(
-    () => [
-      { key: "evening", label: "מטפחות משולבות", subtitle: "אלגנטיות", img: catEvening, match: ["מטפחות משולבות"] },
-      { key: "special", label: "מטפחות בעיצוב מיוחד", subtitle: "ייחודיות", img: catSpecialDesignAsset.url, match: ["מטפחות בעיצוב מיוחד"] },
-      { key: "premium", label: "מטפחות פרימיום", subtitle: "יוקרה", img: catLace, match: ["מטפחות פרימיום"] },
-      { key: "volume", label: "נפחים", subtitle: "וליום", img: catShabbat, match: ["נפחים"] },
-    ],
+    () => SHOP_CATEGORIES.map((c) => ({ ...c, img: CATEGORY_IMAGES[c.key] ?? catLace })),
     []
   );
 
 
   // התאמה מדויקת בלבד לפי הקטגוריה שנבחרה בדשבורד (product_type)
-  const matchesStaticCat = (p: ShopifyProduct, cat: { match: string[] }) => {
-    const types = p.node.productType || [];
-    return cat.match.some((m) => types.includes(m));
-  };
+  const matchesStaticCat = (p: ShopifyProduct, cat: { match: readonly string[] }) =>
+    productInCategory(p.node.productType, cat);
 
   const filtered = useMemo(() => {
     let list = [...products];
@@ -408,14 +409,11 @@ const Shop = () => {
               const img = ov.image_url || c.img;
               const isActive = activeCat === c.key;
               return (
-                <button
+                <Link
                   key={c.key}
+                  to={shopCategoryPath(c.key)}
                   aria-label={label}
-                  onClick={() => {
-                    setActiveCat(c.key);
-                    document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                  }}
-                  className={`group relative aspect-[3/5] overflow-hidden rounded-2xl transition-all duration-500 bg-black ${
+                  className={`group relative block aspect-[3/5] overflow-hidden rounded-2xl transition-all duration-500 bg-black ${
                     isActive
                       ? "ring-2 ring-gold shadow-gold-lg -translate-y-0.5"
                       : "ring-1 ring-gold/30 hover:ring-gold/70 hover:-translate-y-0.5 hover:shadow-gold"
@@ -455,7 +453,7 @@ const Shop = () => {
                       isActive ? "w-14 opacity-100" : "w-6 opacity-60 group-hover:w-12 group-hover:opacity-100"
                     }`} />
                   </div>
-                </button>
+                </Link>
               );
             })}
             </div>
@@ -672,15 +670,12 @@ const Shop = () => {
                       ))}
                     </CarouselRow>
                     <div className="mt-2 text-center">
-                      <button
-                        onClick={() => {
-                          setActiveCat(c.key);
-                          document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                        }}
+                      <Link
+                        to={shopCategoryPath(c.key)}
                         className="text-xs md:text-sm text-gold hover:underline font-shop-body"
                       >
                         הצג את כל {label} ←
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 </details>
