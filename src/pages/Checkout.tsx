@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { metaTrack, metaPurchase } from "@/lib/metaPixel";
 import { currentAffiliateRef } from "@/lib/affiliate";
 import { hostedPaymentContactSchema } from "@/lib/hostedPayment";
+import { loadCheckoutDetailsFor, saveCheckoutDetails } from "@/lib/savedCheckoutDetails";
 import { customerToOwnerLink } from "../../supabase/functions/_shared/whatsappLinks";
 import { Link, useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
@@ -126,6 +127,22 @@ const CartCheckout = () => {
     }, 600);
     return () => { cancelled = true; clearTimeout(timer); };
   }, [form.email, clubCheckVersion, checkClubDiscount]);
+
+  // Returning shopper on her own device: fill every empty field once her email
+  // matches the details this device saved after her last order.
+  useEffect(() => {
+    const saved = loadCheckoutDetailsFor(localStorage, normalizedEmail);
+    if (!saved) return;
+    let filled = false;
+    setForm((f) => {
+      const next = { ...f };
+      for (const key of ["name", "phone", "address", "city", "zip"] as const) {
+        if (!f[key].trim() && saved[key]) { next[key] = saved[key]; filled = true; }
+      }
+      return filled ? next : f;
+    });
+    if (filled) toast.success("מילאנו עבורך את הפרטים מההזמנה הקודמת ✨");
+  }, [normalizedEmail]);
 
   // Saved customer details still require the customer's own verified session.
   // Entering a member email is only promotion eligibility, never sign-in.
@@ -311,6 +328,7 @@ const CartCheckout = () => {
         items: items.map((i) => ({ title: i.product.node.title, variantTitle: i.variantTitle, quantity: i.quantity })),
       });
       try { sessionStorage.setItem("order_whatsapp", JSON.stringify({ n: orderNumber, url: whatsappUrl })); } catch { /* ignore */ }
+      saveCheckoutDetails(localStorage, { ...contact.data, address: form.address, city: form.city, zip: form.zip });
       metaPurchase(data.order_number, Number(data.total) || 0, items.reduce((n, i) => n + i.quantity, 0));
       clearCart();
       navigate(`/order-success?n=${orderNumber}&pending=1`);
