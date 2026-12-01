@@ -7,6 +7,9 @@ const LAUNCH_LINES = ["מטפחות משולבות", "מטפחות בעיצוב 
 
 const SESSION_KEY = "promo_popup_shown_v1";
 export const PROMO_POPUP_CLOSED_EVENT = "promo-popup-closed";
+// Temporarily off at the owner's request: shop popups open only when a shopper taps their button.
+// Set back to true to restore the automatic popups (promo + club signup).
+export const AUTO_POPUPS_ENABLED: boolean = false;
 
 // Shown once per visit, shortly after the shop opens. Can be reopened from the top strip.
 export const PromoPopup = () => {
@@ -18,7 +21,7 @@ export const PromoPopup = () => {
 
     let t: ReturnType<typeof setTimeout> | undefined;
     try {
-      if (!sessionStorage.getItem(SESSION_KEY)) {
+      if (AUTO_POPUPS_ENABLED && !sessionStorage.getItem(SESSION_KEY)) {
         t = setTimeout(() => {
           // Never interrupt a shopper who is choosing a color or using another dialog.
           if (document.querySelector('[role="dialog"][data-state="open"]')) return;

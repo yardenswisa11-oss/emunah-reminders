@@ -7,6 +7,7 @@ import { requestClubAccess } from "@/lib/clubRegistration";
 import { Button } from "@/components/ui/button";
 import ClubMailingConsent from "./ClubMailingConsent";
 import ClubSignupResult from "./ClubSignupResult";
+import { AUTO_POPUPS_ENABLED } from "./PromoPopup";
 
 const STORAGE_KEY = "newsletter_popup_v1";
 
@@ -41,7 +42,7 @@ export const NewsletterPopup = () => {
     try {
       const seen = localStorage.getItem(STORAGE_KEY);
       const promoAlreadyShown = sessionStorage.getItem("promo_popup_shown_v1");
-      if (!seen) {
+      if (AUTO_POPUPS_ENABLED && !seen) {
         if (promoAlreadyShown) t = setTimeout(show, 8000);
         else window.addEventListener("promo-popup-closed", afterPromo, { once: true });
       }
