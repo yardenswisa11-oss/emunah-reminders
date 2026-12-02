@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { z } from "zod";
 import { fittingEmailSchema } from "./fittingAccessStore";
-import { clubTryOnSchema, runClubTryOn, tryOnDay } from "./virtualTryOn";
+import { clubTryOnSchema, fittingQuotaKey, runClubTryOn, tryOnDay } from "./virtualTryOn";
 
 export const checkFittingClubAccess = createServerFn({ method: "POST" })
   .inputValidator(z.object({ email: fittingEmailSchema }).strict())
@@ -31,11 +31,9 @@ export const generateClubTryOn = createServerFn({ method: "POST" })
         return fetch(input, { ...init, headers });
       } },
     });
-    // A connection-derived identifier is a quota key, never an account identity.
+    // IP limits eligibility checks; the daily generation quota is per club email.
     const ip = getRequestHeader("cf-connecting-ip") ?? getRequestHeader("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-    const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`public-fitting:${ip}`));
-    const hex = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
-    const bucket = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
+    const bucket = await fittingQuotaKey(data.email);
     const day = tryOnDay(new Date());
     const reservationId = crypto.randomUUID();
     // Privileged access is limited to promotional eligibility and quota writes.

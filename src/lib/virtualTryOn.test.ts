@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { clubTryOnSchema, publicTryOnSchema, runClubTryOn, runPublicTryOn, tryOnDay, type FittingServices } from "./virtualTryOn";
+import { clubTryOnSchema, fittingQuotaKey, publicTryOnSchema, runClubTryOn, runPublicTryOn, tryOnDay, type FittingServices } from "./virtualTryOn";
 
 const input = { userImage: "data:image/png;base64,aGVsbG8=", productId: "00000000-0000-4000-8000-000000000001", tyingStyle: "classic" as const };
 const result = { image: "data:image/png;base64,aGVsbG8=", recommendation: "מתאים", remaining: 0 };
@@ -10,6 +10,34 @@ const services = (): FittingServices => ({
 });
 
 describe("public virtual fitting", () => {
+  it("allows one fitting per email per day without sharing another email's usage", async () => {
+    const used = new Set<string>();
+    const deps = services();
+    const run = async (email: string, now = new Date("2026-12-02T12:00:00Z")) => {
+      const bucket = `${await fittingQuotaKey(email)}:${tryOnDay(now)}`;
+      return runClubTryOn(clubTryOnSchema.parse({ ...input, email }), {
+        ...deps,
+        isEligible: async () => true,
+        reserve: async () => {
+          if (used.has(bucket)) return false;
+          used.add(bucket);
+          return true;
+        },
+      });
+    };
+    await expect(run("first@example.com")).resolves.toEqual(result);
+    await expect(run("second@example.com")).resolves.toEqual(result);
+    await expect(run("  FIRST@Example.com ")).rejects.toThrow("המדידה היומית");
+    expect(deps.generate).toHaveBeenCalledTimes(2);
+    await expect(run("first@example.com", new Date("2026-12-02T22:00:00Z"))).resolves.toEqual(result);
+    expect(deps.generate).toHaveBeenCalledTimes(3);
+  });
+  it("derives a stable opaque quota identifier from normalized email", async () => {
+    const key = await fittingQuotaKey("first@example.com");
+    expect(key).toMatch(/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/);
+    expect(await fittingQuotaKey(" FIRST@EXAMPLE.COM ")).toBe(key);
+    expect(await fittingQuotaKey("second@example.com")).not.toBe(key);
+  });
   it("generates for an eligible club email without an authenticated account or verification", async () => {
     const deps = services();
     const isEligible = vi.fn().mockResolvedValue(true);

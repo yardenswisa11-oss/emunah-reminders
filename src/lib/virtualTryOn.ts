@@ -27,6 +27,14 @@ export type PublicTryOnInput = z.infer<typeof publicTryOnSchema>;
 export const clubTryOnSchema = publicTryOnSchema.extend({ email: fittingEmailSchema });
 export type ClubTryOnInput = z.infer<typeof clubTryOnSchema>;
 
+// Promotional quota only: normalized email is never an authenticated identity.
+export async function fittingQuotaKey(email: string): Promise<string> {
+  const normalized = fittingEmailSchema.parse(email);
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`club-fitting-email:v1:${normalized}`));
+  const hex = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
+}
+
 export function tryOnDay(now: Date): string {
   const parts = new Intl.DateTimeFormat("en", {
     timeZone: "Asia/Jerusalem", year: "numeric", month: "2-digit", day: "2-digit",
