@@ -28,7 +28,6 @@ const VirtualTryOn = () => {
   const generateFitting = useServerFn(generateClubTryOn);
   const fittingEmail = useFittingAccessStore((state) => state.email);
   const hydrateFitting = useFittingAccessStore((state) => state.hydrate);
-  const leaveFitting = useFittingAccessStore((state) => state.leave);
   const search = useSearch({ strict: false });
   const returningToFitting = "tryon" in search && (search.tryon === "1" || search.tryon === 1);
   const [open, setOpen] = useState(false);
@@ -227,7 +226,6 @@ const VirtualTryOn = () => {
           <div className="space-y-6 mt-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
               <span dir="ltr" className="text-muted-foreground break-all">{fittingEmail}</span>
-              <Button variant="ghost" size="sm" onClick={() => { reset(); leaveFitting(); }}>החלפת מייל</Button>
             </div>
             {/* Step 1: photo */}
             <section>
