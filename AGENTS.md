@@ -2,6 +2,7 @@
 
 - Virtual fitting checks club eligibility server-side; daily quota keys hash normalized email, not IP, so members do not share usage. Email entry never grants a session or private records; validate catalog IDs.
 - Fitting entry email lives only in session storage; each generation rechecks eligibility so browser entry cannot bypass it.
+- Fitting uses Lite image + text calls; failed advice preserves the generated image.
 
 - Product cards and details share `ProductPurchaseDialog` for explicit available-variant selection; quick checkout uses a session-only `quickPurchaseStore` selected by `?quick=1`, never clearing or adding to the normal cart — direct purchases must preserve existing shopping items.
 

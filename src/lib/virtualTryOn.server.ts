@@ -1,4 +1,4 @@
-import { generateChatCompletion, GatewayError } from "@lovable.dev/ai-gateway";
+import { generateImage, streamChatCompletion, GatewayError } from "@lovable.dev/ai-gateway";
 import { TYING_STYLES, type TyingKey, type PublicTryOnInput, type FittingProduct, type FittingResult } from "./virtualTryOn";
 
 const TYING_PROMPTS: Record<TyingKey, string> = {
@@ -46,9 +46,8 @@ Then, in addition to the image, write a short, warm styling recommendation in HE
 Return BOTH the generated image and the Hebrew text.`;
 
     try {
-      // The retired preview slug already resolves to this same model at the gateway.
-      const response = await generateChatCompletion({
-        model: "google/gemini-3.1-flash-image",
+      const response = await generateImage({
+        model: "google/gemini-3.1-flash-lite-image",
         modalities: ["image", "text"],
         messages: [{ role: "user", content: [
           { type: "text", text: prompt },
@@ -56,13 +55,30 @@ Return BOTH the generated image and the Hebrew text.`;
           { type: "image_url", image_url: { url: scarfImage } },
         ] }],
       });
-      const message = response.choices[0]?.message;
-      const image = message?.images?.[0]?.image_url.url;
+      const output = response.data[0];
+      const image = output?.url || (output?.b64_json ? `data:image/png;base64,${output.b64_json}` : "");
       if (!image) {
         await release();
         throw new Error("המדידה לא החזירה תמונה. נסי תמונה אחרת.");
       }
-      return { image, recommendation: message?.content ?? "", remaining: 0 };
+      // The image surface returns only images; a cheap text call preserves styling advice.
+      let recommendation = "";
+      try {
+        const advice = await streamChatCompletion({
+          model: "google/gemini-3.1-flash-lite",
+          messages: [{ role: "user", content: [
+            { type: "text", text: `כתבי המלצת סטיילינג חמה וקצרה בעברית (3–5 משפטים) על המטפחת "${productTitle}" בקשירת "${tyingStyle}" בתמונה: התייחסי לצבעים ולדוגמה שנראים, לאירועים מתאימים ולבגדים ותכשיטים. אל תמציאי תכונות שאינן נראות.` },
+            { type: "image_url", image_url: { url: image } },
+          ] }],
+        });
+        for await (const event of advice) {
+          if ("choices" in event) recommendation += event.choices[0]?.delta.content ?? "";
+        }
+      } catch (error) {
+        // A failed recommendation must not discard a successful, already billed image.
+        console.error("Fitting recommendation failed", error instanceof GatewayError ? error.code : "application_error");
+      }
+      return { image, recommendation, remaining: 0 };
     } catch (error) {
       if (error instanceof GatewayError) {
         // Only release a reservation when generation is known not to have started.
