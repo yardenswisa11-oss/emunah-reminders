@@ -386,6 +386,9 @@ const VirtualTryOn = () => {
             </section>
 
             {/* Step 4: generate */}
+            <p className="rounded-lg border border-gold/40 bg-gold/10 px-3 py-2 text-sm text-warm-white">
+              <strong className="text-gold">חשוב:</strong> הישארי במסך הזה עד שהתמונה מופיעה. יציאה באמצע עלולה לנצל את המדידה היומית שלך.
+            </p>
             <section className="flex flex-wrap gap-2">
               <Button
                 onClick={generate}
@@ -411,6 +414,7 @@ const VirtualTryOn = () => {
               <div className="rounded-xl border border-gold/30 bg-black/40 p-8 text-center">
                 <Loader2 className="h-10 w-10 text-gold animate-spin mx-auto mb-3" />
                 <p className="text-warm-white/80">ה-AI מודד עלייך את המטפחת... זה לוקח כ-20 שניות</p>
+                <p className="mt-2 text-sm font-bold text-gold">נא לא לצאת מהמסך ולא לסגור את החלון</p>
               </div>
             )}
 
