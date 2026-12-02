@@ -6,7 +6,7 @@ import { storefrontApiRequest, STOREFRONT_PRODUCTS_QUERY, ShopifyProduct } from 
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
-import { generateClubTryOn } from "@/lib/virtualTryOn.functions";
+import { confirmFittingDelivered, generateClubTryOn } from "@/lib/virtualTryOn.functions";
 import { TYING_STYLES, type TyingKey } from "@/lib/virtualTryOn";
 import { useFittingAccessStore } from "@/lib/fittingAccessStore";
 import { Link } from "@/lib/router-compat";
@@ -26,6 +26,7 @@ function fileToDataUrl(file: File): Promise<string> {
 
 const VirtualTryOn = () => {
   const generateFitting = useServerFn(generateClubTryOn);
+  const confirmDelivered = useServerFn(confirmFittingDelivered);
   const fittingEmail = useFittingAccessStore((state) => state.email);
   const hydrateFitting = useFittingAccessStore((state) => state.hydrate);
   const search = useSearch({ strict: false });
@@ -154,6 +155,9 @@ const VirtualTryOn = () => {
       });
       setResultImage(result.image);
       setRecommendation(result.recommendation);
+      // The daily fitting counts only once the picture is actually here.
+      // Awaited so the button stays busy until the attempt is final.
+      await confirmDelivered({ data: { email: fittingEmail } }).catch(() => {});
     } catch (e: unknown) {
       const raw = e instanceof Error ? e.message : "";
       const msg = /non-2xx|Failed to send|FunctionsHttpError|fetch/i.test(raw)

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { clubTryOnSchema, fittingQuotaKey, publicTryOnSchema, runClubTryOn, runPublicTryOn, tryOnDay, type FittingServices } from "./virtualTryOn";
+import { clubTryOnSchema, fittingQuotaKey, publicTryOnSchema, reserveFitting, runClubTryOn, runPublicTryOn, tryOnDay, type FittingServices, FITTING_DELIVERED, FITTING_RETRY, FITTING_STARTED } from "./virtualTryOn";
 
 const input = { userImage: "data:image/png;base64,aGVsbG8=", productId: "00000000-0000-4000-8000-000000000001", tyingStyle: "classic" as const };
 const result = { image: "data:image/png;base64,aGVsbG8=", recommendation: "מתאים", remaining: 0 };
@@ -87,5 +87,19 @@ describe("public virtual fitting", () => {
   it("rejects photos over the existing 4 MB limit", () => {
     const userImage = "data:image/png;base64," + "A".repeat(Math.ceil((4 * 1024 * 1024 + 1) / 3) * 4);
     expect(publicTryOnSchema.safeParse({ ...input, userImage }).success).toBe(false);
+  });
+  it("gives one retry when the picture never arrived, and none once it was received", async () => {
+    let row: number | null = null;
+    const store = {
+      start: async () => { if (row !== null) return false; row = FITTING_STARTED; return true; },
+      claimRetry: async () => { if (row !== FITTING_STARTED) return false; row = FITTING_RETRY; return true; },
+    };
+    expect(await reserveFitting(store)).toBe("first");
+    expect(await reserveFitting(store)).toBe("retry"); // connection dropped, nothing confirmed
+    expect(await reserveFitting(store)).toBeNull();
+    row = null;
+    expect(await reserveFitting(store)).toBe("first");
+    row = FITTING_DELIVERED; // browser confirmed the picture
+    expect(await reserveFitting(store)).toBeNull();
   });
 });

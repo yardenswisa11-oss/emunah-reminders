@@ -1,8 +1,8 @@
 # Project rules
 
-- Virtual fitting checks club eligibility server-side; daily quota keys hash normalized email, not IP, so members do not share usage. Email entry never grants a session or private records; validate catalog IDs.
-- Fitting entry email lives only in session storage; each generation rechecks eligibility. Lite image + text calls; failed advice keeps the image.
-- Fitting advice is written from the catalog photo and stored in service-role-only `fitting_advice_cache` (product + tying style + photo URL) — repeats cost no AI call; try-on images are never cached.
+- Virtual fitting rechecks club eligibility server-side on every generation; the email (session storage only) grants no session or private data. Daily quota keys hash the normalized email, not IP — members never share usage. Validate catalog IDs.
+- A daily fitting row is `started` until the browser confirms the picture arrived (`confirmFittingDelivered`); an unconfirmed row allows one retry via `reserveFitting` — a dropped connection must not burn the day.
+- Fitting uses Lite image + text calls; failed advice keeps the image. Advice comes from the catalog photo and is stored in service-role-only `fitting_advice_cache`; try-on images are never cached.
 - Frozen reminders functions have no pg_cron job; if the Torah-lesson check returns, run it twice daily — owner minimises server time.
 
 - Product cards and details share `ProductPurchaseDialog` for explicit available-variant selection; quick checkout uses a session-only `quickPurchaseStore` selected by `?quick=1`, never clearing or adding to the normal cart — direct purchases must preserve existing shopping items.

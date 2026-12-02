@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { z } from "zod";
 import { fittingEmailSchema } from "./fittingAccessStore";
-import { clubTryOnSchema, fittingQuotaKey, runClubTryOn, tryOnDay } from "./virtualTryOn";
+import { clubTryOnSchema, fittingQuotaKey, reserveFitting, runClubTryOn, tryOnDay, FITTING_DELIVERED, FITTING_RETRY, FITTING_STARTED } from "./virtualTryOn";
 
 export const checkFittingClubAccess = createServerFn({ method: "POST" })
   .inputValidator(z.object({ email: fittingEmailSchema }).strict())
@@ -36,6 +36,7 @@ export const generateClubTryOn = createServerFn({ method: "POST" })
     const bucket = await fittingQuotaKey(data.email);
     const day = tryOnDay(new Date());
     const reservationId = crypto.randomUUID();
+    let reserved: "first" | "retry" | null = null;
     // Privileged access is limited to promotional eligibility and quota writes.
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { generateFittingImage } = await import("./virtualTryOn.server");
@@ -52,17 +53,32 @@ export const generateClubTryOn = createServerFn({ method: "POST" })
         return { title: product.title, categories: product.product_type ?? [], image };
       },
       reserve: async () => {
-        // The existing UNIQUE(user_id, usage_date) makes concurrent inserts atomic.
-        const { error } = await supabaseAdmin.from("virtual_tryon_usage").insert({
-          id: reservationId, user_id: bucket, usage_date: day, count: 1,
+        reserved = await reserveFitting({
+          // The existing UNIQUE(user_id, usage_date) makes concurrent inserts atomic.
+          start: async () => {
+            const { error } = await supabaseAdmin.from("virtual_tryon_usage").insert({
+              id: reservationId, user_id: bucket, usage_date: day, count: FITTING_STARTED,
+            });
+            if (error?.code === "23505") return false;
+            if (error) throw new Error("לא ניתן להתחיל מדידה כרגע. נסי שוב מאוחר יותר.");
+            return true;
+          },
+          claimRetry: async () => {
+            const { data: rows, error } = await supabaseAdmin.from("virtual_tryon_usage")
+              .update({ count: FITTING_RETRY }).eq("user_id", bucket).eq("usage_date", day)
+              .eq("count", FITTING_STARTED).select("id");
+            if (error) throw new Error("לא ניתן להתחיל מדידה כרגע. נסי שוב מאוחר יותר.");
+            return rows.length > 0;
+          },
         });
-        if (error?.code === "23505") return false;
-        if (error) throw new Error("לא ניתן להתחיל מדידה כרגע. נסי שוב מאוחר יותר.");
-        return true;
+        return reserved !== null;
       },
       generate: (input, product) => generateFittingImage(input, product, async () => {
-        const { error } = await supabaseAdmin.from("virtual_tryon_usage").delete()
-          .eq("id", reservationId).eq("user_id", bucket).eq("usage_date", day);
+        // Generation never started: give the attempt back.
+        const usage = supabaseAdmin.from("virtual_tryon_usage");
+        const { error } = reserved === "retry"
+          ? await usage.update({ count: FITTING_STARTED }).eq("user_id", bucket).eq("usage_date", day).eq("count", FITTING_RETRY)
+          : await usage.delete().eq("id", reservationId).eq("user_id", bucket).eq("usage_date", day);
         if (error) console.error("Fitting reservation release failed", error.code);
       }, {
         // Keyed by scarf + tying style; a replaced catalog photo invalidates the stored text.
@@ -80,4 +96,16 @@ export const generateClubTryOn = createServerFn({ method: "POST" })
         },
       }),
     });
+  });
+
+// The browser reports that the picture arrived; only then is the first attempt final.
+export const confirmFittingDelivered = createServerFn({ method: "POST" })
+  .inputValidator(z.object({ email: fittingEmailSchema }).strict())
+  .handler(async ({ data }) => {
+    setResponseHeader("Cache-Control", "no-store");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("virtual_tryon_usage").update({ count: FITTING_DELIVERED })
+      .eq("user_id", await fittingQuotaKey(data.email)).eq("usage_date", tryOnDay(new Date())).eq("count", FITTING_STARTED);
+    if (error) console.error("Fitting delivery confirmation failed", error.code);
+    return { ok: !error };
   });

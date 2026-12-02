@@ -43,6 +43,22 @@ export function tryOnDay(now: Date): string {
   return `${value("year")}-${value("month")}-${value("day")}`;
 }
 
+// Daily usage row states. A fitting counts only once the browser confirms the picture arrived,
+// so a dropped connection leaves one retry instead of burning the day.
+export const FITTING_STARTED = 0;
+export const FITTING_DELIVERED = 1;
+export const FITTING_RETRY = 2;
+export type FittingQuotaStore = {
+  /** Creates today's row as started; false when one already exists. */
+  start: () => Promise<boolean>;
+  /** Atomically turns an undelivered started row into the single retry. */
+  claimRetry: () => Promise<boolean>;
+};
+export async function reserveFitting(store: FittingQuotaStore): Promise<"first" | "retry" | null> {
+  if (await store.start()) return "first";
+  return await store.claimRetry() ? "retry" : null;
+}
+
 export type FittingProduct = { title: string; categories: string[]; image: string };
 export type FittingResult = { image: string; recommendation: string; remaining: number };
 export type FittingServices = {
