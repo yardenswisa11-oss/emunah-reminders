@@ -7,6 +7,7 @@ import GivingBanner from "@/components/shop/GivingBanner";
 import VideoGallery from "@/components/shop/VideoGallery";
 import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
+import StickyCategoryBar from "@/components/shop/StickyCategoryBar";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
 import PromoPopup from "@/components/shop/PromoPopup";
 import VirtualTryOn from "@/components/shop/VirtualTryOn";
@@ -186,9 +187,26 @@ const Shop = () => {
   }, [products, activeCat, searchQ, sort, staticCategories]);
 
 
+  // Scroll to a part of this page without adding "#..." to the address, so the
+  // shop keeps one clean address (the links still work before the page is ready).
+  const scrollToSection = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const jumpTo = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    scrollToSection(id);
+  };
+
   return (
     <div className="min-h-screen bg-background font-shop-body">
-      <ShopHeader />
+      <ShopHeader
+        below={
+          <StickyCategoryBar
+            watchId="categories"
+            items={staticCategories.map((c) => ({ key: c.key, label: categoryOverrides[c.key]?.label || c.label }))}
+            onShowAll={() => scrollToSection("products")}
+          />
+        }
+      />
       <PromoBanner />
 
 
@@ -253,11 +271,11 @@ const Shop = () => {
                   קולקציית פרימיום חדשה — תחרה, פייטים ועיטורי זהב בעבודת יד. אלגנטיות שמכתירה אותך.
                 </p>
                 <div className="mt-6 flex items-center gap-3 flex-wrap">
-                  <a href="#products" className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-7 py-3 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all">
+                  <a href="#products" onClick={jumpTo("products")} className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-7 py-3 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all">
                     <Sparkles className="h-4 w-4" />
                     גלי את הקולקציה
                   </a>
-                  <a href="#categories" className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/50 backdrop-blur-sm px-7 py-3 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all">
+                  <a href="#categories" onClick={jumpTo("categories")} className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/50 backdrop-blur-sm px-7 py-3 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all">
                     קטגוריות
                   </a>
                 </div>
@@ -289,11 +307,11 @@ const Shop = () => {
                 קולקציית פרימיום חדשה — תחרה, פייטים ועיטורי זהב בעבודת יד. אלגנטיות שמכתירה אותך.
               </p>
               <div className="mt-8 flex items-center gap-3 flex-wrap justify-end">
-                <a href="#products" className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-8 py-3.5 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all">
+                <a href="#products" onClick={jumpTo("products")} className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-8 py-3.5 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all">
                   <Sparkles className="h-4 w-4" />
                   גלי את הקולקציה
                 </a>
-                <a href="#categories" className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/40 backdrop-blur-sm px-8 py-3.5 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all">
+                <a href="#categories" onClick={jumpTo("categories")} className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/40 backdrop-blur-sm px-8 py-3.5 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all">
                   קטגוריות
                 </a>
               </div>
@@ -365,7 +383,7 @@ const Shop = () => {
         <GivingBanner className="mb-10" />
 
         {/* Categories - Image Cards */}
-        <div id="categories" className="mb-12">
+        <div id="categories" className="mb-12 scroll-mt-28 md:scroll-mt-32">
           <div className="flex items-center justify-between mb-6">
             <h2 className="font-shop text-2xl md:text-3xl font-bold text-gold">קטגוריות</h2>
             {activeCat !== "all" && (
@@ -587,7 +605,7 @@ const Shop = () => {
         <ShopBenefits />
 
         {/* Toolbar */}
-        <div id="products" className="scroll-mt-28 md:scroll-mt-32 flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-gold/15 pb-4">
+        <div id="products" className="scroll-mt-36 md:scroll-mt-32 flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-gold/15 pb-4">
           <p className="text-sm text-warm-white/70 font-shop-body">
             {activeCat === "scarves" && <span className="ml-2 text-gold">כל המטפחות ·</span>}
             {loading ? "טוען..." : `${filtered.length} ${filtered.length === 1 ? "מוצר" : "מוצרים"}`}

@@ -16,7 +16,7 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
     <section
       dir="rtl"
       aria-label="מבצע השקה"
-      className={`relative isolate overflow-hidden bg-navy-deep ${compact ? "py-2" : "py-3 md:py-8"}`}
+      className={`relative isolate overflow-hidden bg-navy-deep ${compact ? "py-2" : "py-1.5 md:py-8"}`}
     >
       <div className="pointer-events-none absolute inset-0 bg-divine-glow opacity-70" />
       <div className="relative mx-auto max-w-6xl px-3 md:px-4">
@@ -39,19 +39,19 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
             />
             <div className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 animate-[promoShimmer_7s_ease-in-out_infinite] bg-gradient-to-l from-transparent via-gold-light/10 to-transparent" />
 
-            <div className="relative grid grid-cols-[5.75rem_1fr] items-center gap-3 px-5 py-5 md:grid-cols-[13rem_1fr] md:gap-10 md:px-14 md:py-9">
+            <div className="relative grid grid-cols-[4.5rem_1fr] items-center gap-3 px-4 py-3 md:grid-cols-[13rem_1fr] md:gap-10 md:px-14 md:py-9">
               {/* Medallion */}
-              <div className="relative mx-auto flex h-[5.5rem] w-[5.5rem] items-center justify-center md:h-48 md:w-48">
+              <div className="relative mx-auto flex h-[4.5rem] w-[4.5rem] items-center justify-center md:h-48 md:w-48">
                 <div className="absolute inset-0 rounded-full border border-gold/40" />
                 <div className="absolute inset-1 rounded-full border border-dashed border-gold-light/35 md:inset-2" />
-                <div className="absolute inset-2 rounded-full bg-gradient-gold p-px shadow-gold md:inset-4">
+                <div className="absolute inset-1.5 rounded-full bg-gradient-gold p-px shadow-gold md:inset-4">
                   <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-full border border-gold-light/25 bg-navy-deep">
                     <div className="absolute inset-0 bg-divine-glow opacity-80" />
                     <Crown className="relative mb-0.5 hidden h-5 w-5 text-gold-light md:block" strokeWidth={1.25} />
-                    <span className="relative font-display text-[2rem] font-bold leading-none text-promo-highlight drop-shadow-[0_0_16px_hsl(var(--promo-highlight)/0.4)] md:text-7xl">
+                    <span className="relative font-display text-[1.6rem] font-bold leading-none text-promo-highlight drop-shadow-[0_0_16px_hsl(var(--promo-highlight)/0.4)] md:text-7xl">
                       {LAUNCH_PERCENT}%
                     </span>
-                    <span className="relative mt-1 font-shop text-[8px] font-semibold tracking-[0.28em] text-gold-light md:text-xs">הנחה</span>
+                    <span className="relative mt-0.5 font-shop text-[9px] font-semibold tracking-[0.2em] md:mt-1 md:tracking-[0.28em] text-gold-light md:text-xs">הנחה</span>
                   </div>
                 </div>
                 <Gem className="absolute -right-0.5 top-1/2 h-3 w-3 -translate-y-1/2 fill-navy-deep text-gold-light md:-right-1 md:h-5 md:w-5" strokeWidth={1.25} />
@@ -60,18 +60,18 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
 
               {/* Editorial copy */}
               <div className="min-w-0 text-right">
-                <div className="mb-1.5 flex items-center gap-2 md:mb-3 md:gap-3">
+                <div className="mb-1 flex items-center gap-2 md:mb-3 md:gap-3">
                   <span className="h-px w-5 bg-gradient-to-l from-gold-light to-transparent md:w-10" />
-                  <span className="font-shop text-[9px] font-semibold tracking-[0.22em] text-gold-light md:text-xs md:tracking-[0.35em]">מבצע השקה</span>
+                  <span className="font-shop text-[10px] font-semibold tracking-[0.22em] text-gold-light md:text-xs md:tracking-[0.35em]">מבצע השקה</span>
                   <Sparkles className="h-3 w-3 text-gold-light md:h-4 md:w-4" strokeWidth={1.25} />
                 </div>
 
-                <h2 className="font-display text-[1.65rem] font-bold leading-[1.05] text-warm-white md:text-5xl">
+                <h2 className="font-display text-[1.3rem] font-bold leading-[1.1] text-warm-white md:text-5xl">
                   לרגל ההשקה
-                  <span className="mt-0.5 block text-gold-light md:mt-1">מתחדשות בסטייל</span>
+                  <span className="block text-gold-light md:mt-1">מתחדשות בסטייל</span>
                 </h2>
 
-                <p className="mt-2 font-shop-body text-[11px] leading-relaxed text-warm-white/75 md:mt-3 md:text-base">
+                <p className="mt-1 font-shop-body text-[11px] leading-snug text-warm-white/80 md:mt-3 md:leading-relaxed md:text-base">
                   על כל המטפחות בקולקציות הנבחרות
                 </p>
 
@@ -83,12 +83,12 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
                   ))}
                 </div>
 
-                <div className="mt-3 flex items-center gap-3 md:mt-5">
+                <div className="mt-2 flex items-center gap-2 md:mt-5 md:gap-3">
                   <Button
                     variant="secondary"
                     type="button"
                     onClick={scrollToProducts}
-                    className="group inline-flex h-11 items-center gap-2 rounded-full bg-gold-light px-4 font-shop text-xs font-bold text-primary-foreground shadow-gold transition-all hover:bg-gold-light hover:scale-[1.02] hover:shadow-gold-lg md:px-7 md:text-sm"
+                    className="group inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-gold-light px-4 md:h-11 font-shop text-xs font-bold text-primary-foreground shadow-gold transition-all hover:bg-gold-light hover:scale-[1.02] hover:shadow-gold-lg md:px-7 md:text-sm"
                   >
                     לבחירת מטפחות
                     <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span>
@@ -97,9 +97,13 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
                     <Gem className="h-3.5 w-3.5" strokeWidth={1.25} />
                     המחיר אחרי ההנחה מופיע על כל מטפחת
                   </p>
+                  {/* On phones the note sits beside the button to keep the banner short */}
+                  <p className="min-w-0 font-shop-body text-[10px] leading-tight text-gold-light md:hidden">
+                    * החנות רשאית להפסיק את המבצע בכל עת.
+                  </p>
                 </div>
 
-                <p className="mt-2 font-shop-body text-[8px] text-gold-light md:text-[10px]">
+                <p className="mt-2 hidden font-shop-body text-[10px] text-gold-light md:block">
                   * החנות רשאית להפסיק את המבצע בכל עת.
                 </p>
               </div>

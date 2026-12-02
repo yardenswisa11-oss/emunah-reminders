@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@/lib/router-compat";
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import { Instagram, Search, Heart, X, Menu, Crown, Sparkles, Tag, Layers, Home, Info, Heart as HeartIcon } from "lucide-react";
 import { CartDrawer } from "./CartDrawer";
 import { ShopShareButton } from "./ShopShareButton";
@@ -22,7 +22,7 @@ const MENU_CATEGORIES: { key: string; label: string; icon: typeof Layers; coming
   { key: "volume", label: "נפחים", icon: Layers },
 ];
 
-export const ShopHeader = () => {
+export const ShopHeader = ({ below }: { below?: ReactNode } = {}) => {
   const wishCount = useWishlistStore((s) => s.ids.length);
   const menuCategories = MENU_CATEGORIES;
   const [scrolled, setScrolled] = useState(false);
@@ -242,6 +242,7 @@ export const ShopHeader = () => {
           </form>
         </div>
       )}
+      {below}
     </header>
   );
 };

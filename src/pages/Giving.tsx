@@ -42,21 +42,22 @@ const Giving = () => {
 
     <main>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-gold/40 bg-gradient-to-br from-ivory via-cream to-ivory text-ivory-foreground">
+      <section className="relative overflow-hidden bg-gradient-to-br from-ivory via-cream to-ivory text-ivory-foreground">
         <div className="pointer-events-none absolute -top-32 -left-32 h-80 w-80 rounded-full bg-gold/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 -right-32 h-80 w-80 rounded-full bg-gold/20 blur-3xl" />
-        <div className="relative container max-w-4xl mx-auto px-5 py-14 md:py-24 flex flex-col items-center gap-5 text-center">
+        <div className="relative container max-w-4xl mx-auto px-5 pt-14 pb-28 md:pt-24 md:pb-44 flex flex-col items-center gap-5 text-center">
           <span className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/60 bg-ivory shadow-gold">
             <Crown className="h-8 w-8 text-gold-dark" aria-hidden="true" />
           </span>
           <span className="text-xs tracking-[0.2em] text-gold-dark font-shop font-semibold">
             מיזם חסד קבוע של באמונה שלמה
           </span>
-          <h1 className="font-shop text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
+          {/* The emojis are decoration only and sit outside the heading */}
+          <div className="font-shop text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
             <span aria-hidden="true">👑 </span>
-            <span className="text-gold-dark">״הכתר שלך – השמחה שלה״</span>
+            <h1 className="inline text-gold-dark">״הכתר שלך – השמחה שלה״</h1>
             <span aria-hidden="true"> 🤍</span>
-          </h1>
+          </div>
           <div className="h-px w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
           <p className="max-w-2xl font-shop text-lg md:text-2xl leading-relaxed">
             את מתחדשת במטפחת שאת אוהבת, וביחד אנחנו זוכות לשמח עוד כלה.
@@ -71,6 +72,11 @@ const Giving = () => {
             </p>
           )}
         </div>
+        {/* Soft fade from the light opening into the black page below */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 md:h-40 bg-gradient-to-b from-transparent via-black/45 to-black"
+        />
       </section>
 
       <div className="container max-w-5xl mx-auto px-5 py-14 md:py-20 space-y-16 md:space-y-20">
