@@ -3,7 +3,8 @@ import { Crown, Mail, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { requestClubAccess } from "@/lib/clubRegistration";
+import { useClubSignup } from "./useClubSignup";
+import ClubOtpFields from "./ClubOtpFields";
 import ClubMailingConsent from "./ClubMailingConsent";
 import { toast } from "sonner";
 import ClubSignupResult from "./ClubSignupResult";
@@ -12,6 +13,7 @@ import { Link } from "@/lib/router-compat";
 import { useSearch } from "@tanstack/react-router";
 
 export default function ClubEmailRegistration() {
+  const signup = useClubSignup();
   const search = useSearch({ strict: false });
   const forFitting = "fitting" in search && (search.fitting === "1" || search.fitting === 1);
   const enterFitting = useFittingAccessStore((state) => state.enter);
@@ -27,7 +29,8 @@ export default function ClubEmailRegistration() {
     setLoading(true);
     setError("");
     try {
-      const result = await requestClubAccess(email, mailingConsent);
+      const result = await signup.submit(email, mailingConsent);
+      if (!result) return;
       setAlreadyMember(result === "already-member");
       if (result === "already-member") toast.success("את כבר חברת מועדון 💛");
       setSent(true);
@@ -54,10 +57,11 @@ export default function ClubEmailRegistration() {
           <p className="text-muted-foreground mb-7">הצטרפי במייל וקבלי 10% הנחה לקנייה הראשונה — ללא כפל הנחות.</p>
           <form onSubmit={submit} className="space-y-4 text-right">
             <Label htmlFor="club-email">המייל שלך</Label>
-            <Input id="club-email" type="email" autoComplete="email" dir="ltr" required maxLength={255} value={email} onChange={(event) => setEmail(event.target.value)} />
+            <Input id="club-email" type="email" autoComplete="email" dir="ltr" required disabled={!!signup.pendingEmail} maxLength={255} value={email} onChange={(event) => setEmail(event.target.value)} />
             <ClubMailingConsent id="club-mailing" checked={mailingConsent} onChange={setMailingConsent} />
+            {signup.pendingEmail && <ClubOtpFields signup={signup} id="club-code" />}
             <Button type="submit" disabled={loading || !mailingConsent} className="w-full h-12 bg-gradient-gold text-primary-foreground font-bold">
-              {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "הצטרפי למועדון"}
+              {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : signup.pendingEmail ? "אימות והצטרפות למועדון" : "שלחי קוד אימות"}
             </Button>
           </form>
         </>

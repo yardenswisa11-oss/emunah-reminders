@@ -1,8 +1,18 @@
 import { describe, expect, it, vi } from "vitest";
-import { clubMembershipSchema, confirmMembershipEmail, requireActiveClubMembership } from "./clubConfirmation";
+import { clubMembershipSchema, confirmMembershipEmail, requireActiveClubMembership, requireVerifiedClubEmail } from "./clubConfirmation";
 
 const membership = { id: "2c6c136a-d68d-4e72-a128-72bbb22a0013", alreadyMember: false, mailingConsent: true, welcomeSent: false };
 describe("club confirmation emails", () => {
+  it("refuses club registration before email verification", () => {
+    expect(() => requireVerifiedClubEmail(null, "member@example.com")).toThrow();
+    expect(() => requireVerifiedClubEmail({ email: "member@example.com" }, "member@example.com")).toThrow();
+  });
+  it("refuses registering another email using a confirmed session", () => {
+    expect(() => requireVerifiedClubEmail({ email: "owner@example.com", email_confirmed_at: "2026-12-02T16:00:00Z" }, "other@example.com")).toThrow();
+  });
+  it("allows only the confirmed matching email", () => {
+    expect(() => requireVerifiedClubEmail({ email: "Member@Example.com", email_confirmed_at: "2026-12-02T16:00:00Z" }, "member@example.com")).not.toThrow();
+  });
   it("rejects removed subscribers before signup success or welcome sending", () => {
     expect(() => requireActiveClubMembership({ unsubscribed_at: "2026-11-29T11:44:10.322Z" })).toThrow();
   });

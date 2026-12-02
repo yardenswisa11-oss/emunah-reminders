@@ -4,7 +4,7 @@ export function checkoutEmailToken(confirmationUrl: string, token: string | null
     const url = new URL(confirmationUrl);
     const destination = url.searchParams.get("redirect_to");
     const path = destination ? new URL(destination, url.origin).pathname : url.pathname;
-    return path === "/checkout" ? token ?? "" : "";
+    return path === "/checkout" || path === "/club" ? token ?? "" : "";
   } catch {
     return "";
   }

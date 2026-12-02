@@ -29,7 +29,7 @@ export const MagicLinkEmail = ({
       <Container style={container}>
         <Heading style={h1}>אישור המייל וכניסה</Heading>
         <Text style={text}>
-          {token ? 'הזיני את הקוד הבא במסך שבו ביקשת אותו. אין צורך לצאת מהקופה.' : `לחצי על הכפתור כדי לאמת את המייל ולהיכנס אל ${siteName}.`}
+          {token ? 'הזיני את הקוד הבא באתר, במסך שבו ביקשת אותו.' : `לחצי על הכפתור כדי לאמת את המייל ולהיכנס אל ${siteName}.`}
         </Text>
         {token && <Text dir="ltr" style={{ ...h1, textAlign: 'center' }}> {token} </Text>}
         {!token && (

@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Sparkles, Gift, Loader2 } from "lucide-react";
 import { toast } from "@/components/ui/sonner";
-import { requestClubAccess } from "@/lib/clubRegistration";
+import { useClubSignup } from "./useClubSignup";
+import ClubOtpFields from "./ClubOtpFields";
 import { Button } from "@/components/ui/button";
 import ClubMailingConsent from "./ClubMailingConsent";
 import ClubSignupResult from "./ClubSignupResult";
@@ -12,6 +13,7 @@ import { AUTO_POPUPS_ENABLED } from "./PromoPopup";
 const STORAGE_KEY = "newsletter_popup_v1";
 
 export const NewsletterPopup = () => {
+  const signup = useClubSignup();
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -68,7 +70,8 @@ export const NewsletterPopup = () => {
     }
     setLoading(true);
     try {
-      const result = await requestClubAccess(email, mailingConsent);
+      const result = await signup.submit(email, mailingConsent);
+      if (!result) return;
       setAlreadyMember(result === "already-member");
       setVerified(true);
       if (result === "already-member") toast.success("את כבר חברת מועדון 💛");
@@ -97,12 +100,13 @@ export const NewsletterPopup = () => {
               10% הנחה במתנה ✨
             </DialogTitle>
             <DialogDescription className="font-shop-body text-warm-white/80 text-center">
-              הצטרפי למשפחת באמונה שלמה<br/>וקבלי קוד הנחה לרכישה הראשונה
+              הצטרפי למשפחת באמונה שלמה<br/>וקבלי הנחה לרכישה הראשונה
             </DialogDescription>
 
             <form onSubmit={submit} className="space-y-3 pt-2">
               <input
                 type="email"
+                disabled={!!signup.pendingEmail}
                 required
                 maxLength={255}
                 aria-label="המייל שלך"
@@ -112,12 +116,13 @@ export const NewsletterPopup = () => {
                 className="w-full h-12 rounded-full border border-gold/40 bg-black/60 px-5 text-warm-white placeholder:text-warm-white/40 font-shop-body text-center focus:outline-hidden focus:border-gold"
               />
               <ClubMailingConsent id="popup-club-mailing" checked={mailingConsent} onChange={setMailingConsent} />
+              {signup.pendingEmail && <ClubOtpFields signup={signup} id="popup-club-code" />}
               <Button
                 type="submit"
                 disabled={loading || !mailingConsent}
                 className="w-full h-12 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg transition-all disabled:opacity-60 flex items-center justify-center gap-2"
               >
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "הצטרפי במייל וקבלי את הקוד"}
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : signup.pendingEmail ? "אימות והצטרפות למועדון" : "שלחי קוד אימות"}
               </Button>
               <button
                 type="button"

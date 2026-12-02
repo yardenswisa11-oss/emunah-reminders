@@ -1,5 +1,9 @@
 # Roadmap
 
+## Club signup code verification
+- [x] Hosted code required in page/footer/popup before server-verified matching email may join; mandatory consent, fitting email entry and checkout eligibility preserved
+- [x] 20 tests passed; all three forms checked phone/desktop, invalid code rejected; real hosted code request accepted and send event recorded. Both email templates render code without verification link. Completion and fitting return verified with a real test session and simulated OTP response; membership and consent read back. Real inbox code entry and resend delivery remain unverified.
+
 ## Virtual try-on entry
 - [x] Switched fitting to supported Flash Lite Image plus streamed Lite styling advice; two paired classic/tails comparisons produced inspectable single-person results, measured about 0.14 credits total versus 0.275. Real test-member UI generation/advice and second-attempt quota block passed on mobile; desktop entry checked, 12 tests passed, no runtime/build errors. Production billing savings not yet measured.
 - [x] Daily quota now hashes normalized club email instead of IP; 10 tests passed including independent emails, case/space normalization and next-day reset. Real member generation succeeded despite prior connection usage; second attempt blocked, reload retained entry, no runtime errors.

@@ -1,13 +1,16 @@
 import { z } from "zod";
-import { joinClubByEmail } from "./clubJoin.functions";
+import { supabase } from "@/integrations/supabase/client";
 
 export const clubEmailSchema = z.string().trim().email().max(255).transform((email) => email.toLowerCase());
 
-// Joins with email + mandatory mailing consent; the welcome email contains no coupon code.
+// Requesting a code never creates membership or sends the welcome.
 export async function requestClubAccess(email: string, mailingConsent = false) {
   const parsed = clubEmailSchema.safeParse(email);
   if (!parsed.success) throw new Error("נא להזין כתובת מייל תקינה");
   if (!mailingConsent) throw new Error("יש לאשר קבלת דיוורים כדי להצטרף למועדון.");
-  const result = await joinClubByEmail({ data: { email: parsed.data, mailingConsent: true } });
-  return result.alreadyMember ? ("already-member" as const) : ("joined-member" as const);
+  const { error } = await supabase.auth.signInWithOtp({ email: parsed.data, options: {
+    shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/club`,
+  } });
+  if (error) throw new Error("לא הצלחנו לשלוח קוד אימות. נסי שוב בעוד כמה דקות.");
+  return parsed.data;
 }

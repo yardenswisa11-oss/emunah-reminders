@@ -6,7 +6,8 @@ import { useState } from "react";
 import logoShop from "@/assets/logo-shop.png";
 import FeedbackButton from "@/components/FeedbackButton";
 import PaymentMethods from "@/components/shop/PaymentMethods";
-import { requestClubAccess } from "@/lib/clubRegistration";
+import { useClubSignup } from "./useClubSignup";
+import ClubOtpFields from "./ClubOtpFields";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import ClubMailingConsent from "./ClubMailingConsent";
@@ -16,6 +17,7 @@ const INSTAGRAM_HANDLE = "b.emuna.shlema.store";
 const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}`;
 
 const ShopFooter = () => {
+  const signup = useClubSignup();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
@@ -31,11 +33,12 @@ const ShopFooter = () => {
     }
     setLoading(true);
     try {
-      const result = await requestClubAccess(email, mailingConsent);
+      const result = await signup.submit(email, mailingConsent);
+      if (!result) return;
       setAlreadyMember(result === "already-member");
       setVerified(true);
       setDone(true);
-      toast.success(result === "already-member" ? "את כבר חברת מועדון 💛" : "שלחנו לך מייל עם הקופון האישי 💛");
+      toast.success(result === "already-member" ? "את כבר חברת מועדון 💛" : "ברוכה הבאה למשפחת באמונה שלמה 💛");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "ההרשמה נכשלה, נסי שוב");
     } finally {
@@ -55,7 +58,7 @@ const ShopFooter = () => {
               </div>
               <h3 className="font-shop text-2xl md:text-3xl text-gold mb-2">10% במתנה להזמנה הראשונה</h3>
               <p className="font-shop-body text-warm-white/80 text-sm">
-                הצטרפי למשפחת באמונה שלמה וקבלי קוד הנחה, עדכונים על קולקציות חדשות ומבצעים בלעדיים.
+                הצטרפי למשפחת באמונה שלמה וקבלי הנחה לקנייה הראשונה, עדכונים על קולקציות חדשות ומבצעים בלעדיים.
               </p>
             </div>
             {done ? (
@@ -65,6 +68,7 @@ const ShopFooter = () => {
               <form onSubmit={subscribe} className="flex flex-col gap-3">
                 <input
                   type="email"
+                  disabled={!!signup.pendingEmail}
                   aria-label="המייל שלך"
                   required
                   value={email}
@@ -74,12 +78,13 @@ const ShopFooter = () => {
                   className="flex-1 h-12 rounded-full border border-gold/40 bg-black/60 px-5 text-warm-white placeholder:text-warm-white/40 font-shop-body text-center focus:outline-hidden focus:border-gold"
                 />
                 <ClubMailingConsent id="footer-club-mailing" checked={mailingConsent} onChange={setMailingConsent} />
+                {signup.pendingEmail && <ClubOtpFields signup={signup} id="footer-club-code" />}
                 <Button
                   type="submit"
                   disabled={loading || !mailingConsent}
                   className="h-12 px-6 rounded-full bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                 >
-                  {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "הצטרפי למועדון"}
+                  {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : signup.pendingEmail ? "אימות והצטרפות למועדון" : "שלחי קוד אימות"}
                 </Button>
               </form>
               </>

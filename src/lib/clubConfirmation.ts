@@ -5,6 +5,12 @@ export const clubMembershipSchema = z.object({
 });
 export type ClubMembership = z.infer<typeof clubMembershipSchema>;
 
+export function requireVerifiedClubEmail(user: { email?: string; email_confirmed_at?: string } | null, email: string) {
+  if (!user?.email_confirmed_at || user.email?.trim().toLowerCase() !== email.trim().toLowerCase()) {
+    throw new Error("יש לאמת את המייל בקוד לפני ההצטרפות למועדון.");
+  }
+}
+
 export function requireActiveClubMembership(subscriber: { unsubscribed_at: string | null } | null) {
   if (!subscriber || subscriber.unsubscribed_at !== null) {
     throw new Error("לא ניתן להשלים את ההצטרפות דרך הטופס. לחזרה למועדון, פני אלינו.");

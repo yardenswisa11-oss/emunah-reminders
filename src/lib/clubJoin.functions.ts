@@ -1,11 +1,15 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { clubMembershipSchema, confirmMembershipEmail, requireActiveClubMembership } from "./clubConfirmation";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { clubMembershipSchema, confirmMembershipEmail, requireActiveClubMembership, requireVerifiedClubEmail } from "./clubConfirmation";
 
-// Public: the welcome is sent once per email, without a coupon code.
+// Only a confirmed email owner can complete signup and receive the welcome.
 export const joinClubByEmail = createServerFn({ method: "POST" })
-  .validator(z.object({ email: z.string().trim().toLowerCase().email().max(255), mailingConsent: z.literal(true) }))
-  .handler(async ({ data }) => {
+  .middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ email: z.string().trim().toLowerCase().email().max(255), mailingConsent: z.literal(true) }))
+  .handler(async ({ data, context }) => {
+    const { data: verified, error: verifyError } = await context.supabase.auth.getUser();
+    requireVerifiedClubEmail(verifyError ? null : verified.user, data.email);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: joined, error } = await supabaseAdmin.rpc("join_club_by_email", { _email: data.email, _mailing_consent: true });
     if (error) throw new Error("לא הצלחנו להשלים את ההצטרפות למועדון. נסי שוב.");
