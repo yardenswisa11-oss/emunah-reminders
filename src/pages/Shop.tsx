@@ -295,10 +295,10 @@ const Shop = () => {
                   קולקציה חדשה
                 </span>
               </div>
-              <h1 className="font-shop mt-6 text-6xl lg:text-7xl font-extrabold text-warm-white leading-[1.05] tracking-tight">
+              <h2 className="font-shop mt-6 text-6xl lg:text-7xl font-extrabold text-warm-white leading-[1.05] tracking-tight">
                 מטפחות
                 <span className="block bg-gradient-gold bg-clip-text text-transparent">מעוצבות</span>
-              </h1>
+              </h2>
               <div className="mt-5 h-px w-24 bg-gradient-to-l from-gold to-transparent mr-0 ml-auto" />
               <p className="mt-5 text-2xl text-gold font-shop font-semibold tracking-wide">
                 כי המטפחת שלך היא הכתר שלך

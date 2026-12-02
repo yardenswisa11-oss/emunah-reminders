@@ -66,10 +66,10 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
                   <Sparkles className="h-3 w-3 text-gold-light md:h-4 md:w-4" strokeWidth={1.25} />
                 </div>
 
-                <h2 className="font-display text-[1.3rem] font-bold leading-[1.1] text-warm-white md:text-5xl">
-                  לרגל ההשקה
-                  <span className="block text-gold-light md:mt-1">מתחדשות בסטייל</span>
-                </h2>
+                <h1 className="font-display text-[1.3rem] font-bold leading-[1.1] text-warm-white md:text-5xl">
+                  באמונה שלמה
+                  <span className="block text-gold-light md:mt-1">מטפחות מעוצבות</span>
+                </h1>
 
                 <p className="mt-1 font-shop-body text-[11px] leading-snug text-warm-white/80 md:mt-3 md:leading-relaxed md:text-base">
                   על כל המטפחות בקולקציות הנבחרות
