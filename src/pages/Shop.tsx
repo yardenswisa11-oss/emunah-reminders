@@ -9,7 +9,7 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
 import StickyCategoryBar from "@/components/shop/StickyCategoryBar";
 import ShopFilters from "@/components/shop/ShopFilters";
-import { availableProductColors, EMPTY_SHOP_FILTERS, filterShopProducts } from "@/lib/shopFilters";
+import { EMPTY_SHOP_FILTERS, filterShopProducts } from "@/lib/shopFilters";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
 import PromoPopup from "@/components/shop/PromoPopup";
 import VirtualTryOn from "@/components/shop/VirtualTryOn";
@@ -166,8 +166,7 @@ const Shop = () => {
     }
     return filterShopProducts(list, filters);
   }, [products, activeCat, searchQ, filters, staticCategories]);
-  const colors = useMemo(() => [...new Set(products.flatMap(availableProductColors))].sort((a, b) => a.localeCompare(b, "he")), [products]);
-  const hasFilters = filters.query.trim() !== "" || filters.color !== "all" || filters.maxPrice !== "" || filters.sort !== "featured";
+  const hasFilters = filters.query.trim() !== "" || filters.maxPrice !== "" || filters.sort !== "featured";
 
 
   // Scroll to a part of this page without adding "#..." to the address, so the
@@ -590,7 +589,7 @@ const Shop = () => {
         {/* Toolbar */}
         <div id="products" className="scroll-mt-36 md:scroll-mt-32">
           {searchQ && <p className="mb-2 text-sm text-gold">חיפוש: "{searchQ}"</p>}
-          <ShopFilters value={filters} onChange={setFilters} colors={colors} count={filtered.length} loading={loading}
+          <ShopFilters value={filters} onChange={setFilters} count={filtered.length} loading={loading}
             category={{ value: activeCat, onChange: setActiveCat, options: [
               { key: "all", label: "כל המוצרים" },
               { key: "scarves", label: "כל המטפחות" },

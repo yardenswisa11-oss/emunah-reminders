@@ -12,7 +12,7 @@ import PromoPopup from "@/components/shop/PromoPopup";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { useMemo, useState } from "react";
 import ShopFilters from "@/components/shop/ShopFilters";
-import { availableProductColors, EMPTY_SHOP_FILTERS, filterShopProducts } from "@/lib/shopFilters";
+import { EMPTY_SHOP_FILTERS, filterShopProducts } from "@/lib/shopFilters";
 
 export const Route = createFileRoute("/shop_/$category")({
   // Products are loaded on the server so Google and link previews see the full category.
@@ -67,7 +67,6 @@ function CategoryPage() {
   const others = SHOP_CATEGORIES.filter((c) => c.key !== key);
   const [filters, setFilters] = useState({ ...EMPTY_SHOP_FILTERS });
   const filtered = useMemo(() => filterShopProducts(products, filters), [products, filters]);
-  const colors = useMemo(() => [...new Set(products.flatMap(availableProductColors))].sort((a, b) => a.localeCompare(b, "he")), [products]);
 
   return (
     <div className="min-h-screen bg-background font-shop-body">
@@ -89,7 +88,7 @@ function CategoryPage() {
           </p>
         </header>
 
-        <ShopFilters key={key} value={filters} onChange={setFilters} colors={colors} count={filtered.length} />
+        <ShopFilters key={key} value={filters} onChange={setFilters} count={filtered.length} />
         {filtered.length === 0 ? (
           <div className="py-16 text-center space-y-4">
             <h2 className="font-shop text-xl font-bold text-warm-white">{products.length === 0 ? "עוד רגע יעלו לכאן דגמים חדשים" : "לא נמצאו מוצרים — נסי לשנות את הסינון"}</h2>

@@ -7,7 +7,6 @@ import { EMPTY_SHOP_FILTERS, type ShopFilters as FilterValues, type ShopSort } f
 type Props = {
   value: FilterValues;
   onChange: (value: FilterValues) => void;
-  colors: string[];
   count: number;
   loading?: boolean;
   category?: { value: string; options: { key: string; label: string }[]; onChange: (key: string) => void };
@@ -26,17 +25,16 @@ function FilterSelect({ label, value, options, onChange }: {
   </div>;
 }
 
-export default function ShopFilters({ value, onChange, colors, count, loading = false, category, onReset }: Props) {
-  const active = value.query !== "" || value.color !== "all" || value.maxPrice !== "" || value.sort !== "featured" || (category && category.value !== "all");
+export default function ShopFilters({ value, onChange, count, loading = false, category, onReset }: Props) {
+  const active = value.query !== "" || value.maxPrice !== "" || value.sort !== "featured" || (category && category.value !== "all");
   const reset = () => { onChange({ ...EMPTY_SHOP_FILTERS }); onReset?.(); };
   return <section dir="rtl" aria-label="סינון מטפחות" className="border-y border-gold/20 py-4 mb-6">
     <div className="mb-3 flex items-center justify-between gap-2">
       <h2 className="flex items-center gap-2 font-shop font-semibold text-gold-light"><SlidersHorizontal className="h-4 w-4" aria-hidden="true" />מצאי את המטפחת שלך</h2>
       <Button variant="ghost" size="sm" disabled={!active} onClick={reset} className="text-muted-foreground"><RotateCcw aria-hidden="true" />איפוס</Button>
     </div>
-    <div className={`grid grid-cols-2 gap-3 ${category ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+    <div className={`grid grid-cols-2 gap-3 ${category ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
       {category && <FilterSelect label="סוג מטפחת" value={category.value} options={category.options} onChange={category.onChange} />}
-      <FilterSelect label="צבע" value={value.color} options={[{ key: "all", label: "כל הצבעים" }, ...colors.map((c) => ({ key: c, label: c }))]} onChange={(color) => onChange({ ...value, color })} />
       <label className="min-w-0 space-y-1.5"><span className="text-xs text-muted-foreground">מחיר עד (₪)</span>
         <Input type="number" inputMode="numeric" min="0" aria-label="מחיר עד בשקלים" placeholder="ללא הגבלה" value={value.maxPrice} onChange={(e) => onChange({ ...value, maxPrice: e.target.value })} className="h-11 border-gold/30" />
       </label>
