@@ -3,8 +3,9 @@ import { getRequestHeader, setResponseHeader } from "@tanstack/react-start/serve
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { fittingEmailSchema } from "./fittingAccessStore";
-import { clubTryOnSchema, fittingQuotaKey, reserveFitting, runClubTryOn, tryOnDay, FITTING_DELIVERED, FITTING_RETRY, FITTING_STARTED } from "./virtualTryOn";
+import { clubTryOnSchema, fittingQuotaKey, reserveFitting, resetFittingAsAdmin, runClubTryOn, tryOnDay, FITTING_DELIVERED, FITTING_RETRY, FITTING_STARTED } from "./virtualTryOn";
 
 export const checkFittingClubAccess = createServerFn({ method: "POST" })
   .inputValidator(z.object({ email: fittingEmailSchema }).strict())
@@ -108,4 +109,26 @@ export const confirmFittingDelivered = createServerFn({ method: "POST" })
       .eq("user_id", await fittingQuotaKey(data.email)).eq("usage_date", tryOnDay(new Date())).eq("count", FITTING_STARTED);
     if (error) console.error("Fitting delivery confirmation failed", error.code);
     return { ok: !error };
+  });
+
+// Admin screen: frees today's fitting for one email. The role is checked in the database, never by email.
+export const resetFittingForEmail = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ email: fittingEmailSchema }).strict())
+  .handler(async ({ data, context }) => {
+    setResponseHeader("Cache-Control", "no-store");
+    const cleared = await resetFittingAsAdmin({
+      isAdmin: async () => {
+        const { data: isAdmin, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+        return !error && isAdmin === true;
+      },
+      clear: async () => {
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { data: rows, error } = await supabaseAdmin.from("virtual_tryon_usage").delete()
+          .eq("user_id", await fittingQuotaKey(data.email)).eq("usage_date", tryOnDay(new Date())).select("id");
+        if (error) throw new Error("לא ניתן לאפס את המדידה כרגע. נסי שוב.");
+        return rows.length > 0;
+      },
+    });
+    return { cleared };
   });

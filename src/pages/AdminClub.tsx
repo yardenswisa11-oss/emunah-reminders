@@ -27,12 +27,15 @@ import {
   Download,
   Loader2,
   Plus,
+  RefreshCcw,
   Search,
   Sparkles,
   UserMinus,
   UserPlus,
 } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
+import { resetFittingForEmail } from "@/lib/virtualTryOn.functions";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
@@ -67,6 +70,20 @@ const AdminClub = () => {
   const [busy, setBusy] = useState<string | null>(null);
   const [toRemove, setToRemove] = useState<Member | null>(null);
   const [removing, setRemoving] = useState(false);
+  const resetFittingFn = useServerFn(resetFittingForEmail);
+  const [resetting, setResetting] = useState<string | null>(null);
+
+  const resetFitting = async (m: Member) => {
+    setResetting(m.id);
+    try {
+      const { cleared } = await resetFittingFn({ data: { email: m.email } });
+      toast({ title: cleared ? `המדידה של ${m.email} אופסה — אפשר למדוד שוב היום` : `ל־${m.email} אין מדידה שנוצלה היום` });
+    } catch {
+      toast({ title: "לא ניתן לאפס את המדידה", description: "נסי שוב בעוד רגע", variant: "destructive" });
+    } finally {
+      setResetting(null);
+    }
+  };
 
   const load = async () => {
     const { data, error } = await supabase
@@ -369,6 +386,17 @@ const AdminClub = () => {
                       החזרה למועדון
                     </Button>
                   ) : (
+                    <div className="space-y-2">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="w-full"
+                        disabled={resetting === m.id}
+                        onClick={() => resetFitting(m)}
+                      >
+                        {resetting === m.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCcw className="h-4 w-4 ml-1" />}
+                        איפוס מדידה
+                      </Button>
                     <Button
                       size="sm"
                       variant="outline"
@@ -378,6 +406,7 @@ const AdminClub = () => {
                       <UserMinus className="h-4 w-4 ml-1" />
                       הסרה מהמועדון
                     </Button>
+                    </div>
                   )}
                 </Card>
               ))}
@@ -436,6 +465,16 @@ const AdminClub = () => {
                             החזרה
                           </Button>
                         ) : (
+                          <div className="flex justify-end gap-1">
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              disabled={resetting === m.id}
+                              onClick={() => resetFitting(m)}
+                            >
+                              {resetting === m.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCcw className="h-4 w-4 ml-1" />}
+                              איפוס מדידה
+                            </Button>
                           <Button
                             size="sm"
                             variant="ghost"
@@ -445,6 +484,7 @@ const AdminClub = () => {
                             <UserMinus className="h-4 w-4 ml-1" />
                             הסרה
                           </Button>
+                          </div>
                         )}
                       </TableCell>
                     </TableRow>

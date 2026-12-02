@@ -59,6 +59,12 @@ export async function reserveFitting(store: FittingQuotaStore): Promise<"first" 
   return await store.claimRetry() ? "retry" : null;
 }
 
+/** Owner-only reset of one email's fitting for today; resolves false when nothing was used. */
+export async function resetFittingAsAdmin(deps: { isAdmin: () => Promise<boolean>; clear: () => Promise<boolean> }): Promise<boolean> {
+  if (!await deps.isAdmin()) throw new Error("אין הרשאה לאפס מדידות.");
+  return deps.clear();
+}
+
 export type FittingProduct = { title: string; categories: string[]; image: string };
 export type FittingResult = { image: string; recommendation: string; remaining: number };
 export type FittingServices = {

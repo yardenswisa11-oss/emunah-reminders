@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { clubTryOnSchema, fittingQuotaKey, publicTryOnSchema, reserveFitting, runClubTryOn, runPublicTryOn, tryOnDay, type FittingServices, FITTING_DELIVERED, FITTING_RETRY, FITTING_STARTED } from "./virtualTryOn";
+import { clubTryOnSchema, fittingQuotaKey, publicTryOnSchema, reserveFitting, resetFittingAsAdmin, runClubTryOn, runPublicTryOn, tryOnDay, type FittingServices, FITTING_DELIVERED, FITTING_RETRY, FITTING_STARTED } from "./virtualTryOn";
 
 const input = { userImage: "data:image/png;base64,aGVsbG8=", productId: "00000000-0000-4000-8000-000000000001", tyingStyle: "classic" as const };
 const result = { image: "data:image/png;base64,aGVsbG8=", recommendation: "מתאים", remaining: 0 };
@@ -101,5 +101,15 @@ describe("public virtual fitting", () => {
     expect(await reserveFitting(store)).toBe("first");
     row = FITTING_DELIVERED; // browser confirmed the picture
     expect(await reserveFitting(store)).toBeNull();
+  });
+  it("lets only an admin reset a fitting, and frees the day for that email", async () => {
+    let used = true;
+    const clear = vi.fn(async () => { const had = used; used = false; return had; });
+    await expect(resetFittingAsAdmin({ isAdmin: async () => false, clear })).rejects.toThrow("אין הרשאה");
+    expect(clear).not.toHaveBeenCalled();
+    expect(used).toBe(true);
+    expect(await resetFittingAsAdmin({ isAdmin: async () => true, clear })).toBe(true);
+    expect(used).toBe(false);
+    expect(await resetFittingAsAdmin({ isAdmin: async () => true, clear })).toBe(false);
   });
 });
