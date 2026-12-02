@@ -1,5 +1,6 @@
 import { Crown, Gem, Sparkles } from "lucide-react";
 import { LAUNCH_PERCENT } from "@/lib/promo";
+import { Button } from "@/components/ui/button";
 
 const LAUNCH_LINES = ["משולבות", "עיצוב מיוחד", "פרימיום"];
 
@@ -50,7 +51,7 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
                     <span className="relative font-display text-[2rem] font-bold leading-none text-promo-highlight drop-shadow-[0_0_16px_hsl(var(--promo-highlight)/0.4)] md:text-7xl">
                       {LAUNCH_PERCENT}%
                     </span>
-                    <span className="relative mt-1 font-shop text-[8px] font-medium tracking-[0.28em] text-gold-light md:text-xs">הנחה</span>
+                    <span className="relative mt-1 font-shop text-[8px] font-semibold tracking-[0.28em] text-gold-light md:text-xs">הנחה</span>
                   </div>
                 </div>
                 <Gem className="absolute -right-0.5 top-1/2 h-3 w-3 -translate-y-1/2 fill-navy-deep text-gold-light md:-right-1 md:h-5 md:w-5" strokeWidth={1.25} />
@@ -61,13 +62,13 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
               <div className="min-w-0 text-right">
                 <div className="mb-1.5 flex items-center gap-2 md:mb-3 md:gap-3">
                   <span className="h-px w-5 bg-gradient-to-l from-gold-light to-transparent md:w-10" />
-                  <span className="font-shop text-[9px] font-medium tracking-[0.22em] text-gold-light md:text-xs md:tracking-[0.35em]">מבצע השקה</span>
+                  <span className="font-shop text-[9px] font-semibold tracking-[0.22em] text-gold-light md:text-xs md:tracking-[0.35em]">מבצע השקה</span>
                   <Sparkles className="h-3 w-3 text-gold-light md:h-4 md:w-4" strokeWidth={1.25} />
                 </div>
 
                 <h2 className="font-display text-[1.65rem] font-bold leading-[1.05] text-warm-white md:text-5xl">
                   לרגל ההשקה
-                  <span className="mt-0.5 block bg-gradient-gold bg-clip-text text-transparent md:mt-1">מתחדשות בסטייל</span>
+                  <span className="mt-0.5 block text-gold-light md:mt-1">מתחדשות בסטייל</span>
                 </h2>
 
                 <p className="mt-2 font-shop-body text-[11px] leading-relaxed text-warm-white/75 md:mt-3 md:text-base">
@@ -76,28 +77,29 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
 
                 <div className="mt-2 hidden flex-wrap gap-2 md:mt-4 md:flex">
                   {LAUNCH_LINES.map((name) => (
-                    <span key={name} className="rounded-full border border-gold/35 bg-gold/[0.06] px-4 py-1.5 font-shop text-sm text-gold-light">
+                    <span key={name} className="rounded-full border border-gold/35 bg-gold/[0.06] px-4 py-1.5 font-shop text-sm font-semibold text-gold-light">
                       {name}
                     </span>
                   ))}
                 </div>
 
                 <div className="mt-3 flex items-center gap-3 md:mt-5">
-                  <button
+                  <Button
+                    variant="secondary"
                     type="button"
                     onClick={scrollToProducts}
-                    className="group inline-flex h-9 items-center gap-2 rounded-full bg-gradient-gold px-4 font-shop text-xs font-bold text-primary-foreground shadow-gold transition-all hover:scale-[1.02] hover:shadow-gold-lg md:h-11 md:px-7 md:text-sm"
+                    className="group inline-flex h-11 items-center gap-2 rounded-full bg-gold-light px-4 font-shop text-xs font-bold text-primary-foreground shadow-gold transition-all hover:bg-gold-light hover:scale-[1.02] hover:shadow-gold-lg md:px-7 md:text-sm"
                   >
                     לבחירת מטפחות
                     <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span>
-                  </button>
-                  <p className="hidden items-center gap-1.5 font-shop-body text-xs text-gold-light md:flex">
+                  </Button>
+                  <p className="hidden items-center gap-1.5 font-shop-body text-xs font-semibold text-gold-light md:flex">
                     <Gem className="h-3.5 w-3.5" strokeWidth={1.25} />
                     המחיר אחרי ההנחה מופיע על כל מטפחת
                   </p>
                 </div>
 
-                <p className="mt-2 font-shop-body text-[8px] text-warm-white/45 md:text-[10px]">
+                <p className="mt-2 font-shop-body text-[8px] text-gold-light md:text-[10px]">
                   * החנות רשאית להפסיק את המבצע בכל עת.
                 </p>
               </div>
