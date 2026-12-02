@@ -64,6 +64,20 @@ export const generateClubTryOn = createServerFn({ method: "POST" })
         const { error } = await supabaseAdmin.from("virtual_tryon_usage").delete()
           .eq("id", reservationId).eq("user_id", bucket).eq("usage_date", day);
         if (error) console.error("Fitting reservation release failed", error.code);
+      }, {
+        // Keyed by scarf + tying style; a replaced catalog photo invalidates the stored text.
+        read: async () => {
+          const { data: row, error } = await supabaseAdmin.from("fitting_advice_cache").select("advice,image_url")
+            .eq("product_id", input.productId).eq("tying_style", input.tyingStyle).maybeSingle();
+          if (error) console.error("Fitting advice cache read failed", error.code);
+          return row && row.image_url === product.image ? row.advice : null;
+        },
+        write: async (advice) => {
+          const { error } = await supabaseAdmin.from("fitting_advice_cache").upsert({
+            product_id: input.productId, tying_style: input.tyingStyle, image_url: product.image, advice,
+          }, { onConflict: "product_id,tying_style" });
+          if (error) console.error("Fitting advice cache write failed", error.code);
+        },
       }),
     });
   });

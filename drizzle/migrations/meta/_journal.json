@@ -134,6 +134,13 @@
       "when": 1796039539820,
       "tag": "0018_giving_per_order",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796228797654,
+      "tag": "0019_fitting_advice_cache",
+      "breakpoints": true
     }
   ]
 }

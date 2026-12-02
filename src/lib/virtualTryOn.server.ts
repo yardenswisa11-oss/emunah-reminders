@@ -11,7 +11,10 @@ const TYING_PROMPTS: Record<TyingKey, string> = {
   "side-knot": "Tie the scarf with a romantic knot on one side of the head, ends slightly visible, hair fully covered, soft draping around the face.",
 };
 
-export async function generateFittingImage(input: PublicTryOnInput, product: FittingProduct, release: () => Promise<void>): Promise<FittingResult> {
+/** Stored styling advice for one scarf photo + tying style; both calls must never throw. */
+export type AdviceCache = { read: () => Promise<string | null>; write: (advice: string) => Promise<void> };
+
+export async function generateFittingImage(input: PublicTryOnInput, product: FittingProduct, release: () => Promise<void>, adviceCache?: AdviceCache): Promise<FittingResult> {
   const userImage = input.userImage;
   const scarfImage = product.image;
   const productTitle = product.title;
@@ -61,22 +64,27 @@ Return BOTH the generated image and the Hebrew text.`;
         await release();
         throw new Error("המדידה לא החזירה תמונה. נסי תמונה אחרת.");
       }
-      // The image surface returns only images; a cheap text call preserves styling advice.
-      let recommendation = "";
-      try {
-        const advice = await streamChatCompletion({
-          model: "google/gemini-3.1-flash-lite",
-          messages: [{ role: "user", content: [
-            { type: "text", text: `כתבי המלצת סטיילינג חמה וקצרה בעברית (3–5 משפטים) על המטפחת "${productTitle}" בקשירת "${tyingStyle}" בתמונה: התייחסי לצבעים ולדוגמה שנראים, לאירועים מתאימים ולבגדים ותכשיטים. אל תמציאי תכונות שאינן נראות.` },
-            { type: "image_url", image_url: { url: image } },
-          ] }],
-        });
-        for await (const event of advice) {
-          if ("choices" in event) recommendation += event.choices[0]?.delta.content ?? "";
+      // Advice describes the scarf itself (catalog photo), never the customer, so it is
+      // identical for every shopper and is stored instead of being generated again.
+      let recommendation = (await adviceCache?.read()) ?? "";
+      if (!recommendation) {
+        try {
+          const advice = await streamChatCompletion({
+            model: "google/gemini-3.1-flash-lite",
+            messages: [{ role: "user", content: [
+              { type: "text", text: `כתבי המלצת סטיילינג חמה וקצרה בעברית (3–5 משפטים) על המטפחת "${productTitle}" בקשירת "${tyingStyle}" בתמונה: התייחסי לצבעים ולדוגמה שנראים, לאירועים מתאימים ולבגדים ותכשיטים. אל תמציאי תכונות שאינן נראות.` },
+              { type: "image_url", image_url: { url: scarfImage } },
+            ] }],
+          });
+          for await (const event of advice) {
+            if ("choices" in event) recommendation += event.choices[0]?.delta.content ?? "";
+          }
+          recommendation = recommendation.trim();
+          if (recommendation) await adviceCache?.write(recommendation);
+        } catch (error) {
+          // A failed recommendation must not discard a successful, already billed image.
+          console.error("Fitting recommendation failed", error instanceof GatewayError ? error.code : "application_error");
         }
-      } catch (error) {
-        // A failed recommendation must not discard a successful, already billed image.
-        console.error("Fitting recommendation failed", error instanceof GatewayError ? error.code : "application_error");
       }
       return { image, recommendation, remaining: 0 };
     } catch (error) {

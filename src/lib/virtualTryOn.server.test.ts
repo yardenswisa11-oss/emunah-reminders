@@ -41,4 +41,27 @@ describe("economical fitting generation", () => {
     expect(release).toHaveBeenCalledTimes(1);
     expect(streamChatCompletion).not.toHaveBeenCalled();
   });
+
+  it("reuses stored styling advice instead of asking the AI again", async () => {
+    vi.mocked(generateImage).mockResolvedValue({ data: [{ b64_json: "aGVsbG8=" }] });
+    const cache = { read: vi.fn().mockResolvedValue("המלצה שמורה"), write: vi.fn() };
+    const result = await generateFittingImage(input, product, vi.fn(), cache);
+    expect(result.recommendation).toBe("המלצה שמורה");
+    expect(streamChatCompletion).not.toHaveBeenCalled();
+    expect(cache.write).not.toHaveBeenCalled();
+  });
+
+  it("stores new advice written from the catalog photo, not the customer's photo", async () => {
+    vi.mocked(generateImage).mockResolvedValue({ data: [{ b64_json: "aGVsbG8=" }] });
+    vi.mocked(streamChatCompletion).mockResolvedValue((async function* () {
+      yield { choices: [{ delta: { content: "המלצה חדשה" } }] };
+    })() as never);
+    const cache = { read: vi.fn().mockResolvedValue(null), write: vi.fn() };
+    const result = await generateFittingImage(input, product, vi.fn(), cache);
+    expect(result.recommendation).toBe("המלצה חדשה");
+    expect(cache.write).toHaveBeenCalledWith("המלצה חדשה");
+    const sent = JSON.stringify(vi.mocked(streamChatCompletion).mock.calls[0]?.[0]);
+    expect(sent).toContain(product.image);
+    expect(sent).not.toContain(input.userImage);
+  });
 });
