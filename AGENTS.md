@@ -1,6 +1,7 @@
 # Project rules
 
-- Virtual fitting uses a public server function with validated catalog IDs and server-derived daily usage keys; never treat a submitted email as authentication or expose customer records.
+- Virtual fitting checks club promotional eligibility server-side by email, with validated catalog IDs and server-derived daily usage keys; email entry never creates an authenticated session or exposes customer records.
+- Fitting entry email lives only in session storage; each generation rechecks eligibility so browser entry cannot bypass it.
 
 - Product cards and details share `ProductPurchaseDialog` for explicit available-variant selection; quick checkout uses a session-only `quickPurchaseStore` selected by `?quick=1`, never clearing or adding to the normal cart — direct purchases must preserve existing shopping items.
 

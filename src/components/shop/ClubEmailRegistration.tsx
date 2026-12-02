@@ -7,8 +7,14 @@ import { requestClubAccess } from "@/lib/clubRegistration";
 import ClubMailingConsent from "./ClubMailingConsent";
 import { toast } from "sonner";
 import ClubSignupResult from "./ClubSignupResult";
+import { useFittingAccessStore } from "@/lib/fittingAccessStore";
+import { Link } from "@/lib/router-compat";
+import { useSearch } from "@tanstack/react-router";
 
 export default function ClubEmailRegistration() {
+  const search = useSearch({ strict: false });
+  const forFitting = "fitting" in search && (search.fitting === "1" || search.fitting === 1);
+  const enterFitting = useFittingAccessStore((state) => state.enter);
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [alreadyMember, setAlreadyMember] = useState(false);
@@ -25,6 +31,7 @@ export default function ClubEmailRegistration() {
       setAlreadyMember(result === "already-member");
       if (result === "already-member") toast.success("את כבר חברת מועדון 💛");
       setSent(true);
+      if (forFitting) enterFitting(email);
     } catch (err) {
       setError(err instanceof Error ? err.message : "ההרשמה נכשלה, נסי שוב.");
     } finally {
@@ -39,7 +46,8 @@ export default function ClubEmailRegistration() {
       {sent ? (
         <div className="space-y-4">
           <Mail className="mx-auto h-8 w-8 text-gold" />
-          <ClubSignupResult alreadyMember={alreadyMember} />
+          {forFitting ? <p role="status" className="font-bold text-gold">{alreadyMember ? "את כבר חברת מועדון 💛" : "ברוכה הבאה למשפחת באמונה שלמה 💛"}</p> : <ClubSignupResult alreadyMember={alreadyMember} />}
+          {forFitting && <Button asChild className="w-full"><Link to="/shop?tryon=1">המשיכי למדידה</Link></Button>}
         </div>
       ) : (
         <>

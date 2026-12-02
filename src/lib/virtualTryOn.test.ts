@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { publicTryOnSchema, runPublicTryOn, tryOnDay, type FittingServices } from "./virtualTryOn";
+import { clubTryOnSchema, publicTryOnSchema, runClubTryOn, runPublicTryOn, tryOnDay, type FittingServices } from "./virtualTryOn";
 
 const input = { userImage: "data:image/png;base64,aGVsbG8=", productId: "00000000-0000-4000-8000-000000000001", tyingStyle: "classic" as const };
 const result = { image: "data:image/png;base64,aGVsbG8=", recommendation: "מתאים", remaining: 0 };
@@ -10,11 +10,27 @@ const services = (): FittingServices => ({
 });
 
 describe("public virtual fitting", () => {
-  it("generates for a visitor with no account, email or membership", async () => {
+  it("generates for an eligible club email without an authenticated account or verification", async () => {
     const deps = services();
-    await expect(runPublicTryOn(publicTryOnSchema.parse(input), deps)).resolves.toEqual(result);
+    const isEligible = vi.fn().mockResolvedValue(true);
+    const data = clubTryOnSchema.parse({ ...input, email: "  Member@Example.com " });
+    await expect(runClubTryOn(data, { ...deps, isEligible })).resolves.toEqual(result);
+    expect(isEligible).toHaveBeenCalledWith("member@example.com");
     expect(deps.generate).toHaveBeenCalledTimes(1);
     expect(deps.reserve).toHaveBeenCalledTimes(1);
+  });
+  it("rejects a nonmember before product lookup, quota reservation or AI", async () => {
+    const deps = services();
+    await expect(runClubTryOn({ ...input, email: "nonmember@example.com" }, {
+      ...deps, isEligible: vi.fn().mockResolvedValue(false),
+    })).rejects.toThrow();
+    expect(deps.findProduct).not.toHaveBeenCalled();
+    expect(deps.reserve).not.toHaveBeenCalled();
+    expect(deps.generate).not.toHaveBeenCalled();
+  });
+  it("requires a valid email at the generation boundary", () => {
+    expect(clubTryOnSchema.safeParse(input).success).toBe(false);
+    expect(clubTryOnSchema.safeParse({ ...input, email: "not-an-email" }).success).toBe(false);
   });
   it("preserves the one-generation daily limit without calling AI again", async () => {
     const deps = services();

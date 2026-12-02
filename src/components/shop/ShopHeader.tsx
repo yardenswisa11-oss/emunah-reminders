@@ -11,6 +11,7 @@ import brideIcon from "@/assets/bride-icon.png";
 
 import { findShopCategory, shopCategoryPath } from "@/lib/shopCategories";
 import { TikTokIcon, TIKTOK_URL } from "@/components/shop/TikTokIcon";
+import { useFittingAccessStore } from "@/lib/fittingAccessStore";
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 
 const MENU_CATEGORIES: { key: string; label: string; icon: typeof Layers; comingSoon?: boolean }[] = [
@@ -23,6 +24,9 @@ const MENU_CATEGORIES: { key: string; label: string; icon: typeof Layers; coming
 ];
 
 export const ShopHeader = ({ below }: { below?: ReactNode } = {}) => {
+  const fittingEmail = useFittingAccessStore((state) => state.email);
+  const hydrateFitting = useFittingAccessStore((state) => state.hydrate);
+  useEffect(() => { hydrateFitting(); }, [hydrateFitting]);
   const wishCount = useWishlistStore((s) => s.ids.length);
   const menuCategories = MENU_CATEGORIES;
   const [scrolled, setScrolled] = useState(false);
@@ -91,6 +95,7 @@ export const ShopHeader = ({ below }: { below?: ReactNode } = {}) => {
           <Link to="/wishlist" className="hover:text-gold transition-colors">מועדפים</Link>
           <Link to="/gift-card" className="hover:text-gold transition-colors">גיפטקארד</Link>
           <Link to="/club" className="hover:text-gold transition-colors inline-flex items-center gap-1"><Crown className="h-3.5 w-3.5" />מועדון</Link>
+          <Link to={fittingEmail ? "/shop?tryon=1" : "/shop-login"} className="hover:text-gold transition-colors">{fittingEmail ? "למדידה" : "כניסה למדידה"}</Link>
           
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">אינסטגרם</a>
           <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">טיקטוק</a>
@@ -163,6 +168,11 @@ export const ShopHeader = ({ below }: { below?: ReactNode } = {}) => {
                     <SheetClose asChild>
                       <Link to="/club" className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors">
                         <Crown className="h-4 w-4 text-gold" /> מועדון לקוחות
+                      </Link>
+                    </SheetClose>
+                    <SheetClose asChild>
+                      <Link to={fittingEmail ? "/shop?tryon=1" : "/shop-login"} className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-gold/10 hover:text-gold transition-colors">
+                        <Sparkles className="h-4 w-4 text-gold" /> {fittingEmail ? "למדידה" : "כניסה למדידה"}
                       </Link>
                     </SheetClose>
                     <span className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-gold/80">

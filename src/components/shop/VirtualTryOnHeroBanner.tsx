@@ -78,7 +78,7 @@ const VirtualTryOnHeroBanner = () => {
             <p className="mt-1 text-warm-white/85 text-[11px] sm:text-sm md:text-base leading-snug">
               צלמי את עצמך, בחרי מטפחת — וקבלי תוך שניות תצוגה איך היא נראית עלייך.
             </p>
-            <p className="mt-1 text-gold/90 text-[10px] sm:text-xs">מוגבל למדידה 1 ביום</p>
+            <p className="mt-1 text-gold/90 text-[10px] sm:text-xs">לחברות מועדון · מוגבל למדידה 1 ביום</p>
             <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gradient-gold text-black font-shop font-black px-3.5 py-1.5 sm:px-6 sm:py-3 text-xs sm:text-base shadow-gold">
               <Sparkles className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
               נסי עכשיו

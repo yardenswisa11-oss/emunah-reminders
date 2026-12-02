@@ -27,6 +27,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as ShopLoginRouteImport } from './routes/shop-login'
 import { Route as ShopDothtmlRouteImport } from './routes/shop[.]html'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WinRouteImport } from './routes/win'
@@ -136,6 +137,11 @@ const ReturnsRoute = ReturnsRouteImport.update({
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopLoginRoute = ShopLoginRouteImport.update({
+  id: '/shop-login',
+  path: '/shop-login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShopDothtmlRoute = ShopDothtmlRouteImport.update({
@@ -259,6 +265,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
+  '/shop-login': typeof ShopLoginRoute
   '/shop.html': typeof ShopDothtmlRoute
   '/terms': typeof TermsRoute
   '/win': typeof WinRoute
@@ -299,6 +306,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
+  '/shop-login': typeof ShopLoginRoute
   '/shop.html': typeof ShopDothtmlRoute
   '/terms': typeof TermsRoute
   '/win': typeof WinRoute
@@ -340,6 +348,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
+  '/shop-login': typeof ShopLoginRoute
   '/shop.html': typeof ShopDothtmlRoute
   '/terms': typeof TermsRoute
   '/win': typeof WinRoute
@@ -382,6 +391,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/returns'
     | '/shop'
+    | '/shop-login'
     | '/shop.html'
     | '/terms'
     | '/win'
@@ -422,6 +432,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/returns'
     | '/shop'
+    | '/shop-login'
     | '/shop.html'
     | '/terms'
     | '/win'
@@ -462,6 +473,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/returns'
     | '/shop'
+    | '/shop-login'
     | '/shop.html'
     | '/terms'
     | '/win'
@@ -503,6 +515,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   ReturnsRoute: typeof ReturnsRoute
   ShopRoute: typeof ShopRoute
+  ShopLoginRoute: typeof ShopLoginRoute
   ShopDothtmlRoute: typeof ShopDothtmlRoute
   TermsRoute: typeof TermsRoute
   WinRoute: typeof WinRoute
@@ -651,6 +664,13 @@ declare module '@tanstack/react-router' {
       path: '/shop'
       fullPath: '/shop'
       preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop-login': {
+      id: '/shop-login'
+      path: '/shop-login'
+      fullPath: '/shop-login'
+      preLoaderRoute: typeof ShopLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop.html': {
@@ -815,6 +835,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   ReturnsRoute: ReturnsRoute,
   ShopRoute: ShopRoute,
+  ShopLoginRoute: ShopLoginRoute,
   ShopDothtmlRoute: ShopDothtmlRoute,
   TermsRoute: TermsRoute,
   WinRoute: WinRoute,

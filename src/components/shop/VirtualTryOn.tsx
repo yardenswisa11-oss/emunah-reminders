@@ -6,8 +6,11 @@ import { storefrontApiRequest, STOREFRONT_PRODUCTS_QUERY, ShopifyProduct } from 
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
-import { generatePublicTryOn } from "@/lib/virtualTryOn.functions";
+import { generateClubTryOn } from "@/lib/virtualTryOn.functions";
 import { TYING_STYLES, type TyingKey } from "@/lib/virtualTryOn";
+import { useFittingAccessStore } from "@/lib/fittingAccessStore";
+import { Link } from "@/lib/router-compat";
+import { useSearch } from "@tanstack/react-router";
 
 
 const MAX_BYTES = 4 * 1024 * 1024; // 4MB
@@ -22,7 +25,12 @@ function fileToDataUrl(file: File): Promise<string> {
 }
 
 const VirtualTryOn = () => {
-  const generateFitting = useServerFn(generatePublicTryOn);
+  const generateFitting = useServerFn(generateClubTryOn);
+  const fittingEmail = useFittingAccessStore((state) => state.email);
+  const hydrateFitting = useFittingAccessStore((state) => state.hydrate);
+  const leaveFitting = useFittingAccessStore((state) => state.leave);
+  const search = useSearch({ strict: false });
+  const returningToFitting = "tryon" in search && (search.tryon === "1" || search.tryon === 1);
   const [open, setOpen] = useState(false);
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -32,6 +40,8 @@ const VirtualTryOn = () => {
   const [resultImage, setResultImage] = useState<string | null>(null);
   const [recommendation, setRecommendation] = useState<string>("");
   const fileRef = useRef<HTMLInputElement>(null);
+  useEffect(() => { hydrateFitting(); }, [hydrateFitting]);
+  useEffect(() => { if (returningToFitting) setOpen(true); }, [returningToFitting]);
 
   // Camera capture state
   const [cameraOn, setCameraOn] = useState(false);
@@ -121,6 +131,7 @@ const VirtualTryOn = () => {
   };
 
   const generate = async () => {
+    if (!fittingEmail) { toast.error("יש להזין את המייל הרשום במועדון כדי למדוד."); return; }
     if (!userImage || !selected) {
       toast.error("יש להעלות תמונה ולבחור מטפחת");
       return;
@@ -136,6 +147,7 @@ const VirtualTryOn = () => {
     try {
       const result = await generateFitting({
         data: {
+          email: fittingEmail,
           userImage,
           productId: selected.node.id,
           tyingStyle,
@@ -183,7 +195,7 @@ const VirtualTryOn = () => {
         >
           <Sparkles className="h-4 w-4 shrink-0" />
           <span className="text-xs sm:text-sm leading-tight whitespace-nowrap">
-            ✨ מדידה וירטואלית AI — פתוחה לכולן
+            ✨ מדידה וירטואלית AI — לחברות מועדון
           </span>
         </button>
       </div>
@@ -205,7 +217,18 @@ const VirtualTryOn = () => {
             </p>
           </DialogHeader>
 
+          {!fittingEmail ? (
+            <div className="space-y-4 py-6 text-center">
+              <p className="text-foreground">המדידה הווירטואלית מיועדת לחברות מועדון.</p>
+              <Button asChild className="w-full"><Link to="/shop-login">כניסה עם מייל</Link></Button>
+              <Button asChild variant="outline" className="w-full"><Link to="/club?fitting=1">הרשמה למועדון בחינם</Link></Button>
+            </div>
+          ) : (
           <div className="space-y-6 mt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+              <span dir="ltr" className="text-muted-foreground break-all">{fittingEmail}</span>
+              <Button variant="ghost" size="sm" onClick={() => { reset(); leaveFitting(); }}>החלפת מייל</Button>
+            </div>
             {/* Step 1: photo */}
             <section>
               <h3 className="font-shop font-bold text-warm-white mb-2">1. תמונת פנים שלך</h3>
@@ -341,7 +364,7 @@ const VirtualTryOn = () => {
             <section className="flex flex-wrap gap-2">
               <Button
                 onClick={generate}
-                disabled={!userImage || !selected || loadingGen}
+                disabled={!fittingEmail || !userImage || !selected || loadingGen}
                 size="lg"
                 className="bg-gradient-gold text-black font-shop font-bold shadow-gold hover:shadow-gold-lg"
               >
@@ -396,6 +419,7 @@ const VirtualTryOn = () => {
               התמונה שאת מעלה משמשת רק ליצירת המדידה ואינה נשמרת.
             </p>
           </div>
+          )}
         </DialogContent>
       </Dialog>
     </>

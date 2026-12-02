@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { fittingEmailSchema } from "./fittingAccessStore";
 
 export const TYING_STYLES = [
   { key: "model", label: "כמו הדוגמנית", desc: "בדיוק אותה קשירה כמו בתמונת המוצר" },
@@ -23,6 +24,8 @@ export const publicTryOnSchema = z.object({
   tyingStyle: z.enum(["model", "classic", "turban", "bow", "volume", "tails", "side-knot"]),
 }).strict();
 export type PublicTryOnInput = z.infer<typeof publicTryOnSchema>;
+export const clubTryOnSchema = publicTryOnSchema.extend({ email: fittingEmailSchema });
+export type ClubTryOnInput = z.infer<typeof clubTryOnSchema>;
 
 export function tryOnDay(now: Date): string {
   const parts = new Intl.DateTimeFormat("en", {
@@ -40,10 +43,17 @@ export type FittingServices = {
   generate: (input: PublicTryOnInput, product: FittingProduct) => Promise<FittingResult>;
 };
 
-// Public fitting is independent of accounts, mailing consent and membership.
+// The image pipeline remains independent of authentication; entry checks eligibility first.
 export async function runPublicTryOn(input: PublicTryOnInput, services: FittingServices): Promise<FittingResult> {
   const product = await services.findProduct(input.productId);
   if (!product) throw new Error("המטפחת לא זמינה למדידה כרגע. בחרי מטפחת אחרת.");
   if (!await services.reserve()) throw new Error("המדידה היומית כבר נוצלה. נסי שוב מחר 🌙");
   return services.generate(input, product);
+}
+
+export async function runClubTryOn(input: ClubTryOnInput, services: FittingServices & {
+  isEligible: (email: string) => Promise<boolean>;
+}): Promise<FittingResult> {
+  if (!await services.isEligible(input.email)) throw new Error("המדידה זמינה לחברות מועדון. הזיני מייל שרשום למועדון או הצטרפי בחינם.");
+  return runPublicTryOn(input, services);
 }

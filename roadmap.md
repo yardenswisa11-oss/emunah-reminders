@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Virtual try-on entry
+- [x] Replace open entry with server-checked email-only club eligibility, entry/registration and return to fitting; real member generated on mobile, nonmember refused, desktop entry and registration return/reload verified; 17 tests passed, no account session created
 - [x] Reproduce missing signed-out actions and link the try-on dialog to the existing shop club registration
 - [x] Open fitting to every visitor without login or membership; real signed-out catalog-photo generation succeeded, second request was blocked by the daily limit; phone/desktop dialog checked without overflow or runtime errors, 15 tests passed
 

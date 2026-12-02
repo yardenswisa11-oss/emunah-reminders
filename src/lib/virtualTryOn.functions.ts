@@ -2,10 +2,21 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader, setResponseHeader } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { publicTryOnSchema, runPublicTryOn, tryOnDay } from "./virtualTryOn";
+import { z } from "zod";
+import { fittingEmailSchema } from "./fittingAccessStore";
+import { clubTryOnSchema, runClubTryOn, tryOnDay } from "./virtualTryOn";
 
-export const generatePublicTryOn = createServerFn({ method: "POST" })
-  .inputValidator(publicTryOnSchema)
+export const checkFittingClubAccess = createServerFn({ method: "POST" })
+  .inputValidator(z.object({ email: fittingEmailSchema }).strict())
+  .handler(async ({ data }) => {
+    setResponseHeader("Cache-Control", "no-store");
+    const ip = getRequestHeader("cf-connecting-ip") ?? getRequestHeader("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+    const { fittingClubEligible } = await import("./fittingClub.server");
+    return { eligible: await fittingClubEligible(data.email, ip) };
+  });
+
+export const generateClubTryOn = createServerFn({ method: "POST" })
+  .inputValidator(clubTryOnSchema)
   .handler(async ({ data }) => {
     setResponseHeader("Cache-Control", "no-store");
     const url = process.env["SUPABASE_URL"];
@@ -27,10 +38,12 @@ export const generatePublicTryOn = createServerFn({ method: "POST" })
     const bucket = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
     const day = tryOnDay(new Date());
     const reservationId = crypto.randomUUID();
-    // Only quota writes need service privileges; ordinary catalog reads use anon RLS.
+    // Privileged access is limited to promotional eligibility and quota writes.
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { generateFittingImage } = await import("./virtualTryOn.server");
-    return runPublicTryOn(data, {
+    const { fittingClubEligible } = await import("./fittingClub.server");
+    return runClubTryOn(data, {
+      isEligible: (email) => fittingClubEligible(email, ip),
       findProduct: async (id) => {
         const { data: product, error } = await catalog.from("products")
           .select("title,product_type,product_images(url,position)")
