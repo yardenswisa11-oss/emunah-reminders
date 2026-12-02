@@ -2,7 +2,7 @@
 
 ## Virtual try-on entry
 - [x] Reproduce missing signed-out actions and link the try-on dialog to the existing shop club registration
-- [ ] Add a shop-specific sign-in entry and verify return to try-on; waiting for the owner's required profile-data choice before writing authentication code
+- [ ] Complete virtual try-on entry: owner chose email only without verification; waiting for her decision whether fitting may open to all visitors, since an entered email cannot prove club membership
 
 ## Simple shop filters
 - [x] Add lightweight name, category, available-color and displayed-price filters to the shop and category pages
