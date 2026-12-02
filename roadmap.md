@@ -1,5 +1,9 @@
 # Roadmap
 
+## Simple shop filters
+- [x] Add lightweight name, category, available-color and displayed-price filters to the shop and category pages
+- [x] Verified combined filters, empty results, reset and category selection with real products on phone/desktop; 13 tests passed, no overflow or runtime errors
+
 ## Color selection and quick purchase
 - [x] Product cards and product pages show available colors after add-to-cart and quick-purchase clicks; explicit selection required, promotional popups do not interrupt selection
 - [x] Direct checkout uses a separate session draft and preserves the cart; 17 tests passed and real product/color flows verified on desktop/mobile, including refresh and return to normal checkout; no order submitted

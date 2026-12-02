@@ -8,6 +8,8 @@ import VideoGallery from "@/components/shop/VideoGallery";
 import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
 import StickyCategoryBar from "@/components/shop/StickyCategoryBar";
+import ShopFilters from "@/components/shop/ShopFilters";
+import { availableProductColors, EMPTY_SHOP_FILTERS, filterShopProducts } from "@/lib/shopFilters";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
 import PromoPopup from "@/components/shop/PromoPopup";
 import VirtualTryOn from "@/components/shop/VirtualTryOn";
@@ -46,8 +48,6 @@ const CATEGORY_IMAGES: Record<string, string> = {
 };
 
 
-type SortKey = "featured" | "price-asc" | "price-desc" | "name";
-
 const Shop = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
   const [loading, setLoading] = useState(true);
@@ -63,7 +63,7 @@ const Shop = () => {
     return () => mql.removeEventListener("change", onChange);
   }, []);
   const [activeCat, setActiveCat] = useState<string>("all");
-  const [sort, setSort] = useState<SortKey>("featured");
+  const [filters, setFilters] = useState({ ...EMPTY_SHOP_FILTERS });
   const [bestsellerIds, setBestsellerIds] = useState<string[]>([]);
   const [categoryOverrides, setCategoryOverrides] = useState<
     Record<string, { image_url?: string | null; label?: string | null; subtitle?: string | null }>
@@ -164,27 +164,10 @@ const Shop = () => {
           p.node.description?.toLowerCase().includes(searchQ)
       );
     }
-    switch (sort) {
-      case "price-asc":
-        list.sort(
-          (a, b) =>
-            parseFloat(a.node.priceRange.minVariantPrice.amount) -
-            parseFloat(b.node.priceRange.minVariantPrice.amount)
-        );
-        break;
-      case "price-desc":
-        list.sort(
-          (a, b) =>
-            parseFloat(b.node.priceRange.minVariantPrice.amount) -
-            parseFloat(a.node.priceRange.minVariantPrice.amount)
-        );
-        break;
-      case "name":
-        list.sort((a, b) => a.node.title.localeCompare(b.node.title, "he"));
-        break;
-    }
-    return list;
-  }, [products, activeCat, searchQ, sort, staticCategories]);
+    return filterShopProducts(list, filters);
+  }, [products, activeCat, searchQ, filters, staticCategories]);
+  const colors = useMemo(() => [...new Set(products.flatMap(availableProductColors))].sort((a, b) => a.localeCompare(b, "he")), [products]);
+  const hasFilters = filters.query.trim() !== "" || filters.color !== "all" || filters.maxPrice !== "" || filters.sort !== "featured";
 
 
   // Scroll to a part of this page without adding "#..." to the address, so the
@@ -605,27 +588,18 @@ const Shop = () => {
         <ShopBenefits />
 
         {/* Toolbar */}
-        <div id="products" className="scroll-mt-36 md:scroll-mt-32 flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-gold/15 pb-4">
-          <p className="text-sm text-warm-white/70 font-shop-body">
-            {activeCat === "scarves" && <span className="ml-2 text-gold">כל המטפחות ·</span>}
-            {loading ? "טוען..." : `${filtered.length} ${filtered.length === 1 ? "מוצר" : "מוצרים"}`}
-            {searchQ && (
-              <span className="mr-2 text-gold">· חיפוש: "{searchQ}"</span>
-            )}
-          </p>
-          <div className="flex items-center gap-2">
-            <label className="text-xs text-warm-white/60 font-shop-body">מיון:</label>
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value as SortKey)}
-              className="rounded-full border border-gold/30 bg-black/60 px-4 py-2 text-sm text-warm-white font-shop-body focus:outline-hidden focus:border-gold transition-colors"
-            >
-              <option value="featured">מומלצים</option>
-              <option value="price-asc">מחיר: מהנמוך לגבוה</option>
-              <option value="price-desc">מחיר: מהגבוה לנמוך</option>
-              <option value="name">לפי שם</option>
-            </select>
-          </div>
+        <div id="products" className="scroll-mt-36 md:scroll-mt-32">
+          {searchQ && <p className="mb-2 text-sm text-gold">חיפוש: "{searchQ}"</p>}
+          <ShopFilters value={filters} onChange={setFilters} colors={colors} count={filtered.length} loading={loading}
+            category={{ value: activeCat, onChange: setActiveCat, options: [
+              { key: "all", label: "כל המוצרים" },
+              { key: "scarves", label: "כל המטפחות" },
+              { key: "new", label: "חדש בחנות" },
+              ...staticCategories.map((c) => ({ key: c.key, label: categoryOverrides[c.key]?.label || c.label })),
+              ...categories.filter((c) => !staticCategories.some((s) => s.match.includes(c))).map((c) => ({ key: c, label: c })),
+            ] }}
+            onReset={() => setActiveCat(catParam || "all")}
+          />
         </div>
 
         {/* Products */}
@@ -641,7 +615,7 @@ const Shop = () => {
               נסי לשנות את הסינון או החיפוש.
             </p>
           </div>
-        ) : (activeCat !== "all" && activeCat !== "new") || searchQ ? (
+        ) : (activeCat !== "all" && activeCat !== "new") || searchQ || hasFilters ? (
           // Filtered view — flat horizontal scroll
           <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory md:grid md:grid-cols-3 xl:grid-cols-4 md:gap-6 md:overflow-visible">
             {filtered.map((p) => (

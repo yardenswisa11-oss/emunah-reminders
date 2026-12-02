@@ -10,6 +10,9 @@ import ShopFooter from "@/components/shop/ShopFooter";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
 import PromoPopup from "@/components/shop/PromoPopup";
 import { ProductCard } from "@/components/shop/ProductCard";
+import { useMemo, useState } from "react";
+import ShopFilters from "@/components/shop/ShopFilters";
+import { availableProductColors, EMPTY_SHOP_FILTERS, filterShopProducts } from "@/lib/shopFilters";
 
 export const Route = createFileRoute("/shop_/$category")({
   // Products are loaded on the server so Google and link previews see the full category.
@@ -62,6 +65,9 @@ function CategoryPage() {
   const { key, label, products } = routeApi.useLoaderData();
   const category = findShopCategory(key);
   const others = SHOP_CATEGORIES.filter((c) => c.key !== key);
+  const [filters, setFilters] = useState({ ...EMPTY_SHOP_FILTERS });
+  const filtered = useMemo(() => filterShopProducts(products, filters), [products, filters]);
+  const colors = useMemo(() => [...new Set(products.flatMap(availableProductColors))].sort((a, b) => a.localeCompare(b, "he")), [products]);
 
   return (
     <div className="min-h-screen bg-background font-shop-body">
@@ -83,9 +89,10 @@ function CategoryPage() {
           </p>
         </header>
 
-        {products.length === 0 ? (
+        <ShopFilters key={key} value={filters} onChange={setFilters} colors={colors} count={filtered.length} />
+        {filtered.length === 0 ? (
           <div className="py-16 text-center space-y-4">
-            <h2 className="font-shop text-xl font-bold text-warm-white">עוד רגע יעלו לכאן דגמים חדשים</h2>
+            <h2 className="font-shop text-xl font-bold text-warm-white">{products.length === 0 ? "עוד רגע יעלו לכאן דגמים חדשים" : "לא נמצאו מוצרים — נסי לשנות את הסינון"}</h2>
             <Link
               to="/shop"
               className="inline-flex items-center rounded-full bg-gradient-gold px-6 py-2.5 text-sm font-shop font-bold text-black shadow-gold"
@@ -95,7 +102,7 @@ function CategoryPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
-            {products.map((p) => (
+            {filtered.map((p) => (
               <ProductCard key={p.node.id} product={p} />
             ))}
           </div>
