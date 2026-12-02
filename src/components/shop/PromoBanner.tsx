@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 const LAUNCH_LINES = ["משולבות", "עיצוב מיוחד", "פרימיום"];
 
 // Launch promo banner — a compact, jewellery-inspired champagne-gold design.
+// On phones the extra frames, corners, texture and shimmer are hidden to keep it calm.
 export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
   const scrollToProducts = () => {
     const el = document.getElementById("products") || document.getElementById("shop-products");
@@ -23,27 +24,27 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
         <div className="relative overflow-hidden rounded-[1.75rem] bg-gradient-gold p-px shadow-gold-lg">
           <div className="relative overflow-hidden rounded-[calc(1.75rem-1px)] border border-gold-light/20 bg-navy-deep">
             {/* Fine inner frame and jewellery-like corner details */}
-            <div className="pointer-events-none absolute inset-1.5 rounded-[1.45rem] border border-gold/20 md:inset-2" />
-            <div className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-gold-light/70 md:h-8 md:w-8" />
-            <div className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-gold-light/70 md:h-8 md:w-8" />
-            <div className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-gold-light/70 md:h-8 md:w-8" />
-            <div className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-gold-light/70 md:h-8 md:w-8" />
+            <div className="pointer-events-none hidden md:block absolute inset-1.5 rounded-[1.45rem] border border-gold/20 md:inset-2" />
+            <div className="pointer-events-none hidden md:block absolute right-3 top-3 h-5 w-5 border-r border-t border-gold-light/70 md:h-8 md:w-8" />
+            <div className="pointer-events-none hidden md:block absolute left-3 top-3 h-5 w-5 border-l border-t border-gold-light/70 md:h-8 md:w-8" />
+            <div className="pointer-events-none hidden md:block absolute bottom-3 right-3 h-5 w-5 border-b border-r border-gold-light/70 md:h-8 md:w-8" />
+            <div className="pointer-events-none hidden md:block absolute bottom-3 left-3 h-5 w-5 border-b border-l border-gold-light/70 md:h-8 md:w-8" />
 
             <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-gold/15 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 left-1/4 h-56 w-56 rounded-full bg-gold-dark/20 blur-3xl" />
+            <div className="pointer-events-none hidden md:block absolute -bottom-24 left-1/4 h-56 w-56 rounded-full bg-gold-dark/20 blur-3xl" />
             <div
-              className="pointer-events-none absolute inset-0 opacity-[0.055]"
+              className="pointer-events-none hidden md:block absolute inset-0 opacity-[0.055]"
               style={{
                 backgroundImage: "repeating-linear-gradient(115deg, hsl(var(--gold)) 0, hsl(var(--gold)) 1px, transparent 1px, transparent 12px)",
               }}
             />
-            <div className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 animate-[promoShimmer_7s_ease-in-out_infinite] bg-gradient-to-l from-transparent via-gold-light/10 to-transparent" />
+            <div className="pointer-events-none hidden md:block absolute inset-y-0 -left-1/2 w-1/2 animate-[promoShimmer_7s_ease-in-out_infinite] bg-gradient-to-l from-transparent via-gold-light/10 to-transparent" />
 
             <div className="relative grid grid-cols-[4.5rem_1fr] items-center gap-3 px-4 py-3 md:grid-cols-[13rem_1fr] md:gap-10 md:px-14 md:py-9">
               {/* Medallion */}
               <div className="relative mx-auto flex h-[4.5rem] w-[4.5rem] items-center justify-center md:h-48 md:w-48">
                 <div className="absolute inset-0 rounded-full border border-gold/40" />
-                <div className="absolute inset-1 rounded-full border border-dashed border-gold-light/35 md:inset-2" />
+                <div className="hidden md:block absolute inset-1 rounded-full border border-dashed border-gold-light/35 md:inset-2" />
                 <div className="absolute inset-1.5 rounded-full bg-gradient-gold p-px shadow-gold md:inset-4">
                   <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-full border border-gold-light/25 bg-navy-deep">
                     <div className="absolute inset-0 bg-divine-glow opacity-80" />
@@ -54,8 +55,8 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
                     <span className="relative mt-0.5 font-shop text-[9px] font-semibold tracking-[0.2em] md:mt-1 md:tracking-[0.28em] text-gold-light md:text-xs">הנחה</span>
                   </div>
                 </div>
-                <Gem className="absolute -right-0.5 top-1/2 h-3 w-3 -translate-y-1/2 fill-navy-deep text-gold-light md:-right-1 md:h-5 md:w-5" strokeWidth={1.25} />
-                <Gem className="absolute -left-0.5 top-1/2 h-3 w-3 -translate-y-1/2 fill-navy-deep text-gold-light md:-left-1 md:h-5 md:w-5" strokeWidth={1.25} />
+                <Gem className="hidden md:block absolute -right-0.5 top-1/2 h-3 w-3 -translate-y-1/2 fill-navy-deep text-gold-light md:-right-1 md:h-5 md:w-5" strokeWidth={1.25} />
+                <Gem className="hidden md:block absolute -left-0.5 top-1/2 h-3 w-3 -translate-y-1/2 fill-navy-deep text-gold-light md:-left-1 md:h-5 md:w-5" strokeWidth={1.25} />
               </div>
 
               {/* Editorial copy */}

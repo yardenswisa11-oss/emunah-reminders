@@ -254,13 +254,13 @@ const Shop = () => {
                   קולקציית פרימיום חדשה — תחרה, פייטים ועיטורי זהב בעבודת יד. אלגנטיות שמכתירה אותך.
                 </p>
                 <div className="mt-6 flex items-center gap-3 flex-wrap">
-                  <a href="#products" onClick={jumpTo("products")} className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-7 py-3 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all">
+                  <button type="button" onClick={jumpTo("products")} className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-7 py-3 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all">
                     <Sparkles className="h-4 w-4" />
                     גלי את הקולקציה
-                  </a>
-                  <a href="#categories" onClick={jumpTo("categories")} className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/50 backdrop-blur-sm px-7 py-3 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all">
+                  </button>
+                  <button type="button" onClick={jumpTo("categories")} className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/50 backdrop-blur-sm px-7 py-3 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all">
                     קטגוריות
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
@@ -290,13 +290,13 @@ const Shop = () => {
                 קולקציית פרימיום חדשה — תחרה, פייטים ועיטורי זהב בעבודת יד. אלגנטיות שמכתירה אותך.
               </p>
               <div className="mt-8 flex items-center gap-3 flex-wrap justify-end">
-                <a href="#products" onClick={jumpTo("products")} className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-8 py-3.5 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all">
+                <button type="button" onClick={jumpTo("products")} className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-8 py-3.5 text-sm font-shop font-bold text-black shadow-gold hover:shadow-gold-lg transition-all">
                   <Sparkles className="h-4 w-4" />
                   גלי את הקולקציה
-                </a>
-                <a href="#categories" onClick={jumpTo("categories")} className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/40 backdrop-blur-sm px-8 py-3.5 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all">
+                </button>
+                <button type="button" onClick={jumpTo("categories")} className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/40 backdrop-blur-sm px-8 py-3.5 text-sm font-shop font-bold text-gold hover:bg-gold/10 transition-all">
                   קטגוריות
-                </a>
+                </button>
               </div>
             </div>
 
