@@ -1,4 +1,4 @@
-import { Search, RotateCcw, SlidersHorizontal } from "lucide-react";
+import { RotateCcw, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -34,13 +34,7 @@ export default function ShopFilters({ value, onChange, colors, count, loading = 
       <h2 className="flex items-center gap-2 font-shop font-semibold text-gold-light"><SlidersHorizontal className="h-4 w-4" aria-hidden="true" />מצאי את המטפחת שלך</h2>
       <Button variant="ghost" size="sm" disabled={!active} onClick={reset} className="text-muted-foreground"><RotateCcw aria-hidden="true" />איפוס</Button>
     </div>
-    <div className={`grid grid-cols-2 gap-3 ${category ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
-      <label className="col-span-2 lg:col-span-1 min-w-0 space-y-1.5">
-        <span className="text-xs text-muted-foreground">חיפוש</span>
-        <div className="relative"><Search className="absolute right-3 top-3.5 h-4 w-4 text-muted-foreground" aria-hidden="true" />
-          <Input type="search" aria-label="חיפוש מטפחת" placeholder="שם המטפחת או סגנון" value={value.query} onChange={(e) => onChange({ ...value, query: e.target.value })} className="h-11 pr-9 border-gold/30" />
-        </div>
-      </label>
+    <div className={`grid grid-cols-2 gap-3 ${category ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
       {category && <FilterSelect label="סוג מטפחת" value={category.value} options={category.options} onChange={category.onChange} />}
       <FilterSelect label="צבע" value={value.color} options={[{ key: "all", label: "כל הצבעים" }, ...colors.map((c) => ({ key: c, label: c }))]} onChange={(color) => onChange({ ...value, color })} />
       <label className="min-w-0 space-y-1.5"><span className="text-xs text-muted-foreground">מחיר עד (₪)</span>
