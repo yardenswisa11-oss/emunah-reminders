@@ -44,6 +44,6 @@ export type FittingServices = {
 export async function runPublicTryOn(input: PublicTryOnInput, services: FittingServices): Promise<FittingResult> {
   const product = await services.findProduct(input.productId);
   if (!product) throw new Error("המטפחת לא זמינה למדידה כרגע. בחרי מטפחת אחרת.");
-  if (!await services.reserve()) throw new Error("המדידה היומית בחיבור הזה כבר נוצלה. נסי שוב מחר 🌙");
+  if (!await services.reserve()) throw new Error("המדידה היומית כבר נוצלה. נסי שוב מחר 🌙");
   return services.generate(input, product);
 }
