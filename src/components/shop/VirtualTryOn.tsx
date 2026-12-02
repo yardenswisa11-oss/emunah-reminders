@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Sparkles, Upload, X, Loader2, Wand2, RefreshCcw, Download, Camera } from "lucide-react";
+import { Sparkles, Upload, X, Loader2, Wand2, RefreshCcw, Download, Camera, ZoomIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { storefrontApiRequest, STOREFRONT_PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
@@ -39,6 +39,7 @@ const VirtualTryOn = () => {
   const [loadingGen, setLoadingGen] = useState(false);
   const [resultImage, setResultImage] = useState<string | null>(null);
   const [recommendation, setRecommendation] = useState<string>("");
+  const [zoomedId, setZoomedId] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   useEffect(() => { hydrateFitting(); }, [hydrateFitting]);
   useEffect(() => { if (returningToFitting) setOpen(true); }, [returningToFitting]);
@@ -184,6 +185,9 @@ const VirtualTryOn = () => {
     return () => window.removeEventListener("open-virtual-tryon", handler);
   }, []);
 
+  const zoomed = zoomedId ? products.find((p) => p.node.id === zoomedId) : undefined;
+  const zoomedImg = zoomed?.node.images.edges[0]?.node.url;
+
   return (
     <>
       {/* Always-visible full-width bottom banner */}
@@ -318,23 +322,42 @@ const VirtualTryOn = () => {
                 {products.map((p) => {
                   const img = p.node.images.edges[0]?.node.url;
                   return (
-                    <button
+                    <div
                       key={p.node.id}
-                      onClick={() => setSelectedId(p.node.id)}
                       className={cn(
                         "relative aspect-square rounded-lg overflow-hidden border-2 transition",
-                        selectedId === p.node.id ? "border-gold shadow-gold" : "border-gold/20 opacity-80 hover:opacity-100"
+                        selectedId === p.node.id ? "border-gold shadow-gold" : "border-gold/20"
                       )}
                     >
-                      {img ? (
-                        <img src={img} alt={p.node.title} className="w-full h-full object-cover" />
-                      ) : (
-                        <div className="w-full h-full bg-secondary" />
+                      <button
+                        type="button"
+                        onClick={() => setSelectedId(p.node.id)}
+                        aria-pressed={selectedId === p.node.id}
+                        className={cn(
+                          "block w-full h-full transition",
+                          selectedId === p.node.id ? "" : "opacity-80 hover:opacity-100"
+                        )}
+                      >
+                        {img ? (
+                          <img src={img} alt={p.node.title} className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="w-full h-full bg-secondary" />
+                        )}
+                        <span className="absolute bottom-0 inset-x-0 bg-black/70 text-warm-white text-[10px] py-1 px-1 text-center truncate">
+                          {p.node.title}
+                        </span>
+                      </button>
+                      {img && (
+                        <button
+                          type="button"
+                          onClick={() => setZoomedId(p.node.id)}
+                          aria-label={`הגדלת התמונה של ${p.node.title}`}
+                          className="absolute top-1 left-1 flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-gold border border-gold/50 hover:bg-black"
+                        >
+                          <ZoomIn className="h-4 w-4" />
+                        </button>
                       )}
-                      <span className="absolute bottom-0 inset-x-0 bg-black/70 text-warm-white text-[10px] py-1 px-1 text-center truncate">
-                        {p.node.title}
-                      </span>
-                    </button>
+                    </div>
                   );
                 })}
               </div>
@@ -422,6 +445,33 @@ const VirtualTryOn = () => {
             </p>
           </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!zoomed} onOpenChange={(o) => { if (!o) setZoomedId(null); }}>
+        <DialogContent className="max-w-lg max-h-[92vh] overflow-y-auto bg-background border-gold/30 p-4" dir="rtl">
+          <DialogHeader>
+            <DialogTitle className="font-shop text-lg text-gold text-right pr-8">
+              {zoomed?.node.title}
+            </DialogTitle>
+          </DialogHeader>
+          {zoomedImg && (
+            <img
+              src={zoomedImg}
+              alt={zoomed?.node.title ?? ""}
+              className="w-full max-h-[65vh] object-contain rounded-xl border border-gold/30"
+            />
+          )}
+          <Button
+            type="button"
+            className="w-full bg-gradient-gold text-black font-shop font-bold"
+            onClick={() => {
+              if (zoomed) setSelectedId(zoomed.node.id);
+              setZoomedId(null);
+            }}
+          >
+            בחרי מטפחת זו
+          </Button>
         </DialogContent>
       </Dialog>
     </>
