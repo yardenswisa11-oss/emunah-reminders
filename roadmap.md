@@ -1,5 +1,9 @@
 # Roadmap
 
+## Virtual try-on entry
+- [x] Reproduce missing signed-out actions and link the try-on dialog to the existing shop club registration
+- [ ] Add a shop-specific sign-in entry and verify return to try-on; waiting for the owner's required profile-data choice before writing authentication code
+
 ## Simple shop filters
 - [x] Add lightweight name, category, available-color and displayed-price filters to the shop and category pages
 - [x] Verified combined filters, empty results, reset and category selection with real products on phone/desktop; 13 tests passed, no overflow or runtime errors

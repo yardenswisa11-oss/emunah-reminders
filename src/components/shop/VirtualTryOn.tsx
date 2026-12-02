@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { registerClub } from "@/lib/club.functions";
 import ClubMailingConsent from "./ClubMailingConsent";
+import { Link } from "@tanstack/react-router";
 
 
 const MAX_BYTES = 4 * 1024 * 1024; // 4MB
@@ -304,6 +305,11 @@ const VirtualTryOn = () => {
                     ? "עדיין לא הצטרפת למועדון? ההצטרפות חינם ופותחת לך את המדידה הוירטואלית."
                     : "יש להתחבר לחשבון ולהצטרף למועדון (חינם) כדי להשתמש במדידה הוירטואלית."}
                 </p>
+                {!userEmail && (
+                  <Button asChild size="sm" className="mt-3">
+                    <Link to="/club">הרשמה למועדון בחינם</Link>
+                  </Button>
+                )}
                 {userEmail && (
                   <div className="mt-3 space-y-2">
                   <ClubMailingConsent id="tryon-club-mailing" checked={clubMailingConsent} onChange={setClubMailingConsent} />
