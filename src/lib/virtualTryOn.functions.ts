@@ -1,0 +1,58 @@
+import { createServerFn } from "@tanstack/react-start";
+import { getRequestHeader, setResponseHeader } from "@tanstack/react-start/server";
+import { createClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
+import { publicTryOnSchema, runPublicTryOn, tryOnDay } from "./virtualTryOn";
+
+export const generatePublicTryOn = createServerFn({ method: "POST" })
+  .inputValidator(publicTryOnSchema)
+  .handler(async ({ data }) => {
+    setResponseHeader("Cache-Control", "no-store");
+    const url = process.env["SUPABASE_URL"];
+    const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+    if (!url || !key) throw new Error("שירות המדידה לא זמין כרגע.");
+    const catalog = createClient<Database>(url, key, {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: { fetch: (input, init) => {
+        const headers = new Headers(init?.headers);
+        if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) headers.delete("Authorization");
+        headers.set("apikey", key);
+        return fetch(input, { ...init, headers });
+      } },
+    });
+    // A connection-derived identifier is a quota key, never an account identity.
+    const ip = getRequestHeader("cf-connecting-ip") ?? getRequestHeader("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+    const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`public-fitting:${ip}`));
+    const hex = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
+    const bucket = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
+    const day = tryOnDay(new Date());
+    const reservationId = crypto.randomUUID();
+    // Only quota writes need service privileges; ordinary catalog reads use anon RLS.
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { generateFittingImage } = await import("./virtualTryOn.server");
+    return runPublicTryOn(data, {
+      findProduct: async (id) => {
+        const { data: product, error } = await catalog.from("products")
+          .select("title,product_type,product_images(url,position)")
+          .eq("id", id).eq("active", true).is("deleted_at", null).maybeSingle();
+        if (error) throw new Error("לא ניתן לטעון את המטפחת כרגע. נסי שוב.");
+        const image = product?.product_images.sort((a, b) => a.position - b.position)[0]?.url;
+        if (!product || !image || !image.startsWith("https://")) return null;
+        return { title: product.title, categories: product.product_type ?? [], image };
+      },
+      reserve: async () => {
+        // The existing UNIQUE(user_id, usage_date) makes concurrent inserts atomic.
+        const { error } = await supabaseAdmin.from("virtual_tryon_usage").insert({
+          id: reservationId, user_id: bucket, usage_date: day, count: 1,
+        });
+        if (error?.code === "23505") return false;
+        if (error) throw new Error("לא ניתן להתחיל מדידה כרגע. נסי שוב מאוחר יותר.");
+        return true;
+      },
+      generate: (input, product) => generateFittingImage(input, product, async () => {
+        const { error } = await supabaseAdmin.from("virtual_tryon_usage").delete()
+          .eq("id", reservationId).eq("user_id", bucket).eq("usage_date", day);
+        if (error) console.error("Fitting reservation release failed", error.code);
+      }),
+    });
+  });

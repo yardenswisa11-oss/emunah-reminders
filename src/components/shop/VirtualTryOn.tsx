@@ -2,39 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { Sparkles, Upload, X, Loader2, Wand2, RefreshCcw, Download, Camera } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { supabase } from "@/integrations/supabase/client";
 import { storefrontApiRequest, STOREFRONT_PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
-import { registerClub } from "@/lib/club.functions";
-import ClubMailingConsent from "./ClubMailingConsent";
-import { Link } from "@tanstack/react-router";
+import { generatePublicTryOn } from "@/lib/virtualTryOn.functions";
+import { TYING_STYLES, type TyingKey } from "@/lib/virtualTryOn";
 
 
 const MAX_BYTES = 4 * 1024 * 1024; // 4MB
-
-const TYING_STYLES = [
-  { key: "model", label: "כמו הדוגמנית", desc: "בדיוק אותה קשירה כמו בתמונת המוצר" },
-  { key: "classic", label: "קלאסי", desc: "כיסוי מסורתי וצנוע, קשירה אחורית נקייה" },
-  { key: "turban", label: "טורבן", desc: "ליפוף הדוק בסגנון טורבן אלגנטי" },
-  { key: "bow", label: "פפיון", desc: "קשר פפיון מעוצב בצד או למעלה" },
-  { key: "volume", label: "נפח / וליום", desc: "כיסוי עם נפח גבוה ותפוח מאחור" },
-  { key: "tails", label: "זנבות נופלים", desc: "קצוות ארוכים נופלים על הכתפיים" },
-  { key: "side-knot", label: "קשר צד", desc: "קשר רומנטי בצד הראש" },
-] as const;
-
-type TyingKey = (typeof TYING_STYLES)[number]["key"];
-
-const TYING_PROMPTS: Record<TyingKey, string> = {
-  model: "Replicate EXACTLY the same tying/wrapping style shown on the model in the product reference photo: identical folds, identical knot position, identical volume, identical placement of the ends and identical way the fabric frames the face. Copy the wrap geometry precisely, only adapt it to the person's head shape and photo angle. Keep exactly one head and one face, and cover all the hair.",
-  classic: "Tie the scarf in a classic modest Jewish style: smoothly wrapped around the head, fully covering the hair, with a clean knot at the back of the head and the ends tucked in neatly.",
-  turban: "Wrap the scarf as an elegant turban: tightly twisted around the head, crossed at the front, with the ends tucked in so no fabric hangs down.",
-  bow: "Tie the scarf with a decorative bow on the side (or top) of the head — the bow should be neat, symmetrical and clearly visible, while the rest of the hair is fully covered.",
-  volume: "Wrap the scarf with high volume / puff on the top-back of the head (popular Israeli 'nefach' style), creating a tall rounded-sm silhouette, ends tied at the nape.",
-  tails: "Create a simple Israeli falling-ends wrap. Cover the hair with ONE scarf layer and make ONE small knot centered at the nape. From that single knot, show EXACTLY TWO narrow fabric ends only: one end falls vertically over the viewer's left shoulder and one end falls vertically over the viewer's right shoulder. Both ends begin behind the ears, remain below the jaw, and hang down with gravity to chest level. The face, cheeks, chin and neck front stay completely clear. Do not wrap either end around the face or neck. Do not add bows, loops, side knots, turban folds, floating fabric, wide wings, extra tails, duplicated fabric, a second scarf, a second head, or a second face.",
-  "side-knot": "Tie the scarf with a romantic knot on one side of the head, ends slightly visible, hair fully covered, soft draping around the face.",
-};
 
 function fileToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -46,6 +22,7 @@ function fileToDataUrl(file: File): Promise<string> {
 }
 
 const VirtualTryOn = () => {
+  const generateFitting = useServerFn(generatePublicTryOn);
   const [open, setOpen] = useState(false);
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -55,49 +32,6 @@ const VirtualTryOn = () => {
   const [resultImage, setResultImage] = useState<string | null>(null);
   const [recommendation, setRecommendation] = useState<string>("");
   const fileRef = useRef<HTMLInputElement>(null);
-
-  // Club membership gate
-  const [userEmail, setUserEmail] = useState<string | null>(null);
-  const [isMember, setIsMember] = useState<boolean | null>(null);
-  const [joining, setJoining] = useState(false);
-  const register = useServerFn(registerClub);
-  const [clubMailingConsent, setClubMailingConsent] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-    (async () => {
-      const { data: sessionData } = await supabase.auth.getSession();
-      const email = sessionData.session?.user?.email ?? null;
-      setUserEmail(email);
-      if (!email) {
-        setIsMember(false);
-        return;
-      }
-      const { data } = await supabase.rpc("am_i_club_member");
-      setIsMember(!!data);
-    })();
-  }, [open]);
-
-  const joinClub = async () => {
-    if (!userEmail) {
-      toast.error("יש להתחבר לחשבון כדי להצטרף למועדון");
-      return;
-    }
-    if (!clubMailingConsent) { toast.error("יש לאשר קבלת דיוורים כדי להצטרף למועדון."); return; }
-    setJoining(true);
-    try {
-      const membership = await register({ data: { mailingConsent: clubMailingConsent } });
-      setIsMember(true);
-      toast.success(membership.alreadyMember ? "את כבר רשומה במועדון 💛" : "הצטרפת למועדון 💛 אפשר להתחיל למדוד");
-      if (membership.emailStatus === "failed") toast.error("ההצטרפות אושרה, אך מייל האישור לא נשלח כרגע. ננסה שוב בכניסה הבאה.");
-    } catch {
-      toast.error("ההצטרפות למועדון נכשלה, נסי שוב");
-      return;
-    } finally {
-      setJoining(false);
-    }
-  };
-
 
   // Camera capture state
   const [cameraOn, setCameraOn] = useState(false);
@@ -172,6 +106,10 @@ const VirtualTryOn = () => {
   const selected = products.find((p) => p.node.id === selectedId);
 
   const handleFile = async (f: File) => {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(f.type)) {
+      toast.error("יש להעלות תמונת JPG, PNG או WEBP.");
+      return;
+    }
     if (f.size > MAX_BYTES) {
       toast.error("התמונה גדולה מדי, עד 4MB");
       return;
@@ -187,16 +125,6 @@ const VirtualTryOn = () => {
       toast.error("יש להעלות תמונה ולבחור מטפחת");
       return;
     }
-    const { data: sessionData } = await supabase.auth.getSession();
-    if (!sessionData.session) {
-      toast.error("יש להתחבר כדי להשתמש במדידה הוירטואלית");
-      return;
-    }
-    if (isMember === false) {
-      toast.error("המדידה הוירטואלית זמינה לחברות מועדון בלבד — ההצטרפות חינם 💛");
-      return;
-    }
-
     const scarfImage = selected.node.images.edges[0]?.node.url;
     if (!scarfImage) {
       toast.error("למטפחת אין תמונה");
@@ -206,40 +134,17 @@ const VirtualTryOn = () => {
     setResultImage(null);
     setRecommendation("");
     try {
-      const styleObj = TYING_STYLES.find((s) => s.key === tyingStyle);
-      if (!styleObj) {
-        toast.error("יש לבחור סוג קשירה");
-        return;
-      }
-      const { data, error } = await supabase.functions.invoke("virtual-tryon", {
-        body: {
+      const result = await generateFitting({
+        data: {
           userImage,
-          scarfImage,
-          productTitle: selected.node.title,
-          productCategories: selected.node.productType || [],
-          tyingStyle: styleObj.label,
-          tyingInstructions: TYING_PROMPTS[tyingStyle],
+          productId: selected.node.id,
+          tyingStyle,
         },
       });
-      if (error) {
-        // Supabase throws a generic English error on non-2xx — read the Hebrew message from the body
-        let msg = "";
-        try {
-          const res = (error as any)?.context;
-          if (res && typeof res.json === "function") {
-            const body = await res.json();
-            msg = body?.error || "";
-          }
-        } catch {
-          /* ignore */
-        }
-        throw new Error(msg || "שגיאה ביצירת המדידה, נסי שוב בעוד רגע");
-      }
-      if ((data as any)?.error) throw new Error((data as any).error);
-      setResultImage((data as any).image);
-      setRecommendation((data as any).recommendation || "");
-    } catch (e: any) {
-      const raw = e?.message || "";
+      setResultImage(result.image);
+      setRecommendation(result.recommendation);
+    } catch (e: unknown) {
+      const raw = e instanceof Error ? e.message : "";
       const msg = /non-2xx|Failed to send|FunctionsHttpError|fetch/i.test(raw)
         ? "שגיאה ביצירת המדידה, נסי שוב בעוד רגע"
         : raw || "שגיאה ביצירת המדידה";
@@ -278,7 +183,7 @@ const VirtualTryOn = () => {
         >
           <Sparkles className="h-4 w-4 shrink-0" />
           <span className="text-xs sm:text-sm leading-tight whitespace-nowrap">
-            ✨ מדידה וירטואלית AI — לחברות מועדון
+            ✨ מדידה וירטואלית AI — פתוחה לכולן
           </span>
         </button>
       </div>
@@ -295,38 +200,9 @@ const VirtualTryOn = () => {
             <p className="text-sm text-warm-white/70 mt-1">
               צלמי או העלי תמונה, בחרי מטפחת וסוג קשירה — וקבלי תצוגה איך זה ייראה עלייך
             </p>
-            <p className="text-xs text-rose-300/90 mt-1">
-              ⓘ המדידה הוירטואלית זמינה לחברות מועדון בלבד (הצטרפות חינם), ומוגבלת למדידה אחת ביום.
+            <p className="text-xs text-warm-white/70 mt-1">
+              המדידה פתוחה לכולן, ללא התחברות. מדידה אחת ביום לכל חיבור אינטרנט.
             </p>
-            {isMember === false && (
-              <div className="mt-3 rounded-xl border border-gold/40 bg-black/40 p-3 text-right">
-                <p className="text-sm text-warm-white font-shop-body">
-                  {userEmail
-                    ? "עדיין לא הצטרפת למועדון? ההצטרפות חינם ופותחת לך את המדידה הוירטואלית."
-                    : "יש להתחבר לחשבון ולהצטרף למועדון (חינם) כדי להשתמש במדידה הוירטואלית."}
-                </p>
-                {!userEmail && (
-                  <Button asChild size="sm" className="mt-3">
-                    <Link to="/club">הרשמה למועדון בחינם</Link>
-                  </Button>
-                )}
-                {userEmail && (
-                  <div className="mt-3 space-y-2">
-                  <ClubMailingConsent id="tryon-club-mailing" checked={clubMailingConsent} onChange={setClubMailingConsent} />
-                  <Button
-                    onClick={joinClub}
-                    disabled={joining || !clubMailingConsent}
-                    size="sm"
-                    className="mt-2 bg-gradient-gold text-black font-shop font-bold"
-                  >
-                    {joining ? "מצטרפת..." : "הצטרפי למועדון בחינם"}
-                  </Button>
-                  </div>
-                )}
-              </div>
-            )}
-
-
           </DialogHeader>
 
           <div className="space-y-6 mt-4">
@@ -336,7 +212,7 @@ const VirtualTryOn = () => {
               <input
                 ref={fileRef}
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp"
                 className="hidden"
                 onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])}
               />

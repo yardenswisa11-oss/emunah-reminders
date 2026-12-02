@@ -1,5 +1,7 @@
 # Project rules
 
+- Virtual fitting uses a public server function with validated catalog IDs and server-derived daily usage keys; never treat a submitted email as authentication or expose customer records.
+
 - Product cards and details share `ProductPurchaseDialog` for explicit available-variant selection; quick checkout uses a session-only `quickPurchaseStore` selected by `?quick=1`, never clearing or adding to the normal cart — direct purchases must preserve existing shopping items.
 
 - Club signup uses the public `joinClubByEmail` server fn calling service-role-only `join_club_by_email`; its welcome template consumes no coupon data — keeps welcome delivery independent of legacy coupon generation. Existing personal coupon validation in `mayUseClubCoupon` and the order trigger remains email-owner-bound for safe legacy redemption.

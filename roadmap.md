@@ -2,7 +2,7 @@
 
 ## Virtual try-on entry
 - [x] Reproduce missing signed-out actions and link the try-on dialog to the existing shop club registration
-- [ ] Complete virtual try-on entry: owner chose email only without verification; waiting for her decision whether fitting may open to all visitors, since an entered email cannot prove club membership
+- [x] Open fitting to every visitor without login or membership; real signed-out catalog-photo generation succeeded, second request was blocked by the daily limit; phone/desktop dialog checked without overflow or runtime errors, 15 tests passed
 
 ## Simple shop filters
 - [x] Add lightweight name, category, available-color and displayed-price filters to the shop and category pages
