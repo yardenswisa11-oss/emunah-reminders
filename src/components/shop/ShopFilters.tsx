@@ -31,7 +31,7 @@ export default function ShopFilters({ value, onChange, count, loading = false, c
   return <section dir="rtl" aria-label="סינון מטפחות" className="border-y border-gold/20 py-4 mb-6">
     <div className="mb-3 flex items-center justify-between gap-2">
       <h2 className="flex items-center gap-2 font-shop font-semibold text-gold-light"><SlidersHorizontal className="h-4 w-4" aria-hidden="true" />מצאי את המטפחת שלך</h2>
-      <Button variant="ghost" size="sm" disabled={!active} onClick={reset} className="text-muted-foreground"><RotateCcw aria-hidden="true" />איפוס</Button>
+      {active && <Button variant="ghost" size="sm" onClick={reset} className="text-muted-foreground"><RotateCcw aria-hidden="true" />איפוס</Button>}
     </div>
     <div className={`grid grid-cols-2 gap-3 ${category ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
       {category && <FilterSelect label="סוג מטפחת" value={category.value} options={category.options} onChange={category.onChange} />}

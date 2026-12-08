@@ -46,13 +46,13 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
                 <span className="block text-gold-light md:mt-1">מטפחות מעוצבות</span>
               </h1>
 
-              <p className="mt-1 font-shop-body text-[11px] leading-snug text-warm-white/80 md:mt-3 md:text-base md:leading-relaxed">
+              <p className="mt-1 font-shop-body text-sm leading-snug text-warm-white md:mt-3 md:text-base md:leading-relaxed">
                 על כל המטפחות בקולקציות הנבחרות
               </p>
 
-              <div className="mt-2 hidden flex-wrap gap-2 md:mt-4 md:flex">
+              <div className="mt-2 flex gap-1.5 overflow-x-auto md:mt-4 md:flex-wrap md:gap-2">
                 {LAUNCH_LINES.map((name) => (
-                  <span key={name} className="rounded-full border border-gold-light/30 bg-gold/10 px-4 py-1.5 font-shop text-sm font-semibold text-gold-light">
+                  <span key={name} className="shrink-0 whitespace-nowrap rounded-full border border-gold-light/30 bg-gold/10 px-2.5 py-0.5 font-shop text-xs font-semibold text-gold-light md:px-4 md:py-1.5 md:text-sm">
                     {name}
                   </span>
                 ))}

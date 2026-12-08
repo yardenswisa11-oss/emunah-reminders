@@ -49,13 +49,15 @@ const Giving = () => {
           <span className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/60 bg-ivory shadow-gold">
             <Crown className="h-8 w-8 text-gold-dark" aria-hidden="true" />
           </span>
-          <span className="text-xs tracking-[0.2em] text-gold-dark font-shop font-semibold">
+          <span className="text-xs tracking-[0.2em] text-ivory-foreground font-shop font-bold">
             מיזם חסד קבוע של באמונה שלמה
           </span>
-          {/* One complete heading; the emojis are drawn as decoration around it */}
-          <h1 className="font-shop text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight text-gold-dark before:content-['👑_'] after:content-['_🤍']">
-            ״הכתר שלך – השמחה שלה״
-          </h1>
+          {/* The heading holds text only; the emojis are separate decoration around it */}
+          <div className="flex items-center justify-center gap-[0.25em] font-shop text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight text-gold-dark">
+            <span aria-hidden="true">👑</span>
+            <h1>״הכתר שלך – השמחה שלה״</h1>
+            <span aria-hidden="true">🤍</span>
+          </div>
           <div className="h-px w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
           <p className="max-w-2xl font-shop text-lg md:text-2xl leading-relaxed">
             את מתחדשת במטפחת שאת אוהבת, וביחד אנחנו זוכות לשמח עוד כלה.

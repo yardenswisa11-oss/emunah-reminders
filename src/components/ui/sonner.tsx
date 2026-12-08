@@ -1,10 +1,17 @@
 import { useTheme } from "next-themes";
-import { Toaster as Sonner, toast } from "sonner";
+import { useEffect, useState } from "react";
+import { Toaster as Sonner, toast, useSonner } from "sonner";
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = "system" } = useTheme();
+  // The notifications layer joins the page only once a real toast is sent;
+  // sonner replays active toasts to a late-mounted Toaster, so none is lost.
+  const { toasts } = useSonner();
+  const [used, setUsed] = useState(false);
+  useEffect(() => { if (toasts.length > 0) setUsed(true); }, [toasts.length]);
+  if (!used) return null;
 
   return (
     <Sonner
