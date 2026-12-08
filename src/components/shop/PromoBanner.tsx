@@ -71,15 +71,7 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
                 <p className="hidden font-shop-body text-xs font-semibold text-gold-light md:block">
                   המחיר אחרי ההנחה מופיע על כל מטפחת
                 </p>
-                {/* On phones the note sits beside the button to keep the banner short */}
-                <p className="min-w-0 font-shop-body text-[10px] leading-tight text-gold-light md:hidden">
-                  * החנות רשאית להפסיק את המבצע בכל עת.
-                </p>
               </div>
-
-              <p className="mt-3 hidden font-shop-body text-[10px] text-gold-light md:block">
-                * החנות רשאית להפסיק את המבצע בכל עת.
-              </p>
             </div>
           </div>
         </div>
