@@ -1,5 +1,8 @@
 # Roadmap
 
+## Launch banner polish
+- [x] Removed sideways collection scrolling; refined black-and-gold offer with gold discount, crown and metallic CTA. Verified 320/384/1280px layouts without overflowing elements or runtime errors; product button scrolls without changing URL.
+
 ## Club signup code verification
 - [x] Hosted code required in page/footer/popup before server-verified matching email may join; mandatory consent, fitting email entry and checkout eligibility preserved
 - [x] 20 tests passed; all three forms checked phone/desktop, invalid code rejected; real hosted code request accepted and send event recorded. Both email templates render code without verification link. Completion and fitting return verified with a real test session and simulated OTP response; membership and consent read back. Real inbox code entry and resend delivery remain unverified.

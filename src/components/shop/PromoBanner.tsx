@@ -1,10 +1,10 @@
 import { LAUNCH_PERCENT } from "@/lib/promo";
 import { Button } from "@/components/ui/button";
+import { ArrowLeft, Crown } from "lucide-react";
 
 const LAUNCH_LINES = ["משולבות", "עיצוב מיוחד", "פרימיום"];
 
-// Launch promo banner — a clean, modern card: one soft glow, a bold discount tile
-// and clear copy. No stripes, ornamental frames or moving effects.
+// Full-width launch offer; collection names wrap rather than scroll on small screens.
 export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
   const scrollToProducts = () => {
     const el = document.getElementById("products") || document.getElementById("shop-products");
@@ -16,65 +16,60 @@ export const PromoBanner = ({ compact = false }: { compact?: boolean }) => {
     <section
       dir="rtl"
       aria-label="מבצע השקה"
-      className={`relative isolate overflow-hidden bg-navy-deep ${compact ? "py-2" : "py-1.5 md:py-8"}`}
+      className={`relative border-y border-gold-light/25 bg-navy-deep ${compact ? "py-4" : "py-6 md:py-10"}`}
     >
-      <div className="relative mx-auto max-w-6xl px-3 md:px-4">
-        <div className="relative overflow-hidden rounded-3xl border border-gold-light/25 bg-navy-deep shadow-gold-lg">
-          {/* A single soft glow behind the discount */}
-          <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-gold/20 blur-3xl md:-right-10 md:-top-24 md:h-96 md:w-96" />
-
-          <div className="relative grid grid-cols-[4.75rem_1fr] items-center gap-3 px-4 py-3 md:grid-cols-[14rem_1fr] md:gap-12 md:px-12 md:py-10">
-            {/* Discount tile */}
-            <div className="flex aspect-square w-full flex-col items-center justify-center rounded-2xl border border-gold-light/25 bg-gold/10 backdrop-blur-sm md:rounded-[2rem]">
-              <span className="font-shop text-[1.75rem] font-extrabold leading-none tracking-tight text-promo-highlight md:text-8xl">
+      <div className="mx-auto max-w-6xl px-5 md:px-12">
+          <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-4 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-x-12 md:gap-y-5">
+            <div className="flex w-full flex-col items-center justify-center border-l border-gold-light/30 py-3 pl-4 md:py-5 md:pl-10">
+              <span className="font-shop text-4xl font-extrabold leading-none tracking-normal text-gold-light md:text-8xl" dir="ltr">
                 {LAUNCH_PERCENT}%
               </span>
-              <span className="mt-1 font-shop text-[10px] font-semibold tracking-[0.2em] text-gold-light md:mt-3 md:text-sm md:tracking-[0.3em]">
+              <span className="mt-2 font-shop text-sm font-semibold tracking-normal text-gold-light md:mt-3 md:text-lg">
                 הנחה
               </span>
             </div>
 
             {/* Copy */}
             <div className="min-w-0 text-right">
-              <span className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-gold-light/30 bg-gold/10 px-2.5 py-0.5 font-shop text-[10px] font-semibold text-gold-light md:mb-4 md:gap-2 md:px-4 md:py-1.5 md:text-xs">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-promo-highlight" />
+              <span className="mb-2 inline-flex items-center gap-2 font-shop text-xs font-semibold tracking-normal text-gold-light md:mb-3 md:text-sm">
+                <Crown aria-hidden="true" className="size-4" strokeWidth={1.5} />
                 מבצע השקה
               </span>
 
-              <h1 className="font-shop text-[1.3rem] font-extrabold leading-[1.1] tracking-tight text-warm-white md:text-5xl lg:text-6xl">
+              <h1 className="font-shop text-2xl font-extrabold leading-tight tracking-normal text-foreground md:text-5xl lg:text-6xl">
                 באמונה שלמה
                 <span className="block text-gold-light md:mt-1">מטפחות מעוצבות</span>
               </h1>
 
-              <p className="mt-1 font-shop-body text-sm leading-snug text-warm-white md:mt-3 md:text-base md:leading-relaxed">
+              <p className="mt-2 font-shop-body text-sm leading-relaxed text-foreground md:mt-3 md:text-base">
                 על כל המטפחות בקולקציות הנבחרות
               </p>
 
-              <div className="mt-2 flex gap-1.5 overflow-x-auto md:mt-4 md:flex-wrap md:gap-2">
+            </div>
+
+              <div className="col-span-2 flex min-w-0 flex-wrap items-center justify-center gap-x-3 gap-y-2 border-y border-gold-light/20 py-3 md:col-span-1 md:col-start-2 md:justify-start md:gap-x-5">
                 {LAUNCH_LINES.map((name) => (
-                  <span key={name} className="shrink-0 whitespace-nowrap rounded-full border border-gold-light/30 bg-gold/10 px-2.5 py-0.5 font-shop text-xs font-semibold text-gold-light md:px-4 md:py-1.5 md:text-sm">
+                  <span key={name} className="inline-flex items-center gap-2 font-shop text-sm font-medium tracking-normal text-gold-light before:size-1 before:shrink-0 before:rotate-45 before:bg-gold md:gap-3 md:text-base">
                     {name}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-2 flex items-center gap-2 md:mt-6 md:gap-4">
+              <div className="col-span-2 flex flex-wrap items-center justify-center gap-3 md:col-span-1 md:col-start-2 md:justify-start md:gap-5">
                 <Button
-                  variant="secondary"
+                  variant="default"
                   type="button"
                   onClick={scrollToProducts}
-                  className="group inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-gold-light px-4 font-shop text-xs font-bold text-primary-foreground transition-all hover:scale-[1.02] hover:bg-gold-light md:h-12 md:px-8 md:text-sm"
+                  className="group h-11 gap-3 rounded-md px-7 font-shop text-sm font-bold tracking-normal motion-reduce:transform-none md:h-12 md:px-8 md:text-base"
                 >
                   לבחירת מטפחות
-                  <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span>
+                  <ArrowLeft aria-hidden="true" className="transition-transform group-hover:-translate-x-1 motion-reduce:transform-none" />
                 </Button>
                 <p className="hidden font-shop-body text-xs font-semibold text-gold-light md:block">
                   המחיר אחרי ההנחה מופיע על כל מטפחת
                 </p>
               </div>
-            </div>
           </div>
-        </div>
       </div>
     </section>
   );
