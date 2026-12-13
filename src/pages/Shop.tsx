@@ -385,37 +385,28 @@ const Shop = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="מטפחות יומיום עד 70 ₪, 2+1 מתנה — לצפייה בדגמים בוואטסאפ"
-              className="group relative col-span-2 md:col-span-4 overflow-hidden rounded-2xl border border-gold/50 bg-gradient-to-br from-black via-navy to-black shadow-gold transition-all duration-500 hover:-translate-y-0.5 hover:shadow-gold-lg"
+              className="group col-span-2 md:col-span-4 overflow-hidden rounded-2xl border border-gold/25 bg-navy"
             >
-              <div className="pointer-events-none absolute -top-16 -left-16 h-44 w-44 rounded-full bg-gold/15 blur-3xl" />
-              <div className="pointer-events-none absolute top-2 right-2 h-3 w-3 border-t border-r border-gold/70 rounded-tr" />
-              <div className="pointer-events-none absolute bottom-2 left-2 h-3 w-3 border-b border-l border-gold/70 rounded-bl" />
-              <div className="relative flex items-center gap-4 md:gap-8 p-3 md:p-5">
-                <div className="relative w-44 shrink-0 sm:w-56 md:w-72">
-                  <div className="absolute -inset-1.5 rounded-2xl bg-gradient-to-b from-gold/75 via-gold/30 to-gold/75 opacity-90 blur-[1.5px]" />
-                  <img
-                    src={dailyScarvesModel.url}
-                    alt="מטפחת יומיום"
-                    loading="lazy"
-                    className="relative aspect-[3/4] w-full rounded-2xl object-cover object-top shadow-gold ring-1 ring-gold/50"
-                  />
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col items-center gap-2 md:gap-3 text-center">
-                  <span className="text-[10px] md:text-xs tracking-[0.15em] text-gold/80 font-shop font-semibold">קולקציית יומיום</span>
-                  <h3 className="font-shop text-xl sm:text-2xl md:text-4xl font-extrabold leading-tight text-gradient-gold">
-                    מחפשת מטפחות יומיומיות?
+              <div className="grid grid-cols-[44%_minmax(0,1fr)] items-center md:grid-cols-[240px_minmax(0,1fr)]">
+                <img
+                  src={dailyScarvesModel.url}
+                  alt="מטפחת יומיום"
+                  loading="lazy"
+                  className="aspect-[3/4] w-full object-cover object-top"
+                />
+                <div className="flex min-w-0 flex-col items-start gap-3 p-4 text-right md:gap-4 md:p-8">
+                  <h3 className="font-shop text-xl md:text-3xl font-bold leading-tight text-gold">
+                    מטפחות יומיום
                   </h3>
-                  <p className="font-shop-body text-sm sm:text-base md:text-xl text-warm-white/85">
-                    יפות ונוחות לכל יום — עד 70 ₪ בלבד 💕
+                  <p className="font-shop-body text-base md:text-xl text-warm-white">
+                    עד 70 ₪
                   </p>
-                  <span className="inline-flex items-center rounded-full border border-gold/60 bg-gold/10 px-4 py-1.5 md:px-6 md:py-2 font-shop text-base md:text-xl font-extrabold text-gold">
+                  <p className="font-shop text-base md:text-xl font-semibold text-gold">
                     2+1 מתנה
-                  </span>
-                  <p className="font-shop-body text-[11px] sm:text-xs md:text-base text-warm-white/80">
-                    קני 2 — ומקבלת מטפחת יום אחת <span className="font-bold text-gold">במתנה</span> 💛
+                    <span className="sr-only"> — קני 2 מטפחות ומקבלת מטפחת יום אחת במתנה</span>
                   </p>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-4 py-2 md:px-7 md:py-2.5 text-xs md:text-base font-shop font-bold text-whatsapp-foreground shadow-lg shadow-whatsapp/30 ring-1 ring-gold/40 transition-transform duration-300 group-hover:scale-105">
-                    לצפייה בדגמים בוואטסאפ
+                  <span className="mt-1 inline-flex min-h-11 items-center justify-center rounded-lg bg-whatsapp px-3 py-2 text-sm md:text-base font-shop font-bold leading-snug text-whatsapp-foreground">
+                    לדגמים בוואטסאפ
                   </span>
                 </div>
               </div>
