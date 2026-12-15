@@ -158,7 +158,7 @@ const Auth = () => {
       return;
     }
     setLoading(true);
-    const { error } = await supabase.auth.signUp({
+    const { data: signupData, error } = await supabase.auth.signUp({
       email: emailParse.data,
       password: passParse.data,
       options: {
@@ -172,6 +172,10 @@ const Auth = () => {
       return;
     }
     setLoading(false);
+    if (!signupData.session) {
+      toast({ title: "כמעט סיימנו 📧", description: "שלחנו מייל לאישור הכתובת. לחצו על הקישור שבמייל (בדקו גם בספאם) ואז התחברו." });
+      return;
+    }
     toast({
       title: signupGender === "male" ? "נרשמת בהצלחה! 🌟" : "נרשמת בהצלחה! 🌸",
       description: signupGender === "male"
