@@ -52,15 +52,15 @@ const DailyScarvesBanner = ({ className = "mb-12", headingLevel = "h2" }: Props)
           </Heading>
 
           <p className="font-shop-body text-base md:text-lg lg:text-xl leading-relaxed text-warm-white/85">
-            מטפחות יפות ונוחות לכל יום, במחירים החל מ־40 ₪! 💕
+            ✨ 60 ₪ למטפחת
           </p>
 
           <span className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gold/10 px-6 py-2.5 font-shop text-lg md:text-2xl font-extrabold text-gold shadow-gold">
-            2+1 מתנה
+            🎁 2+1 מתנה
           </span>
 
           <p className="font-shop-body text-sm md:text-base lg:text-lg leading-relaxed text-warm-white/80">
-            קני 2 מטפחות — ומקבלת מטפחת יום אחת <span className="font-bold text-gold">במתנה</span> 💛
+            🔥 רק 40 ₪ למטפחת בקניית 3!
           </p>
 
           <a
