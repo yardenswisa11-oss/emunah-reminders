@@ -8,7 +8,8 @@
 ## Selected security findings (15 December)
 - [x] Protect club signup against historical automatically confirmed password accounts; actual server rejection verified in browser, email-code proof unit tests pass.
 - [x] Protect saved checkout details with database-side email-code proof; real confirmed session without proof receives no details, 23 targeted tests pass. Real inbox code delivery not exercised.
-- [ ] Bind first-purchase club discount to verified email ownership — waiting for owner's approval to add verification at checkout.
+- [x] Bind first-purchase club discount and personal coupons to code-verified email ownership; eligibility and deployed order handlers use the same proof. 38 tests pass. Browser checks cover phone/desktop invalid code and full-price guest submission (simulated order), a real non-OTP session denied eligibility, simulated code success and email-change removal. Live handler refuses an unverified claim (403) and lets guests reach product validation (409); no real order/email created.
+- [ ] Real inbox-code completion at checkout awaits publishing the updated page and a fresh code request.
 
 ## Launch banner polish
 - [x] Removed sideways collection scrolling; refined black-and-gold offer with gold discount, crown and metallic CTA. Verified 320/384/1280px layouts without overflowing elements or runtime errors; product button scrolls without changing URL.

@@ -7,6 +7,7 @@ import { z } from 'npm:zod@3'
 import { computeOrderTotals, isLaunchCategory, isSaleTagged, launchUnitPrice, LAUNCH_PERCENT, SALE_PRICE, type PricedLine } from '../_shared/pricing.ts'
 import { sendCustomerConfirmation, sendOwnerOrderEmail } from '../_shared/order-emails.ts'
 import { mayUseClubCoupon } from '../_shared/clubCoupon.ts'
+import { hasClubMailboxProof } from '../_shared/clubMailboxProof.ts'
 
 const BodySchema = z.object({
   items: z.array(z.object({
@@ -25,6 +26,7 @@ const BodySchema = z.object({
   }),
   delivery_preference: z.enum(['courier', 'registered_mail']).default('courier'),
   expected_club_discount: z.number().finite().nonnegative().optional(),
+  claim_club_discount: z.boolean().default(false),
   discount_code: z.string().trim().max(50).optional(),
   gift_card_code: z.string().trim().max(50).optional(),
   affiliate_ref: z.string().trim().toLowerCase().regex(/^[a-z0-9-]{2,40}$/).optional(),
@@ -51,10 +53,17 @@ Deno.serve(async (req) => {
 
   // Optional signed-in customer (verified, not decoded).
   let userId: string | null = null
+  let mailboxVerified = false
   const auth = req.headers.get('Authorization')
   if (auth?.startsWith('Bearer ')) {
-    const { data } = await supabase.auth.getUser(auth.slice(7))
+    const [{ data, error: userError }, { data: claimData, error: claimsError }] = await Promise.all([
+      supabase.auth.getUser(auth.slice(7)), supabase.auth.getClaims(auth.slice(7)),
+    ])
     userId = data?.user?.id ?? null
+    mailboxVerified = !userError && !claimsError && hasClubMailboxProof(data.user, claimData?.claims ?? null, email)
+  }
+  if ((body.claim_club_discount || (body.expected_club_discount ?? 0) > 0) && !mailboxVerified) {
+    return json({ error: 'יש לאמת את המייל בקוד בקופה כדי לקבל את הנחת המועדון.', refresh_club_discount: true }, 403)
   }
 
   // ---- Load products from the database ----
@@ -98,9 +107,9 @@ Deno.serve(async (req) => {
 
   // ---- Club, discount code, gift card, shipping ----
   const [{ data: isMember, error: clubError }, { data: ship }] = await Promise.all([
-    // Email-only promotion eligibility, not authentication. Pending orders
-    // reserve the first-purchase benefit; cancelled/failed/refunded ones do not.
-    supabase.rpc('first_purchase_club_eligible', { _email: email }),
+    body.claim_club_discount && mailboxVerified
+      ? supabase.rpc('first_purchase_club_eligible', { _email: email })
+      : Promise.resolve({ data: false, error: null }),
     supabase.from('shipping_settings').select('flat_rate, free_shipping_threshold').limit(1).maybeSingle(),
   ])
   if (clubError) return json({ error: 'לא ניתן לבדוק את הנחת המועדון כרגע' }, 503)
@@ -112,6 +121,7 @@ Deno.serve(async (req) => {
     if (!data) return json({ error: 'קוד ההנחה לא קיים או לא פעיל' }, 409)
     let ownerIsMember = false
     if (data.club_owner_email) {
+      if (!mailboxVerified) return json({ error: 'יש לאמת את המייל בקוד לפני שימוש בקופון מועדון אישי' }, 403)
       const { data: m } = await supabase.rpc('is_club_member', { _email: data.club_owner_email })
       ownerIsMember = m === true
     }

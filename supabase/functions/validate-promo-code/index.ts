@@ -2,6 +2,7 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@3'
 import { mayUseClubCoupon } from '../_shared/clubCoupon.ts'
+import { hasClubMailboxProof } from '../_shared/clubMailboxProof.ts'
 
 const BodySchema = z.object({
   code: z.string().trim().min(1).max(50),
@@ -61,6 +62,13 @@ Deno.serve(async (req) => {
     if (!dc) return ok({ valid: false, message: 'קוד לא קיים או לא פעיל' })
     let isMember = false
     if (dc.club_owner_email) {
+      const token = req.headers.get('Authorization')?.replace(/^Bearer /, '') ?? ''
+      const [{ data: userData, error: userError }, { data: claimData, error: claimError }] = await Promise.all([
+        supabase.auth.getUser(token), supabase.auth.getClaims(token),
+      ])
+      if (userError || claimError || !email || !hasClubMailboxProof(userData.user, claimData?.claims ?? null, email)) {
+        return ok({ valid: false, message: 'יש לאמת את המייל בקוד בקופה לפני שימוש בקופון מועדון אישי' })
+      }
       const { data: member } = await supabase.rpc('is_club_member', { _email: dc.club_owner_email })
       isMember = member === true
     }
