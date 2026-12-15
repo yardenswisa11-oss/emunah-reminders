@@ -162,7 +162,7 @@ const Auth = () => {
       email: emailParse.data,
       password: passParse.data,
       options: {
-        emailRedirectTo: `${window.location.origin}/`,
+        emailRedirectTo: `${window.location.origin}/auth`,
         data: { first_name: fn.data, last_name: lastName.trim() || null, gender: signupGender, signup_source: getTrafficSource() },
       },
     });

@@ -33,11 +33,14 @@ const SAMPLE_DATA: Record<string, object> = {
     siteName: SITE_NAME,
     siteUrl: SAMPLE_PROJECT_URL,
     recipient: SAMPLE_EMAIL,
-    confirmationUrl: SAMPLE_PROJECT_URL,
+    confirmationUrl: `https://${ROOT_DOMAIN}/club`,
+    token: '123456',
+    codeOnly: true,
   },
   magiclink: {
     siteName: SITE_NAME,
-    confirmationUrl: SAMPLE_PROJECT_URL,
+    confirmationUrl: `https://${ROOT_DOMAIN}/club`,
+    token: '123456',
   },
   recovery: {
     siteName: SITE_NAME,

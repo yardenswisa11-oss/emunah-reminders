@@ -1,5 +1,10 @@
 # Roadmap
 
+## Club email code return (15 December)
+- [x] New and returning club emails render hosted codes, including missing/fallback redirects and email preview; explicit reminders-account signup retains its confirmation link.
+- [x] 29 targeted tests passed; desktop/mobile club code-entry and invalid-code handling stay on /club (auth responses simulated).
+- [ ] Verify a fresh code arrives in the real inbox after publishing; no real email was sent in this check.
+
 ## Selected security findings (15 December)
 - [x] Protect club signup against historical automatically confirmed password accounts; actual server rejection verified in browser, email-code proof unit tests pass.
 - [x] Protect saved checkout details with database-side email-code proof; real confirmed session without proof receives no details, 23 targeted tests pass. Real inbox code delivery not exercised.

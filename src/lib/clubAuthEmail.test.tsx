@@ -11,15 +11,21 @@ describe("club email codes when auth falls back to the app home", () => {
     expect(html).toContain("123456");
     expect(html).not.toContain('href=');
   });
-  it("keeps the code available for a new member without breaking password signup", async () => {
+  it("keeps a new member on the code flow even with a home fallback", async () => {
     const html = await render(<SignupEmail siteName="באמונה שלמה" siteUrl="https://bemunashlema.co.il" recipient="member@example.test" confirmationUrl={url} token="123456" codeOnly={!!checkoutEmailToken(url, "123456")} />);
     expect(html).toContain("123456");
-    expect(html).toContain("auth.example.test/verify");
+    expect(html).not.toContain("auth.example.test/verify");
+    expect(html).not.toContain('href="https://bemunashlema.co.il"');
   });
   it("omits the confirmation link for an explicit club destination", async () => {
     const clubUrl = "https://auth.example.test/verify?redirect_to=https%3A%2F%2Fbemunashlema.co.il%2Fclub";
     const html = await render(<SignupEmail siteName="באמונה שלמה" siteUrl="https://bemunashlema.co.il" recipient="member@example.test" confirmationUrl={clubUrl} token="123456" codeOnly={!!checkoutEmailToken(clubUrl, "123456")} />);
     expect(html).toContain("123456");
     expect(html).not.toContain("auth.example.test/verify");
+  });
+  it("retains link confirmation for explicit reminders account signup", async () => {
+    const accountUrl = "https://auth.example.test/verify?redirect_to=https%3A%2F%2Fbemunashlema.co.il%2Fauth";
+    const html = await render(<SignupEmail siteName="באמונה שלמה" siteUrl="https://bemunashlema.co.il" recipient="member@example.test" confirmationUrl={accountUrl} token="123456" codeOnly={!!checkoutEmailToken(accountUrl, "123456")} />);
+    expect(html).toContain("auth.example.test/verify");
   });
 });

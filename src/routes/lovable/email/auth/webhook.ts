@@ -36,7 +36,7 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
                   siteUrl: SITE_URL,
                   recipient: data.email,
                   confirmationUrl: data.url,
-                  token: data.token ?? '',
+                  token: checkoutEmailToken(data.url, data.token),
                   codeOnly: !!checkoutEmailToken(data.url, data.token),
                 }),
             },

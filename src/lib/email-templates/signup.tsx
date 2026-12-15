@@ -37,9 +37,9 @@ export const SignupEmail = ({
         <Heading style={h1}>אישור המייל שלך</Heading>
         <Text style={text}>
           תודה על ההרשמה אל{' '}
-          <Link href={siteUrl} style={link}>
+          {codeOnly ? <strong>{siteName}</strong> : <Link href={siteUrl} style={link}>
             <strong>{siteName}</strong>
-          </Link>
+          </Link>}
           !
         </Text>
         <Text style={text}>
