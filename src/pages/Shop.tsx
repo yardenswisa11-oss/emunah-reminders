@@ -384,7 +384,7 @@ const Shop = () => {
               href={DAILY_SCARVES_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="מטפחות יומיום עד 70 ₪, 2+1 מתנה — לצפייה בדגמים בוואטסאפ"
+              aria-label="מטפחות יומיום החל מ־40 ₪, 2+1 מתנה — לצפייה בדגמים בוואטסאפ"
               className="group col-span-2 md:col-span-4 overflow-hidden rounded-2xl border border-gold/25 bg-navy"
             >
               <div className="grid grid-cols-[44%_minmax(0,1fr)] items-center md:grid-cols-[240px_minmax(0,1fr)]">
@@ -399,7 +399,7 @@ const Shop = () => {
                     מטפחות יומיום
                   </h3>
                   <p className="font-shop-body text-base md:text-xl text-warm-white">
-                    עד 70 ₪
+                    החל מ־40 ₪
                   </p>
                   <p className="font-shop text-base md:text-xl font-semibold text-gold">
                     2+1 מתנה
