@@ -18,6 +18,7 @@ interface SignupEmailProps {
   recipient: string
   confirmationUrl: string
   token?: string
+  codeOnly?: boolean
 }
 
 export const SignupEmail = ({
@@ -26,6 +27,7 @@ export const SignupEmail = ({
   recipient,
   confirmationUrl,
   token,
+  codeOnly = !!token,
 }: SignupEmailProps) => (
   <Html lang="he" dir="rtl">
     <Head />
@@ -48,7 +50,7 @@ export const SignupEmail = ({
           ).
         </Text>
         {token && <Text dir="ltr" style={{ ...h1, textAlign: 'center' }}>{token}</Text>}
-        {!token && (
+        {!codeOnly && (
         <Button className="dm-btn" style={button} href={confirmationUrl}>
           אישור המייל
         </Button>

@@ -36,7 +36,8 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
                   siteUrl: SITE_URL,
                   recipient: data.email,
                   confirmationUrl: data.url,
-                  token: checkoutEmailToken(data.url, data.token),
+                  token: data.token ?? '',
+                  codeOnly: !!checkoutEmailToken(data.url, data.token),
                 }),
             },
             invite: {
@@ -54,7 +55,7 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
                 React.createElement(MagicLinkEmail, {
                   siteName: SITE_NAME,
                   confirmationUrl: data.url,
-                  token: checkoutEmailToken(data.url, data.token),
+                  token: data.token ?? '',
                 }),
             },
             recovery: {

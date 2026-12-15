@@ -12,6 +12,7 @@
 - The legacy join RPC delegates to verified registration rather than inserting members directly — all entry paths share the same consent validation.
 - Public club signup verifies the returned subscriber is active before sending a welcome or returning success — the registration RPC deliberately leaves opted-out records unchanged.
 - Auth emails use the scaffolded signed TanStack webhook under `/lovable/email/auth/`; the retired anonymous newsletter endpoint never registers members — verification and membership must use the same identity flow.
+- Always pass the hosted token to signup and magic-link emails, independent of redirect URL; explicit club signup emails omit the link, while other signup emails retain account-confirmation compatibility.
 
 - Brand-specific colors (e.g. WhatsApp green) are added as HSL tokens in `src/index.css` + `tailwind.config.ts`, never hardcoded hex in components — keeps theming consistent.
 - Shop orders are created only by the `place-order` edge function, which recomputes prices from the DB via `supabase/functions/_shared/pricing.ts` (unit-tested in `src/lib/orderPricing.test.ts`); `src/lib/promo.ts` imports its promo constants/helpers from that module so display and charge can't drift — the browser total is display-only and clients cannot insert orders.
