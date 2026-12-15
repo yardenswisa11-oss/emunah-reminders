@@ -1,8 +1,19 @@
 import { describe, expect, it, vi } from "vitest";
-import { clubMembershipSchema, confirmMembershipEmail, requireActiveClubMembership, requireVerifiedClubEmail } from "./clubConfirmation";
+import { clubMembershipSchema, confirmMembershipEmail, requireActiveClubMembership, requireVerifiedClubEmail, requireClubEmailCode } from "./clubConfirmation";
 
 const membership = { id: "2c6c136a-d68d-4e72-a128-72bbb22a0013", alreadyMember: false, mailingConsent: true, welcomeSent: false };
 describe("club confirmation emails", () => {
+  it("rejects old automatically confirmed password accounts without mailbox proof", () => {
+    expect(() => requireClubEmailCode({ amr: [{ method: "password" }] })).toThrow();
+  });
+  it("rejects missing or malformed mailbox proof", () => {
+    for (const amr of [undefined, null, "otp", [{ method: "recovery" }], [null], ["otp"]]) {
+      expect(() => requireClubEmailCode({ amr })).toThrow();
+    }
+  });
+  it("accepts a signed authentication claim from an email code", () => {
+    expect(() => requireClubEmailCode({ amr: [{ method: "otp", timestamp: 1797355920 }] })).not.toThrow();
+  });
   it("refuses club registration before email verification", () => {
     expect(() => requireVerifiedClubEmail(null, "member@example.com")).toThrow();
     expect(() => requireVerifiedClubEmail({ email: "member@example.com" }, "member@example.com")).toThrow();

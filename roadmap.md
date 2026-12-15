@@ -1,5 +1,10 @@
 # Roadmap
 
+## Selected security findings (15 December)
+- [x] Protect club signup against historical automatically confirmed password accounts; actual server rejection verified in browser, email-code proof unit tests pass.
+- [x] Protect saved checkout details with database-side email-code proof; real confirmed session without proof receives no details, 23 targeted tests pass. Real inbox code delivery not exercised.
+- [ ] Bind first-purchase club discount to verified email ownership — waiting for owner's approval to add verification at checkout.
+
 ## Launch banner polish
 - [x] Removed sideways collection scrolling; refined black-and-gold offer with gold discount, crown and metallic CTA. Verified 320/384/1280px layouts without overflowing elements or runtime errors; product button scrolls without changing URL.
 

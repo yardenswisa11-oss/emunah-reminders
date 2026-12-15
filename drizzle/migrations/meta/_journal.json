@@ -141,6 +141,13 @@
       "when": 1796228797654,
       "tag": "0019_fitting_advice_cache",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797355993170,
+      "tag": "0020_require_mailbox_proof_for_saved_checkout",
+      "breakpoints": true
     }
   ]
 }

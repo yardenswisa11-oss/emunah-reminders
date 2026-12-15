@@ -8,6 +8,7 @@
 - Product cards and details share `ProductPurchaseDialog` for explicit available-variant selection; quick checkout uses a session-only `quickPurchaseStore` selected by `?quick=1`, never clearing or adding to the normal cart — direct purchases must preserve existing shopping items.
 
 - Club signup shares an inline hosted OTP form flow; `joinClubByEmail` requires a verified session matching the submitted email before calling service-role-only `join_club_by_email` — blocks signup bypass. Welcome consumes no coupon data; legacy coupon redemption stays email-owner-bound.
+- Club signup additionally requires an `otp` authentication method in server-verified claims; saved checkout details require the same proof in their database function — historical auto-confirmed password accounts must not establish mailbox ownership.
 - The legacy join RPC delegates to verified registration rather than inserting members directly — all entry paths share the same consent validation.
 - Public club signup verifies the returned subscriber is active before sending a welcome or returning success — the registration RPC deliberately leaves opted-out records unchanged.
 - Auth emails use the scaffolded signed TanStack webhook under `/lovable/email/auth/`; the retired anonymous newsletter endpoint never registers members — verification and membership must use the same identity flow.
