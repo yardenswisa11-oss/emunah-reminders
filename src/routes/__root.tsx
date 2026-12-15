@@ -12,6 +12,7 @@ import { useEffect, useLayoutEffect, type ReactNode } from "react";
 
 import AccessibilityButton from "@/components/AccessibilityButton";
 import GenderSelectDialog from "@/components/GenderSelectDialog";
+import GoogleTagManagerRoutes from "@/components/GoogleTagManagerRoutes";
 import MetaPixelRoutes from "@/components/MetaPixelRoutes";
 import AffiliateRoutes from "@/components/AffiliateRoutes";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
@@ -150,6 +151,7 @@ const AppInner = () => {
   return (
     <>
       <ScrollToTopOnRouteChange />
+      <GoogleTagManagerRoutes />
       <MetaPixelRoutes />
       <AffiliateRoutes />
       <Outlet />
