@@ -88,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { children: GTM_SNIPPET },
       // Inert marker so NXTPRO's installation check finds its code in every page's <head>. A
       // text/plain script is never fetched or run; the real load stays in ShopInsightsRoutes.
-      { type: "text/plain", src: SHOP_INSIGHTS_SCRIPT_URL },
+      { type: "text/plain", src: SHOP_INSIGHTS_SCRIPT_URL, "data-nxtpro-src": SHOP_INSIGHTS_SCRIPT_URL },
       { type: "application/ld+json", children: ORGANIZATION_JSON_LD },
     ],
   }),
