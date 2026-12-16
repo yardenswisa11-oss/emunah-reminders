@@ -169,6 +169,13 @@
       "when": 1797414381558,
       "tag": "0023_count_every_affiliate_add_to_cart",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1797414955708,
+      "tag": "0024_affiliate_statistics_reset",
+      "breakpoints": true
     }
   ]
 }

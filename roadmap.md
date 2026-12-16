@@ -1,5 +1,9 @@
 # Roadmap
 
+## Affiliate statistics reset
+- [x] Add per-link reset confirmation and admin-only cutoff; preserve orders, attribution and other links.
+- [x] Database rollback check covers reset, new activity, other links, preserved history and nonadmin denial; 12 tests pass. Desktop/mobile controls checked with simulated admin data (owner session lacks admin role); no real link reset.
+
 ## Club email code return (15 December)
 - [x] New and returning club emails render hosted codes, including missing/fallback redirects and email preview; explicit reminders-account signup retains its confirmation link.
 - [x] 29 targeted tests passed; desktop/mobile club code-entry and invalid-code handling stay on /club (auth responses simulated).

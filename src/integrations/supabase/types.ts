@@ -57,6 +57,7 @@ export type Database = {
           name: string
           notes: string | null
           slug: string
+          stats_reset_at: string | null
           updated_at: string
         }
         ComputedFields: never
@@ -69,6 +70,7 @@ export type Database = {
           name: string
           notes?: string | null
           slug: string
+          stats_reset_at?: string | null
           updated_at?: string
         }
         Update: {
@@ -80,6 +82,7 @@ export type Database = {
           name?: string
           notes?: string | null
           slug?: string
+          stats_reset_at?: string | null
           updated_at?: string
         }
         Relationships: []
@@ -1609,6 +1612,10 @@ export type Database = {
         Returns: Json
       }
       reserve_order_stock: { Args: { _order_id: string }; Returns: boolean }
+      reset_affiliate_stats: {
+        Args: { _affiliate_id: string }
+        Returns: string
+      }
       restore_gift_card: {
         Args: { _amount: number; _code: string }
         Returns: undefined

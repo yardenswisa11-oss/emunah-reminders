@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { ArrowRight, Copy, Loader2, Megaphone, Plus } from "lucide-react";
+import { ArrowRight, Copy, Loader2, Megaphone, Plus, RotateCcw } from "lucide-react";
+import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
@@ -45,6 +46,8 @@ const AdminAffiliates = () => {
   const [channel, setChannel] = useState("influencer");
   const [commission, setCommission] = useState("0");
   const [saving, setSaving] = useState(false);
+  const [resetTarget, setResetTarget] = useState<Affiliate | null>(null);
+  const [resetting, setResetting] = useState(false);
 
   const load = async () => {
     const [{ data: a }, { data: s, error }] = await Promise.all([
@@ -75,6 +78,21 @@ const AdminAffiliates = () => {
     void load();
   };
   const copy = (t: string) => { void navigator.clipboard.writeText(t); toast({ title: "הקישור הועתק" }); };
+  const resetStats = async () => {
+    if (!resetTarget || resetting) return;
+    setResetting(true);
+    try {
+      const { error } = await supabase.rpc("reset_affiliate_stats", { _affiliate_id: resetTarget.id });
+      if (error) throw error;
+      await load();
+      setResetTarget(null);
+      toast({ title: "הנתונים אופסו", description: "הספירה מתחילה מחדש. ההזמנות והקישור נשמרו." });
+    } catch {
+      toast({ title: "האיפוס נכשל", description: "הנתונים לא אופסו. נסי שוב.", variant: "destructive" });
+    } finally {
+      setResetting(false);
+    }
+  };
 
   if (authLoading || loading) return <div className="min-h-screen flex items-center justify-center bg-background"><Loader2 className="h-8 w-8 animate-spin text-gold" /></div>;
   if (!user) return <Navigate to="/admin/login" replace />;
@@ -112,7 +130,10 @@ const AdminAffiliates = () => {
               <Card key={a.id} className="p-5 border-gold/30 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div><p className="font-bold text-lg">{a.name}</p><p className="text-xs text-muted-foreground">{CHANNELS[a.channel]?.label ?? a.channel}</p></div>
-                  <div className="flex items-center gap-2 text-sm">פעיל <Switch checked={a.active} onCheckedChange={(c) => update(a.id, { active: c })} /></div>
+                  <div className="flex flex-wrap items-center gap-3 text-sm">
+                    <Button variant="outline" size="sm" className="gap-2" aria-label={`איפוס נתונים — ${a.name}`} onClick={() => setResetTarget(a)} disabled={resetting}><RotateCcw className="h-4 w-4" />איפוס נתונים</Button>
+                    <div className="flex items-center gap-2">פעיל <Switch checked={a.active} onCheckedChange={(c) => update(a.id, { active: c })} /></div>
+                  </div>
                 </div>
                 <div className="flex gap-2"><Input dir="ltr" readOnly value={link} className="text-xs" /><Button size="sm" variant="outline" onClick={() => copy(link)}><Copy className="h-4 w-4" /></Button></div>
                 {a.channel === "google" && (
@@ -135,11 +156,24 @@ const AdminAffiliates = () => {
                   <span>עמלה לתשלום (ללא משלוח): <b>{ils(s?.commission ?? 0)}</b></span>
                   <span className="text-muted-foreground">הוספה לסל: {pct(cart, v)}</span>
                 </div>
+                {a.stats_reset_at && <p className="text-xs text-muted-foreground">הנתונים נספרים מאז האיפוס: {new Date(a.stats_reset_at).toLocaleString("he-IL", { timeZone: "Asia/Jerusalem" })}</p>}
               </Card>
             );
           })}
         </div>
       </div>
+      <AlertDialog open={resetTarget !== null} onOpenChange={(open) => { if (!open && !resetting) setResetTarget(null); }}>
+        <AlertDialogContent dir="rtl" className="w-[calc(100%-2rem)] max-h-[90dvh] overflow-y-auto data-[state=open]:animate-none data-[state=closed]:animate-none">
+          <AlertDialogHeader className="text-right sm:text-right">
+            <AlertDialogTitle>לאפס את הנתונים של {resetTarget?.name}?</AlertDialogTitle>
+            <AlertDialogDescription>כל המונים של הלינק הזה, כולל כניסות, מבקרות, הוספות לסל, רכישות, הכנסות ועמלות, יתחילו מחדש מאפס. ההזמנות והקישור לא יימחקו, ולינקים אחרים לא ישתנו. גם הזמנה ישנה שתשולם בהמשך לא תיכלל בספירה החדשה.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={resetting}>ביטול</AlertDialogCancel>
+            <AlertDialogAction disabled={resetting} onClick={(event) => { event.preventDefault(); void resetStats(); }}>{resetting ? "מאפסת…" : "אישור איפוס"}</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };
