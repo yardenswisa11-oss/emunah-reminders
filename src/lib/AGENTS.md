@@ -1,0 +1,1 @@
+- Google Merchant feed: `/api/public/google-merchant-feed.xml` renders `merchantFeed.ts` items (one per color, ID = product id + color hash, prices via `getDisplayPrice`) — variant row IDs change on product edits and the feed must match shop prices.

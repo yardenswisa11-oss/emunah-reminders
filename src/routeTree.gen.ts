@@ -45,6 +45,7 @@ import { Route as AdminShippingRouteImport } from './routes/admin/shipping'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as ProductHandleRouteImport } from './routes/product/$handle'
 import { Route as ShopCategoryRouteImport } from './routes/shop_.$category'
+import { Route as ApiPublicGoogleMerchantFeedDotxmlRouteImport } from './routes/api/public/google-merchant-feed[.]xml'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -229,6 +230,12 @@ const ShopCategoryRoute = ShopCategoryRouteImport.update({
   path: '/shop/$category',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicGoogleMerchantFeedDotxmlRoute =
+  ApiPublicGoogleMerchantFeedDotxmlRouteImport.update({
+    id: '/api/public/google-merchant-feed.xml',
+    path: '/api/public/google-merchant-feed.xml',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -283,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/product/$handle': typeof ProductHandleRoute
   '/shop/$category': typeof ShopCategoryRoute
   '/admin/': typeof AdminIndexRoute
+  '/api/public/google-merchant-feed.xml': typeof ApiPublicGoogleMerchantFeedDotxmlRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -324,6 +332,7 @@ export interface FileRoutesByTo {
   '/product/$handle': typeof ProductHandleRoute
   '/shop/$category': typeof ShopCategoryRoute
   '/admin': typeof AdminIndexRoute
+  '/api/public/google-merchant-feed.xml': typeof ApiPublicGoogleMerchantFeedDotxmlRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -366,6 +375,7 @@ export interface FileRoutesById {
   '/product/$handle': typeof ProductHandleRoute
   '/shop_/$category': typeof ShopCategoryRoute
   '/admin/': typeof AdminIndexRoute
+  '/api/public/google-merchant-feed.xml': typeof ApiPublicGoogleMerchantFeedDotxmlRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -409,6 +419,7 @@ export interface FileRouteTypes {
     | '/product/$handle'
     | '/shop/$category'
     | '/admin/'
+    | '/api/public/google-merchant-feed.xml'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -450,6 +461,7 @@ export interface FileRouteTypes {
     | '/product/$handle'
     | '/shop/$category'
     | '/admin'
+    | '/api/public/google-merchant-feed.xml'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -491,6 +503,7 @@ export interface FileRouteTypes {
     | '/product/$handle'
     | '/shop_/$category'
     | '/admin/'
+    | '/api/public/google-merchant-feed.xml'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -533,6 +546,7 @@ export interface RootRouteChildren {
   ProductHandleRoute: typeof ProductHandleRoute
   ShopCategoryRoute: typeof ShopCategoryRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  ApiPublicGoogleMerchantFeedDotxmlRoute: typeof ApiPublicGoogleMerchantFeedDotxmlRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -792,6 +806,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopCategoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/google-merchant-feed.xml': {
+      id: '/api/public/google-merchant-feed.xml'
+      path: '/api/public/google-merchant-feed.xml'
+      fullPath: '/api/public/google-merchant-feed.xml'
+      preLoaderRoute: typeof ApiPublicGoogleMerchantFeedDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
       path: '/lovable/email/auth/preview'
@@ -853,6 +874,8 @@ const rootRouteChildren: RootRouteChildren = {
   ProductHandleRoute: ProductHandleRoute,
   ShopCategoryRoute: ShopCategoryRoute,
   AdminIndexRoute: AdminIndexRoute,
+  ApiPublicGoogleMerchantFeedDotxmlRoute:
+    ApiPublicGoogleMerchantFeedDotxmlRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
