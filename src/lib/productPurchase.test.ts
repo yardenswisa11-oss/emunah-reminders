@@ -1,6 +1,7 @@
 import { describe, expect, it, beforeEach, vi } from "vitest";
 import type { ShopifyProduct } from "./shopify";
 import { prepareProductPurchase } from "./productPurchase";
+import { trackAffiliateAddToCart } from "@/lib/affiliate";
 import { useQuickPurchaseStore } from "@/stores/quickPurchaseStore";
 import { useCartStore } from "@/stores/cartStore";
 
@@ -25,6 +26,18 @@ describe("explicit color selection", () => {
   });
   it("refuses unavailable colors", () => {
     expect(prepareProductPurchase(product, "blue", 1)).toBeNull();
+  });
+});
+
+describe("affiliate add-to-cart tracking", () => {
+  beforeEach(() => { useCartStore.setState({ items: [] }); vi.clearAllMocks(); });
+  it("tracks every successful addition, including repeated additions by the same shopper", async () => {
+    const item = prepareProductPurchase(product, "red", 1);
+    if (!item) throw new Error("Expected purchasable variant");
+    await expect(useCartStore.getState().addItem(item)).resolves.toBe(true);
+    await expect(useCartStore.getState().addItem(item)).resolves.toBe(true);
+    expect(trackAffiliateAddToCart).toHaveBeenCalledTimes(2);
+    expect(useCartStore.getState().items[0]?.quantity).toBe(2);
   });
 });
 

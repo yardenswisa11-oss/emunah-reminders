@@ -100,7 +100,7 @@ const AdminAffiliates = () => {
             <div><Label>עמלה %</Label><Input type="number" min={0} max={100} value={commission} onChange={(e) => setCommission(e.target.value)} /></div>
           </div>
           <Button onClick={add} disabled={saving} className="gap-2"><Plus className="h-4 w-4" />הוספה ויצירת קישור</Button>
-          <p className="text-xs text-muted-foreground">"כניסות" סופר כל פתיחה של הקישור, ו"מבקרות" סופר מבקרות שונות. רכישה נספרת רק אחרי שסימנת את ההזמנה כ"שולם", ולא נספרת אם בוטלה או הוחזרה. הלקוחה נשמרת למשפיענית 30 יום, אם אישרה עוגיות מדידה. גם מודעות גוגל ופייסבוק עם מזהה קליק אוטומטי משויכות לערוץ הממומן.</p>
+          <p className="text-xs text-muted-foreground">"כניסות" סופר כל פתיחה של הקישור, "מבקרות" סופר מבקרות שונות, ו"הוספות לסל" סופר כל הוספה מוצלחת של מוצר לסל. רכישה נספרת רק אחרי שסימנת את ההזמנה כ"שולם", ולא נספרת אם בוטלה או הוחזרה. הלקוחה נשמרת למשפיענית 30 יום, אם אישרה עוגיות מדידה. גם מודעות גוגל ופייסבוק עם מזהה קליק אוטומטי משויכות לערוץ הממומן.</p>
         </Card>
 
         <div className="grid gap-4">
