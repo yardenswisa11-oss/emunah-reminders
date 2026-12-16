@@ -46,13 +46,28 @@ async function send(ref: string, event: "visit" | "add_to_cart") {
   await supabase.rpc("track_affiliate_event", { _slug: ref, _event: event, _visitor: allowed ? visitorId() : null as unknown as string });
 }
 
-let lastCaptured = "";
+const VISIT_DEDUPE_MS = 1_000;
+
+/** Blocks only an immediate duplicate effect, never a later link opening. */
+export function shouldCaptureAffiliateVisit(ref: string | null, previousRef: string, previousAt: number, now = Date.now()): boolean {
+  return Boolean(ref && (ref !== previousRef || now - previousAt >= VISIT_DEDUPE_MS));
+}
+
+let lastCapturedRef = "";
+let lastCapturedAt = 0;
 export async function captureAffiliateVisit(search: string) {
   const ref = refFromSearch(search);
-  if (!ref || lastCaptured === search) return;
-  lastCaptured = search;
+  if (!ref) {
+    lastCapturedRef = "";
+    lastCapturedAt = 0;
+    return;
+  }
+  const now = Date.now();
+  if (!shouldCaptureAffiliateVisit(ref, lastCapturedRef, lastCapturedAt, now)) return;
+  lastCapturedRef = ref;
+  lastCapturedAt = now;
   sessionRef = ref;
-  if (await canTrack("analytics")) localStorage.setItem(KEY, JSON.stringify({ ref, at: Date.now() }));
+  if (await canTrack("analytics")) localStorage.setItem(KEY, JSON.stringify({ ref, at: now }));
   else localStorage.removeItem(KEY);
   void send(ref, "visit").catch(() => {});
 }
