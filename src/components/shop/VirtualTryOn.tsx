@@ -210,7 +210,7 @@ const VirtualTryOn = () => {
 
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-background border-gold/30" dir="rtl">
+        <DialogContent className="nxtpro-block max-w-3xl max-h-[90vh] overflow-y-auto bg-background border-gold/30" dir="rtl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 font-shop text-2xl text-gold">
               <Sparkles className="h-6 w-6" />
@@ -453,7 +453,7 @@ const VirtualTryOn = () => {
       </Dialog>
 
       <Dialog open={!!zoomed} onOpenChange={(o) => { if (!o) setZoomedId(null); }}>
-        <DialogContent className="max-w-lg max-h-[92vh] overflow-y-auto bg-background border-gold/30 p-4" dir="rtl">
+        <DialogContent className="nxtpro-block max-w-lg max-h-[92vh] overflow-y-auto bg-background border-gold/30 p-4" dir="rtl">
           <DialogHeader>
             <DialogTitle className="font-shop text-lg text-gold text-right pr-8">
               {zoomed?.node.title}

@@ -17,6 +17,7 @@ import ExitIntentPopup from "@/components/shop/ExitIntentPopup";
 import MetaPixelRoutes from "@/components/MetaPixelRoutes";
 import AffiliateRoutes from "@/components/AffiliateRoutes";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
+import ShopInsightsRoutes from "@/components/ShopInsightsRoutes";
 import FloatingCartButton from "@/components/shop/FloatingCartButton";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
@@ -154,6 +155,7 @@ const AppInner = () => {
       <ScrollToTopOnRouteChange />
       <GoogleTagManagerRoutes />
       <MetaPixelRoutes />
+      <ShopInsightsRoutes />
       <AffiliateRoutes />
       <Outlet />
       <ScrollToTopButton />
