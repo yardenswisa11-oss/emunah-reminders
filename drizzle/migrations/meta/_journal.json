@@ -148,6 +148,13 @@
       "when": 1797355993170,
       "tag": "0020_require_mailbox_proof_for_saved_checkout",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797412441756,
+      "tag": "0021_mailbox_proof_for_club_functions_and_gratitude_date",
+      "breakpoints": true
     }
   ]
 }

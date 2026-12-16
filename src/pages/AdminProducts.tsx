@@ -41,6 +41,7 @@ import {
 import { Trash, RotateCcw, Gift, Crown } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { remapVariantImages, orderMoveToFront, orderRemove, orderSwap } from "@/lib/imageRemap";
+import { removeUnusedShopPhotos } from "@/lib/shopPhotoCleanup";
 
 type Variant = {
   id?: string;
@@ -372,11 +373,13 @@ const AdminProducts = () => {
   };
 
   const purgeProduct = async (id: string) => {
+    const { data: photos } = await supabase.from("product_images").select("url").eq("product_id", id);
     const { error } = await supabase.from("products").delete().eq("id", id);
     if (error) {
       toast({ title: "שגיאה במחיקה", description: error.message, variant: "destructive" });
       return;
     }
+    await removeUnusedShopPhotos(supabase, (photos ?? []).map((row) => row.url));
     toast({ title: "המוצר נמחק לצמיתות" });
     setToPurgeId(null);
     await loadTrash();
@@ -522,7 +525,10 @@ const AdminProducts = () => {
       };
 
       let productId = form.id;
+      let replacedPhotos: string[] = [];
       if (editing && productId) {
+        const { data: before } = await supabase.from("product_images").select("url").eq("product_id", productId);
+        replacedPhotos = (before ?? []).map((row) => row.url);
         const { error } = await supabase.from("products").update(productPayload).eq("id", productId);
         if (error) throw error;
         // replace images & variants
@@ -557,6 +563,9 @@ const AdminProducts = () => {
         const { error } = await supabase.from("product_variants").insert(variantRows);
         if (error) throw error;
       }
+
+      // Photos taken off the product are deleted from storage once nothing else shows them.
+      await removeUnusedShopPhotos(supabase, replacedPhotos);
 
       toast({ title: editing ? "המוצר עודכן ✨" : "המוצר נוסף ✨" });
       setForm(empty);

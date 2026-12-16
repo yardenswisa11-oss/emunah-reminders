@@ -1,0 +1,1 @@
+- Shop photos removed from a product or category are deleted from storage via `removeUnusedShopPhotos` (`src/lib/shopPhotoCleanup.ts`) only when no product, category or past order still shows them — photo links are long-lived, so the stored file must go, but order history keeps its pictures.

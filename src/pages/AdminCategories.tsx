@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
+import { removeUnusedShopPhotos } from "@/lib/shopPhotoCleanup";
 import catLace from "@/assets/cat-lace.jpg";
 import catSequins from "@/assets/cat-sequins.jpg";
 import catEvening from "@/assets/cat-evening.jpg";
@@ -91,6 +92,8 @@ const AdminCategories = () => {
           { onConflict: "key" }
         );
       if (dbErr) throw dbErr;
+      // The replaced photo is deleted from storage once nothing else shows it.
+      await removeUnusedShopPhotos(supabase, [existing.image_url]);
 
       setOverrides((p) => ({ ...p, [key]: { ...p[key], image_url: data.signedUrl } }));
       toast({ title: "התמונה עודכנה" });
@@ -128,6 +131,7 @@ const AdminCategories = () => {
       toast({ title: "שגיאה", description: error.message, variant: "destructive" });
       return;
     }
+    await removeUnusedShopPhotos(supabase, [overrides[key]?.image_url]);
     setOverrides((p) => {
       const c = { ...p };
       delete c[key];

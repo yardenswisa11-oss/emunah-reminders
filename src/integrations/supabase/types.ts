@@ -1578,6 +1578,10 @@ export type Database = {
           scarves_sold: number
         }[]
       }
+      has_mailbox_code_proof: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
