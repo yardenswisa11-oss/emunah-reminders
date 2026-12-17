@@ -27,6 +27,7 @@ import { useServerFn } from "@tanstack/react-start";
 import CheckoutClubAccess from "@/components/shop/CheckoutClubAccess";
 import { checkFirstPurchaseClubDiscount } from "@/lib/clubDiscount.functions";
 import { clubDiscountEmailSchema } from "@/lib/clubDiscount";
+import { getVariantImageUrl } from "@/lib/shopify";
 
 type AppliedCode = {
   code: string;
@@ -448,9 +449,9 @@ const CartCheckout = () => {
               {items.map((i) => (
                 <div key={i.variantId} className="flex gap-3 items-center rounded-lg border border-gold/15 bg-black/30 p-2">
                   <div className="w-20 h-20 rounded-lg bg-secondary/20 overflow-hidden shrink-0 border border-gold/20">
-                    {i.product.node.images.edges[0]?.node && (
+                    {getVariantImageUrl(i.product.node, i.variantId) && (
                       <img
-                        src={i.product.node.images.edges[0].node.url}
+                        src={getVariantImageUrl(i.product.node, i.variantId)}
                         alt={i.product.node.title}
                         className="w-full h-full object-cover"
                       />

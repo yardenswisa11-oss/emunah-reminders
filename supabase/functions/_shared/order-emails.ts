@@ -146,7 +146,12 @@ export async function sendOwnerOrderEmail(p: {
   const { orderNumber, total, customerName, customerPhone, customerEmail, shippingAddress, customerNotes, items } = p
   const waLink = ownerToCustomerLink({ orderNumber, customerName, customerPhone, total })
   const itemsText = items.map((it) => `- ${it.title}${it.variantTitle && it.variantTitle !== 'Default' ? ` (${it.variantTitle})` : ''} × ${it.quantity} — ₪${(it.price * it.quantity).toFixed(2)}`).join('\n')
-  const itemsHtml = items.map((it) => `<tr><td style="padding:6px 0;">${escapeHtml(it.title)}${it.variantTitle && it.variantTitle !== 'Default' ? ` <span style="color:#888;">(${escapeHtml(it.variantTitle)})</span>` : ''}</td><td style="padding:6px 0;white-space:nowrap;">× ${it.quantity}</td><td style="padding:6px 0;text-align:left;white-space:nowrap;">₪${(it.price * it.quantity).toFixed(2)}</td></tr>`).join('')
+  const itemsHtml = items.map((it) => {
+    const photo = it.imageUrl
+      ? `<img src="${escapeHtml(it.imageUrl)}" alt="${escapeHtml(it.title)}" width="72" height="72" style="border-radius:8px;object-fit:cover;display:block;border:1px solid #e5e5e5;" />`
+      : `<div style="width:72px;height:72px;background:#f3f3f3;border-radius:8px;"></div>`
+    return `<tr><td style="padding:6px 0;width:84px;vertical-align:middle;">${photo}</td><td style="padding:6px 0;vertical-align:middle;">${escapeHtml(it.title)}${it.variantTitle && it.variantTitle !== 'Default' ? ` <span style="color:#888;">(${escapeHtml(it.variantTitle)})</span>` : ''}</td><td style="padding:6px 0;white-space:nowrap;vertical-align:middle;">× ${it.quantity}</td><td style="padding:6px 0;text-align:left;white-space:nowrap;vertical-align:middle;">₪${(it.price * it.quantity).toFixed(2)}</td></tr>`
+  }).join('')
   const html = `<!DOCTYPE html>
 <html dir="rtl" lang="he"><head><meta charset="utf-8"><title>הזמנה חדשה #${escapeHtml(orderNumber)}</title></head>
 <body style="font-family:Arial,sans-serif;background:#fff;color:#111;padding:24px;max-width:640px;margin:0 auto;">

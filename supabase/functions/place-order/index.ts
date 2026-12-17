@@ -8,6 +8,7 @@ import { computeOrderTotals, isLaunchCategory, isSaleTagged, launchUnitPrice, LA
 import { sendCustomerConfirmation, sendOwnerOrderEmail } from '../_shared/order-emails.ts'
 import { mayUseClubCoupon } from '../_shared/clubCoupon.ts'
 import { hasClubMailboxProof } from '../_shared/clubMailboxProof.ts'
+import { orderLinePhotoUrl } from '../_shared/variantPhoto.ts'
 
 const BodySchema = z.object({
   items: z.array(z.object({
@@ -70,7 +71,7 @@ Deno.serve(async (req) => {
   const productIds = [...new Set(body.items.map((i) => i.product_id))]
   const { data: products, error: prodErr } = await supabase
     .from('products')
-    .select('id, title, price, product_type, tags, active, deleted_at, product_images(url, position), product_variants(id, title, stock)')
+    .select('id, title, price, product_type, tags, active, deleted_at, product_images(url, position, alt_text), product_variants(id, title, stock, options)')
     .in('id', productIds)
   if (prodErr) { console.error(prodErr); return json({ error: 'שגיאה בטעינת המוצרים' }, 500) }
   const byId = new Map((products ?? []).map((p: any) => [p.id, p]))
@@ -83,6 +84,7 @@ Deno.serve(async (req) => {
     const variants: any[] = p.product_variants ?? []
     let variantId: string | null = null
     let variantTitle: string | null = null
+    let chosenVariant: any = null
     if (it.variant_id === `${p.id}::default` && variants.length === 0) {
       variantTitle = 'Default'
     } else {
@@ -93,15 +95,16 @@ Deno.serve(async (req) => {
       }
       variantId = v.id
       variantTitle = v.title
+      chosenVariant = v
     }
     const isSale = isSaleTagged(p.product_type) || isSaleTagged(p.tags)
     const unitPrice = isSale ? SALE_PRICE : Number(p.price)
     const isLaunch = !isSale && isLaunchCategory(p.product_type)
     lines.push({ unitPrice, quantity: it.quantity, isSale, isLaunch })
-    const img = [...(p.product_images ?? [])].sort((a: any, b: any) => a.position - b.position)[0]
+    const imageUrl = orderLinePhotoUrl(p.product_images, chosenVariant)
     itemRows.push({
       product_id: p.id, variant_id: variantId, title: p.title, variant_title: variantTitle,
-      price: isLaunch ? launchUnitPrice(unitPrice) : unitPrice, quantity: it.quantity, image_url: img?.url ?? null,
+      price: isLaunch ? launchUnitPrice(unitPrice) : unitPrice, quantity: it.quantity, image_url: imageUrl,
     })
   }
 
