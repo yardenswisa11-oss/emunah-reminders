@@ -28,7 +28,7 @@ export default function SamsungNightNotice() {
 
   useEffect(() => {
     if (!night || dismissed) return;
-    const timer = window.setTimeout(close, 8_000);
+    const timer = window.setTimeout(close, 15_000);
     return () => window.clearTimeout(timer);
   }, [night, dismissed, close]);
 
@@ -41,7 +41,7 @@ export default function SamsungNightNotice() {
       className="fixed bottom-20 left-20 right-3 z-40 flex sm:left-auto sm:right-6 sm:max-w-sm items-center gap-2 rounded-full border border-gold/70 bg-black px-4 py-2 text-xs text-warm-white shadow-lg"
     >
       <span className="min-w-0 flex-1 leading-snug">
-        מצב לילה מופעל בטלפון הנייד שלך — לתצוגה מיטבית של האתר, מומלץ לעבור למצב יום בהגדרות הטלפון.
+        הטלפון במצב לילה. לצפייה מיטבית, עברי למצב יום בהגדרות הטלפון.
       </span>
       <button
         type="button"

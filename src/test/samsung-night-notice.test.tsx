@@ -15,9 +15,9 @@ describe("night notice dismissal", () => {
     cleanup();
     vi.useRealTimers();
   });
-  it("disappears automatically after eight seconds and stays dismissed", () => {
+  it("disappears automatically after fifteen seconds and stays dismissed", () => {
     const view = render(<SamsungNightNotice />);
-    act(() => vi.advanceTimersByTime(7_999));
+    act(() => vi.advanceTimersByTime(14_999));
     expect(screen.getByRole("status")).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1));
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
@@ -36,7 +36,7 @@ describe("night notice dismissal", () => {
     const timer = vi.spyOn(window, "setTimeout");
     render(<SamsungNightNotice />);
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
-    expect(timer).not.toHaveBeenCalledWith(expect.any(Function), 8_000);
+    expect(timer).not.toHaveBeenCalledWith(expect.any(Function), 15_000);
     timer.mockRestore();
   });
 });
