@@ -1,8 +1,20 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi } from "@tanstack/react-router";
 import { seoHead } from "@/lib/seo";
 import Shop from "@/pages/Shop";
+import { STOREFRONT_PRODUCTS_QUERY, storefrontApiRequest, type ShopifyProduct } from "@/lib/shopify";
 
 export const Route = createFileRoute("/shop")({
+  // Products come with the page itself, so a weak connection on the phone
+  // can't leave the shopper with an empty shop; null lets the browser retry.
+  loader: async (): Promise<{ products: ShopifyProduct[] | null }> => {
+    try {
+      const res = await storefrontApiRequest(STOREFRONT_PRODUCTS_QUERY, { first: 50 });
+      return { products: res?.data?.products?.edges ?? [] };
+    } catch (e) {
+      console.error(e);
+      return { products: null };
+    }
+  },
   head: () => {
     const h = seoHead({
       title: "חנות מטפחות יוקרה | באמונה שלמה",
@@ -23,5 +35,12 @@ export const Route = createFileRoute("/shop")({
       ],
     };
   },
-  component: Shop,
+  component: ShopPage,
 });
+
+const routeApi = getRouteApi("/shop");
+
+function ShopPage() {
+  const { products } = routeApi.useLoaderData();
+  return <Shop initialProducts={products} />;
+}

@@ -48,9 +48,13 @@ const CATEGORY_IMAGES: Record<string, string> = {
 };
 
 
-const Shop = () => {
-  const [products, setProducts] = useState<ShopifyProduct[]>([]);
-  const [loading, setLoading] = useState(true);
+const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] | null }) => {
+  // The page normally arrives with the products already in it; the browser
+  // only fetches them itself when the server could not.
+  const [products, setProducts] = useState<ShopifyProduct[]>(initialProducts ?? []);
+  const [loading, setLoading] = useState(initialProducts === null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   // Unknown on the server and on the first browser pass (so both produce the same page);
   // decided right after, so a phone never downloads the desktop video (and vice versa).
   // Until then the cover photo fills the video's place.
@@ -88,17 +92,25 @@ const Shop = () => {
   }, []);
 
   useEffect(() => {
+    if (initialProducts !== null && loadAttempt === 0) return;
+    let cancelled = false;
+    setLoading(true);
+    setLoadFailed(false);
     (async () => {
+      // The data client already repeats a dropped request a few times by itself.
       try {
         const data = await storefrontApiRequest(STOREFRONT_PRODUCTS_QUERY, { first: 50 });
+        if (cancelled) return;
         setProducts(data?.data?.products?.edges || []);
       } catch (e) {
         console.error(e);
+        if (!cancelled) setLoadFailed(true);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     })();
-  }, []);
+    return () => { cancelled = true; };
+  }, [initialProducts, loadAttempt]);
 
   useEffect(() => {
     (async () => {
@@ -600,6 +612,22 @@ const Shop = () => {
         {loading ? (
           <div className="flex justify-center items-start pt-20 min-h-[70vh]">
             <Loader2 className="h-10 w-10 animate-spin text-gold" />
+          </div>
+        ) : loadFailed && products.length === 0 ? (
+          <div role="alert" className="text-center py-20 space-y-4">
+            <ShoppingBag className="h-16 w-16 text-muted-foreground mx-auto" />
+            <h2 className="text-2xl font-shop font-bold text-warm-white">המוצרים לא נטענו</h2>
+            <p className="text-muted-foreground max-w-md mx-auto font-shop-body">
+              נראה שהחיבור לאינטרנט נקטע לרגע. לחצי כדי לטעון שוב.
+            </p>
+            <button
+              type="button"
+              onClick={() => setLoadAttempt((n) => n + 1)}
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-3 font-shop font-bold text-black shadow-gold"
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              נסי שוב
+            </button>
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-20 space-y-4">
