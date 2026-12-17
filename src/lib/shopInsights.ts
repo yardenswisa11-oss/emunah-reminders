@@ -4,7 +4,7 @@
 import { canTrack, onConsentChange } from "@/lib/consent";
 
 export const SHOP_INSIGHTS_SCRIPT_URL =
-  "https://raoeljyufiwimayjalvs.supabase.co/functions/v1/tracking-script?websiteId=af21c2f4-5188-4b72-9b50-e40eb8e20656";
+  "https://raoeljyufiwimayjalvs.supabase.co/functions/v1/tracking-script?websiteId=c3e52da2-2755-4cc6-bfe2-ed4b9e9a75df";
 export const SHOP_INSIGHTS_SCRIPT_ID = "shop-visitor-insights";
 /** The recorder skips every element carrying this class, and everything inside it. */
 export const SHOP_INSIGHTS_BLOCK_CLASS = "nxtpro-block";
