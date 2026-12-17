@@ -591,8 +591,6 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
           );
         })()}
 
-        <ShopBenefits />
-
         {/* Toolbar */}
         <div id="products" className="scroll-mt-36 md:scroll-mt-32">
           {searchQ && <p className="mb-2 text-sm text-gold">חיפוש: "{searchQ}"</p>}
@@ -714,6 +712,8 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
             })}
           </div>
         )}
+
+        <ShopBenefits />
 
         {/* Loyalty Club Banner */}
         <button
