@@ -534,6 +534,10 @@ html.samsung-internet :is(.bg-gold, .bg-primary):is(.text-black, .text-navy-deep
 html.samsung-internet [class*="from-gold-bright"] * {
   color: inherit !important;
 }
+/* Floating gold controls sit over page content, so they need a solid black base. */
+html.samsung-internet .fixed:is(.bg-gradient-gold, .bg-gold, .bg-primary) {
+  background-color: hsl(0 0% 4%) !important;
+}
 /* Cream cards keep their gold frames, with readable gold/warm-white content on black. */
 html.samsung-internet :is([class*="from-ivory"], [class*="from-cream"], .bg-ivory, .bg-cream) {
   color: hsl(var(--warm-white)) !important;

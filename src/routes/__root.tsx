@@ -15,6 +15,7 @@ import AccessibilityButton from "@/components/AccessibilityButton";
 import GenderSelectDialog from "@/components/GenderSelectDialog";
 import GoogleTagManagerRoutes from "@/components/GoogleTagManagerRoutes";
 import ExitIntentPopup from "@/components/shop/ExitIntentPopup";
+import SamsungNightNotice from "@/components/SamsungNightNotice";
 import MetaPixelRoutes from "@/components/MetaPixelRoutes";
 import AffiliateRoutes from "@/components/AffiliateRoutes";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
@@ -168,6 +169,7 @@ const AppInner = () => {
       <GenderSelectDialog />
       <FloatingCartButton />
       <ExitIntentPopup />
+      <SamsungNightNotice />
     </>
   );
 };
