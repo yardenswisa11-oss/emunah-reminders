@@ -54,6 +54,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
       { title: "באמונה שלמה" },
       { name: "author", content: "באמונה שלמה" },
+      { name: "google-site-verification", content: "KnFN_T-QEA0ndcwclJ8c1Ec0-Og57Ook8WnfrR00jQY" },
       { name: "theme-color", content: "#0a0a0a" },
       { name: "color-scheme", content: "dark only" },
       { name: "supported-color-schemes", content: "dark" },
