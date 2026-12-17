@@ -28,7 +28,6 @@ import { useCartSync } from "@/hooks/useCartSync";
 import { usePwaInstallTracker } from "@/hooks/usePwaInstallTracker";
 import { useLocation } from "@/lib/router-compat";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
-import { maybeRedirectSamsungToChrome } from "@/lib/samsungRedirect";
 import { captureTrafficSource } from "@/lib/trafficSource";
 import NotFound from "@/pages/NotFound";
 import appCss from "../styles.css?url";
@@ -56,9 +55,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "באמונה שלמה" },
       { name: "google-site-verification", content: "KnFN_T-QEA0ndcwclJ8c1Ec0-Og57Ook8WnfrR00jQY" },
       { name: "theme-color", content: "#0a0a0a" },
-      { name: "color-scheme", content: "dark only" },
+      { name: "color-scheme", content: "only dark" },
       { name: "supported-color-schemes", content: "dark" },
-      // Block Samsung Internet Night Mode from inverting colors
+      // Legacy browser hints supplement the standard color-scheme declaration.
       { name: "night-mode", content: "disable" },
       { name: "samsung-night-mode", content: "disable" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
@@ -146,7 +145,6 @@ const AppInner = () => {
   // ported from main.tsx
   useEffect(() => {
     captureTrafficSource();
-    maybeRedirectSamsungToChrome();
     // Service worker for notifications / Web Push (no fetch handler, so nothing is cached)
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch((err) => {

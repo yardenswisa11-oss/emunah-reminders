@@ -1,5 +1,9 @@
 # Roadmap
 
+## Browser compatibility
+- [x] Remove Samsung-to-Chrome redirects and blocking notice; declare the authored dark palette with standard color-scheme.
+- [x] Samsung user-agent in light/dark preferences and desktop shop open product selection without notice/redirect; authored colors match. Actual Samsung forced night mode and other browser engines were not exercised.
+
 ## Affiliate statistics reset
 - [x] Add per-link reset confirmation and admin-only cutoff; preserve orders, attribution and other links.
 - [x] Database rollback check covers reset, new activity, other links, preserved history and nonadmin denial; 12 tests pass. Desktop/mobile controls checked with simulated admin data (owner session lacks admin role); no real link reset.

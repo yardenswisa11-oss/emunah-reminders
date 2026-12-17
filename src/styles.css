@@ -227,7 +227,8 @@
   html {
     direction: rtl;
     scroll-behavior: smooth;
-    color-scheme: dark;
+    /* Keep the authored dark palette instead of automatic darkening where supported. */
+    color-scheme: only dark;
     background-color: hsl(var(--background));
     -webkit-text-size-adjust: 100%;
     forced-color-adjust: none;
@@ -242,16 +243,8 @@
       radial-gradient(ellipse at bottom, hsl(38 48% 42% / 0.06), transparent 60%);
     background-color: hsl(0 0% 3%);
     background-attachment: fixed;
-    color-scheme: dark;
+    color-scheme: only dark;
     forced-color-adjust: none;
-  }
-
-  /* Defeat Samsung Internet Night Mode (which inverts/darkens colors) */
-  @media screen and (-webkit-min-device-pixel-ratio: 0) {
-    html, body {
-      filter: none !important;
-      -webkit-filter: none !important;
-    }
   }
 
   #root {
