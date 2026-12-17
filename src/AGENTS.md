@@ -1,2 +1,2 @@
 # src rules
-- Samsung Internet gets `samsung-internet` on `<html>` from a head script (`useSamsungInternet.ts`); its overrides in `src/styles.css` keep neutral black + gold surfaces and transparent outlined controls — its night mode ignores `color-scheme` and repaints CSS colors, so fix it there, never with a redirect or notice.
+- Samsung Internet gets `samsung-internet` on `<html>` only while its forced night mode is detected (canvas check in the head script, `useSamsungInternet.ts`); by day it must look like every other browser. The overrides in `src/styles.css` keep neutral black + gold surfaces and transparent outlined controls — night mode ignores `color-scheme` and repaints CSS colors, so fix it there, never with a redirect or notice.

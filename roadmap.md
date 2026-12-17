@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Browser compatibility
+- [x] Owner: Samsung by day must look like Chrome. The Samsung palette now applies only while forced night mode is detected (white-pixel canvas check); day mode gets the normal gold/cream fills and white scrolled header. Detection itself can only be confirmed on a real Samsung phone.
 - [x] Solid gold text replaces transparent gradients throughout shared headings and inline shop/gift/about labels; gold buttons have brighter stops, fallback backgrounds and dark ink instead of white. Browser checks cover reminders, shop, gift-card and about with Samsung user-agent; actual forced night mode is not emulated.
 - [x] Owner confirmed night mode is on and gold fills still turn dark red, logo vanishes on the scrolled white header. Samsung Internet now gets black + gold-outline controls and a header that stays black (detected in <head>); other browsers unchanged. Checked with Samsung user-agent only.
 - [x] Samsung-only palette cleanup: transparent gold-outlined controls avoid grey button paint; cream sections become neutral black with gold/warm-white content instead of olive. Other browsers unchanged.

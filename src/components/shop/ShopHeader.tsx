@@ -31,7 +31,8 @@ export const ShopHeader = ({ below }: { below?: ReactNode } = {}) => {
   const wishCount = useWishlistStore((s) => s.ids.length);
   const menuCategories = MENU_CATEGORIES;
   const [scrolled, setScrolled] = useState(false);
-  // Samsung night mode repaints a white header and hides the logo, so the header stays black there.
+  // Samsung night mode repaints a white header and hides the logo, so the header stays black
+  // while it is active; by day Samsung gets the same white header as other browsers.
   const samsung = useSamsungInternet();
   const light = scrolled && !samsung;
 

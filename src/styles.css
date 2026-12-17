@@ -511,7 +511,8 @@ body.dock-open .side-dock-item {
  * Samsung repaints CSS colours even when the site declares a dark palette. Keep its
  * version in the same neutral black + gold family: transparent controls inherit the
  * black surface beneath them instead of Samsung's grey button paint, and cream areas
- * become neutral black rather than olive. Other browsers never match these rules. */
+ * become neutral black rather than olive. The class is present only while night mode is
+ * detected, so Samsung by day and every other browser never match these rules. */
 html.samsung-internet {
   --ivory: 0 0% 4%;
   --ivory-foreground: 40 45% 90%;
