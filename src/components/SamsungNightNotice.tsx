@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { useSamsungInternet } from "@/hooks/useSamsungInternet";
 
@@ -17,16 +17,22 @@ export default function SamsungNightNotice() {
     }
   }, []);
 
-  if (!night || dismissed) return null;
-
-  const close = () => {
+  const close = useCallback(() => {
     setDismissed(true);
     try {
       sessionStorage.setItem(DISMISSED_KEY, "1");
     } catch {
       // Private browsing: the notice simply returns on the next page load.
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (!night || dismissed) return;
+    const timer = window.setTimeout(close, 8_000);
+    return () => window.clearTimeout(timer);
+  }, [night, dismissed, close]);
+
+  if (!night || dismissed) return null;
 
   return (
     <div
