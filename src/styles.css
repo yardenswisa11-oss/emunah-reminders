@@ -506,3 +506,19 @@ body:not(.dock-open) .side-dock-item {
 body.dock-open .side-dock-item {
   transition: opacity .25s ease, transform .35s ease;
 }
+
+/* ============ Samsung Internet night mode ============
+ * Its night mode ignores color-scheme and repaints light fills on its own (gold turns
+ * dark red, dark ink turns white). Gold-filled controls therefore become black with a
+ * gold outline and gold text there: already dark, so nothing is left to repaint. */
+html.samsung-internet .bg-gradient-gold,
+html.samsung-internet :is(button, a, [role="button"], label, summary):is(.bg-gold, .bg-primary) {
+  background-image: none !important;
+  background-color: hsl(0 0% 4%) !important;
+  color: hsl(var(--gold-bright)) !important;
+  box-shadow: inset 0 0 0 1px hsl(var(--gold) / 0.85) !important;
+}
+html.samsung-internet .bg-gradient-gold *:not(.text-promo-highlight),
+html.samsung-internet :is(button, a, [role="button"], label, summary):is(.bg-gold, .bg-primary) *:not(.text-promo-highlight) {
+  color: inherit !important;
+}

@@ -1,3 +1,4 @@
+import { SAMSUNG_INTERNET_DETECT_SCRIPT } from "@/hooks/useSamsungInternet";
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import {
   createRootRouteWithContext,
@@ -102,6 +103,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="he" dir="rtl" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: SAMSUNG_INTERNET_DETECT_SCRIPT }} />
         <HeadContent />
       </head>
       <body>

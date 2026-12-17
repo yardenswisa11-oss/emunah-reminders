@@ -1,3 +1,4 @@
+import { useSamsungInternet } from "@/hooks/useSamsungInternet";
 import { Link, useNavigate } from "@/lib/router-compat";
 import { useState, useEffect, type ReactNode } from "react";
 import { Instagram, Search, Heart, X, Menu, Crown, Sparkles, Tag, Layers, Home, Info, Heart as HeartIcon } from "lucide-react";
@@ -30,6 +31,9 @@ export const ShopHeader = ({ below }: { below?: ReactNode } = {}) => {
   const wishCount = useWishlistStore((s) => s.ids.length);
   const menuCategories = MENU_CATEGORIES;
   const [scrolled, setScrolled] = useState(false);
+  // Samsung night mode repaints a white header and hides the logo, so the header stays black there.
+  const samsung = useSamsungInternet();
+  const light = scrolled && !samsung;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -53,7 +57,7 @@ export const ShopHeader = ({ below }: { below?: ReactNode } = {}) => {
     <header
       dir="rtl"
       className={`sticky top-0 z-40 w-full overflow-x-clip border-b transition-all duration-500 ${
-        scrolled
+        light
           ? "bg-white border-gold/40 shadow-md backdrop-blur-md"
           : "bg-black border-gold/20"
       }`}
@@ -80,7 +84,7 @@ export const ShopHeader = ({ below }: { below?: ReactNode } = {}) => {
             src={logoShop}
             alt="באמונה שלמה"
             style={{
-              filter: scrolled
+              filter: light
                 ? "brightness(0) saturate(100%) invert(58%) sepia(73%) saturate(580%) hue-rotate(7deg) brightness(92%) contrast(92%)"
                 : "drop-shadow(0 2px 8px rgba(212,175,55,0.35))",
             }}
@@ -88,7 +92,7 @@ export const ShopHeader = ({ below }: { below?: ReactNode } = {}) => {
           />
         </Link>
 
-        <nav className={`hidden md:flex items-center gap-7 font-shop-body text-sm transition-colors ${scrolled ? "text-black/80" : "text-warm-white/90"}`}>
+        <nav className={`hidden md:flex items-center gap-7 font-shop-body text-sm transition-colors ${light ? "text-black/80" : "text-warm-white/90"}`}>
           <Link to="/shop" className="hover:text-gold transition-colors">חנות</Link>
           <Link to="/shop?cat=new" className="hover:text-gold transition-colors">חדש</Link>
           <Link to="/about" className="hover:text-gold transition-colors">אודות</Link>
@@ -99,14 +103,14 @@ export const ShopHeader = ({ below }: { below?: ReactNode } = {}) => {
           
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">אינסטגרם</a>
           <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">טיקטוק</a>
-          <span className={`inline-flex items-center gap-1.5 cursor-default ${scrolled ? "text-gold-dark" : "text-gold"}`}>
+          <span className={`inline-flex items-center gap-1.5 cursor-default ${light ? "text-gold-dark" : "text-gold"}`}>
             <img src={brideIcon} alt="" width={28} height={28} className="h-7 w-7 object-contain drop-shadow-sm" />
             בקרוב מארזים לכלות
           </span>
         </nav>
 
         <div className="flex items-center gap-0.5 md:gap-1 shrink-0">
-          <ShopShareButton scrolled={scrolled} />
+          <ShopShareButton scrolled={light} />
           <Sheet>
             <SheetTrigger asChild>
               <button
