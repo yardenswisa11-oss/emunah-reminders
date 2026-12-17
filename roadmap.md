@@ -3,7 +3,7 @@
 ## Browser compatibility
 - [x] Solid gold text replaces transparent gradients throughout shared headings and inline shop/gift/about labels; gold buttons have brighter stops, fallback backgrounds and dark ink instead of white. Browser checks cover reminders, shop, gift-card and about with Samsung user-agent; actual forced night mode is not emulated.
 - [x] Owner confirmed night mode is on and gold fills still turn dark red, logo vanishes on the scrolled white header. Samsung Internet now gets black + gold-outline controls and a header that stays black (detected in <head>); other browsers unchanged. Checked with Samsung user-agent only.
-- [ ] Owner to confirm on her Samsung phone in night mode after publishing; small gold badges such as the product tag may still be repainted.
+- [ ] Owner to confirm on her Samsung phone in night mode after publishing; cream sections (giving project, footer strip) stay light by design and are left to the browser.
 - [x] Remove Samsung-to-Chrome redirects and blocking notice; declare the authored dark palette with standard color-scheme.
 - [x] Samsung user-agent in light/dark preferences and desktop shop open product selection without notice/redirect; authored colors match. Actual Samsung forced night mode and other browser engines were not exercised.
 

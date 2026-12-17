@@ -512,13 +512,17 @@ body.dock-open .side-dock-item {
  * dark red, dark ink turns white). Gold-filled controls therefore become black with a
  * gold outline and gold text there: already dark, so nothing is left to repaint. */
 html.samsung-internet .bg-gradient-gold,
-html.samsung-internet :is(button, a, [role="button"], label, summary):is(.bg-gold, .bg-primary) {
+html.samsung-internet :is(button, a, [role="button"], label, summary):is(.bg-gold, .bg-primary),
+html.samsung-internet :is(.bg-gold, .bg-primary):is(.text-black, .text-navy-deep, .text-primary-foreground),
+html.samsung-internet [class*="from-gold-bright"] {
   background-image: none !important;
   background-color: hsl(0 0% 4%) !important;
   color: hsl(var(--gold-bright)) !important;
   box-shadow: inset 0 0 0 1px hsl(var(--gold) / 0.85) !important;
 }
 html.samsung-internet .bg-gradient-gold *:not(.text-promo-highlight),
-html.samsung-internet :is(button, a, [role="button"], label, summary):is(.bg-gold, .bg-primary) *:not(.text-promo-highlight) {
+html.samsung-internet :is(button, a, [role="button"], label, summary):is(.bg-gold, .bg-primary) *:not(.text-promo-highlight),
+html.samsung-internet :is(.bg-gold, .bg-primary):is(.text-black, .text-navy-deep, .text-primary-foreground) *:not(.text-promo-highlight),
+html.samsung-internet [class*="from-gold-bright"] * {
   color: inherit !important;
 }
