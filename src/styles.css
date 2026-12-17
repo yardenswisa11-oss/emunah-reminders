@@ -508,15 +508,22 @@ body.dock-open .side-dock-item {
 }
 
 /* ============ Samsung Internet night mode ============
- * Its night mode ignores color-scheme and repaints light fills on its own (gold turns
- * dark red, dark ink turns white). Gold-filled controls therefore become black with a
- * gold outline and gold text there: already dark, so nothing is left to repaint. */
+ * Samsung repaints CSS colours even when the site declares a dark palette. Keep its
+ * version in the same neutral black + gold family: transparent controls inherit the
+ * black surface beneath them instead of Samsung's grey button paint, and cream areas
+ * become neutral black rather than olive. Other browsers never match these rules. */
+html.samsung-internet {
+  --ivory: 0 0% 4%;
+  --ivory-foreground: 40 45% 90%;
+  --cream: 0 0% 4%;
+  --cream-dark: 0 0% 10%;
+}
 html.samsung-internet .bg-gradient-gold,
 html.samsung-internet :is(button, a, [role="button"], label, summary):is(.bg-gold, .bg-primary),
 html.samsung-internet :is(.bg-gold, .bg-primary):is(.text-black, .text-navy-deep, .text-primary-foreground),
 html.samsung-internet [class*="from-gold-bright"] {
   background-image: none !important;
-  background-color: hsl(0 0% 4%) !important;
+  background-color: transparent !important;
   color: hsl(var(--gold-bright)) !important;
   box-shadow: inset 0 0 0 1px hsl(var(--gold) / 0.85) !important;
 }
@@ -526,10 +533,17 @@ html.samsung-internet :is(.bg-gold, .bg-primary):is(.text-black, .text-navy-deep
 html.samsung-internet [class*="from-gold-bright"] * {
   color: inherit !important;
 }
-/* Green "free" tag and the streak pill: same treatment, keeping their own accent colour. */
+/* Cream cards keep their gold frames, with readable gold/warm-white content on black. */
+html.samsung-internet :is([class*="from-ivory"], [class*="from-cream"], .bg-ivory, .bg-cream) {
+  color: hsl(var(--warm-white)) !important;
+}
+html.samsung-internet :is([class*="from-ivory"], [class*="from-cream"], .bg-ivory, .bg-cream) .text-gold-dark {
+  color: hsl(var(--gold-bright)) !important;
+}
+/* Green "free" tag and the streak pill: keep their accent without a painted fill. */
 html.samsung-internet [class*="from-emerald-600"] {
   background-image: none !important;
-  background-color: hsl(0 0% 4%) !important;
+  background-color: transparent !important;
   color: hsl(152 60% 62%) !important;
   box-shadow: inset 0 0 0 1px hsl(152 55% 48% / 0.85) !important;
 }
@@ -538,5 +552,5 @@ html.samsung-internet [class*="from-emerald-600"] * {
 }
 html.samsung-internet [class*="from-amber-500/20"] {
   background-image: none !important;
-  background-color: hsl(0 0% 4%) !important;
+  background-color: transparent !important;
 }
