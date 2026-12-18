@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { clubTryOnSchema, fittingQuotaKey, publicTryOnSchema, reserveFitting, resetFittingAsAdmin, runClubTryOn, runPublicTryOn, tryOnDay, type FittingServices, FITTING_DELIVERED, FITTING_RETRY, FITTING_STARTED } from "./virtualTryOn";
+import { clubTryOnSchema, fittingQuotaKey, publicTryOnSchema, requireFittingMailboxOwner, reserveFitting, resetFittingAsAdmin, runClubTryOn, runPublicTryOn, tryOnDay, type FittingServices, FITTING_DELIVERED, FITTING_RETRY, FITTING_STARTED } from "./virtualTryOn";
 
 const input = { userImage: "data:image/png;base64,aGVsbG8=", productId: "00000000-0000-4000-8000-000000000001", tyingStyle: "classic" as const };
 const result = { image: "data:image/png;base64,aGVsbG8=", recommendation: "מתאים", remaining: 0 };
@@ -38,7 +38,7 @@ describe("public virtual fitting", () => {
     expect(await fittingQuotaKey(" FIRST@EXAMPLE.COM ")).toBe(key);
     expect(await fittingQuotaKey("second@example.com")).not.toBe(key);
   });
-  it("generates for an eligible club email without an authenticated account or verification", async () => {
+  it("runs the fitting flow only after the protected handler confirms eligibility", async () => {
     const deps = services();
     const isEligible = vi.fn().mockResolvedValue(true);
     const data = clubTryOnSchema.parse({ ...input, email: "  Member@Example.com " });
@@ -111,5 +111,24 @@ describe("public virtual fitting", () => {
     expect(await resetFittingAsAdmin({ isAdmin: async () => true, clear })).toBe(true);
     expect(used).toBe(false);
     expect(await resetFittingAsAdmin({ isAdmin: async () => true, clear })).toBe(false);
+  });
+});
+
+describe("fitting mailbox ownership", () => {
+  const user = { id: "member", email: "member@example.com", email_confirmed_at: "2026-12-18" };
+  const claims = { sub: user.id, email: user.email, amr: [{ method: "otp" }] };
+  it("allows the code-verified owner to use their own normalized email", () => {
+    expect(() => requireFittingMailboxOwner(user, claims, " Member@Example.com ")).not.toThrow();
+  });
+  it("refuses to spend another member's fitting allowance", () => {
+    expect(() => requireFittingMailboxOwner(user, claims, "other@example.com")).toThrow("יש לאמת את המייל");
+  });
+  it("refuses missing or unverified authentication", () => {
+    expect(() => requireFittingMailboxOwner(null, null, user.email)).toThrow("יש לאמת את המייל");
+    expect(() => requireFittingMailboxOwner({ ...user, email_confirmed_at: "" }, claims, user.email)).toThrow("יש לאמת את המייל");
+  });
+  it("does not treat a password session or mismatched claims as mailbox proof", () => {
+    expect(() => requireFittingMailboxOwner(user, { ...claims, amr: [{ method: "password" }] }, user.email)).toThrow("יש לאמת את המייל");
+    expect(() => requireFittingMailboxOwner(user, { ...claims, sub: "other" }, user.email)).toThrow("יש לאמת את המייל");
   });
 });

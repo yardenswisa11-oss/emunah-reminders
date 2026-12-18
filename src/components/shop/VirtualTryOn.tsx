@@ -234,6 +234,9 @@ const VirtualTryOn = () => {
           <div className="space-y-6 mt-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
               <span dir="ltr" className="text-muted-foreground break-all">{fittingEmail}</span>
+              <Button asChild variant="link" size="sm" className="h-auto p-0 text-gold">
+                <Link to="/shop-login">אימות מייל מחדש</Link>
+              </Button>
             </div>
             {/* Step 1: photo */}
             <section>

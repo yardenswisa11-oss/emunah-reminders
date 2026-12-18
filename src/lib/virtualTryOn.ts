@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { fittingEmailSchema } from "./fittingAccessStore";
+import { hasClubMailboxProof } from "../../supabase/functions/_shared/clubMailboxProof";
 
 export const TYING_STYLES = [
   { key: "model", label: "כמו הדוגמנית", desc: "בדיוק אותה קשירה כמו בתמונת המוצר" },
@@ -27,7 +28,18 @@ export type PublicTryOnInput = z.infer<typeof publicTryOnSchema>;
 export const clubTryOnSchema = publicTryOnSchema.extend({ email: fittingEmailSchema });
 export type ClubTryOnInput = z.infer<typeof clubTryOnSchema>;
 
-// Promotional quota only: normalized email is never an authenticated identity.
+// Quota writes require a server-verified session for this exact code-verified mailbox.
+export function requireFittingMailboxOwner(
+  user: { id: string; email?: string; email_confirmed_at?: string } | null,
+  claims: { sub?: string; email?: unknown; amr?: unknown } | null,
+  email: string,
+) {
+  if (!hasClubMailboxProof(user, claims, email)) {
+    throw new Error("יש לאמת את המייל בקוד לפני המדידה.");
+  }
+}
+
+// The quota key remains an opaque hash of the normalized email, never an identity by itself.
 export async function fittingQuotaKey(email: string): Promise<string> {
   const normalized = fittingEmailSchema.parse(email);
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`club-fitting-email:v1:${normalized}`));

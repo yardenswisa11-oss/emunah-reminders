@@ -5,7 +5,7 @@ import type { Database } from "@/integrations/supabase/types";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { fittingEmailSchema } from "./fittingAccessStore";
-import { clubTryOnSchema, fittingQuotaKey, reserveFitting, resetFittingAsAdmin, runClubTryOn, tryOnDay, FITTING_DELIVERED, FITTING_RETRY, FITTING_STARTED } from "./virtualTryOn";
+import { clubTryOnSchema, fittingQuotaKey, requireFittingMailboxOwner, reserveFitting, resetFittingAsAdmin, runClubTryOn, tryOnDay, FITTING_DELIVERED, FITTING_RETRY, FITTING_STARTED } from "./virtualTryOn";
 
 export const checkFittingClubAccess = createServerFn({ method: "POST" })
   .inputValidator(z.object({ email: fittingEmailSchema }).strict())
@@ -17,9 +17,12 @@ export const checkFittingClubAccess = createServerFn({ method: "POST" })
   });
 
 export const generateClubTryOn = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator(clubTryOnSchema)
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
     setResponseHeader("Cache-Control", "no-store");
+    const { data: verified, error: verifyError } = await context.supabase.auth.getUser();
+    requireFittingMailboxOwner(verifyError ? null : verified.user, context.claims, data.email);
     const url = process.env["SUPABASE_URL"];
     const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
     if (!url || !key) throw new Error("שירות המדידה לא זמין כרגע.");
@@ -101,9 +104,12 @@ export const generateClubTryOn = createServerFn({ method: "POST" })
 
 // The browser reports that the picture arrived; only then is the first attempt final.
 export const confirmFittingDelivered = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator(z.object({ email: fittingEmailSchema }).strict())
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
     setResponseHeader("Cache-Control", "no-store");
+    const { data: verified, error: verifyError } = await context.supabase.auth.getUser();
+    requireFittingMailboxOwner(verifyError ? null : verified.user, context.claims, data.email);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("virtual_tryon_usage").update({ count: FITTING_DELIVERED })
       .eq("user_id", await fittingQuotaKey(data.email)).eq("usage_date", tryOnDay(new Date())).eq("count", FITTING_STARTED);

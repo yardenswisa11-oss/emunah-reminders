@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ send: vi.fn() }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { signInWithOtp: mocks.send } } }));
-import { requestClubAccess, requestCheckoutClubCode } from "./clubRegistration";
+import { requestClubAccess, requestCheckoutClubCode, requestFittingClubCode } from "./clubRegistration";
 
 describe("club signup by email", () => {
   beforeEach(() => { vi.resetAllMocks(); mocks.send.mockResolvedValue({ error: null }); });
@@ -28,5 +28,9 @@ describe("club signup by email", () => {
   it("rejects invalid checkout emails before requesting a code", async () => {
     await expect(requestCheckoutClubCode("invalid")).rejects.toThrow();
     expect(mocks.send).not.toHaveBeenCalled();
+  });
+  it("keeps fitting verification inside the shop login page", async () => {
+    expect(await requestFittingClubCode(" Member@Example.com ")).toBe("member@example.com");
+    expect(mocks.send).toHaveBeenCalledWith({ email: "member@example.com", options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/shop-login` } });
   });
 });
