@@ -19,8 +19,6 @@ import SamsungNightNotice from "@/components/SamsungNightNotice";
 import MetaPixelRoutes from "@/components/MetaPixelRoutes";
 import AffiliateRoutes from "@/components/AffiliateRoutes";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
-import ShopInsightsRoutes from "@/components/ShopInsightsRoutes";
-import { SHOP_INSIGHTS_SCRIPT_URL } from "@/lib/shopInsights";
 import FloatingCartButton from "@/components/shop/FloatingCartButton";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
@@ -88,9 +86,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { children: "window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bipEvent=e;window.dispatchEvent(new Event('bip-ready'));});" },
       { children: CONSENT_DEFAULTS },
       { children: GTM_SNIPPET },
-      // Inert marker so NXTPRO's installation check finds its code in every page's <head>. A
-      // text/plain script is never fetched or run; the real load stays in ShopInsightsRoutes.
-      { type: "text/plain", src: SHOP_INSIGHTS_SCRIPT_URL, "data-nxtpro-src": SHOP_INSIGHTS_SCRIPT_URL },
       { type: "application/ld+json", children: ORGANIZATION_JSON_LD },
     ],
   }),
@@ -161,7 +156,6 @@ const AppInner = () => {
       <ScrollToTopOnRouteChange />
       <GoogleTagManagerRoutes />
       <MetaPixelRoutes />
-      <ShopInsightsRoutes />
       <AffiliateRoutes />
       <Outlet />
       <ScrollToTopButton />
