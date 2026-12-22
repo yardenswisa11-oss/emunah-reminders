@@ -56,7 +56,10 @@ describe("per-affiliate reset confirmation", () => {
     }));
     render(<AdminAffiliates />);
     expect((await screen.findByLabelText("קישור מטפחות — טוהר יונתן") as HTMLInputElement).value).toContain("cat=scarves");
-    expect((screen.getByLabelText("קישור נפחים — טוהר יונתן") as HTMLInputElement).value).toContain("cat=volume");
+    const volumeLink = new URL((screen.getByLabelText("קישור נפחים — טוהר יונתן") as HTMLInputElement).value);
+    expect(volumeLink.pathname).toBe("/shop/volume");
+    expect(volumeLink.searchParams.get("utm_content")).toBe("volume");
+    expect(volumeLink.searchParams.get("ref")).toBe("tohar");
     expect(screen.getByRole("button", { name: "העתקת קישור מטפחות — טוהר יונתן" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "העתקת קישור נפחים — טוהר יונתן" })).toBeInTheDocument();
     expect(within(screen.getByTestId("tohar-campaign-scarves")).getByText("7")).toBeInTheDocument();

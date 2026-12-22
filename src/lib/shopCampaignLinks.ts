@@ -2,7 +2,7 @@ export type CampaignTarget = { key: string; label: string; path: string };
 
 export const GOOGLE_SHOP_TARGETS: CampaignTarget[] = [
   { key: "scarves", label: "כל המטפחות", path: "/shop" },
-  { key: "volume", label: "נפחים", path: "/shop" },
+  { key: "volume", label: "נפחים", path: "/shop/volume" },
   { key: "daily", label: "מטפחות יום", path: "/daily" },
 ];
 
@@ -22,8 +22,14 @@ export function shopCampaignLink(baseLink: string, category: string): string {
   url.searchParams.set("utm_content", category);
   if (target) {
     url.pathname = target.path;
-    // the shop filters by ?cat=; the everyday-scarves page is its own page
-    if (target.path === "/shop") url.searchParams.set("cat", category);
+    // Combined scarves use the filtered product list; other targets have their own page.
+    if (target.path === "/shop") {
+      url.searchParams.set("cat", category);
+      url.hash = "products";
+    } else {
+      url.searchParams.delete("cat");
+      url.hash = "";
+    }
   } else {
     url.searchParams.set("cat", category);
   }

@@ -22,6 +22,7 @@ describe("combined scarf campaign", () => {
   it("opens the combined collection without changing paid-ad attribution", () => {
     const url = new URL(shopCampaignLink("https://bemunashlema.co.il/shop?ref=google-ads&utm_source=google&utm_medium=cpc&utm_campaign=google-ads", "scarves"));
     expect(url.searchParams.get("cat")).toBe("scarves");
+    expect(url.hash).toBe("#products");
     expect(url.searchParams.get("ref")).toBe("google-ads");
     expect(url.searchParams.get("utm_source")).toBe("google");
     expect(url.searchParams.get("utm_campaign")).toBe("google-ads-scarves");
@@ -36,9 +37,20 @@ describe("combined scarf campaign", () => {
     expect(url.searchParams.get("cat")).toBeNull();
   });
 
-  it("keeps volumizer shoppers on the shop with the right category", () => {
+  it("sends volumizer shoppers straight to the dedicated category without changing attribution", () => {
     const url = new URL(shopCampaignLink("https://bemunashlema.co.il/shop?ref=noa&utm_source=google&utm_medium=cpc&utm_campaign=noa", "volume"));
-    expect(url.pathname).toBe("/shop");
-    expect(url.searchParams.get("cat")).toBe("volume");
+    expect(url.pathname).toBe("/shop/volume");
+    expect(url.searchParams.get("cat")).toBeNull();
+    expect(url.searchParams.get("ref")).toBe("noa");
+    expect(url.searchParams.get("utm_content")).toBe("volume");
+    expect(url.searchParams.get("utm_campaign")).toBe("noa-volume");
+  });
+
+  it("clears an old category and anchor when changing to a dedicated target", () => {
+    const url = new URL(shopCampaignLink("https://bemunashlema.co.il/shop?ref=tohar&cat=scarves#products", "volume"));
+    expect(url.pathname).toBe("/shop/volume");
+    expect(url.searchParams.get("cat")).toBeNull();
+    expect(url.hash).toBe("");
+    expect(url.searchParams.get("ref")).toBe("tohar");
   });
 });

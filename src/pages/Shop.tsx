@@ -559,6 +559,8 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
 
         {/* Bestsellers gallery — populated automatically as stock decreases */}
         {(() => {
+          // A category/search landing must show its selected products, not unrelated bestsellers.
+          if (catParam || searchQ) return null;
           const byId = new Map(products.map((p) => [p.node.id, p]));
           const items = bestsellerIds.map((id) => byId.get(id)).filter(Boolean) as ShopifyProduct[];
           if (items.length === 0) return null;
