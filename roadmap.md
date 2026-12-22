@@ -163,4 +163,4 @@
 
 ## TOHAR automatic commission
 - [x] Enabled TOHAR at 5% in live data. Verified paid-only SQL calculation without shipping with three isolated fixture tests; 234 tests pass. Current eligible paid orders: zero.
-- [ ] Owner confirmation: exclude shipping (existing rule) or include it in the commission base.
+- [x] Owner confirmed: 5% after discounts, excluding shipping.
