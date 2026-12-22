@@ -67,7 +67,7 @@ const WhatsAppHelpNudge = () => {
     <aside
       dir="rtl"
       aria-label="עזרה בבחירת מטפחת"
-      className="fixed bottom-24 right-4 sm:right-6 z-40 w-[min(18rem,calc(100vw-6rem))] rounded-2xl rounded-br-sm border border-gold/60 bg-black p-3 text-warm-white shadow-2xl animate-fade-in-up"
+      className={`fixed ${pathname.startsWith("/product") ? "bottom-48 md:bottom-24" : "bottom-24"} right-4 sm:right-6 z-40 w-[min(18rem,calc(100vw-6rem))] rounded-2xl rounded-br-sm border border-gold/60 bg-black p-3 text-warm-white shadow-2xl animate-fade-in-up`}
     >
       <button
         type="button"
