@@ -9,8 +9,9 @@ const WHATSAPP_URL =
 const FloatingWhatsAppButton = () => {
   const { pathname } = useLocation();
   if (!isHelpNudgePath(pathname)) return null;
-  // The product page has its own buy bar at the bottom on phones, and /daily its own WhatsApp bar.
+  // On phones the product and giveaway pages have a bar at the bottom, and /daily its own WhatsApp bar.
   const onProduct = pathname.startsWith("/product");
+  const onGiveaway = pathname.startsWith("/giveaway");
   const onDaily = pathname.startsWith("/daily");
   return (
     <a
@@ -20,7 +21,7 @@ const FloatingWhatsAppButton = () => {
       aria-label="שלחי הודעה בווצאפ"
       className={cn(
         "fixed right-6 z-50 items-center gap-2 rounded-full bg-whatsapp pl-3 pr-5 py-3 text-whatsapp-foreground shadow-lg shadow-whatsapp/30 hover:shadow-xl hover:shadow-whatsapp/40 hover:scale-105 transition-all duration-300 font-shop-body font-bold",
-        onProduct ? "bottom-[6.75rem] md:bottom-6" : "bottom-6",
+        onProduct ? "bottom-[6.75rem] md:bottom-6" : onGiveaway ? "bottom-24 md:bottom-6" : "bottom-6",
         onDaily ? "hidden md:flex" : "flex",
       )}
     >
