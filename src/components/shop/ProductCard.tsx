@@ -191,11 +191,6 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
           className="w-full min-h-9 sm:min-h-10 px-2 text-xs sm:text-sm border-gold/50 text-gold font-shop font-bold whitespace-normal">
           <Zap className="h-4 w-4 shrink-0" /> רכישה מהירה
         </Button>
-        {node.productType && node.productType.length > 0 && (
-          <p className="text-[10px] uppercase tracking-[0.2em] text-gold-light font-shop-body">
-            {node.productType.join(" · ")}
-          </p>
-        )}
         <h3 className="font-shop font-semibold text-sm sm:text-base line-clamp-1 text-warm-white group-hover:text-gold transition-colors">
           {node.title}
         </h3>
