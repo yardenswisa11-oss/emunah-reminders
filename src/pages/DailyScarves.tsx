@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "@/lib/router-compat";
 import { ArrowLeft } from "lucide-react";
 import logoShop from "@/assets/logo-shop.png";
@@ -5,7 +6,19 @@ import DailyScarvesBanner, { DAILY_SCARVES_WHATSAPP_URL } from "@/components/sho
 import dailyScarvesModel from "@/assets/daily-scarves-model-small.jpg.asset.json";
 
 /** Stand-alone promo page for the everyday scarves (WhatsApp sales) — shareable at /daily. */
-const DailyScarves = () => (
+const DailyScarves = () => {
+  // The sticky phone button appears only while the banner's own WhatsApp button is off screen,
+  // so the shopper never sees the same green button twice.
+  const [showSticky, setShowSticky] = useState(false);
+  useEffect(() => {
+    const cta = document.querySelector("[data-daily-whatsapp-cta]");
+    if (!cta) return;
+    const observer = new IntersectionObserver(([entry]) => setShowSticky(!entry?.isIntersecting));
+    observer.observe(cta);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
   <div dir="rtl" className="min-h-[100dvh] bg-black text-warm-white flex flex-col">
 
     <header className="pt-5 pb-4 flex flex-col items-center gap-1.5">
@@ -33,6 +46,7 @@ const DailyScarves = () => (
     </main>
 
     {/* sticky WhatsApp button on mobile */}
+    {showSticky && (
     <a
       href={DAILY_SCARVES_WHATSAPP_URL}
       target="_blank"
@@ -41,6 +55,7 @@ const DailyScarves = () => (
     >
       לצפייה בדגמים בוואטסאפ
     </a>
+    )}
 
     <footer className="border-t border-gold/15 py-3 px-4 pb-20 md:pb-3">
       <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-shop-body">
@@ -51,6 +66,7 @@ const DailyScarves = () => (
       </nav>
     </footer>
   </div>
-);
+  );
+};
 
 export default DailyScarves;

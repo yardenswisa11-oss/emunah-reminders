@@ -64,6 +64,7 @@ const DailyScarvesBanner = ({ className = "mb-12", headingLevel = "h2" }: Props)
           </p>
 
           <a
+            data-daily-whatsapp-cta
             href={DAILY_SCARVES_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
