@@ -641,7 +641,9 @@ const CartCheckout = () => {
                 </div>
                 <div className="flex items-center gap-2 text-[11px] text-warm-white/90">
                   <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                  <span>החזר כספי מלא תוך 14 יום</span>
+                  <Link to="/returns" className="underline decoration-gold/60 underline-offset-2 hover:text-gold">
+                    ביטולים והחזרות בהתאם למדיניות ההחזרות
+                  </Link>
                 </div>
                 <div className="flex items-center gap-2 text-[11px] text-warm-white/90">
                   <UserCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
