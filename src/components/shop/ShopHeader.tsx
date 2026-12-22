@@ -18,9 +18,9 @@ const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 const MENU_CATEGORIES: { key: string; label: string; icon: typeof Layers; comingSoon?: boolean; to?: string }[] = [
   { key: "all", label: "כל המטפחות", icon: Layers },
   { key: "new", label: "חדש", icon: Sparkles },
-  { key: "evening", label: "מטפחות משולבות", icon: Crown },
+  { key: "evening", label: "מטפחות משולבות חגיגיות", icon: Crown },
   { key: "special", label: "מטפחות בעיצוב מיוחד", icon: Sparkles },
-  { key: "premium", label: "מטפחות פרימיום", icon: Crown },
+  { key: "premium", label: "מטפחות פרימיום וערב", icon: Crown },
   { key: "daily", label: "מטפחות יומיום", icon: Tag, to: "/daily" },
   { key: "volume", label: "נפחים", icon: Layers },
 ];

@@ -16,7 +16,7 @@ export type ShopCategory = {
 export const SHOP_CATEGORIES: readonly ShopCategory[] = [
   {
     key: "evening",
-    label: "מטפחות משולבות",
+    label: "מטפחות משולבות חגיגיות",
     subtitle: "אלגנטיות",
     match: ["מטפחות משולבות"],
     seoTitle: "מטפחות משולבות מעוצבות | באמונה שלמה",
@@ -36,7 +36,7 @@ export const SHOP_CATEGORIES: readonly ShopCategory[] = [
   },
   {
     key: "premium",
-    label: "מטפחות פרימיום",
+    label: "מטפחות פרימיום וערב",
     subtitle: "יוקרה",
     match: ["מטפחות פרימיום"],
     seoTitle: "מטפחות פרימיום יוקרתיות | באמונה שלמה",

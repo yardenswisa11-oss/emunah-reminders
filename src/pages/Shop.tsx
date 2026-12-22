@@ -20,7 +20,7 @@ import CarouselRow from "@/components/shop/CarouselRow";
 import ShopBenefits from "@/components/shop/ShopBenefits";
 import { DAILY_SCARVES_WHATSAPP_URL } from "@/components/shop/DailyScarvesBanner";
 import dailyScarvesModel from "@/assets/daily-scarves-model-small.jpg.asset.json";
-import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, Gift, Heart, Star } from "lucide-react";
+import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, Gift, Heart, Star, ChevronLeft } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import {
   ShopifyProduct,
@@ -579,9 +579,15 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                 </div>
                 <div className="hidden md:block h-px flex-1 mx-6 bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
               </div>
+              {items.length > 2 && (
+                <p className="md:hidden mb-2 flex items-center justify-end gap-1 text-sm font-shop font-bold text-gold">
+                  החליקי הצידה לעוד דגמים
+                  <ChevronLeft className="h-4 w-4 motion-safe:animate-pulse" aria-hidden="true" />
+                </p>
+              )}
               <div className="flex gap-3 overflow-x-auto pt-2 pb-3 snap-x snap-mandatory md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:pt-0">
                 {items.map((p, i) => (
-                  <div key={p.node.id} className="min-w-[46%] sm:min-w-[31%] md:min-w-0 snap-start relative">
+                  <div key={p.node.id} className="min-w-[41%] sm:min-w-[31%] md:min-w-0 snap-start relative">
                     <span className="absolute -top-2 right-1/2 translate-x-1/2 md:-right-2 md:translate-x-0 z-20 flex h-7 w-7 md:h-8 md:w-8 items-center justify-center rounded-full bg-gradient-gold text-black text-xs font-bold shadow-gold border border-black/20">
                       #{i + 1}
                     </span>
