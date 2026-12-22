@@ -17,7 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import ShopHeader from "@/components/shop/ShopHeader";
 import hfdLogo from "@/assets/hfd-logo.png.asset.json";
 import HostedPaymentContactFields from "@/components/shop/HostedPaymentContactFields";
-import { canSubmitCheckout } from "@/lib/checkoutAvailability";
+import { canSubmitCheckout, orderEmailVerified } from "@/lib/checkoutAvailability";
 import GiftCardCheckout from "@/components/shop/GiftCardCheckout";
 import { useSearchParams } from "@/lib/router-compat";
 import { ArrowRight, Loader2, ShieldCheck, ShoppingBag, Sparkles, Tag, Gift, X, Check, Crown, UserCheck, Lock, Minus, Plus, Trash2 } from "lucide-react";
@@ -282,6 +282,16 @@ const CartCheckout = () => {
       toast.error("נא למלא את כל פרטי המשלוח");
       return;
     }
+    // The order server makes the real decision; a failed status check must not
+    // lock out a shopper whose session already belongs to this email.
+    const statusCheckFailed = clubCheckError !== "" && orderEmailVerified(user?.email ?? "", form.email);
+    if (!statusCheckFailed && !orderEmailVerified(checkedClubEmail, form.email)) {
+      toast.error(checkingClub ? "רגע, בודקת את אימות המייל…" : "יש לאמת את המייל בקוד לפני שליחת ההזמנה");
+      const field = document.getElementById("checkout-member-email");
+      field?.scrollIntoView({ behavior: "smooth", block: "center" });
+      field?.focus({ preventScroll: true });
+      return;
+    }
     setSubmitting(true);
     try {
       // The server recalculates every price, discount and shipping fee from
@@ -377,11 +387,11 @@ const CartCheckout = () => {
               <Card className="p-4 border-gold/50 bg-gradient-to-l from-gold/10 to-transparent space-y-3">
                 <div className="flex items-center gap-2">
                   <Crown className="h-5 w-5 text-gold" />
-                  <p className="font-bold text-gold text-sm">הצטרפי למועדון וקבלי 10% הנחה לקנייה הראשונה!</p>
+                  <p className="font-bold text-gold text-sm">אימות המייל להזמנה</p>
                 </div>
                 <CheckoutClubAccess email={form.email} onEmailChange={(email) => setForm((current) => ({ ...current, email }))}
                   onVerified={() => setClubCheckVersion((version) => version + 1)} checking={checkingClub} checked={clubChecked} error={clubCheckError} />
-                <p className="text-xs text-muted-foreground">עדיין לא במועדון? <Link to="/club" className="text-gold underline">הצטרפות במייל</Link></p>
+                <p className="text-xs text-muted-foreground">עדיין לא במועדון? <Link to="/club" className="text-gold underline">הצטרפי וקבלי 10% הנחה לקנייה הראשונה</Link></p>
               </Card>
             )}
 

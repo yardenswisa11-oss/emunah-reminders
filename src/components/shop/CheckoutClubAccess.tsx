@@ -41,22 +41,22 @@ export default function CheckoutClubAccess({ email, onEmailChange, onVerified, c
     finally { setBusy(false); }
   }
   return <div className="space-y-3">
-    <Label htmlFor="checkout-member-email">המייל שאיתו הצטרפת למועדון</Label>
+    <Label htmlFor="checkout-member-email">המייל שלך *</Label>
     <Input id="checkout-member-email" type="email" autoComplete="email" dir="ltr" maxLength={255} value={email}
       onChange={(event) => onEmailChange(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") event.preventDefault(); }} />
-    {!pendingEmail ? <Button type="button" disabled={busy || !normalized} onClick={send}>שלחי קוד לקבלת הנחת מועדון</Button> : <>
+    {checked ? null : !pendingEmail ? <Button type="button" disabled={busy || !normalized} onClick={send}>שלחי לי קוד אימות</Button> : <>
       <p className="text-sm text-muted-foreground">שלחנו קוד למייל שלך. הזיני אותו כאן — אין צורך ללחוץ על קישור.</p>
-      <Label htmlFor="checkout-club-code">קוד האימות להנחת מועדון</Label>
+      <Label htmlFor="checkout-club-code">קוד האימות</Label>
       <Input id="checkout-club-code" dir="ltr" inputMode="numeric" autoComplete="one-time-code" maxLength={8} value={code}
         onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); void verify(); } }} />
       <div className="flex flex-wrap gap-2">
-        <Button type="button" disabled={busy || code.length < 6} onClick={verify}>אימות וקבלת ההנחה</Button>
+        <Button type="button" disabled={busy || code.length < 6} onClick={verify}>אימות המייל</Button>
         <Button type="button" variant="ghost" disabled={busy || resendSeconds > 0} onClick={send}>{resendSeconds > 0 ? `שליחה חוזרת בעוד ${resendSeconds} שניות` : "שלחי קוד חדש"}</Button>
       </div>
     </>}
     <p role="status" className="text-xs text-muted-foreground">
       {(busy || checking) && <Loader2 className="inline h-3.5 w-3.5 animate-spin" />}
-      {checking ? "בודקת זכאות להנחה…" : checked ? "לא נמצאה זכאות להנחת קנייה ראשונה במייל הזה." : "הנחת המועדון תינתן לאחר אימות בקוד. אפשר להזמין גם בלי ההנחה ובלי אימות."}
+      {checking ? "בודקת את האימות…" : checked ? "המייל אומת ✓ אפשר להמשיך ולשלוח את ההזמנה." : "כדי לשלוח הזמנה יש לאמת את המייל בקוד חד־פעמי. חברות מועדון מקבלות את ההנחה אוטומטית אחרי האימות."}
     </p>
     {(localError || error) && <p role="alert" className="text-sm text-destructive">{localError || error}</p>}
   </div>;
