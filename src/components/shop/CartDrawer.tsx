@@ -55,7 +55,7 @@ export const CartDrawer = () => {
             {totalItems === 0 ? "העגלה ריקה" : `${totalItems} פריטים בעגלה`}
           </SheetDescription>
         </SheetHeader>
-        <div className="flex flex-col flex-1 pt-6 min-h-0">
+        <div className="flex flex-col flex-1 pt-3 min-h-0">
           {items.length === 0 ? (
             <div className="flex-1 flex items-center justify-center">
               <div className="text-center">
@@ -131,8 +131,7 @@ export const CartDrawer = () => {
                     </div>
                   ))}
                 </div>
-              </div>
-              <div className="flex-shrink-0 space-y-3 pt-4 border-t border-gold/30 bg-background">
+                <div className="mt-4 space-y-3 pb-2">
               {/* Shipping info */}
                 <div className="rounded-lg border border-gold/30 bg-black/40 p-3 text-right space-y-2">
                   <div className="flex items-center gap-2 text-xs text-warm-white/90">
@@ -159,8 +158,9 @@ export const CartDrawer = () => {
                     חברות מועדון: {CLUB_PERCENT}% הנחה על שאר המוצרים (אין כפל הנחות).
                   </p>
                 </div>
-
-
+                </div>
+              </div>
+              <div className="flex-shrink-0 space-y-2 pt-3 border-t border-gold/30 bg-background">
                 <div className="flex justify-between items-center text-sm text-muted-foreground">
                   <span>סכום ביניים</span>
                   <span>₪{totalPrice.toFixed(0)}</span>
