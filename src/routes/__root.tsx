@@ -16,6 +16,7 @@ import GenderSelectDialog from "@/components/GenderSelectDialog";
 import GoogleTagManagerRoutes from "@/components/GoogleTagManagerRoutes";
 import ShopClarityRoutes from "@/components/ShopClarityRoutes";
 import ExitIntentPopup from "@/components/shop/ExitIntentPopup";
+import WhatsAppHelpNudge from "@/components/shop/WhatsAppHelpNudge";
 import SamsungNightNotice from "@/components/SamsungNightNotice";
 import MetaPixelRoutes from "@/components/MetaPixelRoutes";
 import AffiliateRoutes from "@/components/AffiliateRoutes";
@@ -165,6 +166,7 @@ const AppInner = () => {
       <GenderSelectDialog />
       <FloatingCartButton />
       <ExitIntentPopup />
+      <WhatsAppHelpNudge />
       <SamsungNightNotice />
     </>
   );

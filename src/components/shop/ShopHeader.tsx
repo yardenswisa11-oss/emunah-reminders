@@ -15,12 +15,13 @@ import { TikTokIcon, TIKTOK_URL } from "@/components/shop/TikTokIcon";
 import { useFittingAccessStore } from "@/lib/fittingAccessStore";
 const INSTAGRAM_URL = "https://www.instagram.com/b.emuna.shlema.store";
 
-const MENU_CATEGORIES: { key: string; label: string; icon: typeof Layers; comingSoon?: boolean }[] = [
+const MENU_CATEGORIES: { key: string; label: string; icon: typeof Layers; comingSoon?: boolean; to?: string }[] = [
   { key: "all", label: "כל המטפחות", icon: Layers },
   { key: "new", label: "חדש", icon: Sparkles },
   { key: "evening", label: "מטפחות משולבות", icon: Crown },
   { key: "special", label: "מטפחות בעיצוב מיוחד", icon: Sparkles },
   { key: "premium", label: "מטפחות פרימיום", icon: Crown },
+  { key: "daily", label: "מטפחות יומיום", icon: Tag, to: "/daily" },
   { key: "volume", label: "נפחים", icon: Layers },
 ];
 
@@ -116,9 +117,9 @@ export const ShopHeader = ({ below }: { below?: ReactNode } = {}) => {
             <SheetTrigger asChild>
               <button
                 aria-label="תפריט קטגוריות"
-                className="inline-flex items-center justify-center h-9 w-9 md:h-10 md:w-10 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
+                className="inline-flex items-center justify-center h-10 w-10 md:h-11 md:w-11 rounded-full border border-gold bg-gradient-gold text-black shadow-gold hover:scale-105 transition-transform"
               >
-                <Menu className="h-[18px] w-[18px] md:h-5 md:w-5" />
+                <Menu className="h-5 w-5 md:h-6 md:w-6" strokeWidth={2.5} />
               </button>
             </SheetTrigger>
             <SheetContent side="right" dir="rtl" className="bg-black border-gold/30 text-warm-white w-[300px] sm:w-[360px] overflow-y-auto max-h-screen overscroll-contain">
@@ -141,7 +142,7 @@ export const ShopHeader = ({ below }: { below?: ReactNode } = {}) => {
                       ) : (
                         <SheetClose asChild key={c.key}>
                           <Link
-                            to={findShopCategory(c.key) ? shopCategoryPath(c.key) : `/shop?cat=${c.key}`}
+                            to={c.to ?? (findShopCategory(c.key) ? shopCategoryPath(c.key) : `/shop?cat=${c.key}`)}
                             className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-shop-body text-warm-white hover:bg-gold/10 hover:text-gold transition-colors border border-transparent hover:border-gold/30"
                           >
                             <c.icon className="h-4 w-4 text-gold" />
