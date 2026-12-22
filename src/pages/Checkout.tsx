@@ -29,7 +29,7 @@ import { checkFirstPurchaseClubDiscount } from "@/lib/clubDiscount.functions";
 import { clubDiscountEmailSchema } from "@/lib/clubDiscount";
 import { getVariantImageUrl } from "@/lib/shopify";
 
-import { couponSubtotal } from "../../supabase/functions/_shared/pricing";
+import { couponSubtotal, clubCouponOverlap, withoutDoubleDiscount } from "../../supabase/functions/_shared/pricing";
 
 type AppliedCode = {
   code: string;
@@ -71,6 +71,7 @@ const CartCheckout = () => {
   const [clubCheckError, setClubCheckError] = useState("");
   const [clubCheckVersion, setClubCheckVersion] = useState(0);
   const [checkingClub, setCheckingClub] = useState(false);
+  const [clubOpen, setClubOpen] = useState(false);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -214,11 +215,11 @@ const CartCheckout = () => {
   // Launch % on launch-category scarves; club % only on the other items (no stacking).
   // Mirrors supabase/functions/_shared/pricing.ts — the server recomputes the real total.
   const promoDiscount = promo.discount;
-  const clubDiscount = isClubMember ? Math.round(promo.clubBase * (CLUB_PERCENT / 100) * 100) / 100 : 0;
+  const rawClubDiscount = isClubMember ? Math.round(promo.clubBase * (CLUB_PERCENT / 100) * 100) / 100 : 0;
   const promoSubtotal = Math.max(0, originalSubtotal - promoDiscount);
   const codeBase = couponSubtotal(promo.codeBase, promo.total - promo.codeBase, discount?.discountScope, promo.volumeBase);
   // Recompute the selected coupon scope as quantities change.
-  const discountAmount = discount
+  const rawDiscountAmount = discount
     ? Math.min(
         codeBase,
         Math.max(
@@ -227,6 +228,10 @@ const CartCheckout = () => {
         ),
       )
     : 0;
+  // No double discount: where the club and a coupon cover the same items, only the larger saving stays.
+  const { clubDiscount, codeDiscount: discountAmount } = withoutDoubleDiscount(
+    rawClubDiscount, rawDiscountAmount, clubCouponOverlap(promo.codeBase, discount?.discountScope, promo.volumeBase), codeBase);
+  const anyDiscount = promoDiscount + clubDiscount + discountAmount > 0;
   const subtotalAfterDiscount = Math.max(0, promoSubtotal - clubDiscount - discountAmount);
   // Free shipping threshold is evaluated after all discounts (incl. gift card).
   const giftCandidate = giftCard?.amount ?? 0;
@@ -362,7 +367,7 @@ const CartCheckout = () => {
 
         <div role="status" className="mb-6 flex items-start gap-3 border-y border-border py-4 text-muted-foreground">
           <Lock className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-          <p className="text-sm">אין צורך להזין פרטי אשראי באתר. אחרי שליחת ההזמנה נשלח לך בווצאפ קישור לתשלום מאובטח.</p>
+          <p className="text-sm">ממלאים כאן רק פרטים אישיים וכתובת למשלוח — בלי פרטי אשראי. אחרי שליחת ההזמנה נשלח לך בווצאפ קישור לתשלום מאובטח.</p>
         </div>
 
         <form onSubmit={submit} className="max-w-3xl mx-auto space-y-6">
@@ -374,19 +379,26 @@ const CartCheckout = () => {
                 <Crown className="h-6 w-6 text-gold shrink-0" />
                 <div className="flex-1">
                   <p className="font-bold text-gold text-sm">חברת מועדון מזוהה ✨</p>
-                  <p className="text-xs text-warm-white/80">{CLUB_PERCENT}% הנחה לקנייה הראשונה על מוצרים שאינם במבצע ההשקה — ללא כפל הנחות</p>
+                  <p className="text-xs text-warm-white/80">{CLUB_PERCENT}% הנחה לקנייה הראשונה על מוצרים שאינם במבצע — בלי כפל הנחות עם מבצע או קופון</p>
                 </div>
               </Card>
             ) : (
-              <Card className="p-4 border-gold/50 bg-gradient-to-l from-gold/10 to-transparent space-y-3">
-                <div className="flex items-center gap-2">
-                  <Crown className="h-5 w-5 text-gold" />
-                  <p className="font-bold text-gold text-sm">הצטרפי למועדון וקבלי 10% הנחה לקנייה הראשונה!</p>
+              <div className="rounded-lg border border-gold/30 px-4 py-3 space-y-3">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+                  <p className="min-w-0 text-sm text-warm-white/90">
+                    <Crown className="inline h-4 w-4 text-gold ml-1.5" />
+                    חברת מועדון? הכנסי לקבלת ההנחה. אם לא — פשוט מלאי את הפרטים למטה.
+                  </p>
+                  <Button type="button" size="sm" variant="outline" aria-expanded={clubOpen}
+                    onClick={() => setClubOpen((open) => !open)} className="shrink-0 border-gold/50 text-gold">
+                    {clubOpen ? "סגירה" : "כניסת חברות"}
+                  </Button>
                 </div>
-                <CheckoutClubAccess email={form.email} onEmailChange={(email) => setForm((current) => ({ ...current, email }))}
-                  onVerified={() => setClubCheckVersion((version) => version + 1)} checking={checkingClub} checked={clubChecked} error={clubCheckError} />
-                <p className="text-xs text-muted-foreground">עדיין לא במועדון? <Link to="/club" className="text-gold underline">הצטרפות במייל</Link></p>
-              </Card>
+                {clubOpen && (
+                  <CheckoutClubAccess email={form.email} onEmailChange={(email) => setForm((current) => ({ ...current, email }))}
+                    onVerified={() => setClubCheckVersion((version) => version + 1)} checking={checkingClub} checked={clubChecked} error={clubCheckError} />
+                )}
+              </div>
             )}
 
 
@@ -611,6 +623,12 @@ const CartCheckout = () => {
                   <div className="flex justify-between text-gold">
                     <span>הנחה ({discount?.code})</span>
                     <span>-₪{discountAmount.toFixed(2)}</span>
+                  </div>
+                )}
+                {anyDiscount && (
+                  <div className="flex justify-between border-t border-gold/20 pt-2 font-bold text-warm-white">
+                    <span>סכום ביניים אחרי הנחה</span>
+                    <span>₪{subtotalAfterDiscount.toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex justify-between">

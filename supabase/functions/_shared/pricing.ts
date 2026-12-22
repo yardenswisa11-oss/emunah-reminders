@@ -72,6 +72,21 @@ export function couponSubtotal(nonLaunch: number, launchAfterDiscount: number, s
   return round2(scope === "launch_and_volume" ? launchAfterDiscount + volumeSubtotal : scope === "launch_only" ? launchAfterDiscount : nonLaunch);
 }
 
+/** Value of the items that both the club discount and this coupon scope would discount. */
+export function clubCouponOverlap(nonLaunch: number, scope?: string, volumeSubtotal = 0): number {
+  return round2(scope === "launch_and_volume" ? volumeSubtotal : scope === "launch_only" ? 0 : nonLaunch);
+}
+
+/** No double discount: on items covered by both club and coupon, only the larger saving stays. */
+export function withoutDoubleDiscount(clubDiscount: number, codeDiscount: number, overlap: number, codeBase: number) {
+  if (clubDiscount <= 0 || codeDiscount <= 0 || overlap <= 0 || codeBase <= 0) return { clubDiscount, codeDiscount };
+  const clubPart = Math.min(clubDiscount, round2(overlap * (CLUB_PERCENT / 100)));
+  const codePart = Math.min(codeDiscount, round2(codeDiscount * Math.min(1, overlap / codeBase)));
+  return clubPart >= codePart
+    ? { clubDiscount, codeDiscount: round2(codeDiscount - codePart) }
+    : { clubDiscount: round2(clubDiscount - clubPart), codeDiscount };
+}
+
 export function computeOrderTotals(input: {
   lines: PricedLine[];
   /** Active member AND no previous non-void order, checked by the order server. */
@@ -91,7 +106,7 @@ export function computeOrderTotals(input: {
   const clubBase = CLUB_STACKS_WITH_LAUNCH
     ? subtotal - promoDiscount
     : lines.filter((l) => !(l.isLaunch && !l.isSale)).reduce((s, l) => s + l.unitPrice * l.quantity, 0);
-  const clubDiscount = isClubMember ? round2(clubBase * (CLUB_PERCENT / 100)) : 0;
+  let clubDiscount = isClubMember ? round2(clubBase * (CLUB_PERCENT / 100)) : 0;
   // Ordinary codes never stack; explicitly scoped launch codes apply after the launch price.
   const codeBase = couponSubtotal(
     lines.filter((l) => !(l.isLaunch && !l.isSale)).reduce((s, l) => s + l.unitPrice * l.quantity, 0),
@@ -115,6 +130,16 @@ export function computeOrderTotals(input: {
       }
       codeDiscount = Math.min(codeDiscount, codeBase);
     }
+  }
+
+  if (!CLUB_STACKS_WITH_LAUNCH) {
+    const nonLaunchLines = lines.filter((l) => !(l.isLaunch && !l.isSale));
+    const overlap = clubCouponOverlap(
+      nonLaunchLines.reduce((s, l) => s + l.unitPrice * l.quantity, 0),
+      discountCode?.discount_scope,
+      nonLaunchLines.filter((l) => l.isVolume).reduce((s, l) => s + l.unitPrice * l.quantity, 0),
+    );
+    ({ clubDiscount, codeDiscount } = withoutDoubleDiscount(clubDiscount, codeDiscount, overlap, codeBase));
   }
 
   const subtotalAfterDiscount = Math.max(0, round2(promoSubtotal - clubDiscount - codeDiscount));

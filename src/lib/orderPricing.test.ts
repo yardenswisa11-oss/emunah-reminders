@@ -20,6 +20,18 @@ describe("server order pricing", () => {
     expect(computeOrderTotals({ ...base, lines: [{ ...volume, quantity: 3 }], discountCode }).codeDiscount).toBe(15);
     expect(couponSubtotal(260, 160, "launch_and_volume", 100)).toBe(260);
   });
+  it("club member with a coupon: no double discount, the larger saving stays", () => {
+    const welcome = { percent_off: 15, amount_off: null, min_order_amount: 0 };
+    const bigger = computeOrderTotals({ ...base, isClubMember: true, lines: other(1, 100), discountCode: welcome });
+    expect([bigger.clubDiscount, bigger.codeDiscount]).toEqual([0, 15]);
+    const tohar = { percent_off: 5, amount_off: null, min_order_amount: 0, discount_scope: "launch_and_volume" };
+    const volume = { unitPrice: 100, quantity: 1, isSale: false, isLaunch: false, isVolume: true };
+    // volumizer: club 10% beats TOHAR 5%; the evening scarf keeps TOHAR's extra 5% (other item, no stacking)
+    const mixed = computeOrderTotals({ ...base, isClubMember: true, lines: [volume, ...scarves(1, 200)], discountCode: tohar });
+    expect([mixed.clubDiscount, mixed.codeDiscount]).toEqual([10, 8]);
+    const noMember = computeOrderTotals({ ...base, lines: [volume], discountCode: tohar });
+    expect([noMember.clubDiscount, noMember.codeDiscount]).toEqual([0, 5]);
+  });
   it("TOHAR gives 5% after the 20% evening discount, not 25% of the original price", () => {
     const totals = computeOrderTotals({ ...base, lines: scarves(1, 200), discountCode: { percent_off: 5, amount_off: null, min_order_amount: 0, discount_scope: "launch_only" } });
     expect(totals.promoSubtotal).toBe(160);
