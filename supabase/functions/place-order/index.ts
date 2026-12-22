@@ -32,6 +32,7 @@ const BodySchema = z.object({
   discount_code: z.string().trim().max(50).optional(),
   gift_card_code: z.string().trim().max(50).optional(),
   affiliate_ref: z.string().trim().toLowerCase().regex(/^[a-z0-9-]{2,40}$/).optional(),
+  request_key: z.string().uuid().optional(),
   affiliate_campaign: z.string().trim().toLowerCase().regex(/^[a-z0-9-]{2,40}$/).optional(),
 })
 
@@ -53,6 +54,17 @@ Deno.serve(async (req) => {
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
   if (!supabaseUrl || !serviceKey) return json({ error: 'התשלום אינו זמין כרגע' }, 503)
   const supabase = createClient(supabaseUrl, serviceKey)
+
+  // The same checkout submission (double click, retry on a slow connection)
+  // returns the order it already created instead of reserving stock twice.
+  const findSubmitted = async () => {
+    if (!body.request_key) return null
+    const { data } = await supabase.from('orders').select('order_number, total')
+      .eq('request_key', body.request_key).neq('payment_status', 'failed').maybeSingle()
+    return data ? json({ ok: true, order_number: data.order_number, total: Number(data.total), duplicate: true }) : null
+  }
+  const alreadySubmitted = await findSubmitted()
+  if (alreadySubmitted) return alreadySubmitted
 
   // Optional signed-in customer (verified, not decoded).
   let userId: string | null = null
@@ -207,6 +219,7 @@ Deno.serve(async (req) => {
   const { data: order, error: orderErr } = await supabase.from('orders').insert({
     affiliate_id: affiliateId,
     affiliate_campaign: affiliateCampaign,
+    request_key: body.request_key ?? null,
     user_id: userId,
     customer_name: c.name,
     customer_email: c.email,
@@ -226,6 +239,10 @@ Deno.serve(async (req) => {
   if (orderErr || !order) {
     console.error('order insert failed', orderErr)
     await restoreGift()
+    if (orderErr?.code === '23505') {
+      const raced = await findSubmitted()
+      if (raced) return raced
+    }
     if (orderErr?.message?.includes('CLUB_FIRST_PURCHASE_ONLY')) {
       return json({ error: 'הנחת המועדון תקפה לקנייה הראשונה בלבד. עדכני את הסכום ונסי שוב.', refresh_club_discount: true }, 409)
     }

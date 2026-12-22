@@ -171,6 +171,7 @@
 - [x] Enabled TOHAR at 5% in live data. Verified paid-only SQL calculation without shipping with three isolated fixture tests; 234 tests pass. Current eligible paid orders: zero.
 - [x] Owner confirmed: 5% after discounts, excluding shipping.
 
-## Order requires a code-verified email (22 December)
-- [x] Checkout blocks sending an order until the entered email is confirmed by one-time code (verification stays on the device); 249 tests pass, browser check confirms an unverified order is stopped and nothing is sent.
-- [ ] After the owner publishes the checkout page: make `place-order` refuse requests without mailbox proof (401), deploy it, update the "orders stay anonymous" rule in AGENTS.md, then mark the "orders without signing in" security finding as fixed. Not done earlier on purpose: the backend is shared with the live site, so locking it before publishing would block every live order.
+## Order security with guest purchase kept (22 December)
+- [x] Owner: guest purchase must stay. Email-code step removed from checkout; repeated sends of one checkout return the same order (request key, unique in the DB). 248 tests pass; live checks: direct order insert and stock change refused for guests, tampered quantity and unverified club claim refused, guest order reaches product validation. Browser guest checkout sends one order (order call simulated).
+- [ ] Waiting for owner: automatic release of unpaid stock (15 minutes would cancel orders before she sends the WhatsApp payment link) and an ad-hoc order rate limit (no standard primitive).
+- [ ] Not possible now: verifying payment with a payment processor — none is connected; the owner marks orders paid by hand.

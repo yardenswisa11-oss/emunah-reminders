@@ -755,6 +755,7 @@ export type Database = {
           notes: string | null
           order_number: number
           payment_status: Database["public"]["Enums"]["payment_status"]
+          request_key: string | null
           shipping: number
           shipping_address: NonNullable<Json>
           stock_released: boolean
@@ -785,6 +786,7 @@ export type Database = {
           notes?: string | null
           order_number?: number
           payment_status?: Database["public"]["Enums"]["payment_status"]
+          request_key?: string | null
           shipping?: number
           shipping_address: NonNullable<Json>
           stock_released?: boolean
@@ -814,6 +816,7 @@ export type Database = {
           notes?: string | null
           order_number?: number
           payment_status?: Database["public"]["Enums"]["payment_status"]
+          request_key?: string | null
           shipping?: number
           shipping_address?: NonNullable<Json>
           stock_released?: boolean

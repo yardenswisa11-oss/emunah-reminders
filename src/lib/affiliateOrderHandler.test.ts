@@ -13,6 +13,8 @@ const compiled = transpileModule(source.replace(/^import .*$/gm, ""), { compiler
 
 // Run the real order handler against an isolated fake data client: never send
 // mail, alter inventory, or create an order in the shop during these checks.
+let existingOrder: { order_number: number; total: number } | null = null;
+let requestKey: string | undefined;
 async function submit(couponOwner: string | null, incomingLink: boolean, launchCoupon = false, volume = false, incomingCampaign?: string, incomingRef = "other") {
   let handler!: (request: Request) => Promise<Response>;
   const inserted: Record<string, unknown>[] = [];
@@ -22,7 +24,7 @@ async function submit(couponOwner: string | null, incomingLink: boolean, launchC
       let action = "select";
       const filters: Record<string, unknown> = {};
       const q = {
-        select() { return q; }, in() { return q; }, limit() { return q; }, ilike() { return q; },
+        select() { return q; }, neq() { return q; }, in() { return q; }, limit() { return q; }, ilike() { return q; },
         eq(key: string, value: unknown) { filters[key] = value; return q; },
         insert(row: Record<string, unknown>) { action = "insert"; if (table === "orders") inserted.push(row); return q; },
         update() { action = "update"; return q; }, delete() { action = "delete"; return q; },
@@ -33,6 +35,7 @@ async function submit(couponOwner: string | null, incomingLink: boolean, launchC
           if (table === "shipping_settings") data = { flat_rate: 25, free_shipping_threshold: 450 };
           if (table === "discount_codes" && action === "select") data = { id: "code-id", code: "TOHAR", discount_scope: volume ? "launch_and_volume" : launchCoupon ? "launch_only" : "non_launch", percent_off: launchCoupon || volume ? 5 : 10, amount_off: null, min_order_amount: 0, first_order_only: false, affiliate_id: couponOwner, used_count: 0 };
           if (table === "affiliates") data = { id: filters["id"] ?? (filters["slug"] === "tohar" ? "tohar-owner" : "link-owner") };
+          if (table === "orders" && action === "select" && filters["request_key"]) data = existingOrder;
           if (table === "orders" && action === "insert") data = { id: "order-id", order_number: 123 };
           return Promise.resolve({ data, error: null }).then(resolve);
         },
@@ -46,10 +49,31 @@ async function submit(couponOwner: string | null, incomingLink: boolean, launchC
   const response = await handler(new Request("https://test.invalid/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
     items: [{ product_id: "00000000-0000-4000-8000-000000000010", variant_id: "00000000-0000-4000-8000-000000000010::default", quantity: 1 }],
     customer: { name: "Test", email: "test@example.com", phone: "0500000000", address: "Test", city: "Test" },
-    discount_code: "TOHAR", ...(incomingLink ? { affiliate_ref: incomingRef, ...(incomingCampaign ? { affiliate_campaign: incomingCampaign } : {}) } : {}),
+    discount_code: "TOHAR", ...(requestKey ? { request_key: requestKey } : {}), ...(incomingLink ? { affiliate_ref: incomingRef, ...(incomingCampaign ? { affiliate_campaign: incomingCampaign } : {}) } : {}),
   }) }));
   return { response, inserted };
 }
+
+describe("actual order endpoint duplicate protection", () => {
+  it("returns the order already created for the same submission instead of creating another", async () => {
+    existingOrder = { order_number: 77, total: 215 }; requestKey = "11111111-1111-4111-8111-111111111111";
+    try {
+      const { response, inserted } = await submit(null, false);
+      expect(response.status).toBe(200);
+      expect(await response.json()).toMatchObject({ ok: true, order_number: 77, duplicate: true });
+      expect(inserted).toHaveLength(0);
+    } finally { existingOrder = null; requestKey = undefined; }
+  });
+  it("creates the order once and stores the submission key when it is new", async () => {
+    requestKey = "22222222-2222-4222-8222-222222222222";
+    try {
+      const { response, inserted } = await submit(null, false);
+      expect(response.status).toBe(200);
+      expect(inserted).toHaveLength(1);
+      expect(inserted[0]).toMatchObject({ request_key: requestKey });
+    } finally { requestKey = undefined; }
+  });
+});
 
 describe("actual order endpoint affiliate attribution", () => {
   it("applies 5% to database-confirmed volumizers and attributes TOHAR", async () => {
