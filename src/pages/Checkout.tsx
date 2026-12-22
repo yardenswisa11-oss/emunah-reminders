@@ -599,13 +599,13 @@ const CartCheckout = () => {
                 {clubDiscount > 0 && (
                   <div className="flex justify-between text-gold">
                     <span className="flex items-center gap-1"><Crown className="h-3 w-3" /> הנחת מועדון לקנייה הראשונה ({CLUB_PERCENT}%)</span>
-                    <span>-₪{clubDiscount.toFixed(0)}</span>
+                    <span>-₪{clubDiscount.toFixed(2)}</span>
                   </div>
                 )}
                 {discountAmount > 0 && (
                   <div className="flex justify-between text-gold">
                     <span>הנחה ({discount?.code})</span>
-                    <span>-₪{discountAmount.toFixed(0)}</span>
+                    <span>-₪{discountAmount.toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex justify-between">
@@ -615,12 +615,12 @@ const CartCheckout = () => {
                 {giftAmount > 0 && (
                   <div className="flex justify-between text-gold">
                     <span>גיפטקארד ({giftCard?.code})</span>
-                    <span>-₪{giftAmount.toFixed(0)}</span>
+                    <span>-₪{giftAmount.toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex justify-between font-bold text-gold pt-2 text-base">
                   <span>סה"כ לתשלום</span>
-                  <span>₪{total.toFixed(0)}</span>
+                  <span>₪{total.toFixed(2)}</span>
                 </div>
               </div>
 
