@@ -700,7 +700,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                       {items.map((p) => (
                         <div
                           key={p.node.id}
-                          className="min-w-[46%] sm:min-w-[31%] md:min-w-[26%] lg:min-w-[22%] snap-start"
+                          className="min-w-[41%] sm:min-w-[31%] md:min-w-[26%] lg:min-w-[22%] snap-start"
                         >
                           <ProductCard product={p} />
                         </div>

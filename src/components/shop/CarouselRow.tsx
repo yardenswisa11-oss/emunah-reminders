@@ -27,7 +27,11 @@ export const CarouselRow = ({ children, className = "" }: Props) => {
     if (!el) return;
     el.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+    // The row can start hidden (a closed category) and get its width only when opened.
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    observer?.observe(el);
     return () => {
+      observer?.disconnect();
       el.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
@@ -43,6 +47,15 @@ export const CarouselRow = ({ children, className = "" }: Props) => {
 
   return (
     <div className="relative group/car">
+      {canNext && (
+        <p
+          data-testid="carousel-swipe-hint"
+          className="md:hidden mb-2 flex items-center justify-end gap-1 text-sm font-shop font-bold text-gold"
+        >
+          החליקי הצידה לעוד דגמים
+          <ChevronLeft className="h-4 w-4 motion-safe:animate-pulse" aria-hidden="true" />
+        </p>
+      )}
       <div
         ref={ref}
         className={`flex gap-3 md:gap-4 overflow-x-auto pb-3 snap-x snap-mandatory scroll-smooth ${className}`}
