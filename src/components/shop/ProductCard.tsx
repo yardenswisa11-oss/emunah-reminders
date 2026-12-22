@@ -129,9 +129,9 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
 
         {/* Top badges */}
-        <div className="absolute right-3 top-3 flex flex-col gap-2 z-10">
+        <div className="absolute right-2 top-2 sm:right-3 sm:top-3 flex flex-col gap-2 z-10">
           {isNew && (
-            <span className="rounded-full bg-gradient-to-l from-gold-bright to-gold px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-black shadow-gold">
+            <span className="rounded-full bg-gradient-to-l from-gold-bright to-gold px-2 py-0.5 sm:px-3 sm:py-1 text-[10px] font-bold uppercase tracking-wider text-black shadow-gold">
               חדש
             </span>
           )}
@@ -147,7 +147,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
           onClick={handleWish}
           aria-label="הוסף למועדפים"
           className={cn(
-            "absolute left-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-all hover:scale-110",
+            "absolute left-2 top-2 sm:left-3 sm:top-3 z-10 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border backdrop-blur-md transition-all hover:scale-110",
             inWish
               ? "border-gold bg-gold text-black shadow-gold"
               : "border-gold/40 bg-black/60 text-gold hover:border-gold"
@@ -157,18 +157,18 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
         </button>
 
         {/* Always-visible action bar */}
-        <div className="absolute inset-x-3 bottom-3 z-10 flex gap-2">
+        <div className="absolute inset-x-2 bottom-2 sm:inset-x-3 sm:bottom-3 z-10 flex gap-2">
           <Button
             onClick={handleAdd}
             disabled={isLoading || soldOut}
             size="sm"
-            className="flex-1 bg-gradient-gold text-black font-bold shadow-gold hover:shadow-gold-lg"
+            className="flex-1 min-w-0 px-1.5 text-xs sm:px-3 sm:text-sm bg-gradient-gold text-black font-bold shadow-gold hover:shadow-gold-lg"
           >
             {isLoading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <>
-                <ShoppingBag className="h-4 w-4 ml-1" />
+                <ShoppingBag className="h-4 w-4 ml-1 shrink-0" />
                 {soldOut ? "אזל" : "הוסיפי לעגלה"}
               </>
             )}
@@ -176,7 +176,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
           <Button
             size="sm"
             variant="outline"
-            className="h-9 w-9 p-0 border-gold/60 bg-black/70 text-gold backdrop-blur-sm"
+            className="hidden sm:inline-flex h-9 w-9 p-0 border-gold/60 bg-black/70 text-gold backdrop-blur-sm"
             aria-label="צפי במוצר"
           >
             <Eye className="h-4 w-4" />
@@ -185,10 +185,10 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
       </div>
 
       {/* Info */}
-      <div className="p-4 text-right space-y-1.5">
+      <div className="p-2.5 sm:p-4 text-right space-y-1.5">
         <Button type="button" variant="outline" disabled={soldOut || isLoading}
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); setPurchaseMode("quick"); }}
-          className="w-full min-h-10 border-gold/50 text-gold font-shop font-bold whitespace-normal">
+          className="w-full min-h-9 sm:min-h-10 px-2 text-xs sm:text-sm border-gold/50 text-gold font-shop font-bold whitespace-normal">
           <Zap className="h-4 w-4 shrink-0" /> רכישה מהירה
         </Button>
         {node.productType && node.productType.length > 0 && (
@@ -196,11 +196,11 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
             {node.productType.join(" · ")}
           </p>
         )}
-        <h3 className="font-shop font-semibold text-base line-clamp-1 text-warm-white group-hover:text-gold transition-colors">
+        <h3 className="font-shop font-semibold text-sm sm:text-base line-clamp-1 text-warm-white group-hover:text-gold transition-colors">
           {node.title}
         </h3>
         <div className="flex flex-wrap-reverse items-center justify-between gap-x-2 gap-y-1 pt-1">
-          <span className="text-[11px] text-muted-foreground font-shop-body whitespace-nowrap">📦 משלוח חינם מעל 450 ₪</span>
+          <span className="text-[10px] sm:text-[11px] text-muted-foreground font-shop-body whitespace-nowrap">📦 משלוח חינם מעל 450 ₪</span>
           <PriceTag
             adminPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
             productType={node.productType}

@@ -579,10 +579,10 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                 </div>
                 <div className="hidden md:block h-px flex-1 mx-6 bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
               </div>
-              <div className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory md:grid md:grid-cols-4 md:gap-5 md:overflow-visible">
+              <div className="flex gap-3 overflow-x-auto pt-2 pb-3 snap-x snap-mandatory md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:pt-0">
                 {items.map((p, i) => (
-                  <div key={p.node.id} className="min-w-[70%] sm:min-w-[45%] md:min-w-0 snap-start relative">
-                    <span className="absolute -top-2 -right-2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-gold text-black text-xs font-bold shadow-gold border border-black/20">
+                  <div key={p.node.id} className="min-w-[46%] sm:min-w-[31%] md:min-w-0 snap-start relative">
+                    <span className="absolute -top-2 right-1/2 translate-x-1/2 md:-right-2 md:translate-x-0 z-20 flex h-7 w-7 md:h-8 md:w-8 items-center justify-center rounded-full bg-gradient-gold text-black text-xs font-bold shadow-gold border border-black/20">
                       #{i + 1}
                     </span>
                     <ProductCard product={p} />
@@ -639,9 +639,9 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
           </div>
         ) : (activeCat !== "all" && activeCat !== "new") || searchQ || hasFilters ? (
           // Filtered view — flat horizontal scroll
-          <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory md:grid md:grid-cols-3 xl:grid-cols-4 md:gap-6 md:overflow-visible">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4 md:gap-6">
             {filtered.map((p) => (
-              <div key={p.node.id} className="min-w-[72%] sm:min-w-[45%] md:min-w-0 snap-start">
+              <div key={p.node.id} className="min-w-0">
                 <ProductCard product={p} />
               </div>
             ))}
@@ -694,7 +694,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                       {items.map((p) => (
                         <div
                           key={p.node.id}
-                          className="min-w-[68%] sm:min-w-[40%] md:min-w-[26%] lg:min-w-[22%] snap-start"
+                          className="min-w-[46%] sm:min-w-[31%] md:min-w-[26%] lg:min-w-[22%] snap-start"
                         >
                           <ProductCard product={p} />
                         </div>
