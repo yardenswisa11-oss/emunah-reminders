@@ -2,6 +2,7 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@3'
 import { mayUseClubCoupon } from '../_shared/clubCoupon.ts'
+import { acceptsAffiliateCoupon } from '../_shared/affiliateCoupon.ts'
 import { hasClubMailboxProof } from '../_shared/clubMailboxProof.ts'
 
 const BodySchema = z.object({
@@ -94,7 +95,7 @@ Deno.serve(async (req) => {
     }
     // Display only — place-order recomputes the real discount from the database.
     const eligible = Math.min(subtotal, parsed.data.eligible_subtotal ?? subtotal)
-    if (eligible <= 0) {
+    if (!acceptsAffiliateCoupon(eligible, dc.affiliate_id)) {
       return ok({ valid: false, message: 'קוד ההנחה לא חל על מטפחות במבצע ההשקה — הוסיפי מוצר שלא במבצע' })
     }
     let discount = 0

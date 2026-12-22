@@ -9,7 +9,7 @@ vi.mock("@/lib/router-compat", () => ({ useNavigate: () => vi.fn(), Navigate: ()
 vi.mock("@/hooks/use-toast", () => ({ toast: mocks.toast }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: {
   rpc: mocks.rpc,
-  from: () => ({ select: () => ({ order: async () => ({ data: [
+  from: () => ({ select: () => ({ not: async () => ({ data: [], error: null }), order: async () => ({ data: [
     { id: "one", name: "משפיענית א", slug: "one", channel: "influencer", active: true, commission_percent: 10 },
     { id: "two", name: "משפיענית ב", slug: "two", channel: "influencer", active: true, commission_percent: 10 },
   ] }) }) }),

@@ -15,6 +15,7 @@ import type { Tables } from "@/integrations/supabase/types";
 import { GOOGLE_SHOP_TARGETS, shopCampaignLink } from "@/lib/shopCampaignLinks";
 
 type Affiliate = Tables<"affiliates">;
+type Coupon = Pick<Tables<"discount_codes">, "id" | "code" | "percent_off" | "active" | "affiliate_id">;
 type Stat = { affiliate_id: string; visits: number; unique_visitors: number; add_to_carts: number; purchases: number; revenue: number; cancelled_orders: number; pending_orders: number; commission: number };
 
 const SITE = "https://bemunashlema.co.il/shop";
@@ -39,6 +40,9 @@ const AdminAffiliates = () => {
   const { isAdmin, checking } = useIsAdmin(user?.id);
   const authLoading = authBase || checking;
   const [list, setList] = useState<Affiliate[]>([]);
+  const [coupons, setCoupons] = useState<Record<string, Coupon>>({});
+  const [couponDrafts, setCouponDrafts] = useState<Record<string, { code: string; percent: string }>>({});
+  const [couponSaving, setCouponSaving] = useState<string | null>(null);
   const [stats, setStats] = useState<Record<string, Stat>>({});
   const [loading, setLoading] = useState(true);
   const [name, setName] = useState("");
@@ -50,11 +54,14 @@ const AdminAffiliates = () => {
   const [resetting, setResetting] = useState(false);
 
   const load = async () => {
-    const [{ data: a }, { data: s, error }] = await Promise.all([
+    const [{ data: a }, { data: s, error }, { data: codes, error: codesError }] = await Promise.all([
       supabase.from("affiliates").select("*").order("created_at"),
       supabase.rpc("affiliate_stats"),
+      supabase.from("discount_codes").select("id, code, percent_off, active, affiliate_id").not("affiliate_id", "is", null),
     ]);
     if (error) toast({ title: "שגיאה בטעינת נתונים", description: error.message, variant: "destructive" });
+    if (codesError) toast({ title: "שגיאה בטעינת קופונים", variant: "destructive" });
+    setCoupons(Object.fromEntries((codes ?? []).filter((c) => c.affiliate_id).map((c) => [c.affiliate_id!, c])));
     setList((a ?? []).filter((x) => x.channel !== "instagram"));
     setStats(Object.fromEntries(((s ?? []) as Stat[]).map((r) => [r.affiliate_id, r])));
     setLoading(false);
@@ -78,6 +85,30 @@ const AdminAffiliates = () => {
     void load();
   };
   const copy = (t: string) => { void navigator.clipboard.writeText(t); toast({ title: "הקישור הועתק" }); };
+  const copyCoupon = async (code: string) => {
+    try { await navigator.clipboard.writeText(code); toast({ title: "הקופון הועתק" }); }
+    catch { toast({ title: "ההעתקה נכשלה — אפשר לסמן ולהעתיק את הקוד", variant: "destructive" }); }
+  };
+  const saveCoupon = async (a: Affiliate) => {
+    const existing = coupons[a.id];
+    const draft = couponDrafts[a.id];
+    const code = (draft?.code ?? existing?.code ?? a.slug.toUpperCase()).trim().toUpperCase();
+    const percentText = draft?.percent ?? (existing?.percent_off != null ? String(existing.percent_off) : "");
+    const percent = Number(percentText);
+    if (!/^[A-Z0-9-]{2,50}$/.test(code) || percentText.trim() === "" || !Number.isInteger(percent) || percent < 0 || percent > 100) {
+      return toast({ title: "יש להזין קוד באנגלית ואחוז הנחה בין 0 ל־100", variant: "destructive" });
+    }
+    setCouponSaving(a.id);
+    const values = { code, percent_off: percent, amount_off: null, min_order_amount: 0, first_order_only: false, affiliate_id: a.id };
+    const { error } = existing
+      ? await supabase.from("discount_codes").update(values).eq("id", existing.id).eq("affiliate_id", a.id)
+      : await supabase.from("discount_codes").insert({ ...values, description: `קופון למשפיענית ${a.name}`, active: true });
+    setCouponSaving(null);
+    if (error) return toast({ title: error.code === "23505" ? "הקוד כבר קיים — בחרי קוד אחר" : "שמירת הקופון נכשלה", variant: "destructive" });
+    setCouponDrafts((prev) => { const next = { ...prev }; delete next[a.id]; return next; });
+    await load();
+    toast({ title: "הקופון נשמר ומשויך למשפיענית" });
+  };
   const resetStats = async () => {
     if (!resetTarget || resetting) return;
     setResetting(true);
@@ -126,6 +157,8 @@ const AdminAffiliates = () => {
             const s = stats[a.id];
             const v = Number(s?.visits ?? 0), cart = Number(s?.add_to_carts ?? 0), buy = Number(s?.purchases ?? 0);
             const link = linkFor(a);
+            const coupon = coupons[a.id];
+            const draft = couponDrafts[a.id] ?? { code: coupon?.code ?? a.slug.toUpperCase(), percent: coupon?.percent_off != null ? String(coupon.percent_off) : "" };
             return (
               <Card key={a.id} className="p-5 border-gold/30 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -136,6 +169,17 @@ const AdminAffiliates = () => {
                   </div>
                 </div>
                 <div className="flex gap-2"><Input dir="ltr" readOnly value={link} className="text-xs" /><Button size="sm" variant="outline" onClick={() => copy(link)}><Copy className="h-4 w-4" /></Button></div>
+                {a.channel === "influencer" && (
+                  <div className="rounded-md border border-gold/20 p-3 space-y-2">
+                    <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_7rem_auto_auto] items-end">
+                      <div className="min-w-0"><Label htmlFor={`coupon-${a.id}`}>קוד קופון — {a.name}</Label><Input id={`coupon-${a.id}`} dir="ltr" value={draft.code} onChange={(e) => setCouponDrafts((prev) => ({ ...prev, [a.id]: { ...draft, code: e.target.value.toUpperCase() } }))} /></div>
+                      <div><Label htmlFor={`percent-${a.id}`}>הנחה %</Label><Input id={`percent-${a.id}`} type="number" min={0} max={100} value={draft.percent} onChange={(e) => setCouponDrafts((prev) => ({ ...prev, [a.id]: { ...draft, percent: e.target.value } }))} /></div>
+                      <Button variant="outline" disabled={couponSaving !== null} onClick={() => void saveCoupon(a)}>{couponSaving === a.id ? "שומרת…" : coupon ? "שמירת קופון" : "יצירת קופון"}</Button>
+                      <Button variant="outline" disabled={!coupon?.active} aria-label={`העתקת קופון — ${a.name}`} onClick={() => { if (coupon) void copyCoupon(coupon.code); }} className="gap-2"><Copy className="h-4 w-4" />העתקת קופון</Button>
+                    </div>
+                    <p className="text-xs text-muted-foreground">{coupon ? `קופון ${coupon.active ? "פעיל" : "לא פעיל"}: ${coupon.code}` : "הקופון יופעל רק לאחר שמירה."} רכישה עם הקוד משויכת למשפיענית גם בלי הלינק, ונספרת פעם אחת לאחר תשלום. אין כפל עם מבצע ההשקה; גם כשאין הנחה נוספת, השיוך נשמר.</p>
+                  </div>
+                )}
                 {a.channel === "google" && (
                   <div className="space-y-2">
                     <p className="text-sm font-bold">קישורים לפי קטגוריה:</p>

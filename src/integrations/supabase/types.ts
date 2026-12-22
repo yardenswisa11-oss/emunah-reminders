@@ -190,6 +190,7 @@ export type Database = {
       discount_codes: {
         Row: {
           active: boolean
+          affiliate_id: string | null
           amount_off: number | null
           club_owner_email: string | null
           code: string
@@ -207,6 +208,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           active?: boolean
+          affiliate_id?: string | null
           amount_off?: number | null
           club_owner_email?: string | null
           code: string
@@ -223,6 +225,7 @@ export type Database = {
         }
         Update: {
           active?: boolean
+          affiliate_id?: string | null
           amount_off?: number | null
           club_owner_email?: string | null
           code?: string
@@ -237,7 +240,15 @@ export type Database = {
           updated_at?: string
           used_count?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "discount_codes_affiliate_id_fkey"
+            columns: ["affiliate_id"]
+            isOneToOne: false
+            referencedRelation: "affiliates"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       email_send_log: {
         Row: {

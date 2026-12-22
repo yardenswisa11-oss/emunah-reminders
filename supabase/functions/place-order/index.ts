@@ -8,6 +8,7 @@ import { computeOrderTotals, isLaunchCategory, isSaleTagged, launchUnitPrice, LA
 import { sendCustomerConfirmation, sendOwnerOrderEmail } from '../_shared/order-emails.ts'
 import { mayUseClubCoupon } from '../_shared/clubCoupon.ts'
 import { hasClubMailboxProof } from '../_shared/clubMailboxProof.ts'
+import { resolveOrderAffiliate } from '../_shared/affiliateCoupon.ts'
 import { orderLinePhotoUrl } from '../_shared/variantPhoto.ts'
 
 const BodySchema = z.object({
@@ -187,6 +188,14 @@ Deno.serve(async (req) => {
   if (body.affiliate_ref) {
     const { data: aff } = await supabase.from('affiliates').select('id').eq('slug', body.affiliate_ref).eq('active', true).maybeSingle()
     affiliateId = aff?.id ?? null
+  }
+
+  // A validated coupon's active owner wins over an incoming link. One order,
+  // one affiliate_id: existing statistics never count the same purchase twice.
+  if (dc?.affiliate_id) {
+    const { data: couponAffiliate, error: affiliateError } = await supabase.from('affiliates').select('id').eq('id', dc.affiliate_id).eq('active', true).maybeSingle()
+    if (affiliateError) { await restoreGift(); return json({ error: 'לא ניתן לבדוק את שיוך הקופון כרגע' }, 503) }
+    affiliateId = resolveOrderAffiliate(couponAffiliate?.id ?? null, affiliateId)
   }
 
   const { data: order, error: orderErr } = await supabase.from('orders').insert({

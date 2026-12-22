@@ -1,0 +1,72 @@
+import { readFileSync } from "node:fs";
+import { transpileModule, ModuleKind, ScriptTarget } from "typescript";
+import { describe, expect, it, vi } from "vitest";
+import { z } from "zod";
+import * as pricing from "../../supabase/functions/_shared/pricing";
+import { resolveOrderAffiliate } from "../../supabase/functions/_shared/affiliateCoupon";
+import { mayUseClubCoupon } from "../../supabase/functions/_shared/clubCoupon";
+import { hasClubMailboxProof } from "../../supabase/functions/_shared/clubMailboxProof";
+import { orderLinePhotoUrl } from "../../supabase/functions/_shared/variantPhoto";
+
+const source = readFileSync("supabase/functions/place-order/index.ts", "utf8");
+const compiled = transpileModule(source.replace(/^import .*$/gm, ""), { compilerOptions: { module: ModuleKind.ESNext, target: ScriptTarget.ES2022 } }).outputText;
+
+// Run the real order handler against an isolated fake data client: never send
+// mail, alter inventory, or create an order in the shop during these checks.
+async function submit(couponOwner: string | null, incomingLink: boolean) {
+  let handler!: (request: Request) => Promise<Response>;
+  const inserted: Record<string, unknown>[] = [];
+  const sendMail = vi.fn().mockResolvedValue(undefined);
+  const db = {
+    from(table: string) {
+      let action = "select";
+      const filters: Record<string, unknown> = {};
+      const q = {
+        select() { return q; }, in() { return q; }, limit() { return q; }, ilike() { return q; },
+        eq(key: string, value: unknown) { filters[key] = value; return q; },
+        insert(row: Record<string, unknown>) { action = "insert"; if (table === "orders") inserted.push(row); return q; },
+        update() { action = "update"; return q; }, delete() { action = "delete"; return q; },
+        maybeSingle() { return q; }, single() { return q; },
+        then(resolve: (result: unknown) => unknown) {
+          let data: unknown = null;
+          if (table === "products") data = [{ id: "00000000-0000-4000-8000-000000000010", title: "scarf", price: 200, product_type: ["מטפחות משולבות"], tags: [], active: true, deleted_at: null, product_images: [], product_variants: [] }];
+          if (table === "shipping_settings") data = { flat_rate: 25, free_shipping_threshold: 450 };
+          if (table === "discount_codes" && action === "select") data = { id: "code-id", code: "TOHAR", percent_off: 10, amount_off: null, min_order_amount: 0, first_order_only: false, affiliate_id: couponOwner, used_count: 0 };
+          if (table === "affiliates") data = { id: filters["id"] ?? "link-owner" };
+          if (table === "orders" && action === "insert") data = { id: "order-id", order_number: 123 };
+          return Promise.resolve({ data, error: null }).then(resolve);
+        },
+      };
+      return q;
+    },
+    rpc: vi.fn().mockResolvedValue({ data: true, error: null }),
+  };
+  const bindings = { corsHeaders: {}, createClient: () => db, z, ...pricing, sendCustomerConfirmation: sendMail, sendOwnerOrderEmail: sendMail, mayUseClubCoupon, hasClubMailboxProof, orderLinePhotoUrl, resolveOrderAffiliate, Deno: { env: { get: () => "test-only" }, serve: (fn: typeof handler) => { handler = fn; } } };
+  new Function(...Object.keys(bindings), compiled)(...Object.values(bindings));
+  const response = await handler(new Request("https://test.invalid/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+    items: [{ product_id: "00000000-0000-4000-8000-000000000010", variant_id: "00000000-0000-4000-8000-000000000010::default", quantity: 1 }],
+    customer: { name: "Test", email: "test@example.com", phone: "0500000000", address: "Test", city: "Test" },
+    discount_code: "TOHAR", ...(incomingLink ? { affiliate_ref: "other" } : {}),
+  }) }));
+  return { response, inserted };
+}
+
+describe("actual order endpoint affiliate attribution", () => {
+  it("saves the coupon owner on an order arriving without a link, even on launch-only items", async () => {
+    const { response, inserted } = await submit("tohar-owner", false);
+    expect(response.status).toBe(200);
+    expect(inserted).toHaveLength(1);
+    expect(inserted[0]).toMatchObject({ affiliate_id: "tohar-owner", discount_code: "TOHAR", discount_amount: 0, total: 185 });
+  });
+  it("saves one attribution to the coupon owner rather than another link", async () => {
+    const { response, inserted } = await submit("tohar-owner", true);
+    expect(response.status).toBe(200);
+    expect(inserted).toHaveLength(1);
+    expect(inserted[0]?.["affiliate_id"]).toBe("tohar-owner");
+  });
+  it("preserves the link owner when the code has no affiliate", async () => {
+    const { response, inserted } = await submit(null, true);
+    expect(response.status).toBe(200);
+    expect(inserted[0]?.["affiliate_id"]).toBe("link-owner");
+  });
+});

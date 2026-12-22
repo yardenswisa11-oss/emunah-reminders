@@ -152,3 +152,8 @@
 - [x] Enforce 10% on first purchase only in place-order and an email-locked order trigger; pending orders reserve eligibility, cancelled/failed/refunded orders release it, no-stacking unchanged
 - [x] Verified real cart on desktop/mobile: eligible existing email receives 10%, member with an existing order and unknown email receive none, private fields stay empty, no code or login; live order server rejects stale discount (409) before creating an order or sending emails
 - [x] 21 tests passed; rollback order-insertion integration test retained but skipped because sandbox lacks required order access; concurrent submissions and a real payment were not exercised
+
+## Influencer coupons
+- [x] Add coupon ownership and admin creation/copy beside influencer links.
+- [x] Verify coupon priority and one order owner in the real handler with isolated mocks; launch-only cart retains attribution without stacking. Admin creation/copy checked desktop/mobile with simulated admin data; paid-only statistics SQL unchanged.
+- [ ] Create Tohar coupon after owner chooses discount.
