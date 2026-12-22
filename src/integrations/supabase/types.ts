@@ -17,6 +17,7 @@ export type Database = {
       affiliate_events: {
         Row: {
           affiliate_id: string
+          campaign: string | null
           created_at: string
           event_type: string
           id: string
@@ -25,6 +26,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           affiliate_id: string
+          campaign?: string | null
           created_at?: string
           event_type: string
           id?: string
@@ -32,6 +34,7 @@ export type Database = {
         }
         Update: {
           affiliate_id?: string
+          campaign?: string | null
           created_at?: string
           event_type?: string
           id?: string
@@ -735,6 +738,7 @@ export type Database = {
       }
       orders: {
         Row: {
+          affiliate_campaign: string | null
           affiliate_id: string | null
           club_discount_amount: number
           created_at: string
@@ -764,6 +768,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          affiliate_campaign?: string | null
           affiliate_id?: string | null
           club_discount_amount?: number
           created_at?: string
@@ -792,6 +797,7 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
+          affiliate_campaign?: string | null
           affiliate_id?: string | null
           club_discount_amount?: number
           created_at?: string
@@ -1528,6 +1534,21 @@ export type Database = {
           user_id: string
         }[]
       }
+      affiliate_campaign_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          add_to_carts: number
+          affiliate_id: string
+          campaign: string
+          cancelled_orders: number
+          commission: number
+          pending_orders: number
+          purchases: number
+          revenue: number
+          unique_visitors: number
+          visits: number
+        }[]
+      }
       affiliate_stats: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -1643,7 +1664,12 @@ export type Database = {
         }[]
       }
       track_affiliate_event: {
-        Args: { _event: string; _slug: string; _visitor: string }
+        Args: {
+          _campaign?: string
+          _event: string
+          _slug: string
+          _visitor: string
+        }
         Returns: boolean
       }
     }

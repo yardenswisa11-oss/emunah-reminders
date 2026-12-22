@@ -32,6 +32,7 @@ const BodySchema = z.object({
   discount_code: z.string().trim().max(50).optional(),
   gift_card_code: z.string().trim().max(50).optional(),
   affiliate_ref: z.string().trim().toLowerCase().regex(/^[a-z0-9-]{2,40}$/).optional(),
+  affiliate_campaign: z.string().trim().toLowerCase().regex(/^[a-z0-9-]{2,40}$/).optional(),
 })
 
 const json = (body: unknown, status = 200) =>
@@ -185,9 +186,11 @@ Deno.serve(async (req) => {
   ].filter(Boolean).join('\n')
 
   let affiliateId: string | null = null
+  let linkAffiliateId: string | null = null
   if (body.affiliate_ref) {
     const { data: aff } = await supabase.from('affiliates').select('id').eq('slug', body.affiliate_ref).eq('active', true).maybeSingle()
-    affiliateId = aff?.id ?? null
+    linkAffiliateId = aff?.id ?? null
+    affiliateId = linkAffiliateId
   }
 
   // A validated coupon's active owner wins over an incoming link. One order,
@@ -197,9 +200,13 @@ Deno.serve(async (req) => {
     if (affiliateError) { await restoreGift(); return json({ error: 'לא ניתן לבדוק את שיוך הקופון כרגע' }, 503) }
     affiliateId = resolveOrderAffiliate(couponAffiliate?.id ?? null, affiliateId)
   }
+  // Keep the category only when the link and the final order owner are the
+  // same affiliate. A different coupon owner never inherits another's campaign.
+  const affiliateCampaign = affiliateId !== null && affiliateId === linkAffiliateId ? (body.affiliate_campaign ?? null) : null
 
   const { data: order, error: orderErr } = await supabase.from('orders').insert({
     affiliate_id: affiliateId,
+    affiliate_campaign: affiliateCampaign,
     user_id: userId,
     customer_name: c.name,
     customer_email: c.email,

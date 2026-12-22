@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { readStoredRef, refFromSearch, shouldCaptureAffiliateVisit } from "./affiliate";
+import { campaignFromSearch, readStoredCampaign, readStoredRef, refFromSearch, shouldCaptureAffiliateVisit } from "./affiliate";
 
 describe("affiliate attribution", () => {
   it("keeps the ref for 30 days only", () => {
@@ -20,5 +20,18 @@ describe("affiliate attribution", () => {
     expect(shouldCaptureAffiliateVisit("tohar", "tohar", 10_000, 11_100)).toBe(true);
     expect(shouldCaptureAffiliateVisit("tiktok", "tohar", 10_000, 10_100)).toBe(true);
     expect(shouldCaptureAffiliateVisit(null, "", 0, 10_000)).toBe(false);
+  });
+  it("keeps scarf and volumizer links separate for the same affiliate", () => {
+    expect(campaignFromSearch("?ref=tohar&utm_content=scarves")).toBe("scarves");
+    expect(campaignFromSearch("?ref=tohar&utm_content=volume")).toBe("volume");
+    expect(campaignFromSearch("?ref=tohar&utm_content=bad%20slug")).toBeNull();
+    expect(shouldCaptureAffiliateVisit("tohar", "tohar", 10_000, 10_100, "volume", "scarves")).toBe(true);
+  });
+  it("expires a stored category with its affiliate link after 30 days", () => {
+    const at = Date.UTC(2026, 0, 1);
+    const raw = JSON.stringify({ ref: "tohar", at, campaign: "scarves" });
+    expect(readStoredRef(raw, at + 29 * 86_400_000)).toBe("tohar");
+    expect(readStoredCampaign(raw, at + 29 * 86_400_000)).toBe("scarves");
+    expect(readStoredCampaign(raw, at + 31 * 86_400_000)).toBeNull();
   });
 });

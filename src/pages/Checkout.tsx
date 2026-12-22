@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { metaTrack, metaPurchase } from "@/lib/metaPixel";
-import { currentAffiliateRef } from "@/lib/affiliate";
+import { currentAffiliateCampaign, currentAffiliateRef } from "@/lib/affiliate";
 import { hostedPaymentContactSchema } from "@/lib/hostedPayment";
 import { loadCheckoutDetailsFor, saveCheckoutDetails } from "@/lib/savedCheckoutDetails";
 import { customerToOwnerLink } from "../../supabase/functions/_shared/whatsappLinks";
@@ -295,6 +295,7 @@ const CartCheckout = () => {
           discount_code: discount?.code,
           gift_card_code: giftCard?.code,
           affiliate_ref: currentAffiliateRef() ?? undefined,
+          affiliate_campaign: currentAffiliateCampaign() ?? undefined,
         },
       });
       if (error || !data?.ok) {

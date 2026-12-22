@@ -1,5 +1,9 @@
 # Roadmap
 
+## Tohar category links
+- [x] Add dedicated scarf and volumizer links beside Tohar's admin totals, with separate visits, carts, paid purchases and commission.
+- [x] Preserve the category through checkout and TOHAR coupon attribution without double-counting; 244 tests pass. Preview links render 14 scarves and 5 volumizers; admin reporting is covered with simulated admin data and starts with new activity.
+
 ## Browser compatibility
 - [x] Night mode: the fixed virtual-fitting bar has a solid black base so page content no longer shows through; small dismissible night-mode notice recommends day mode (owner's request).
 - [x] Owner: Samsung by day must look like Chrome. The Samsung palette now applies only while forced night mode is detected (white-pixel canvas check); day mode gets the normal gold/cream fills and white scrolled header. Detection itself can only be confirmed on a real Samsung phone.

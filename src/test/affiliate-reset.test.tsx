@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import AdminAffiliates from "@/pages/AdminAffiliates";
 
 const mocks = vi.hoisted(() => ({ rpc: vi.fn(), toast: vi.fn(), admin: true, user: { id: "admin" } }));
@@ -12,6 +12,7 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: {
   from: () => ({ select: () => ({ not: async () => ({ data: [], error: null }), order: async () => ({ data: [
     { id: "one", name: "משפיענית א", slug: "one", channel: "influencer", active: true, commission_percent: 10 },
     { id: "two", name: "משפיענית ב", slug: "two", channel: "influencer", active: true, commission_percent: 10 },
+    { id: "tohar", name: "טוהר יונתן", slug: "tohar", channel: "influencer", active: true, commission_percent: 5 },
   ] }) }) }),
 } }));
 
@@ -44,6 +45,24 @@ describe("per-affiliate reset confirmation", () => {
     await waitFor(() => expect(mocks.toast).toHaveBeenCalledWith(expect.objectContaining({ title: "האיפוס נכשל" })));
     expect(screen.getByRole("button", { name: "אישור איפוס" })).toBeEnabled();
     expect(mocks.rpc.mock.calls.filter(([name]) => name === "affiliate_stats")).toHaveLength(1);
+  });
+  it("shows Tohar's two copyable links with separate category statistics", async () => {
+    mocks.rpc.mockImplementation(async (name: string) => ({
+      data: name === "affiliate_campaign_stats" ? [
+        { affiliate_id: "tohar", campaign: "scarves", visits: 7, unique_visitors: 3, add_to_carts: 2, purchases: 1, revenue: 152, cancelled_orders: 0, pending_orders: 1, commission: 7.6 },
+        { affiliate_id: "tohar", campaign: "volume", visits: 4, unique_visitors: 2, add_to_carts: 1, purchases: 2, revenue: 190, cancelled_orders: 0, pending_orders: 0, commission: 9.5 },
+      ] : [],
+      error: null,
+    }));
+    render(<AdminAffiliates />);
+    expect((await screen.findByLabelText("קישור מטפחות — טוהר יונתן") as HTMLInputElement).value).toContain("cat=scarves");
+    expect((screen.getByLabelText("קישור נפחים — טוהר יונתן") as HTMLInputElement).value).toContain("cat=volume");
+    expect(screen.getByRole("button", { name: "העתקת קישור מטפחות — טוהר יונתן" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "העתקת קישור נפחים — טוהר יונתן" })).toBeInTheDocument();
+    expect(within(screen.getByTestId("tohar-campaign-scarves")).getByText("7")).toBeInTheDocument();
+    expect(within(screen.getByTestId("tohar-campaign-scarves")).getByText("₪7.6")).toBeInTheDocument();
+    expect(within(screen.getByTestId("tohar-campaign-volume")).getByText("4")).toBeInTheDocument();
+    expect(within(screen.getByTestId("tohar-campaign-volume")).getByText("₪9.5")).toBeInTheDocument();
   });
   it("does not expose reset controls to nonadmins", async () => {
     mocks.admin = false;

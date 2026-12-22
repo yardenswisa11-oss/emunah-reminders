@@ -17,6 +17,7 @@ import { GOOGLE_SHOP_TARGETS, shopCampaignLink } from "@/lib/shopCampaignLinks";
 type Affiliate = Tables<"affiliates">;
 type Coupon = Pick<Tables<"discount_codes">, "id" | "code" | "percent_off" | "active" | "affiliate_id" | "discount_scope">;
 type Stat = { affiliate_id: string; visits: number; unique_visitors: number; add_to_carts: number; purchases: number; revenue: number; cancelled_orders: number; pending_orders: number; commission: number };
+type CampaignStat = Stat & { campaign: string };
 
 const SITE = "https://bemunashlema.co.il/shop";
 const CHANNELS: Record<string, { label: string; source: string; medium: string }> = {
@@ -44,6 +45,7 @@ const AdminAffiliates = () => {
   const [couponDrafts, setCouponDrafts] = useState<Record<string, { code: string; percent: string }>>({});
   const [couponSaving, setCouponSaving] = useState<string | null>(null);
   const [stats, setStats] = useState<Record<string, Stat>>({});
+  const [campaignStats, setCampaignStats] = useState<Record<string, CampaignStat>>({});
   const [loading, setLoading] = useState(true);
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
@@ -54,16 +56,19 @@ const AdminAffiliates = () => {
   const [resetting, setResetting] = useState(false);
 
   const load = async () => {
-    const [{ data: a }, { data: s, error }, { data: codes, error: codesError }] = await Promise.all([
+    const [{ data: a }, { data: s, error }, { data: cs, error: campaignError }, { data: codes, error: codesError }] = await Promise.all([
       supabase.from("affiliates").select("*").order("created_at"),
       supabase.rpc("affiliate_stats"),
+      supabase.rpc("affiliate_campaign_stats"),
       supabase.from("discount_codes").select("id, code, percent_off, active, affiliate_id, discount_scope").not("affiliate_id", "is", null),
     ]);
     if (error) toast({ title: "שגיאה בטעינת נתונים", description: error.message, variant: "destructive" });
+    if (campaignError) toast({ title: "שגיאה בטעינת נתוני הקישורים", variant: "destructive" });
     if (codesError) toast({ title: "שגיאה בטעינת קופונים", variant: "destructive" });
     setCoupons(Object.fromEntries((codes ?? []).filter((c) => c.affiliate_id).map((c) => [c.affiliate_id!, c])));
     setList((a ?? []).filter((x) => x.channel !== "instagram"));
     setStats(Object.fromEntries(((s ?? []) as Stat[]).map((r) => [r.affiliate_id, r])));
+    setCampaignStats(Object.fromEntries(((cs ?? []) as CampaignStat[]).map((r) => [`${r.affiliate_id}:${r.campaign}`, r])));
     setLoading(false);
   };
   useEffect(() => { if (!authLoading && user && isAdmin) void load(); else if (!authLoading) setLoading(false); }, [authLoading, user, isAdmin]);
@@ -179,6 +184,39 @@ const AdminAffiliates = () => {
                     </div>
                     <p className="text-xs text-muted-foreground">{coupon ? `קופון ${coupon.active ? "פעיל" : "לא פעיל"}: ${coupon.code}` : "הקופון יופעל רק לאחר שמירה."} רכישה עם הקוד משויכת למשפיענית גם בלי הלינק, ונספרת פעם אחת לאחר תשלום. {coupon?.discount_scope === "launch_and_volume" ? "הנחה על כל הנפחים והנחה נוספת על מטפחות הערב לאחר הנחת 20%." : coupon?.discount_scope === "launch_only" ? "הנחה נוספת רק על מטפחות הערב לאחר הנחת 20%." : "אין כפל עם מבצע ההשקה; גם כשאין הנחה נוספת, השיוך נשמר."}</p>
                   </div>
+                )}
+                {a.slug === "tohar" && (
+                  <section className="rounded-lg border border-gold/30 bg-muted/20 p-4 space-y-4" aria-labelledby={`tohar-links-${a.id}`}>
+                    <div>
+                      <h3 id={`tohar-links-${a.id}`} className="font-bold">הקישורים הייעודיים של טוהר</h3>
+                      <p className="text-xs text-muted-foreground">כל קישור פותח את הקטגוריה המתאימה ומציג נתונים נפרדים. הסיכום הכללי למטה כולל גם רכישות עם הקופון בלי קישור.</p>
+                    </div>
+                    {GOOGLE_SHOP_TARGETS.filter((c) => c.key === "scarves" || c.key === "volume").map((c) => {
+                      const label = c.key === "scarves" ? "מטפחות" : "נפחים";
+                      const campaignLink = catLink(a, c.key);
+                      const campaignStat = campaignStats[`${a.id}:${c.key}`];
+                      return (
+                        <div key={c.key} data-testid={`tohar-campaign-${c.key}`} className="rounded-md border border-gold/20 bg-background p-3 space-y-3">
+                          <p className="font-bold text-sm">קישור ל{label}</p>
+                          <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+                            <Input aria-label={`קישור ${label} — ${a.name}`} dir="ltr" readOnly value={campaignLink} className="min-w-0 text-xs" />
+                            <Button size="sm" variant="outline" className="gap-2" aria-label={`העתקת קישור ${label} — ${a.name}`} onClick={() => copy(campaignLink)}><Copy className="h-4 w-4" />העתקה</Button>
+                          </div>
+                          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-center text-sm">
+                            {[
+                              ["כניסות", campaignStat?.visits ?? 0],
+                              ["מבקרות", campaignStat?.unique_visitors ?? 0],
+                              ["הוספות לסל", campaignStat?.add_to_carts ?? 0],
+                              ["רכישות ששולמו", campaignStat?.purchases ?? 0],
+                              ["הכנסות", ils(campaignStat?.revenue ?? 0)],
+                              ["עמלה לתשלום", ils(campaignStat?.commission ?? 0)],
+                            ].map(([statLabel, value]) => <div key={String(statLabel)} className="rounded-md bg-muted/40 p-2"><p className="text-xs text-muted-foreground">{statLabel}</p><p className="font-bold">{value}</p></div>)}
+                          </div>
+                        </div>
+                      );
+                    })}
+                    <p className="text-xs text-muted-foreground">ההפרדה נספרת מפתיחות חדשות של הקישורים. רכישה עם TOHAR נשמרת לקישור שדרכו הגיעה הלקוחה; קופון בלי קישור נספר רק בסיכום הכללי.</p>
+                  </section>
                 )}
                 {a.channel === "google" && (
                   <div className="space-y-2">

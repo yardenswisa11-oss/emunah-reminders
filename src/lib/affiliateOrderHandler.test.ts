@@ -13,7 +13,7 @@ const compiled = transpileModule(source.replace(/^import .*$/gm, ""), { compiler
 
 // Run the real order handler against an isolated fake data client: never send
 // mail, alter inventory, or create an order in the shop during these checks.
-async function submit(couponOwner: string | null, incomingLink: boolean, launchCoupon = false, volume = false) {
+async function submit(couponOwner: string | null, incomingLink: boolean, launchCoupon = false, volume = false, incomingCampaign?: string, incomingRef = "other") {
   let handler!: (request: Request) => Promise<Response>;
   const inserted: Record<string, unknown>[] = [];
   const sendMail = vi.fn().mockResolvedValue(undefined);
@@ -32,7 +32,7 @@ async function submit(couponOwner: string | null, incomingLink: boolean, launchC
           if (table === "products") data = [{ id: "00000000-0000-4000-8000-000000000010", title: "scarf", price: 200, product_type: volume ? ["נפחים"] : ["מטפחות משולבות"], tags: [], active: true, deleted_at: null, product_images: [], product_variants: [] }];
           if (table === "shipping_settings") data = { flat_rate: 25, free_shipping_threshold: 450 };
           if (table === "discount_codes" && action === "select") data = { id: "code-id", code: "TOHAR", discount_scope: volume ? "launch_and_volume" : launchCoupon ? "launch_only" : "non_launch", percent_off: launchCoupon || volume ? 5 : 10, amount_off: null, min_order_amount: 0, first_order_only: false, affiliate_id: couponOwner, used_count: 0 };
-          if (table === "affiliates") data = { id: filters["id"] ?? "link-owner" };
+          if (table === "affiliates") data = { id: filters["id"] ?? (filters["slug"] === "tohar" ? "tohar-owner" : "link-owner") };
           if (table === "orders" && action === "insert") data = { id: "order-id", order_number: 123 };
           return Promise.resolve({ data, error: null }).then(resolve);
         },
@@ -46,7 +46,7 @@ async function submit(couponOwner: string | null, incomingLink: boolean, launchC
   const response = await handler(new Request("https://test.invalid/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
     items: [{ product_id: "00000000-0000-4000-8000-000000000010", variant_id: "00000000-0000-4000-8000-000000000010::default", quantity: 1 }],
     customer: { name: "Test", email: "test@example.com", phone: "0500000000", address: "Test", city: "Test" },
-    discount_code: "TOHAR", ...(incomingLink ? { affiliate_ref: "other" } : {}),
+    discount_code: "TOHAR", ...(incomingLink ? { affiliate_ref: incomingRef, ...(incomingCampaign ? { affiliate_campaign: incomingCampaign } : {}) } : {}),
   }) }));
   return { response, inserted };
 }
@@ -79,5 +79,20 @@ describe("actual order endpoint affiliate attribution", () => {
     const { response, inserted } = await submit(null, true);
     expect(response.status).toBe(200);
     expect(inserted[0]?.["affiliate_id"]).toBe("link-owner");
+  });
+  it("keeps Tohar's scarf link when her own coupon is used", async () => {
+    const { response, inserted } = await submit("tohar-owner", true, true, false, "scarves", "tohar");
+    expect(response.status).toBe(200);
+    expect(inserted[0]).toMatchObject({ affiliate_id: "tohar-owner", affiliate_campaign: "scarves" });
+  });
+  it("keeps a volumizer link with no coupon owner override", async () => {
+    const { response, inserted } = await submit(null, true, false, true, "volume", "tohar");
+    expect(response.status).toBe(200);
+    expect(inserted[0]).toMatchObject({ affiliate_id: "tohar-owner", affiliate_campaign: "volume" });
+  });
+  it("does not give another affiliate's category to the coupon owner", async () => {
+    const { response, inserted } = await submit("tohar-owner", true, true, false, "scarves", "other");
+    expect(response.status).toBe(200);
+    expect(inserted[0]).toMatchObject({ affiliate_id: "tohar-owner", affiliate_campaign: null });
   });
 });

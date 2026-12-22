@@ -17,22 +17,46 @@ export function refFromSearch(search: string): string | null {
   return null;
 }
 
-/** Stored ref stays valid for 30 days from the last link visit. */
-export function readStoredRef(raw: string | null, now = Date.now()): string | null {
+/** The shop category link is kept alongside the affiliate for separate reports. */
+export function campaignFromSearch(search: string): string | null {
+  const campaign = new URLSearchParams(search).get("utm_content")?.trim().toLowerCase();
+  return campaign && SLUG.test(campaign) ? campaign : null;
+}
+
+type StoredAttribution = { ref: string; campaign: string | null };
+
+function readStoredAttribution(raw: string | null, now = Date.now()): StoredAttribution | null {
   try {
     const v = JSON.parse(raw ?? "null");
     if (typeof v?.ref !== "string" || typeof v.at !== "number") return null;
-    return now - v.at < ATTRIBUTION_DAYS * DAY_MS ? v.ref : null;
+    if (now - v.at >= ATTRIBUTION_DAYS * DAY_MS) return null;
+    return { ref: v.ref, campaign: typeof v.campaign === "string" && SLUG.test(v.campaign) ? v.campaign : null };
   } catch {
     return null;
   }
 }
 
+/** Stored ref stays valid for 30 days from the last link visit. */
+export function readStoredRef(raw: string | null, now = Date.now()): string | null {
+  return readStoredAttribution(raw, now)?.ref ?? null;
+}
+
+export function readStoredCampaign(raw: string | null, now = Date.now()): string | null {
+  return readStoredAttribution(raw, now)?.campaign ?? null;
+}
+
 let sessionRef: string | null = null;
+let sessionCampaign: string | null = null;
 
 export function currentAffiliateRef(): string | null {
   if (typeof window === "undefined") return null;
   return sessionRef ?? readStoredRef(localStorage.getItem(KEY));
+}
+
+export function currentAffiliateCampaign(): string | null {
+  if (typeof window === "undefined") return null;
+  if (sessionRef) return sessionCampaign;
+  return readStoredCampaign(localStorage.getItem(KEY));
 }
 
 function visitorId(): string {
@@ -41,38 +65,55 @@ function visitorId(): string {
   return id;
 }
 
-async function send(ref: string, event: "visit" | "add_to_cart") {
+async function send(ref: string, event: "visit" | "add_to_cart", campaign: string | null) {
   const allowed = await canTrack("analytics");
-  await supabase.rpc("track_affiliate_event", { _slug: ref, _event: event, _visitor: allowed ? visitorId() : null as unknown as string });
+  await supabase.rpc("track_affiliate_event", {
+    _slug: ref,
+    _event: event,
+    _visitor: allowed ? visitorId() : null as unknown as string,
+    _campaign: campaign ?? undefined,
+  });
 }
 
 const VISIT_DEDUPE_MS = 1_000;
 
-/** Blocks only an immediate duplicate effect, never a later link opening. */
-export function shouldCaptureAffiliateVisit(ref: string | null, previousRef: string, previousAt: number, now = Date.now()): boolean {
-  return Boolean(ref && (ref !== previousRef || now - previousAt >= VISIT_DEDUPE_MS));
+/** Blocks only an immediate duplicate effect, never a later link or category opening. */
+export function shouldCaptureAffiliateVisit(
+  ref: string | null,
+  previousRef: string,
+  previousAt: number,
+  now = Date.now(),
+  campaign: string | null = null,
+  previousCampaign: string | null = null,
+): boolean {
+  return Boolean(ref && (ref !== previousRef || campaign !== previousCampaign || now - previousAt >= VISIT_DEDUPE_MS));
 }
 
 let lastCapturedRef = "";
+let lastCapturedCampaign: string | null = null;
 let lastCapturedAt = 0;
 export async function captureAffiliateVisit(search: string) {
   const ref = refFromSearch(search);
   if (!ref) {
     lastCapturedRef = "";
+    lastCapturedCampaign = null;
     lastCapturedAt = 0;
     return;
   }
+  const campaign = campaignFromSearch(search);
   const now = Date.now();
-  if (!shouldCaptureAffiliateVisit(ref, lastCapturedRef, lastCapturedAt, now)) return;
+  if (!shouldCaptureAffiliateVisit(ref, lastCapturedRef, lastCapturedAt, now, campaign, lastCapturedCampaign)) return;
   lastCapturedRef = ref;
+  lastCapturedCampaign = campaign;
   lastCapturedAt = now;
   sessionRef = ref;
-  if (await canTrack("analytics")) localStorage.setItem(KEY, JSON.stringify({ ref, at: now }));
+  sessionCampaign = campaign;
+  if (await canTrack("analytics")) localStorage.setItem(KEY, JSON.stringify({ ref, at: now, campaign }));
   else localStorage.removeItem(KEY);
-  void send(ref, "visit").catch(() => {});
+  void send(ref, "visit", campaign).catch(() => {});
 }
 
 export function trackAffiliateAddToCart() {
   const ref = currentAffiliateRef();
-  if (ref) void send(ref, "add_to_cart").catch(() => {});
+  if (ref) void send(ref, "add_to_cart", currentAffiliateCampaign()).catch(() => {});
 }
