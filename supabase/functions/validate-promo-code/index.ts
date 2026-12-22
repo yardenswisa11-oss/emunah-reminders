@@ -11,6 +11,7 @@ const BodySchema = z.object({
   subtotal: z.number().min(0),
   /** part of the order a discount code may apply to (items outside the launch promo) */
   eligible_subtotal: z.number().min(0).optional(),
+  volume_subtotal: z.number().min(0).optional(),
   launch_subtotal: z.number().min(0).optional(),
   email: z.string().trim().email().max(255).optional(),
 })
@@ -96,9 +97,9 @@ Deno.serve(async (req) => {
       }
     }
     // Display only — place-order recomputes the real discount from the database.
-    const eligible = Math.min(subtotal, couponSubtotal(parsed.data.eligible_subtotal ?? subtotal, parsed.data.launch_subtotal ?? 0, dc.discount_scope))
-    if (dc.discount_scope === 'launch_only' && eligible <= 0) {
-      return ok({ valid: false, message: 'הקופון חל רק על מטפחות הערב שבמבצע 20%' })
+    const eligible = Math.min(subtotal, couponSubtotal(parsed.data.eligible_subtotal ?? subtotal, parsed.data.launch_subtotal ?? 0, dc.discount_scope, parsed.data.volume_subtotal ?? 0))
+    if (['launch_only', 'launch_and_volume'].includes(dc.discount_scope) && eligible <= 0) {
+      return ok({ valid: false, message: dc.discount_scope === 'launch_and_volume' ? 'הקופון חל על נפחים ועל מטפחות הערב שבמבצע 20%' : 'הקופון חל רק על מטפחות הערב שבמבצע 20%' })
     }
     if (!acceptsAffiliateCoupon(eligible, dc.affiliate_id)) {
       return ok({ valid: false, message: 'קוד ההנחה לא חל על מטפחות במבצע ההשקה — הוסיפי מוצר שלא במבצע' })
@@ -114,7 +115,7 @@ Deno.serve(async (req) => {
       percent_off: dc.percent_off ?? null,
       amount_off: dc.amount_off ?? null,
       message: dc.percent_off
-        ? `${dc.percent_off}% ${dc.discount_scope === "launch_only" ? "הנחה נוספת על מטפחות הערב לאחר הנחת 20%" : "הנחה על מוצרים שלא במבצע"} — חיסכון ₪${discount.toFixed(2)}`
+        ? `${dc.percent_off}% ${dc.discount_scope === "launch_and_volume" ? "הנחה על נפחים והנחה נוספת על מטפחות הערב לאחר הנחת 20%" : dc.discount_scope === "launch_only" ? "הנחה נוספת על מטפחות הערב לאחר הנחת 20%" : "הנחה על מוצרים שלא במבצע"} — חיסכון ₪${discount.toFixed(2)}`
         : `הנחה ₪${discount.toFixed(2)}`,
     })
   } catch (e) {

@@ -10,6 +10,10 @@ export const LAUNCH_CATEGORIES = ["מטפחות משולבות", "מטפחות �
 /** false = no stacking: the club % applies only to items without the launch discount. */
 export const CLUB_STACKS_WITH_LAUNCH = false;
 
+export function isVolumeCategory(types?: string[] | string | null): boolean {
+  return (Array.isArray(types) ? types : types ? [types] : []).includes("נפחים");
+}
+
 export function isLaunchCategory(types?: string[] | string | null): boolean {
   if (!types) return false;
   const arr = Array.isArray(types) ? types : [types];
@@ -31,6 +35,7 @@ export interface PricedLine {
   isSale: boolean;
   /** in a launch category (ignored for sale items) */
   isLaunch: boolean;
+  isVolume?: boolean;
 }
 
 export interface DiscountCodeRule {
@@ -63,8 +68,8 @@ export interface OrderTotals {
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 /** One coupon base for checkout preview, validation and authoritative orders. */
-export function couponSubtotal(nonLaunch: number, launchAfterDiscount: number, scope?: string): number {
-  return round2(scope === "launch_only" ? launchAfterDiscount : nonLaunch);
+export function couponSubtotal(nonLaunch: number, launchAfterDiscount: number, scope?: string, volumeSubtotal = 0): number {
+  return round2(scope === "launch_and_volume" ? launchAfterDiscount + volumeSubtotal : scope === "launch_only" ? launchAfterDiscount : nonLaunch);
 }
 
 export function computeOrderTotals(input: {
@@ -92,6 +97,7 @@ export function computeOrderTotals(input: {
     lines.filter((l) => !(l.isLaunch && !l.isSale)).reduce((s, l) => s + l.unitPrice * l.quantity, 0),
     launch.reduce((s, l) => s + launchUnitPrice(l.unitPrice) * l.quantity, 0),
     discountCode?.discount_scope,
+    lines.filter((l) => l.isVolume && !(l.isLaunch && !l.isSale)).reduce((s, l) => s + l.unitPrice * l.quantity, 0),
   );
   const promoSubtotal = Math.max(0, round2(subtotal - promoDiscount));
 

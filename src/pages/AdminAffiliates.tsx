@@ -177,7 +177,7 @@ const AdminAffiliates = () => {
                       <Button variant="outline" disabled={couponSaving !== null} onClick={() => void saveCoupon(a)}>{couponSaving === a.id ? "שומרת…" : coupon ? "שמירת קופון" : "יצירת קופון"}</Button>
                       <Button variant="outline" disabled={!coupon?.active} aria-label={`העתקת קופון — ${a.name}`} onClick={() => { if (coupon) void copyCoupon(coupon.code); }} className="gap-2"><Copy className="h-4 w-4" />העתקת קופון</Button>
                     </div>
-                    <p className="text-xs text-muted-foreground">{coupon ? `קופון ${coupon.active ? "פעיל" : "לא פעיל"}: ${coupon.code}` : "הקופון יופעל רק לאחר שמירה."} רכישה עם הקוד משויכת למשפיענית גם בלי הלינק, ונספרת פעם אחת לאחר תשלום. {coupon?.discount_scope === "launch_only" ? "הנחה נוספת רק על מטפחות הערב לאחר הנחת 20%." : "אין כפל עם מבצע ההשקה; גם כשאין הנחה נוספת, השיוך נשמר."}</p>
+                    <p className="text-xs text-muted-foreground">{coupon ? `קופון ${coupon.active ? "פעיל" : "לא פעיל"}: ${coupon.code}` : "הקופון יופעל רק לאחר שמירה."} רכישה עם הקוד משויכת למשפיענית גם בלי הלינק, ונספרת פעם אחת לאחר תשלום. {coupon?.discount_scope === "launch_and_volume" ? "הנחה על כל הנפחים והנחה נוספת על מטפחות הערב לאחר הנחת 20%." : coupon?.discount_scope === "launch_only" ? "הנחה נוספת רק על מטפחות הערב לאחר הנחת 20%." : "אין כפל עם מבצע ההשקה; גם כשאין הנחה נוספת, השיוך נשמר."}</p>
                   </div>
                 )}
                 {a.channel === "google" && (

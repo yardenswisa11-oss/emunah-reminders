@@ -11,6 +11,7 @@ import {
   LAUNCH_CATEGORIES,
   LAUNCH_PERCENT,
   isLaunchCategory,
+  isVolumeCategory,
   launchUnitPrice,
 } from "../../supabase/functions/_shared/pricing";
 
@@ -62,6 +63,7 @@ export interface PromoResult {
   clubBase: number;
   /** amount discount codes apply to (items without the launch discount) */
   codeBase: number;
+  volumeBase: number;
 }
 
 export function isSaleCartItem(item: CartItem): boolean {
@@ -86,6 +88,7 @@ export function calcPromo(items: CartItem[]): PromoResult {
   let discount = 0;
   let quantity = 0;
   let nonLaunch = 0;
+  let volumeBase = 0;
   for (const it of items) {
     const { now, was } = getCartUnitPrice(it);
     const regular = was ?? now;
@@ -95,6 +98,7 @@ export function calcPromo(items: CartItem[]): PromoResult {
       quantity += it.quantity;
     } else {
       nonLaunch += regular * it.quantity;
+      if (isVolumeCategory(it.product.node.productType)) volumeBase += regular * it.quantity;
     }
   }
   return {
@@ -104,5 +108,6 @@ export function calcPromo(items: CartItem[]): PromoResult {
     quantity,
     clubBase: CLUB_STACKS_WITH_LAUNCH ? subtotal - discount : nonLaunch,
     codeBase: nonLaunch,
+    volumeBase,
   };
 }

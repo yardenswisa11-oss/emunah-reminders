@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { computeOrderTotals, isLaunchCategory, launchUnitPrice, couponSubtotal, type PricedLine } from "../../supabase/functions/_shared/pricing";
+import { computeOrderTotals, isLaunchCategory, isVolumeCategory, launchUnitPrice, couponSubtotal, type PricedLine } from "../../supabase/functions/_shared/pricing";
 import { mayReceiveFirstClubDiscount } from "./clubDiscount";
 
 const ship = { flat_rate: 35, free_shipping_threshold: 450 };
@@ -10,6 +10,16 @@ const scarves = (n: number, price = 150): PricedLine[] => [{ unitPrice: price, q
 const other = (n: number, price = 150): PricedLine[] => [{ unitPrice: price, quantity: n, isSale: false, isLaunch: false }];
 
 describe("server order pricing", () => {
+  it("TOHAR discounts all volumizers by 5% while retaining evening discounts", () => {
+    const discountCode = { percent_off: 5, amount_off: null, min_order_amount: 0, discount_scope: "launch_and_volume" };
+    const volume = { unitPrice: 100, quantity: 1, isSale: false, isLaunch: false, isVolume: true };
+    expect(isVolumeCategory(["נפחים"])).toBe(true);
+    expect(isVolumeCategory(["סייל"])).toBe(false);
+    expect(computeOrderTotals({ ...base, lines: [volume], discountCode }).codeDiscount).toBe(5);
+    expect(computeOrderTotals({ ...base, lines: [volume, ...scarves(1, 200), ...other(1, 100), { unitPrice: 60, quantity: 1, isSale: true, isLaunch: false }], discountCode }).codeDiscount).toBe(13);
+    expect(computeOrderTotals({ ...base, lines: [{ ...volume, quantity: 3 }], discountCode }).codeDiscount).toBe(15);
+    expect(couponSubtotal(260, 160, "launch_and_volume", 100)).toBe(260);
+  });
   it("TOHAR gives 5% after the 20% evening discount, not 25% of the original price", () => {
     const totals = computeOrderTotals({ ...base, lines: scarves(1, 200), discountCode: { percent_off: 5, amount_off: null, min_order_amount: 0, discount_scope: "launch_only" } });
     expect(totals.promoSubtotal).toBe(160);

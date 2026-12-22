@@ -190,6 +190,13 @@
       "when": 1797932115840,
       "tag": "0026_coupon_discount_scope",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1797932792490,
+      "tag": "0027_coupon_launch_and_volume_scope",
+      "breakpoints": true
     }
   ]
 }

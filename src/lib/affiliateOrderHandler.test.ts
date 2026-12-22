@@ -13,7 +13,7 @@ const compiled = transpileModule(source.replace(/^import .*$/gm, ""), { compiler
 
 // Run the real order handler against an isolated fake data client: never send
 // mail, alter inventory, or create an order in the shop during these checks.
-async function submit(couponOwner: string | null, incomingLink: boolean, launchCoupon = false) {
+async function submit(couponOwner: string | null, incomingLink: boolean, launchCoupon = false, volume = false) {
   let handler!: (request: Request) => Promise<Response>;
   const inserted: Record<string, unknown>[] = [];
   const sendMail = vi.fn().mockResolvedValue(undefined);
@@ -29,9 +29,9 @@ async function submit(couponOwner: string | null, incomingLink: boolean, launchC
         maybeSingle() { return q; }, single() { return q; },
         then(resolve: (result: unknown) => unknown) {
           let data: unknown = null;
-          if (table === "products") data = [{ id: "00000000-0000-4000-8000-000000000010", title: "scarf", price: 200, product_type: ["מטפחות משולבות"], tags: [], active: true, deleted_at: null, product_images: [], product_variants: [] }];
+          if (table === "products") data = [{ id: "00000000-0000-4000-8000-000000000010", title: "scarf", price: 200, product_type: volume ? ["נפחים"] : ["מטפחות משולבות"], tags: [], active: true, deleted_at: null, product_images: [], product_variants: [] }];
           if (table === "shipping_settings") data = { flat_rate: 25, free_shipping_threshold: 450 };
-          if (table === "discount_codes" && action === "select") data = { id: "code-id", code: "TOHAR", discount_scope: launchCoupon ? "launch_only" : "non_launch", percent_off: launchCoupon ? 5 : 10, amount_off: null, min_order_amount: 0, first_order_only: false, affiliate_id: couponOwner, used_count: 0 };
+          if (table === "discount_codes" && action === "select") data = { id: "code-id", code: "TOHAR", discount_scope: volume ? "launch_and_volume" : launchCoupon ? "launch_only" : "non_launch", percent_off: launchCoupon || volume ? 5 : 10, amount_off: null, min_order_amount: 0, first_order_only: false, affiliate_id: couponOwner, used_count: 0 };
           if (table === "affiliates") data = { id: filters["id"] ?? "link-owner" };
           if (table === "orders" && action === "insert") data = { id: "order-id", order_number: 123 };
           return Promise.resolve({ data, error: null }).then(resolve);
@@ -52,6 +52,11 @@ async function submit(couponOwner: string | null, incomingLink: boolean, launchC
 }
 
 describe("actual order endpoint affiliate attribution", () => {
+  it("applies 5% to database-confirmed volumizers and attributes TOHAR", async () => {
+    const { response, inserted } = await submit("tohar-owner", false, false, true);
+    expect(response.status).toBe(200);
+    expect(inserted[0]).toMatchObject({ affiliate_id: "tohar-owner", discount_amount: 10, subtotal: 200, total: 215 });
+  });
   it("saves TOHAR's additional 5% and attributes a single order to her", async () => {
     const { response, inserted } = await submit("tohar-owner", true, true);
     expect(response.status).toBe(200);

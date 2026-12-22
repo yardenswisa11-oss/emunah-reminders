@@ -4,7 +4,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@3'
-import { computeOrderTotals, isLaunchCategory, isSaleTagged, launchUnitPrice, LAUNCH_PERCENT, SALE_PRICE, type PricedLine } from '../_shared/pricing.ts'
+import { computeOrderTotals, isVolumeCategory, isLaunchCategory, isSaleTagged, launchUnitPrice, LAUNCH_PERCENT, SALE_PRICE, type PricedLine } from '../_shared/pricing.ts'
 import { sendCustomerConfirmation, sendOwnerOrderEmail } from '../_shared/order-emails.ts'
 import { mayUseClubCoupon } from '../_shared/clubCoupon.ts'
 import { hasClubMailboxProof } from '../_shared/clubMailboxProof.ts'
@@ -101,7 +101,7 @@ Deno.serve(async (req) => {
     const isSale = isSaleTagged(p.product_type) || isSaleTagged(p.tags)
     const unitPrice = isSale ? SALE_PRICE : Number(p.price)
     const isLaunch = !isSale && isLaunchCategory(p.product_type)
-    lines.push({ unitPrice, quantity: it.quantity, isSale, isLaunch })
+    lines.push({ unitPrice, quantity: it.quantity, isSale, isLaunch, isVolume: isVolumeCategory(p.product_type) })
     const imageUrl = orderLinePhotoUrl(p.product_images, chosenVariant)
     itemRows.push({
       product_id: p.id, variant_id: variantId, title: p.title, variant_title: variantTitle,

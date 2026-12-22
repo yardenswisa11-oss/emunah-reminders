@@ -157,3 +157,6 @@
 - [x] Add coupon ownership and admin creation/copy beside influencer links.
 - [x] Verify coupon priority and one order owner in the real handler with isolated mocks; launch-only cart retains attribution without stacking. Admin creation/copy checked desktop/mobile with simulated admin data; paid-only statistics SQL unchanged.
 - [x] Enabled TOHAR: extra 5% on launch-discounted evening scarves only. Live coupon validation and checkout checked without submitting an order; actual order handler tested with mocks. 229 tests pass (2 existing database tests skipped).
+
+## TOHAR volumizers
+- [x] TOHAR gives 5% off volumizers and retains evening-scarf discount. Real coupon validation and checkout show ₪5 off a ₪100 volumizer; 231 tests pass, including authoritative order handler, with no real order submitted.

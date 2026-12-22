@@ -214,7 +214,7 @@ const CartCheckout = () => {
   const promoDiscount = promo.discount;
   const clubDiscount = isClubMember ? Math.round(promo.clubBase * (CLUB_PERCENT / 100) * 100) / 100 : 0;
   const promoSubtotal = Math.max(0, originalSubtotal - promoDiscount);
-  const codeBase = couponSubtotal(promo.codeBase, promo.total - promo.codeBase, discount?.discountScope);
+  const codeBase = couponSubtotal(promo.codeBase, promo.total - promo.codeBase, discount?.discountScope, promo.volumeBase);
   // Recompute the selected coupon scope as quantities change.
   const discountAmount = discount
     ? Math.min(
@@ -243,7 +243,7 @@ const CartCheckout = () => {
     setValidatingCode(true);
     try {
       const { data, error } = await supabase.functions.invoke("validate-promo-code", {
-        body: { code, subtotal: promoSubtotal, eligible_subtotal: promo.codeBase, launch_subtotal: promo.total - promo.codeBase, email: form.email || undefined },
+        body: { code, subtotal: promoSubtotal, eligible_subtotal: promo.codeBase, volume_subtotal: promo.volumeBase, launch_subtotal: promo.total - promo.codeBase, email: form.email || undefined },
       });
       if (error) throw error;
       if (!data?.valid) {

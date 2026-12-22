@@ -1,0 +1,2 @@
+ALTER TABLE public.discount_codes DROP CONSTRAINT discount_codes_discount_scope_check;
+ALTER TABLE public.discount_codes ADD CONSTRAINT discount_codes_discount_scope_check CHECK (discount_scope IN ('non_launch', 'launch_only', 'launch_and_volume'));
