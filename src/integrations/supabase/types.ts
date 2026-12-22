@@ -196,6 +196,7 @@ export type Database = {
           code: string
           created_at: string
           description: string | null
+          discount_scope: string
           expires_at: string | null
           first_order_only: boolean
           id: string
@@ -214,6 +215,7 @@ export type Database = {
           code: string
           created_at?: string
           description?: string | null
+          discount_scope?: string
           expires_at?: string | null
           first_order_only?: boolean
           id?: string
@@ -231,6 +233,7 @@ export type Database = {
           code?: string
           created_at?: string
           description?: string | null
+          discount_scope?: string
           expires_at?: string | null
           first_order_only?: boolean
           id?: string

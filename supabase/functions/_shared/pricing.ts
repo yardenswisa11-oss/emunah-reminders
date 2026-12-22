@@ -37,6 +37,7 @@ export interface DiscountCodeRule {
   percent_off: number | null;
   amount_off: number | null;
   min_order_amount: number | null;
+  discount_scope?: string;
 }
 
 export interface ShippingRule {
@@ -61,6 +62,11 @@ export interface OrderTotals {
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
+/** One coupon base for checkout preview, validation and authoritative orders. */
+export function couponSubtotal(nonLaunch: number, launchAfterDiscount: number, scope?: string): number {
+  return round2(scope === "launch_only" ? launchAfterDiscount : nonLaunch);
+}
+
 export function computeOrderTotals(input: {
   lines: PricedLine[];
   /** Active member AND no previous non-void order, checked by the order server. */
@@ -81,8 +87,12 @@ export function computeOrderTotals(input: {
     ? subtotal - promoDiscount
     : lines.filter((l) => !(l.isLaunch && !l.isSale)).reduce((s, l) => s + l.unitPrice * l.quantity, 0);
   const clubDiscount = isClubMember ? round2(clubBase * (CLUB_PERCENT / 100)) : 0;
-  // Discount codes (e.g. WELCOME10) never stack on launch-discounted scarves.
-  const codeBase = round2(lines.filter((l) => !(l.isLaunch && !l.isSale)).reduce((s, l) => s + l.unitPrice * l.quantity, 0));
+  // Ordinary codes never stack; explicitly scoped launch codes apply after the launch price.
+  const codeBase = couponSubtotal(
+    lines.filter((l) => !(l.isLaunch && !l.isSale)).reduce((s, l) => s + l.unitPrice * l.quantity, 0),
+    launch.reduce((s, l) => s + launchUnitPrice(l.unitPrice) * l.quantity, 0),
+    discountCode?.discount_scope,
+  );
   const promoSubtotal = Math.max(0, round2(subtotal - promoDiscount));
 
   let codeDiscount = 0;

@@ -3,6 +3,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@3'
 import { mayUseClubCoupon } from '../_shared/clubCoupon.ts'
 import { acceptsAffiliateCoupon } from '../_shared/affiliateCoupon.ts'
+import { couponSubtotal } from '../_shared/pricing.ts'
 import { hasClubMailboxProof } from '../_shared/clubMailboxProof.ts'
 
 const BodySchema = z.object({
@@ -10,6 +11,7 @@ const BodySchema = z.object({
   subtotal: z.number().min(0),
   /** part of the order a discount code may apply to (items outside the launch promo) */
   eligible_subtotal: z.number().min(0).optional(),
+  launch_subtotal: z.number().min(0).optional(),
   email: z.string().trim().email().max(255).optional(),
 })
 
@@ -94,7 +96,10 @@ Deno.serve(async (req) => {
       }
     }
     // Display only — place-order recomputes the real discount from the database.
-    const eligible = Math.min(subtotal, parsed.data.eligible_subtotal ?? subtotal)
+    const eligible = Math.min(subtotal, couponSubtotal(parsed.data.eligible_subtotal ?? subtotal, parsed.data.launch_subtotal ?? 0, dc.discount_scope))
+    if (dc.discount_scope === 'launch_only' && eligible <= 0) {
+      return ok({ valid: false, message: 'הקופון חל רק על מטפחות הערב שבמבצע 20%' })
+    }
     if (!acceptsAffiliateCoupon(eligible, dc.affiliate_id)) {
       return ok({ valid: false, message: 'קוד ההנחה לא חל על מטפחות במבצע ההשקה — הוסיפי מוצר שלא במבצע' })
     }
@@ -105,10 +110,11 @@ Deno.serve(async (req) => {
     return ok({
       valid: true, type: 'discount', code: dc.code,
       amount: discount,
+      discount_scope: dc.discount_scope,
       percent_off: dc.percent_off ?? null,
       amount_off: dc.amount_off ?? null,
       message: dc.percent_off
-        ? `${dc.percent_off}% הנחה על מוצרים שלא במבצע — חיסכון ₪${discount.toFixed(2)}`
+        ? `${dc.percent_off}% ${dc.discount_scope === "launch_only" ? "הנחה נוספת על מטפחות הערב לאחר הנחת 20%" : "הנחה על מוצרים שלא במבצע"} — חיסכון ₪${discount.toFixed(2)}`
         : `הנחה ₪${discount.toFixed(2)}`,
     })
   } catch (e) {

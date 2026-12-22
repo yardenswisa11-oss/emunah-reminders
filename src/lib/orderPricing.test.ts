@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { computeOrderTotals, isLaunchCategory, launchUnitPrice, type PricedLine } from "../../supabase/functions/_shared/pricing";
+import { computeOrderTotals, isLaunchCategory, launchUnitPrice, couponSubtotal, type PricedLine } from "../../supabase/functions/_shared/pricing";
 import { mayReceiveFirstClubDiscount } from "./clubDiscount";
 
 const ship = { flat_rate: 35, free_shipping_threshold: 450 };
@@ -10,6 +10,20 @@ const scarves = (n: number, price = 150): PricedLine[] => [{ unitPrice: price, q
 const other = (n: number, price = 150): PricedLine[] => [{ unitPrice: price, quantity: n, isSale: false, isLaunch: false }];
 
 describe("server order pricing", () => {
+  it("TOHAR gives 5% after the 20% evening discount, not 25% of the original price", () => {
+    const totals = computeOrderTotals({ ...base, lines: scarves(1, 200), discountCode: { percent_off: 5, amount_off: null, min_order_amount: 0, discount_scope: "launch_only" } });
+    expect(totals.promoSubtotal).toBe(160);
+    expect(totals.codeDiscount).toBe(8);
+    expect(totals.total).toBe(187);
+    expect(couponSubtotal(0, 160, "launch_only")).toBe(160);
+  });
+  it("TOHAR excludes non-launch and sale items and follows quantity changes", () => {
+    const code = { percent_off: 5, amount_off: null, min_order_amount: 0, discount_scope: "launch_only" };
+    const lines = [...scarves(2, 200), ...other(1, 100), { unitPrice: 60, quantity: 1, isSale: true, isLaunch: true }];
+    expect(computeOrderTotals({ ...base, lines, discountCode: code }).codeDiscount).toBe(16);
+    expect(computeOrderTotals({ ...base, lines: other(1, 100), discountCode: code }).codeDiscount).toBe(0);
+    expect(computeOrderTotals({ ...base, lines: scarves(1, 200), discountCode: code }).codeDiscount).toBe(8);
+  });
   it("gives exactly 10% on a member's first purchase without a coupon", () => {
     const totals = computeOrderTotals({ ...base, lines: other(1, 100), isClubMember: mayReceiveFirstClubDiscount(true, false) });
     expect(totals.clubDiscount).toBe(10);

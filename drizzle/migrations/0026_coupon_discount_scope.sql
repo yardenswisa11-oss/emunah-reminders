@@ -1,0 +1,2 @@
+ALTER TABLE public.discount_codes ADD COLUMN discount_scope text NOT NULL DEFAULT 'non_launch' CHECK (discount_scope IN ('non_launch', 'launch_only'));
+COMMENT ON COLUMN public.discount_codes.discount_scope IS 'non_launch retains ordinary no-stacking rules; launch_only discounts only launch scarves after their launch discount.';

@@ -15,7 +15,7 @@ import type { Tables } from "@/integrations/supabase/types";
 import { GOOGLE_SHOP_TARGETS, shopCampaignLink } from "@/lib/shopCampaignLinks";
 
 type Affiliate = Tables<"affiliates">;
-type Coupon = Pick<Tables<"discount_codes">, "id" | "code" | "percent_off" | "active" | "affiliate_id">;
+type Coupon = Pick<Tables<"discount_codes">, "id" | "code" | "percent_off" | "active" | "affiliate_id" | "discount_scope">;
 type Stat = { affiliate_id: string; visits: number; unique_visitors: number; add_to_carts: number; purchases: number; revenue: number; cancelled_orders: number; pending_orders: number; commission: number };
 
 const SITE = "https://bemunashlema.co.il/shop";
@@ -57,7 +57,7 @@ const AdminAffiliates = () => {
     const [{ data: a }, { data: s, error }, { data: codes, error: codesError }] = await Promise.all([
       supabase.from("affiliates").select("*").order("created_at"),
       supabase.rpc("affiliate_stats"),
-      supabase.from("discount_codes").select("id, code, percent_off, active, affiliate_id").not("affiliate_id", "is", null),
+      supabase.from("discount_codes").select("id, code, percent_off, active, affiliate_id, discount_scope").not("affiliate_id", "is", null),
     ]);
     if (error) toast({ title: "שגיאה בטעינת נתונים", description: error.message, variant: "destructive" });
     if (codesError) toast({ title: "שגיאה בטעינת קופונים", variant: "destructive" });
@@ -177,7 +177,7 @@ const AdminAffiliates = () => {
                       <Button variant="outline" disabled={couponSaving !== null} onClick={() => void saveCoupon(a)}>{couponSaving === a.id ? "שומרת…" : coupon ? "שמירת קופון" : "יצירת קופון"}</Button>
                       <Button variant="outline" disabled={!coupon?.active} aria-label={`העתקת קופון — ${a.name}`} onClick={() => { if (coupon) void copyCoupon(coupon.code); }} className="gap-2"><Copy className="h-4 w-4" />העתקת קופון</Button>
                     </div>
-                    <p className="text-xs text-muted-foreground">{coupon ? `קופון ${coupon.active ? "פעיל" : "לא פעיל"}: ${coupon.code}` : "הקופון יופעל רק לאחר שמירה."} רכישה עם הקוד משויכת למשפיענית גם בלי הלינק, ונספרת פעם אחת לאחר תשלום. אין כפל עם מבצע ההשקה; גם כשאין הנחה נוספת, השיוך נשמר.</p>
+                    <p className="text-xs text-muted-foreground">{coupon ? `קופון ${coupon.active ? "פעיל" : "לא פעיל"}: ${coupon.code}` : "הקופון יופעל רק לאחר שמירה."} רכישה עם הקוד משויכת למשפיענית גם בלי הלינק, ונספרת פעם אחת לאחר תשלום. {coupon?.discount_scope === "launch_only" ? "הנחה נוספת רק על מטפחות הערב לאחר הנחת 20%." : "אין כפל עם מבצע ההשקה; גם כשאין הנחה נוספת, השיוך נשמר."}</p>
                   </div>
                 )}
                 {a.channel === "google" && (

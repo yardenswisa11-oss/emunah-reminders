@@ -29,11 +29,14 @@ import { checkFirstPurchaseClubDiscount } from "@/lib/clubDiscount.functions";
 import { clubDiscountEmailSchema } from "@/lib/clubDiscount";
 import { getVariantImageUrl } from "@/lib/shopify";
 
+import { couponSubtotal } from "../../supabase/functions/_shared/pricing";
+
 type AppliedCode = {
   code: string;
   type: "discount" | "gift_card";
   amount: number;
   message: string;
+  discountScope?: string;
   percentOff?: number | null;
   amountOff?: number | null;
 };
@@ -211,12 +214,13 @@ const CartCheckout = () => {
   const promoDiscount = promo.discount;
   const clubDiscount = isClubMember ? Math.round(promo.clubBase * (CLUB_PERCENT / 100) * 100) / 100 : 0;
   const promoSubtotal = Math.max(0, originalSubtotal - promoDiscount);
-  // Codes (e.g. WELCOME10) apply only to items outside the launch promo — recomputed live as the cart changes.
+  const codeBase = couponSubtotal(promo.codeBase, promo.total - promo.codeBase, discount?.discountScope);
+  // Recompute the selected coupon scope as quantities change.
   const discountAmount = discount
     ? Math.min(
-        promo.codeBase,
+        codeBase,
         Math.max(
-          discount.percentOff ? Math.round(promo.codeBase * (discount.percentOff / 100) * 100) / 100 : 0,
+          discount.percentOff ? Math.round(codeBase * (discount.percentOff / 100) * 100) / 100 : 0,
           discount.amountOff ?? 0,
         ),
       )
@@ -239,7 +243,7 @@ const CartCheckout = () => {
     setValidatingCode(true);
     try {
       const { data, error } = await supabase.functions.invoke("validate-promo-code", {
-        body: { code, subtotal: promoSubtotal, eligible_subtotal: promo.codeBase, email: form.email || undefined },
+        body: { code, subtotal: promoSubtotal, eligible_subtotal: promo.codeBase, launch_subtotal: promo.total - promo.codeBase, email: form.email || undefined },
       });
       if (error) throw error;
       if (!data?.valid) {
@@ -248,6 +252,7 @@ const CartCheckout = () => {
       }
       const applied: AppliedCode = {
         code: data.code, type: data.type, amount: Number(data.amount), message: data.message,
+        discountScope: data.discount_scope ?? "non_launch",
         percentOff: data.percent_off ?? null, amountOff: data.amount_off != null ? Number(data.amount_off) : null,
       };
       if (data.type === "gift_card") {

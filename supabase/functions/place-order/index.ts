@@ -152,7 +152,7 @@ Deno.serve(async (req) => {
   const totals = computeOrderTotals({
     lines,
     isClubMember: Boolean(isMember),
-    discountCode: dc ? { percent_off: dc.percent_off, amount_off: dc.amount_off, min_order_amount: dc.min_order_amount } : null,
+    discountCode: dc ? { percent_off: dc.percent_off, amount_off: dc.amount_off, min_order_amount: dc.min_order_amount, discount_scope: dc.discount_scope } : null,
     giftCardBalance: gc ? Number(gc.balance) : 0,
     shipping: {
       flat_rate: ship ? Number(ship.flat_rate) : 35,

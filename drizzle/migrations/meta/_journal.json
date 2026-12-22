@@ -183,6 +183,13 @@
       "when": 1797920233237,
       "tag": "0025_affiliate_coupon_attribution",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1797932115840,
+      "tag": "0026_coupon_discount_scope",
+      "breakpoints": true
     }
   ]
 }

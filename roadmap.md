@@ -156,4 +156,4 @@
 ## Influencer coupons
 - [x] Add coupon ownership and admin creation/copy beside influencer links.
 - [x] Verify coupon priority and one order owner in the real handler with isolated mocks; launch-only cart retains attribution without stacking. Admin creation/copy checked desktop/mobile with simulated admin data; paid-only statistics SQL unchanged.
-- [ ] Create Tohar coupon after owner chooses discount.
+- [x] Enabled TOHAR: extra 5% on launch-discounted evening scarves only. Live coupon validation and checkout checked without submitting an order; actual order handler tested with mocks. 229 tests pass (2 existing database tests skipped).
