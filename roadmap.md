@@ -174,5 +174,5 @@
 ## Order security with guest purchase kept (22 December)
 - [x] Owner: guest purchase must stay. Email-code step removed from checkout; repeated sends of one checkout return the same order (request key, unique in the DB). 248 tests pass; live checks: direct order insert and stock change refused for guests, tampered quantity and unverified club claim refused, guest order reaches product validation. Browser guest checkout sends one order (order call simulated).
 - [x] Owner decided: unpaid orders are never cancelled automatically; she cancels by hand and stock returns.
-- [ ] Waiting for owner: an ad-hoc order rate limit (no standard primitive).
+- [x] Owner decided: no order rate limit, so a real shopper is never blocked.
 - [ ] Not possible now: verifying payment with a payment processor — none is connected; the owner marks orders paid by hand.
