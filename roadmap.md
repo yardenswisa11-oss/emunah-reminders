@@ -163,6 +163,6 @@
 
 ## TOHAR automatic commission
 - [x] Existing order payment status already feeds live commissions; add an explicit received-payment button with confirmation and a link to affiliate totals. Verify with isolated tests; never mark a real order paid during checks.
-- [ ] Owner clarification: whether WhatsApp-only purchases absent from the shop should also be entered manually.
+- [x] Owner clarified: only existing shop orders paid via WhatsApp links need manual payment confirmation; no new manual-order entry requested.
 - [x] Enabled TOHAR at 5% in live data. Verified paid-only SQL calculation without shipping with three isolated fixture tests; 234 tests pass. Current eligible paid orders: zero.
 - [x] Owner confirmed: 5% after discounts, excluding shipping.
