@@ -200,6 +200,7 @@ const AdminAffiliates = () => {
                   <span>עמלה לתשלום (ללא משלוח): <b>{ils(s?.commission ?? 0)}</b></span>
                   <span className="text-muted-foreground">הוספה לסל: {pct(cart, v)}</span>
                 </div>
+                {a.slug === "tohar" && <p className="text-xs text-muted-foreground">העמלה מחושבת אוטומטית לפי האחוז המוגדר, מסכום ההזמנות לאחר הנחות וללא משלוח. רק הזמנות ששולמו ולא בוטלו או הוחזרו נכללות, מאז איפוס הנתונים האחרון.</p>}
                 {a.stats_reset_at && <p className="text-xs text-muted-foreground">הנתונים נספרים מאז האיפוס: {new Date(a.stats_reset_at).toLocaleString("he-IL", { timeZone: "Asia/Jerusalem" })}</p>}
               </Card>
             );

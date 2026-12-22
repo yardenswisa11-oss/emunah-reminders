@@ -160,3 +160,7 @@
 
 ## TOHAR volumizers
 - [x] TOHAR gives 5% off volumizers and retains evening-scarf discount. Real coupon validation and checkout show ₪5 off a ₪100 volumizer; 231 tests pass, including authoritative order handler, with no real order submitted.
+
+## TOHAR automatic commission
+- [x] Enabled TOHAR at 5% in live data. Verified paid-only SQL calculation without shipping with three isolated fixture tests; 234 tests pass. Current eligible paid orders: zero.
+- [ ] Owner confirmation: exclude shipping (existing rule) or include it in the commission base.

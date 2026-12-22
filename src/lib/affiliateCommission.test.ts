@@ -1,0 +1,36 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync, readdirSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+// Exercise the actual statistics SQL against isolated fixtures: no shop orders,
+// payments, inventory or permissions are changed by these tests.
+const migration = readdirSync("drizzle/migrations").filter((name) => name.endsWith(".sql")).sort().reverse()
+  .map((name) => readFileSync(`drizzle/migrations/${name}`, "utf8"))
+  .find((sql) => sql.includes("FUNCTION public.affiliate_stats()"));
+const expression = migration?.match(/round\(\(SELECT coalesce\(sum\(o\.total-o\.shipping\),0\).*?a\.commission_percent\/100,2\)/s)?.[0];
+
+function commission(rows: string, cutoff = "NULL"): number {
+  if (!expression) throw new Error("Statistics commission SQL not found");
+  const sql = `WITH affiliates AS (SELECT 'tohar' AS id, 5 AS commission_percent, ${cutoff}::TIMESTAMP AS stats_reset_at),
+    orders(id,affiliate_id,total,shipping,payment_status,fulfillment_status,created_at) AS (VALUES ${rows})
+    SELECT ${expression} AS commission FROM affiliates a`;
+  const output = execFileSync("duckdb", [":memory:", "-json", "-c", sql], { encoding: "utf8" });
+  return Number(JSON.parse(output)[0]?.commission);
+}
+
+describe("TOHAR automatic 5% commission (actual statistics SQL)", () => {
+  it("uses the paid total after discounts excluding shipping", () => {
+    expect(commission("('1','tohar',177,25,'paid','pending',TIMESTAMP '2026-12-22')")).toBe(7.6);
+  });
+  it("excludes pending, cancelled and refunded orders and other affiliates", () => {
+    expect(commission(`('1','tohar',125,25,'paid','pending',TIMESTAMP '2026-12-22'),
+      ('2','tohar',125,25,'pending','pending',TIMESTAMP '2026-12-22'),
+      ('3','tohar',125,25,'paid','cancelled',TIMESTAMP '2026-12-22'),
+      ('4','tohar',125,25,'refunded','pending',TIMESTAMP '2026-12-22'),
+      ('5','other',125,25,'paid','pending',TIMESTAMP '2026-12-22')`)).toBe(5);
+  });
+  it("applies the reset cutoff and counts each attributed order once", () => {
+    expect(commission(`('1','tohar',125,25,'paid','pending',TIMESTAMP '2026-12-20'),
+      ('2','tohar',225,25,'paid','pending',TIMESTAMP '2026-12-22')`, "'2026-12-21'")).toBe(10);
+  });
+});
