@@ -19,6 +19,13 @@ function commission(rows: string, cutoff = "NULL"): number {
 }
 
 describe("TOHAR automatic 5% commission (actual statistics SQL)", () => {
+  it("counts a manually paid order only after payment and never twice", () => {
+    const row = "('1','tohar',177,25,'STATUS','unfulfilled',TIMESTAMP '2026-12-22')";
+    expect(commission(row.replace("STATUS", "pending"))).toBe(0);
+    expect(commission(row.replace("STATUS", "paid"))).toBe(7.6);
+    expect(commission(row.replace("STATUS", "paid"))).toBe(7.6);
+    expect(commission(row.replace("STATUS", "refunded"))).toBe(0);
+  });
   it("uses the paid total after discounts excluding shipping", () => {
     expect(commission("('1','tohar',177,25,'paid','pending',TIMESTAMP '2026-12-22')")).toBe(7.6);
   });

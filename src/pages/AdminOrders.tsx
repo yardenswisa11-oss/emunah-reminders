@@ -55,6 +55,7 @@ const AdminOrders = () => {
   const [orders, setOrders] = useState<Order[]>([]);
   const [filter, setFilter] = useState("all");
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [savingOrder, setSavingOrder] = useState<string | null>(null);
 
   const refresh = async () => {
     const { data, error } = await supabase
@@ -95,13 +96,18 @@ const AdminOrders = () => {
   }, [authLoading, user, navigate]);
 
   const updateStatus = async (id: string, field: "payment_status" | "fulfillment_status", value: string) => {
+    if (savingOrder) return;
+    if (field === "payment_status" && value === "paid" &&
+      !window.confirm("האם התשלום התקבל בפועל? סימון ההזמנה כשולמה יכלול אותה בחישוב עמלת המשפיענית, אם היא משויכת אליה.")) return;
+    setSavingOrder(id);
     const patch: any = { [field]: value };
-    const { error } = await supabase.from("orders").update(patch).eq("id", id);
-    if (error) {
-      toast({ title: "שגיאה", description: error.message, variant: "destructive" });
+    const { data, error } = await supabase.from("orders").update(patch).eq("id", id).select("id").single();
+    setSavingOrder(null);
+    if (error || !data) {
+      toast({ title: "שגיאה", description: error?.message ?? "ההזמנה לא עודכנה", variant: "destructive" });
       return;
     }
-    toast({ title: "עודכן" });
+    toast({ title: value === "paid" && field === "payment_status" ? "ההזמנה סומנה כשולמה — סיכום העמלות עודכן" : "עודכן" });
     refresh();
   };
 
@@ -137,6 +143,9 @@ const AdminOrders = () => {
           <h1 className="text-3xl font-heading font-bold text-gradient-gold">הזמנות</h1>
           <div className="flex gap-2">
             <Button asChild variant="outline" size="sm">
+              <Link to="/admin/affiliates">משפיעניות ועמלות</Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
               <Link to="/admin/products">מוצרים</Link>
             </Button>
             <Button asChild variant="outline" size="sm">
@@ -151,6 +160,7 @@ const AdminOrders = () => {
           </div>
         </div>
 
+        <p className="text-sm text-muted-foreground mb-4">לאחר קבלת התשלום בקישור ששלחת בווטסאפ, סמני את ההזמנה כשולמה. הזמנות המשויכות לטוהר נכללות אוטומטית בעמלה של 5% לאחר הנחות וללא משלוח; הסיכום מופיע ב״משפיעניות ועמלות״.</p>
         <div className="mb-4 flex items-center gap-3">
           <span className="text-sm text-muted-foreground">סינון:</span>
           <Select value={filter} onValueChange={setFilter}>
@@ -199,6 +209,17 @@ const AdminOrders = () => {
                       {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                     </div>
                   </button>
+
+                  {o.payment_status === "pending" && o.fulfillment_status !== "cancelled" && (
+                    <div className="px-4 pb-3">
+                      <Button size="sm" disabled={savingOrder !== null}
+                        aria-label={`סימון כשולמה — הזמנה #${o.order_number}`}
+                        onClick={() => void updateStatus(o.id, "payment_status", "paid")}>
+                        {savingOrder === o.id ? <Loader2 className="h-4 w-4 animate-spin ml-2" /> : null}
+                        התשלום התקבל — סמני כשולמה
+                      </Button>
+                    </div>
+                  )}
 
                   {open && (
                     <div className="border-t border-gold/20 p-4 space-y-4 bg-secondary/10">
@@ -254,6 +275,7 @@ const AdminOrders = () => {
                           <label className="text-xs text-muted-foreground block mb-1">סטטוס תשלום</label>
                           <Select
                             value={o.payment_status}
+                            disabled={savingOrder !== null}
                             onValueChange={(v) => updateStatus(o.id, "payment_status", v)}
                           >
                             <SelectTrigger><SelectValue /></SelectTrigger>
@@ -269,6 +291,7 @@ const AdminOrders = () => {
                           <label className="text-xs text-muted-foreground block mb-1">סטטוס משלוח</label>
                           <Select
                             value={o.fulfillment_status}
+                            disabled={savingOrder !== null}
                             onValueChange={(v) => updateStatus(o.id, "fulfillment_status", v)}
                           >
                             <SelectTrigger><SelectValue /></SelectTrigger>
