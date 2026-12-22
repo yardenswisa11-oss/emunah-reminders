@@ -204,6 +204,13 @@
       "when": 1797949410800,
       "tag": "0028_affiliate_category_links_and_stats",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1797949797335,
+      "tag": "0029_prayer_acknowledgment_day_is_today",
+      "breakpoints": true
     }
   ]
 }

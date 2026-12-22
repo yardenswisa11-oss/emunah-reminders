@@ -17,6 +17,16 @@ export type SeoInput = {
   jsonLd?: Record<string, unknown> | undefined;
 };
 
+/** Structured data is printed inside a script tag, so stored text must never be able to close that tag. */
+export function safeJsonLd(data: unknown): string {
+  return JSON.stringify(data)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
 export function seoHead({ title, description, path, image, type = "website", noIndex, jsonLd }: SeoInput) {
   const url = `${SITE_CANONICAL_URL}${path || "/"}`;
   const ogImage = image || DEFAULT_OG_IMAGE;
@@ -40,7 +50,7 @@ export function seoHead({ title, description, path, image, type = "website", noI
   }
   if (noIndex) meta.push({ name: "robots", content: "noindex, nofollow" });
   const scripts = jsonLd
-    ? [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", ...jsonLd }) }]
+    ? [{ type: "application/ld+json", children: safeJsonLd({ "@context": "https://schema.org", ...jsonLd }) }]
     : [];
   return { meta, links: [{ rel: "canonical", href: url }], scripts };
 }
