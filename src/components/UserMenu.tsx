@@ -13,8 +13,8 @@ const UserMenu = () => {
 
   if (!user) {
     const isShop = location.pathname.startsWith("/shop") || location.pathname.startsWith("/product") || location.pathname.startsWith("/checkout") || location.pathname.startsWith("/wishlist");
-    const redirectTo = isShop ? location.pathname + location.search : "/";
-    const authHref = redirectTo === "/" ? "/auth" : `/auth?redirect=${encodeURIComponent(redirectTo)}`;
+    const redirectTo = isShop ? location.pathname + location.search : "/app";
+    const authHref = redirectTo === "/app" ? "/auth" : `/auth?redirect=${encodeURIComponent(redirectTo)}`;
     return (
       <Link to={authHref}>
 

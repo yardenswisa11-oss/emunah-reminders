@@ -33,7 +33,7 @@ import { scrollToSectionAfterLayoutSettles, updateHashWithoutNativeScroll } from
 type Item = { id: string; label: string; icon: LucideIcon; route?: string; comingSoon?: boolean; femaleOnly?: boolean; highlight?: boolean };
 
 const ITEMS: Item[] = [
-  { id: "home", label: "דף הבית", icon: Home, route: "/", highlight: true },
+  { id: "home", label: "דף הבית", icon: Home, route: "/app", highlight: true },
   { id: "prayer-times", label: "זמני תפילות", icon: Clock },
   { id: "reminders", label: "תזכורות", icon: Bell },
   { id: "personal-reminders", label: "תזכורות אישיות", icon: BookMarked },
@@ -73,13 +73,13 @@ const MainMenu = () => {
     setOpen(false);
     if (item.route) {
       navigate(item.route);
-      if (item.route === "/") {
+      if (item.route === "/app") {
         setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 350);
       }
       return;
     }
-    if (location.pathname !== "/") {
-      navigate(`/#${item.id}`);
+    if (location.pathname !== "/app") {
+      navigate(`/app#${item.id}`);
     } else {
       // assign hash so listeners (e.g. HalachaChat) react to hashchange
       updateHashWithoutNativeScroll(item.id);

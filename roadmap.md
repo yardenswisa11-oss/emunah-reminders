@@ -1,5 +1,9 @@
 # Roadmap
 
+## Shop home and internal reminders app
+- [x] Main-domain `/` moves visitors to `/shop` while reminders stay at `/app`; legacy app sections and parasha links plus campaign parameters keep their destinations.
+- [x] App menus, sign-in return, sharing, installation, purchase emails and notifications target `/app`; four related server functions deployed. Desktop/phone routing checks and the full test suite pass; shop design and content are unchanged.
+
 ## Affiliate period filters
 - [x] Add today, 7-day, 30-day, 90-day and all-time reporting to affiliate and Tohar campaign statistics, using the Israel calendar and preserving manual reset cutoffs.
 - [x] Persist the selected period in the admin URL; 12 targeted tests and desktop/phone browser checks passed with simulated admin reports, without changing real shop activity.

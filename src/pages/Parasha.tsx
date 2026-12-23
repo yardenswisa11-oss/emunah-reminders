@@ -123,7 +123,7 @@ const ParashaPage = () => {
 
   const handlePlayPast = (parasha: ParashaInfo) => {
     // Open detailed view of this parasha on the main page (as in the old design)
-    navigate(`/?parasha=${encodeURIComponent(parasha.name)}`);
+    navigate(`/app?parasha=${encodeURIComponent(parasha.name)}`);
   };
 
   return (

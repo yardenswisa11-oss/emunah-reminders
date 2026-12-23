@@ -44,7 +44,7 @@ const ResetPassword = () => {
       return;
     }
     toast({ title: "הסיסמה עודכנה בהצלחה! 💛" });
-    navigate("/", { replace: true });
+    navigate("/app", { replace: true });
   };
 
   return (

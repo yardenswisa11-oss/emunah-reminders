@@ -1,14 +1,15 @@
 // Service Worker for browser notifications + Web Push.
 
 const NOTIFICATION_TARGETS = {
-  "לימוד יומי": "/#daily-learning",
-  "חיזוק יומי מסיפורי צדיקים": "/#daily-strengthening",
+  "לימוד יומי": "/app#daily-learning",
+  "חיזוק יומי מסיפורי צדיקים": "/app#daily-strengthening",
 };
 
 const resolveNotificationUrl = (notification) => {
   const titleTarget = NOTIFICATION_TARGETS[notification?.title];
-  const dataUrl = notification?.data?.url;
-  const path = titleTarget && (!dataUrl || dataUrl === "/") ? titleTarget : dataUrl || titleTarget || "/";
+  const rawUrl = notification?.data?.url;
+  const dataUrl = rawUrl === "/" ? "/app" : rawUrl?.startsWith("/#") ? `/app${rawUrl.slice(1)}` : rawUrl;
+  const path = titleTarget && (!dataUrl || dataUrl === "/app") ? titleTarget : dataUrl || titleTarget || "/app";
   return new URL(path, self.location.origin).href;
 };
 
@@ -22,7 +23,7 @@ self.addEventListener("activate", (event) => {
 
 // Push event — fires even when the app is closed
 self.addEventListener("push", (event) => {
-  let payload = { title: "באמונה שלמה", body: "תזכורת חדשה", url: "/" };
+  let payload = { title: "באמונה שלמה", body: "תזכורת חדשה", url: "/app" };
   try {
     if (event.data) payload = { ...payload, ...event.data.json() };
   } catch (_) {
@@ -34,7 +35,7 @@ self.addEventListener("push", (event) => {
       icon: payload.icon || "/favicon.png",
       badge: payload.badge || "/favicon.png",
       tag: payload.tag,
-      data: { url: payload.url || "/" },
+      data: { url: payload.url || "/app" },
       dir: "rtl",
       lang: "he",
       requireInteraction: true,

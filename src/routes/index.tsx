@@ -1,15 +1,30 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { seoHead } from "@/lib/seo";
-import Index from "@/pages/Index";
+import { createFileRoute, useLocation } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
-  head: () =>
-    seoHead({
-      title: "באמונה שלמה — אפליקציית תזכורות דתיות וניהול אורח חיים יהודי",
-      description: "אפליקציית תזכורות דתיות עם תפילות יומיות, ברכות, ספירת העומר, פרשת השבוע, ראש חודש, סגולות, הלכות, תזכורות לתפילה ועוד. ניהול אורח חיים יהודי במקום אחד.",
-      path: "/",
-    }),
-  // The reminders app reads saved settings while drawing, so it renders in the browser only (the page title/description still come from the server).
-  ssr: false,
-  component: Index,
+  component: RootRedirect,
 });
+
+function RootRedirect() {
+  const navigate = Route.useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    const isLegacyAppLink = Boolean(hash) || new URLSearchParams(window.location.search).has("parasha");
+    void navigate({
+      to: isLegacyAppLink ? "/app" : "/shop",
+      search: location.search,
+      hash: hash ? hash.slice(1) : undefined,
+      replace: true,
+    });
+  }, [navigate, location.search]);
+
+  return (
+    <div className="min-h-screen flex items-center justify-center gap-2 bg-background text-foreground" role="status">
+      <Loader2 className="h-6 w-6 animate-spin text-gold" aria-hidden="true" />
+      <span>טוען…</span>
+    </div>
+  );
+}

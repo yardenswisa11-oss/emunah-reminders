@@ -115,11 +115,11 @@ const bodyWithSchedule = (entry: ScheduleEntry, d: Date = new Date()) =>
   `${resolveBody(entry, d)}\n${entry.dailyDefault ? "תדירות: יומי" : `תאריך התראה: ${entry.scheduleLabel}`}`;
 
 const NOTIFICATION_TARGETS: Record<string, string> = {
-  "לימוד יומי": "/#daily-learning",
-  "חיזוק יומי מסיפורי צדיקים": "/#daily-strengthening",
+  "לימוד יומי": "/app#daily-learning",
+  "חיזוק יומי מסיפורי צדיקים": "/app#daily-strengthening",
 };
 
-const targetUrlForTitle = (title: string) => NOTIFICATION_TARGETS[title] || "/";
+const targetUrlForTitle = (title: string) => NOTIFICATION_TARGETS[title] || "/app";
 
 const REMINDER_META: Record<string, ScheduleEntry> = {
   // Daily

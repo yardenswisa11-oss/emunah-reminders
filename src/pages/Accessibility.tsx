@@ -7,7 +7,7 @@ const Accessibility = () => {
     <div className="min-h-screen bg-background">
       <div className="container max-w-3xl mx-auto px-4 py-10" dir="rtl">
         <Link
-          to="/"
+          to="/app"
           className="inline-flex items-center gap-1 text-sm text-primary hover:underline mb-6"
         >
           <ArrowRight className="w-4 h-4" />

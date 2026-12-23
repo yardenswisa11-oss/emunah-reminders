@@ -371,10 +371,10 @@ Deno.serve(async (req) => {
 
       const urlForTitle =
         r.title === "לימוד יומי"
-          ? "/#daily-learning"
+          ? "/app#daily-learning"
           : r.title === "חיזוק יומי מסיפורי צדיקים"
-          ? "/#daily-strengthening"
-          : "/";
+          ? "/app#daily-strengthening"
+          : "/app";
 
       await supabase.from("in_app_notifications").insert({
         user_id: r.user_id,
@@ -462,7 +462,7 @@ Deno.serve(async (req) => {
           reminderIndex++;
 
           const body = p.description || "תזכורת אישית מבאמונה שלמה";
-          const url = "/#personal-reminders";
+          const url = "/app#personal-reminders";
 
           await supabase.from("in_app_notifications").insert({
             user_id: p.user_id,

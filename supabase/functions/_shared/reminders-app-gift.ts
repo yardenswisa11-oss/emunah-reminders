@@ -1,6 +1,6 @@
-/** The app lives at the site root, separately from the shop and checkout. */
+/** The reminders app has its own page; the site root belongs to the shop. */
 export function remindersAppGiftUrl(siteUrl: string): string {
-  return new URL('/', siteUrl).href;
+  return new URL('/app', siteUrl).href;
 }
 
 export function remindersAppGift(siteUrl: string) {

@@ -27,14 +27,28 @@ interface InAppNotification {
 }
 
 const NOTIFICATION_TARGETS: Record<string, string> = {
-  "לימוד יומי": "/#daily-learning",
-  "חיזוק יומי מסיפורי צדיקים": "/#daily-strengthening",
+  "לימוד יומי": "/app#daily-learning",
+  "חיזוק יומי מסיפורי צדיקים": "/app#daily-strengthening",
+};
+
+const normalizeNotificationUrl = (url: string | null): string | null => {
+  if (url === "/") return "/app";
+  if (url?.startsWith("/#")) return `/app${url.slice(1)}`;
+  return url;
+};
+
+const notificationSectionId = (url: string): string | null => {
+  if (url.startsWith("/app#")) return url.slice(5);
+  if (url.startsWith("/#")) return url.slice(2);
+  if (url.startsWith("#")) return url.slice(1);
+  return null;
 };
 
 const resolveNotificationUrl = (notification: InAppNotification): string | null => {
   const titleTarget = NOTIFICATION_TARGETS[notification.title];
-  if (titleTarget && (!notification.url || notification.url === "/")) return titleTarget;
-  return notification.url || titleTarget || null;
+  const url = normalizeNotificationUrl(notification.url);
+  if (titleTarget && (!url || url === "/app")) return titleTarget;
+  return url || titleTarget || null;
 };
 
 const timeAgo = (iso: string) => {
@@ -122,23 +136,14 @@ const NotificationsBell = () => {
     if (!active?.url) return;
     const url = active.url;
     setActive(null);
-    if (url.startsWith("/#")) {
-      const id = url.slice(2);
-      const el = document.getElementById(id);
+    const sectionId = notificationSectionId(url);
+    if (sectionId) {
+      const el = document.getElementById(sectionId);
       if (el) {
-        window.history.replaceState(null, "", `/#${id}`);
+        window.history.replaceState(null, "", `/app#${sectionId}`);
         el.scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
-        window.location.href = `/#${id}`;
-      }
-    } else if (url.startsWith("#")) {
-      const id = url.slice(1);
-      const el = document.getElementById(id);
-      if (el) {
-        window.history.replaceState(null, "", `/#${id}`);
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
-        window.location.href = `/#${id}`;
+        window.location.href = `/app#${sectionId}`;
       }
     } else {
       window.location.href = url;
@@ -147,9 +152,7 @@ const NotificationsBell = () => {
 
   const hasSectionTarget = (url: string | null): boolean => {
     if (!url) return false;
-    if (url.startsWith("/#") || url.startsWith("#")) {
-      return true;
-    }
+    if (notificationSectionId(url)) return true;
     return url.startsWith("/") || url.startsWith("http");
   };
 

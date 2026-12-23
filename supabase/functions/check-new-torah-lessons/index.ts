@@ -143,14 +143,14 @@ Deno.serve(async (req) => {
         title: `📺 שיעור חדש מאת ${channelLabel}`,
         body: latest.title,
         tag: `torah-lesson-${latest.videoId}`,
-        url: `/#torah-lessons`,
+        url: `/app#torah-lessons`,
       });
       // Always create in-app notification (bell)
       await supabase.from("in_app_notifications").insert({
         user_id: sub.user_id,
         title: `📺 שיעור חדש מאת ${channelLabel}`,
         body: latest.title,
-        url: "/#torah-lessons",
+        url: "/app#torah-lessons",
       });
 
 

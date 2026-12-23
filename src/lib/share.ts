@@ -6,7 +6,11 @@ export const CANONICAL_APP_URL = "https://www.bemunashlema.co.il";
  * live site.
  */
 export const getPublicAppUrl = (path = ""): string => {
-  const suffix = path ? (path.startsWith("/") ? path : `/${path}`) : "";
+  const suffix = !path || path === "/"
+    ? "/app"
+    : path.startsWith("/#")
+      ? `/app${path.slice(1)}`
+      : path.startsWith("/") ? path : `/${path}`;
   if (typeof window === "undefined") return `${CANONICAL_APP_URL}${suffix}`;
   const host = window.location.hostname;
   const isLovableHost =

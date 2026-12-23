@@ -2,7 +2,7 @@
   "name": "באמונה שלמה",
   "short_name": "באמונה שלמה",
   "description": "אפליקציית תזכורות דתיות עם תפילות יומיות, ברכות, ספירת העומר, פרשת השבוע, ראש חודש, סגולות, הלכות, תזכורות לתפילה ועוד. ניהול אורח חיים יהודי במקום אחד.",
-  "start_url": "/",
+  "start_url": "/app",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0a0a0a",

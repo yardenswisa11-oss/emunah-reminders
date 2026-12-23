@@ -11,7 +11,7 @@ import { resolve } from "path";
 const BASE_URL = "https://bemunashlema.co.il";
 
 const STATIC_ROUTES = [
-  { path: "/", priority: "1.0", changefreq: "weekly" },
+  { path: "/app", priority: "0.8", changefreq: "weekly" },
   { path: "/shop", priority: "1.0", changefreq: "weekly" },
   // Category pages — keep in sync with src/lib/shopCategories.ts
   { path: "/shop/evening", priority: "0.9", changefreq: "weekly" },
