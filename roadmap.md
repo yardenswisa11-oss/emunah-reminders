@@ -176,3 +176,8 @@
 - [x] Owner decided: unpaid orders are never cancelled automatically; she cancels by hand and stock returns.
 - [x] Owner decided: no order rate limit, so a real shopper is never blocked.
 - [ ] Not possible now: verifying payment with a payment processor — none is connected; the owner marks orders paid by hand.
+
+## Shop home and product-page clarity (23 December)
+- [x] Replace the large launch banner and small header announcement with one prominent 20% evening-scarf message directly above the video.
+- [x] Remove the home-page virtual-fitting and giving banners so categories follow the video directly; keep both features available elsewhere.
+- [x] Highlight the giving project beside product-page purchase buttons; phone/desktop browser checks passed without overflow or clipped text.

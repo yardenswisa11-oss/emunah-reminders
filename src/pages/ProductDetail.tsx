@@ -525,9 +525,25 @@ const ProductDetail = () => {
 
                 <Link
                   to={GIVING_PATH}
-                  className="block text-center font-shop-body text-sm text-gold/85 hover:text-gold transition-colors"
+                  className="group relative block overflow-hidden rounded-2xl border-2 border-gold/60 bg-gradient-to-l from-gold/20 via-black to-gold/10 p-4 text-right shadow-gold transition-all hover:border-gold hover:shadow-gold-lg"
                 >
-                  {givingLine()}
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-gold text-black shadow-gold">
+                      <Crown className="h-6 w-6" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-shop text-base font-extrabold leading-snug text-gold md:text-lg">
+                        מיזם החסד ״הכתר שלך – השמחה שלה״
+                      </p>
+                      <p className="mt-1 font-shop-body text-sm font-semibold leading-snug text-warm-white">
+                        {givingLine()} — על חשבוננו
+                      </p>
+                      <span className="mt-2 inline-flex items-center gap-1 text-xs font-shop font-bold text-gold-light group-hover:underline">
+                        לפרטים על המיזם
+                        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </div>
                 </Link>
 
                 {/* Trust */}

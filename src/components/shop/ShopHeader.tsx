@@ -64,22 +64,6 @@ export const ShopHeader = ({ below }: { below?: ReactNode } = {}) => {
           : "bg-black border-gold/20"
       }`}
     >
-      {/* Announcement bar */}
-      <button
-        type="button"
-        onClick={() => window.dispatchEvent(new Event("open-promo-popup"))}
-        className="block w-full bg-gradient-gold py-1.5 md:py-2 px-2 text-center text-black font-shop-body leading-tight"
-        aria-label="פרטי מבצע ההשקה"
-      >
-        <span className="sm:hidden text-[12px] font-extrabold">
-          👑 מבצע השקה: <span className="inline-block rounded-sm px-1.5 py-0.5 bg-background text-promo-highlight font-extrabold">20% הנחה</span> · לחצי לפרטים
-        </span>
-        <span className="hidden sm:inline text-sm font-extrabold">
-          👑 מבצע השקה: <span className="inline-block rounded-sm px-1.5 py-0.5 bg-background text-promo-highlight font-extrabold">20% הנחה</span> על מטפחות משולבות, בעיצוב מיוחד ופרימיום
-        </span>
-        <span className="hidden sm:inline text-[11px] md:text-xs font-bold"> | 📦 משלוח חינם מעל 450 ₪</span>
-      </button>
-
       <div className={`max-w-7xl mx-auto px-2 md:px-4 flex items-center justify-between gap-1 md:gap-4 transition-all duration-500 ${scrolled ? "h-16 md:h-20" : "h-20 md:h-24"}`}>
         <Link to="/shop" className="flex items-center shrink-0">
           <img

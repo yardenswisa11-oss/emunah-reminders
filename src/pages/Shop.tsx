@@ -3,7 +3,6 @@ import { useLocation, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import ShopFooter from "@/components/shop/ShopFooter";
 import Testimonials from "@/components/shop/Testimonials";
-import GivingBanner from "@/components/shop/GivingBanner";
 import VideoGallery from "@/components/shop/VideoGallery";
 import { ProductCard } from "@/components/shop/ProductCard";
 import ShopHeader from "@/components/shop/ShopHeader";
@@ -13,7 +12,6 @@ import { EMPTY_SHOP_FILTERS, filterShopProducts } from "@/lib/shopFilters";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
 import PromoPopup from "@/components/shop/PromoPopup";
 import VirtualTryOn from "@/components/shop/VirtualTryOn";
-import VirtualTryOnHeroBanner from "@/components/shop/VirtualTryOnHeroBanner";
 import PromoBanner from "@/components/shop/PromoBanner";
 import CarouselRow from "@/components/shop/CarouselRow";
 
@@ -367,16 +365,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
         </div>
       </section>
 
-      <VirtualTryOnHeroBanner />
-
       <div className="max-w-7xl mx-auto px-4 py-12" dir="rtl">
-        
-
-
-
-        {/* Giving project on mobile: first thing above the scarves for sale */}
-        <GivingBanner className="mb-10" />
-
         {/* Categories - Image Cards */}
         <div id="categories" className="mb-12 scroll-mt-28 md:scroll-mt-32">
           <div className="flex items-center justify-between mb-6">
