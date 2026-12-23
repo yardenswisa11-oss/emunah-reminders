@@ -211,7 +211,7 @@ const AdminAffiliates = ({ period: requestedPeriod = "all", onPeriodChange }: Ad
             <div><Label>עמלה %</Label><Input type="number" min={0} max={100} value={commission} onChange={(e) => setCommission(e.target.value)} /></div>
           </div>
           <Button onClick={add} disabled={saving} className="gap-2"><Plus className="h-4 w-4" />הוספה ויצירת קישור</Button>
-          <p className="text-xs text-muted-foreground">"כניסות" סופר כל פתיחה של הקישור, "מבקרות" סופר מבקרות שונות, ו"הוספות לסל" סופר כל הוספה מוצלחת של מוצר לסל. רכישה נספרת רק אחרי שסימנת את ההזמנה כ"שולם", ולא נספרת אם בוטלה או הוחזרה. הלקוחה נשמרת למשפיענית 30 יום, אם אישרה עוגיות מדידה. גם מודעות גוגל ופייסבוק עם מזהה קליק אוטומטי משויכות לערוץ הממומן.</p>
+          <p className="text-xs text-muted-foreground">"כניסות" סופר כל פתיחה של הקישור, "מבקרות" סופר מבקרות שונות, ו"הוספות לסל" סופר כל הוספה מוצלחת של מוצר לסל. רכישה נספרת רק אחרי שסימנת את ההזמנה כ"שולם", ולא נספרת אם בוטלה או הוחזרה. הלקוחה נשמרת למשפיענית 30 יום, אם אישרה עוגיות מדידה. מזהה קליק של פייסבוק או אינסטגרם לבדו נחשב מקור לא מסווג, לא ממומן. רק הקישור הייעודי למודעות נספר בנפרד; גם פתיחה שלו לצורך בדיקה נספרת. מזהי קליק של גוגל ממשיכים להיות משויכים לגוגל ממומן.</p>
         </Card>
 
         <div className="grid gap-4">
@@ -224,13 +224,17 @@ const AdminAffiliates = ({ period: requestedPeriod = "all", onPeriodChange }: Ad
             return (
               <Card key={a.id} className="p-5 border-gold/30 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div><p className="font-bold text-lg">{a.name}</p><p className="text-xs text-muted-foreground">{CHANNELS[a.channel]?.label ?? a.channel}</p></div>
+                  <div><p className="font-bold text-lg">{a.name}</p><p className="text-xs text-muted-foreground">{a.slug === "facebook-ads" ? "כניסות כלליות והיסטוריה — לא הוכחה למודעה" : CHANNELS[a.channel]?.label ?? a.channel}</p></div>
                   <div className="flex flex-wrap items-center gap-3 text-sm">
                     <Button variant="outline" size="sm" className="gap-2" aria-label={`איפוס נתונים — ${a.name}`} onClick={() => setResetTarget(a)} disabled={resetting}><RotateCcw className="h-4 w-4" />איפוס נתונים</Button>
                     <div className="flex items-center gap-2">פעיל <Switch checked={a.active} onCheckedChange={(c) => update(a.id, { active: c })} /></div>
                   </div>
                 </div>
-                <div className="flex gap-2"><Input dir="ltr" readOnly value={link} className="text-xs" /><Button size="sm" variant="outline" onClick={() => copy(link)}><Copy className="h-4 w-4" /></Button></div>
+                {a.slug === "facebook-ads" ? (
+                  <p className="text-sm text-muted-foreground">הנתונים הישנים נשמרו כאן, כי אי אפשר לדעת בדיעבד אילו כניסות היו ממודעות ואילו משיתופים. לפרסום ממומן השתמשי בקישור שבכרטיס ״פייסבוק ואינסטגרם — קישור לממומן״.</p>
+                ) : (
+                  <div className="flex gap-2"><Input dir="ltr" readOnly value={link} aria-label={`קישור — ${a.name}`} className="text-xs" /><Button size="sm" variant="outline" aria-label={`העתקת קישור — ${a.name}`} onClick={() => copy(link)}><Copy className="h-4 w-4" /></Button></div>
+                )}
                 {a.channel === "influencer" && (
                   <div className="rounded-md border border-gold/20 p-3 space-y-2">
                     <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_7rem_auto_auto] items-end">

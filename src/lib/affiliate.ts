@@ -7,11 +7,11 @@ export const ATTRIBUTION_DAYS = 30;
 const DAY_MS = 86_400_000;
 const SLUG = /^[a-z0-9-]{2,40}$/;
 
-/** Picks the affiliate slug from a landing URL: ?ref= first, then paid-ad click ids. */
+/** Explicit Meta campaign links are separate from unclassified Meta click IDs. */
 export function refFromSearch(search: string): string | null {
   const p = new URLSearchParams(search);
   const ref = p.get("ref")?.trim().toLowerCase();
-  if (ref && SLUG.test(ref)) return ref;
+  if (ref && SLUG.test(ref)) return ref === "facebook-ads" || ref === "instagram-ads" ? "facebook-paid" : ref;
   if (p.get("gclid") || p.get("gbraid") || p.get("wbraid")) return "google-ads";
   if (p.get("fbclid")) return "facebook-ads";
   return null;

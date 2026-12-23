@@ -14,6 +14,20 @@ describe("affiliate attribution", () => {
     expect(refFromSearch("?fbclid=x")).toBe("facebook-ads");
     expect(refFromSearch("?ref=bad slug!")).toBeNull();
   });
+  it("never treats a Meta click ID alone as the dedicated paid link", () => {
+    expect(refFromSearch("?fbclid=x")).toBe("facebook-ads");
+    expect(refFromSearch("?fbclid=x&utm_medium=paid_social")).toBe("facebook-ads");
+    expect(refFromSearch("?ref=facebook-paid&fbclid=x")).toBe("facebook-paid");
+  });
+  it("keeps old dedicated Meta links working in the new paid channel", () => {
+    expect(refFromSearch("?ref=facebook-ads&fbclid=x")).toBe("facebook-paid");
+    expect(refFromSearch("?ref=instagram-ads")).toBe("facebook-paid");
+    expect(refFromSearch("?ref=tohar&fbclid=x")).toBe("tohar");
+  });
+  it("keeps historical stored attribution unclassified rather than upgrading it to paid", () => {
+    const at = Date.UTC(2026, 11, 23);
+    expect(readStoredRef(JSON.stringify({ ref: "facebook-ads", at }), at + 1000)).toBe("facebook-ads");
+  });
   it("counts each later link opening but not an immediate duplicate effect", () => {
     expect(shouldCaptureAffiliateVisit("tohar", "", 0, 10_000)).toBe(true);
     expect(shouldCaptureAffiliateVisit("tohar", "tohar", 10_000, 10_500)).toBe(false);
