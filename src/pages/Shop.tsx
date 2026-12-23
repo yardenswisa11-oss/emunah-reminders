@@ -368,17 +368,16 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
       <div className="max-w-7xl mx-auto px-4 py-12" dir="rtl">
         {/* Categories - Image Cards */}
         <div id="categories" className="mb-12 scroll-mt-28 md:scroll-mt-32">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="font-shop text-2xl md:text-3xl font-bold text-gold">קטגוריות</h2>
-            {activeCat !== "all" && (
+          {activeCat !== "all" && (
+            <div className="mb-5 flex justify-start">
               <button
                 onClick={() => setActiveCat("all")}
                 className="text-xs md:text-sm text-warm-white/70 hover:text-gold transition-colors font-shop-body"
               >
                 הצג הכל ✕
               </button>
-            )}
-          </div>
+            </div>
+          )}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
             {/* Everyday scarves → WhatsApp (first, full-width so no one misses it) */}
             <a
@@ -426,7 +425,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                   key={c.key}
                   to={shopCategoryPath(c.key)}
                   aria-label={label}
-                  className={`group relative block aspect-[3/5] overflow-hidden rounded-2xl transition-all duration-500 bg-black ${
+                  className={`group relative block aspect-[3/6] overflow-hidden rounded-2xl transition-all duration-500 bg-black ${
                     isActive
                       ? "ring-2 ring-gold shadow-gold-lg -translate-y-0.5"
                       : "ring-1 ring-gold/30 hover:ring-gold/70 hover:-translate-y-0.5 hover:shadow-gold"
@@ -454,12 +453,12 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
 
 
                   {/* Label block */}
-                  <div className="absolute bottom-0 left-0 right-0 p-2.5 md:p-3 text-center z-20">
+                  <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4 text-center z-20">
                     <div className="mx-auto mb-1 h-px w-8 bg-gradient-to-r from-transparent via-gold to-transparent" />
-                    <h3 className="font-shop text-sm md:text-lg font-bold text-transparent bg-clip-text bg-gradient-gold tracking-wide leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+                    <h3 className="font-shop text-base md:text-xl font-bold text-transparent bg-clip-text bg-gradient-gold tracking-wide leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
                       {label}
                     </h3>
-                    <p className="mt-0.5 text-[8px] md:text-[10px] text-warm-white/85 tracking-[0.25em] uppercase font-shop">
+                    <p className="mt-0.5 text-[9px] md:text-xs text-warm-white/85 tracking-[0.25em] uppercase font-shop">
                       {subtitle}
                     </p>
                     <div className={`mx-auto mt-1.5 h-[2px] rounded-full bg-gradient-gold transition-all duration-500 ${
