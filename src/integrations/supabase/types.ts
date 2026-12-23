@@ -1538,7 +1538,7 @@ export type Database = {
         }[]
       }
       affiliate_campaign_stats: {
-        Args: Record<PropertyKey, never>
+        Args: { _period?: string }
         Returns: {
           add_to_carts: number
           affiliate_id: string
@@ -1552,8 +1552,9 @@ export type Database = {
           visits: number
         }[]
       }
+      affiliate_period_start: { Args: { _period: string }; Returns: string }
       affiliate_stats: {
-        Args: Record<PropertyKey, never>
+        Args: { _period?: string }
         Returns: {
           add_to_carts: number
           affiliate_id: string

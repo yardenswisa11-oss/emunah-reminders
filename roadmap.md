@@ -1,5 +1,9 @@
 # Roadmap
 
+## Affiliate period filters
+- [x] Add today, 7-day, 30-day, 90-day and all-time reporting to affiliate and Tohar campaign statistics, using the Israel calendar and preserving manual reset cutoffs.
+- [x] Persist the selected period in the admin URL; 12 targeted tests and desktop/phone browser checks passed with simulated admin reports, without changing real shop activity.
+
 ## Tohar category links
 - [x] Add dedicated scarf and volumizer links beside Tohar's admin totals, with separate visits, carts, paid purchases and commission.
 - [x] Preserve the category through checkout and TOHAR coupon attribution without double-counting; 244 tests pass. Preview links render 14 scarves and 5 volumizers; admin reporting is covered with simulated admin data and starts with new activity.

@@ -67,6 +67,17 @@ describe("per-affiliate reset confirmation", () => {
     expect(within(screen.getByTestId("tohar-campaign-volume")).getByText("4")).toBeInTheDocument();
     expect(within(screen.getByTestId("tohar-campaign-volume")).getByText("₪9.5")).toBeInTheDocument();
   });
+  it("reloads general and campaign statistics for the selected period", async () => {
+    const view = render(<AdminAffiliates period="today" />);
+    await screen.findByRole("button", { name: "איפוס נתונים — משפיענית א" });
+    await waitFor(() => expect(mocks.rpc).toHaveBeenCalledWith("affiliate_stats", { _period: "today" }));
+    expect(mocks.rpc).toHaveBeenCalledWith("affiliate_campaign_stats", { _period: "today" });
+
+    view.rerender(<AdminAffiliates period="7d" />);
+    await waitFor(() => expect(mocks.rpc).toHaveBeenCalledWith("affiliate_stats", { _period: "7d" }));
+    expect(mocks.rpc).toHaveBeenCalledWith("affiliate_campaign_stats", { _period: "7d" });
+    expect(mocks.rpc.mock.calls.filter(([name]) => name === "affiliate_stats")).toHaveLength(2);
+  });
   it("does not expose reset controls to nonadmins", async () => {
     mocks.admin = false;
     render(<AdminAffiliates />);

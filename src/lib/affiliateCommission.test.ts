@@ -6,12 +6,12 @@ import { describe, expect, it } from "vitest";
 // payments, inventory or permissions are changed by these tests.
 const migration = readdirSync("drizzle/migrations").filter((name) => name.endsWith(".sql")).sort().reverse()
   .map((name) => readFileSync(`drizzle/migrations/${name}`, "utf8"))
-  .find((sql) => sql.includes("FUNCTION public.affiliate_stats()"));
+  .find((sql) => sql.includes("FUNCTION public.affiliate_stats(_period text DEFAULT 'all')"));
 const expression = migration?.match(/round\(\(SELECT coalesce\(sum\(o\.total-o\.shipping\),0\).*?a\.commission_percent\/100,2\)/s)?.[0];
 
-function commission(rows: string, cutoff = "NULL"): number {
+function commission(rows: string, cutoff = "NULL", periodStart = "NULL"): number {
   if (!expression) throw new Error("Statistics commission SQL not found");
-  const sql = `WITH affiliates AS (SELECT 'tohar' AS id, 5 AS commission_percent, ${cutoff}::TIMESTAMP AS stats_reset_at),
+  const sql = `WITH affiliates AS (SELECT 'tohar' AS id, 5 AS commission_percent, ${cutoff}::TIMESTAMP AS stats_reset_at, ${periodStart}::TIMESTAMP AS period_start),
     orders(id,affiliate_id,total,shipping,payment_status,fulfillment_status,created_at) AS (VALUES ${rows})
     SELECT ${expression} AS commission FROM affiliates a`;
   const output = execFileSync("duckdb", [":memory:", "-json", "-c", sql], { encoding: "utf8" });
@@ -39,5 +39,14 @@ describe("TOHAR automatic 5% commission (actual statistics SQL)", () => {
   it("applies the reset cutoff and counts each attributed order once", () => {
     expect(commission(`('1','tohar',125,25,'paid','pending',TIMESTAMP '2026-12-20'),
       ('2','tohar',225,25,'paid','pending',TIMESTAMP '2026-12-22')`, "'2026-12-21'")).toBe(10);
+  });
+  it("starts a seven-day report on 16 December when today is 22 December", () => {
+    expect(commission(`('before','tohar',125,25,'paid','pending',TIMESTAMP '2026-12-15'),
+      ('first','tohar',125,25,'paid','pending',TIMESTAMP '2026-12-16'),
+      ('latest','tohar',125,25,'paid','pending',TIMESTAMP '2026-12-22')`, "NULL", "'2026-12-16'")).toBe(10);
+  });
+  it("keeps the manual reset cutoff when a longer period is selected", () => {
+    expect(commission(`('before','tohar',125,25,'paid','pending',TIMESTAMP '2026-12-20'),
+      ('after','tohar',125,25,'paid','pending',TIMESTAMP '2026-12-22')`, "'2026-12-21'", "'2026-12-01'")).toBe(5);
   });
 });

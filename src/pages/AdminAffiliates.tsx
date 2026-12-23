@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate } from "@/lib/router-compat";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArrowRight, Copy, Loader2, Megaphone, Plus, RotateCcw } from "lucide-react";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
 import { supabase } from "@/integrations/supabase/client";
@@ -18,6 +19,16 @@ type Affiliate = Tables<"affiliates">;
 type Coupon = Pick<Tables<"discount_codes">, "id" | "code" | "percent_off" | "active" | "affiliate_id" | "discount_scope">;
 type Stat = { affiliate_id: string; visits: number; unique_visitors: number; add_to_carts: number; purchases: number; revenue: number; cancelled_orders: number; pending_orders: number; commission: number };
 type CampaignStat = Stat & { campaign: string };
+type AffiliatePeriod = "all" | "today" | "7d" | "30d" | "90d";
+
+const PERIODS: { value: AffiliatePeriod; label: string }[] = [
+  { value: "all", label: "כל הזמן" },
+  { value: "today", label: "היום" },
+  { value: "7d", label: "7 ימים אחרונים" },
+  { value: "30d", label: "30 ימים אחרונים" },
+  { value: "90d", label: "90 ימים אחרונים" },
+];
+const normalizePeriod = (value?: string): AffiliatePeriod => PERIODS.find((p) => p.value === value)?.value ?? "all";
 
 const SITE = "https://bemunashlema.co.il/shop";
 const CHANNELS: Record<string, { label: string; source: string; medium: string }> = {
@@ -35,8 +46,15 @@ const ils = (n: number) => `₪${(Math.round(Number(n) * 100) / 100).toLocaleStr
 const pct = (a: number, b: number) => (b > 0 ? `${((a / b) * 100).toFixed(1)}%` : "—");
 const toSlug = (s: string) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 
-const AdminAffiliates = () => {
+type AdminAffiliatesProps = {
+  period?: string;
+  onPeriodChange?: (period: AffiliatePeriod) => void;
+};
+
+const AdminAffiliates = ({ period: requestedPeriod = "all", onPeriodChange }: AdminAffiliatesProps) => {
   const navigate = useNavigate();
+  const period = normalizePeriod(requestedPeriod);
+  const selectedPeriodLabel = PERIODS.find((p) => p.value === period)?.label ?? "כל הזמן";
   const { user, loading: authBase } = useAuth();
   const { isAdmin, checking } = useIsAdmin(user?.id);
   const authLoading = authBase || checking;
@@ -47,6 +65,8 @@ const AdminAffiliates = () => {
   const [stats, setStats] = useState<Record<string, Stat>>({});
   const [campaignStats, setCampaignStats] = useState<Record<string, CampaignStat>>({});
   const [loading, setLoading] = useState(true);
+  const [statsLoading, setStatsLoading] = useState(false);
+  const loadRequest = useRef(0);
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
   const [channel, setChannel] = useState("influencer");
@@ -56,12 +76,15 @@ const AdminAffiliates = () => {
   const [resetting, setResetting] = useState(false);
 
   const load = async () => {
+    const requestId = ++loadRequest.current;
+    setStatsLoading(true);
     const [{ data: a }, { data: s, error }, { data: cs, error: campaignError }, { data: codes, error: codesError }] = await Promise.all([
       supabase.from("affiliates").select("*").order("created_at"),
-      supabase.rpc("affiliate_stats"),
-      supabase.rpc("affiliate_campaign_stats"),
+      supabase.rpc("affiliate_stats", { _period: period }),
+      supabase.rpc("affiliate_campaign_stats", { _period: period }),
       supabase.from("discount_codes").select("id, code, percent_off, active, affiliate_id, discount_scope").not("affiliate_id", "is", null),
     ]);
+    if (requestId !== loadRequest.current) return;
     if (error) toast({ title: "שגיאה בטעינת נתונים", description: error.message, variant: "destructive" });
     if (campaignError) toast({ title: "שגיאה בטעינת נתוני הקישורים", variant: "destructive" });
     if (codesError) toast({ title: "שגיאה בטעינת קופונים", variant: "destructive" });
@@ -70,8 +93,16 @@ const AdminAffiliates = () => {
     setStats(Object.fromEntries(((s ?? []) as Stat[]).map((r) => [r.affiliate_id, r])));
     setCampaignStats(Object.fromEntries(((cs ?? []) as CampaignStat[]).map((r) => [`${r.affiliate_id}:${r.campaign}`, r])));
     setLoading(false);
+    setStatsLoading(false);
   };
-  useEffect(() => { if (!authLoading && user && isAdmin) void load(); else if (!authLoading) setLoading(false); }, [authLoading, user, isAdmin]);
+  useEffect(() => {
+    if (!authLoading && user && isAdmin) void load();
+    else if (!authLoading) {
+      loadRequest.current += 1;
+      setLoading(false);
+      setStatsLoading(false);
+    }
+  }, [authLoading, user, isAdmin, period]);
 
   const add = async () => {
     const s = toSlug(slug || name);
@@ -141,6 +172,32 @@ const AdminAffiliates = () => {
           <h1 className="text-3xl font-heading font-bold text-gradient-gold flex items-center gap-2"><Megaphone className="h-7 w-7 text-gold" />משפיעניות ושיווק שותפים</h1>
           <Button variant="outline" size="sm" onClick={() => navigate("/admin")}><ArrowRight className="h-4 w-4 ml-1" />לניהול</Button>
         </div>
+
+        <Card className="p-4 border-gold/30 space-y-3" data-testid="affiliate-period-filter">
+          <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_16rem] sm:items-end">
+            <div className="min-w-0">
+              <h2 className="font-bold text-lg">סינון הנתונים לפי תקופה</h2>
+              <p className="text-sm text-muted-foreground">הבחירה מעדכנת את כל הנתונים למטה, כולל הקישורים הנפרדים של טוהר.</p>
+            </div>
+            <div className="space-y-1">
+              <Label htmlFor="affiliate-period">תקופה להצגה</Label>
+              <div className="flex items-center gap-2">
+                <Select value={period} onValueChange={(value) => onPeriodChange?.(normalizePeriod(value))}>
+                  <SelectTrigger id="affiliate-period" aria-label="סינון תקופה" className="min-w-0">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {PERIODS.map((p) => <SelectItem key={p.value} value={p.value}>{p.label}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+                {statsLoading && <Loader2 className="h-5 w-5 shrink-0 animate-spin text-gold" aria-label="מעדכן נתונים" />}
+              </div>
+            </div>
+          </div>
+          <p className="text-xs text-muted-foreground" data-testid="affiliate-period-summary">
+            מציג: <b>{selectedPeriodLabel}</b>. הימים מחושבים לפי שעון ישראל; גם אחרי איפוס ידני לא מוצגים נתונים מלפניו.
+          </p>
+        </Card>
 
         <Card className="p-5 border-gold/30 space-y-4">
           <h2 className="font-bold text-lg">הוספת משפיענית / ערוץ</h2>
