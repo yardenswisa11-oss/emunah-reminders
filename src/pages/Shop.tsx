@@ -379,41 +379,6 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
             </div>
           )}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
-            {/* Everyday scarves → WhatsApp (first, full-width so no one misses it) */}
-            <a
-              href={DAILY_SCARVES_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="מטפחות יומיום 60 ₪ למטפחת, 2+1 מתנה, רק 40 ₪ למטפחת בקניית 3 — לצפייה בדגמים בוואטסאפ"
-              className="group col-span-2 md:col-span-4 overflow-hidden rounded-2xl border border-gold/25 bg-navy"
-            >
-              <div className="grid grid-cols-[44%_minmax(0,1fr)] items-center md:grid-cols-[240px_minmax(0,1fr)]">
-                <img
-                  src={dailyScarvesModel.url}
-                  alt="מטפחת יומיום"
-                  loading="lazy"
-                  className="aspect-[3/4] w-full object-cover object-top"
-                />
-                <div className="flex min-w-0 flex-col items-start gap-3 p-4 text-right md:gap-4 md:p-8">
-                  <h3 className="font-shop text-xl md:text-3xl font-bold leading-tight text-gold">
-                    מטפחות יומיום
-                  </h3>
-                  <p className="font-shop-body text-base md:text-xl text-warm-white">
-                    ✨ 60 ₪ למטפחת
-                  </p>
-                  <p className="font-shop text-base md:text-xl font-semibold text-gold">
-                    🎁 2+1 מתנה
-                    <span className="sr-only"> — קני 2 מטפחות ומקבלת מטפחת יום אחת במתנה</span>
-                  </p>
-                  <p className="font-shop-body text-sm md:text-lg font-semibold leading-snug text-warm-white">
-                    🔥 רק 40 ₪ למטפחת בקניית 3!
-                  </p>
-                  <span className="mt-1 inline-flex min-h-11 items-center justify-center rounded-lg bg-whatsapp px-3 py-2 text-sm md:text-base font-shop font-bold leading-snug text-whatsapp-foreground">
-                    לדגמים בוואטסאפ
-                  </span>
-                </div>
-              </div>
-            </a>
             {staticCategories.map((c) => {
               const ov = categoryOverrides[c.key] || {};
               const label = ov.label || c.label;
@@ -468,6 +433,41 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                 </Link>
               );
             })}
+            {/* Everyday scarves → WhatsApp (full-width below the evening categories) */}
+            <a
+              href={DAILY_SCARVES_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="מטפחות יומיום 60 ₪ למטפחת, 2+1 מתנה, רק 40 ₪ למטפחת בקניית 3 — לצפייה בדגמים בוואטסאפ"
+              className="group col-span-2 md:col-span-4 overflow-hidden rounded-2xl border border-gold/25 bg-navy"
+            >
+              <div className="grid grid-cols-[52%_minmax(0,1fr)] items-stretch md:grid-cols-[45%_minmax(0,1fr)]">
+                <img
+                  src={dailyScarvesModel.url}
+                  alt="מטפחת יומיום"
+                  loading="lazy"
+                  className="aspect-[3/4] h-full min-h-[280px] w-full object-cover object-top md:h-[420px]"
+                />
+                <div className="flex min-w-0 flex-col items-start justify-center gap-3 p-3 text-right md:gap-4 md:p-8">
+                  <h3 className="font-shop text-xl md:text-3xl font-bold leading-tight text-gold">
+                    מטפחות יומיום
+                  </h3>
+                  <p className="font-shop-body text-base md:text-xl text-warm-white">
+                    ✨ 60 ₪ למטפחת
+                  </p>
+                  <p className="font-shop text-base md:text-xl font-semibold text-gold">
+                    🎁 2+1 מתנה
+                    <span className="sr-only"> — קני 2 מטפחות ומקבלת מטפחת יום אחת במתנה</span>
+                  </p>
+                  <p className="font-shop-body text-sm md:text-lg font-semibold leading-snug text-warm-white">
+                    🔥 רק 40 ₪ למטפחת בקניית 3!
+                  </p>
+                  <span className="mt-1 inline-flex min-h-11 items-center justify-center rounded-lg bg-whatsapp px-3 py-2 text-sm md:text-base font-shop font-bold leading-snug text-whatsapp-foreground">
+                    לדגמים בוואטסאפ
+                  </span>
+                </div>
+              </div>
+            </a>
             </div>
           </div>
 
