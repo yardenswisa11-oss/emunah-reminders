@@ -202,6 +202,40 @@ const ProductDetail = () => {
 
   const productImage = currentImg?.url || (images[0]?.node?.url as string | undefined);
   const productDesc = (product?.description || "").slice(0, 155);
+  const hasMultipleVariants = (product?.variants?.edges?.length ?? 0) > 1;
+  const variantPicker = hasMultipleVariants ? (
+    <div className="space-y-2 text-right">
+      <p className="text-sm font-shop font-semibold text-warm-white">בחרי וריאציה:</p>
+      <div className="flex flex-wrap gap-2">
+        {product.variants.edges.map((v: any) => {
+          const color = v.node.selectedOptions?.find((o: any) => o.name === "צבע")?.value;
+          return (
+            <button
+              key={v.node.id}
+              type="button"
+              onClick={() => setSelectedVariantId(v.node.id)}
+              disabled={!v.node.availableForSale}
+              className={cn(
+                "px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-shop font-semibold border transition-all flex items-center gap-2",
+                selectedVariantId === v.node.id
+                  ? "bg-gradient-gold text-black border-transparent shadow-gold"
+                  : "border-gold/40 text-warm-white hover:border-gold",
+                !v.node.availableForSale && "opacity-40 cursor-not-allowed line-through"
+              )}
+            >
+              {color?.startsWith("#") && (
+                <span
+                  className="h-3 w-3 rounded-full border border-black/20 shrink-0"
+                  style={{ backgroundColor: color }}
+                />
+              )}
+              {v.node.title}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  ) : null;
 
   return (
     <div className="min-h-screen bg-background font-shop-body">
@@ -341,6 +375,9 @@ const ProductDetail = () => {
                     )}
                   </div>
                 </div>
+                {/* Mobile variant picker right under the image so the customer sees the image change */}
+                {variantPicker && <div className="md:hidden pt-1">{variantPicker}</div>}
+
                 {/* Color swatches — right under the image so the customer notices the image changing */}
                 {(() => {
                   const colorOpts: string[] = [];
@@ -359,7 +396,7 @@ const ProductDetail = () => {
                   const activeColor = product.variants.edges.find((v: any) => v.node.id === selectedVariantId)
                     ?.node.selectedOptions?.find((o: any) => o.name === "צבע")?.value;
                   return (
-                    <div className="rounded-xl border border-gold/30 bg-black/40 px-3 py-2.5">
+                    <div className={cn("rounded-xl border border-gold/30 bg-black/40 px-3 py-2.5", hasMultipleVariants && "hidden md:block")}>
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[11px] font-shop font-semibold text-gold/90 uppercase tracking-wider">
                           בחרי צבע · התמונה מתחלפת
@@ -444,39 +481,7 @@ const ProductDetail = () => {
 
                 <p className="text-warm-white/80 whitespace-pre-line leading-relaxed">{product.description}</p>
 
-
-                {product.variants.edges.length > 1 && (
-                  <div className="space-y-2">
-                    <label className="text-sm font-shop font-semibold text-warm-white">בחרי וריאציה:</label>
-                    <div className="flex flex-wrap gap-2">
-                      {product.variants.edges.map((v: any) => {
-                        const color = v.node.selectedOptions?.find((o: any) => o.name === "צבע")?.value;
-                        return (
-                          <button
-                            key={v.node.id}
-                            onClick={() => setSelectedVariantId(v.node.id)}
-                            disabled={!v.node.availableForSale}
-                            className={cn(
-                              "px-4 py-2 rounded-full text-sm font-shop font-semibold border transition-all flex items-center gap-2",
-                              selectedVariantId === v.node.id
-                                ? "bg-gradient-gold text-black border-transparent shadow-gold"
-                                : "border-gold/40 text-warm-white hover:border-gold",
-                              !v.node.availableForSale && "opacity-40 cursor-not-allowed line-through"
-                            )}
-                          >
-                            {color?.startsWith("#") && (
-                              <span
-                                className="h-3 w-3 rounded-full border border-black/20 shrink-0"
-                                style={{ backgroundColor: color }}
-                              />
-                            )}
-                            {v.node.title}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
+                {variantPicker && <div className="hidden md:block">{variantPicker}</div>}
 
                 {/* Quantity */}
                 <div className="flex items-center gap-3">
