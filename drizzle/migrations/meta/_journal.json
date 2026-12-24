@@ -225,6 +225,13 @@
       "when": 1798033081218,
       "tag": "0031_affiliate_statistics_period_filters",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1798110635916,
+      "tag": "0032_purchased_bestseller_variants",
+      "breakpoints": true
     }
   ]
 }

@@ -3,6 +3,23 @@ import { isScarfProduct } from "./shopCampaignLinks";
 
 export type ShopColorCard = { key: string; product: ShopifyProduct; variantId?: string };
 
+export type PurchasedVariant = { product_id: string; variant_id: string; sold: number };
+
+/** Keep the sales ranking and never expand an ordered color into its siblings. */
+export function bestsellerColorCards(products: ShopifyProduct[], sales: PurchasedVariant[]): ShopColorCard[] {
+  const byId = new Map(products.map((product) => [product.node.id, product]));
+  const seen = new Set<string>();
+  return sales.flatMap((sale) => {
+    const product = byId.get(sale.product_id);
+    const key = `${sale.product_id}:${sale.variant_id}`;
+    if (!product || sale.sold <= 0 || seen.has(key)) return [];
+    const details = colorCardDetails(product, sale.variant_id);
+    if (!details.variant || !details.image?.url) return [];
+    seen.add(key);
+    return [{ key, product, variantId: sale.variant_id }];
+  });
+}
+
 /** Display entries retain the original product, variants, stock and prices. */
 export function shopColorCards(products: ShopifyProduct[]): ShopColorCard[] {
   const groups = products.map((product) => {

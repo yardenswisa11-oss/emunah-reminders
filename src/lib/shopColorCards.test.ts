@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { colorCardDetails, initialProductVariant, shopColorCards } from "./shopColorCards";
+import { bestsellerColorCards, colorCardDetails, initialProductVariant, shopColorCards } from "./shopColorCards";
 import type { ShopifyProduct } from "./shopify";
 
 const product: ShopifyProduct = { node: {
@@ -13,6 +13,29 @@ const product: ShopifyProduct = { node: {
 } };
 
 describe("display-only scarf color cards", () => {
+  it("shows only purchased colors in sales rank, not all six colors of a model", () => {
+    const before = JSON.stringify(product);
+    const cards = bestsellerColorCards([product], [
+      { product_id: "hodaya", variant_id: "color-3", sold: 5 },
+      { product_id: "hodaya", variant_id: "color-1", sold: 2 },
+    ]);
+    expect(cards.map((card) => card.variantId)).toEqual(["color-3", "color-1"]);
+    expect(colorCardDetails(product, cards[0]?.variantId).href).toBe("/product/hodaya?variant=color-3");
+    expect(JSON.stringify(product)).toBe(before);
+    expect(shopColorCards([product])).toHaveLength(6);
+  });
+  it("does not substitute another color for missing, removed or unpurchased variants", () => {
+    const partial = { node: { ...product.node, images: { edges: product.node.images.edges.slice(0, 2) } } };
+    expect(bestsellerColorCards([partial], [
+      { product_id: "hodaya", variant_id: "color-4", sold: 4 },
+      { product_id: "hodaya", variant_id: "removed", sold: 3 },
+      { product_id: "missing", variant_id: "color-0", sold: 2 },
+      { product_id: "hodaya", variant_id: "color-0", sold: 0 },
+      { product_id: "hodaya", variant_id: "color-1", sold: 1 },
+      { product_id: "hodaya", variant_id: "color-1", sold: 1 },
+    ]).map((card) => card.variantId)).toEqual(["color-1"]);
+    expect(bestsellerColorCards([product], [])).toEqual([]);
+  });
   it("alternates models before showing their next color without changing products", () => {
     const second = { node: { ...product.node, id: "shafa", handle: "shafa", title: "שפע" } };
     const third = { node: { ...product.node, id: "third", images: { edges: product.node.images.edges.slice(0, 2) } } };

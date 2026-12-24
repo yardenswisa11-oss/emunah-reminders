@@ -37,7 +37,7 @@ import loyaltyBg from "@/assets/loyalty-bg.jpg.asset.json";
 import logoShop from "@/assets/logo-shop.png";
 import { isScarfProduct } from "@/lib/shopCampaignLinks";
 import { SHOP_CATEGORIES, productInCategory, shopCategoryPath } from "@/lib/shopCategories";
-import { shopColorCards } from "@/lib/shopColorCards";
+import { bestsellerColorCards, shopColorCards, type PurchasedVariant } from "@/lib/shopColorCards";
 
 const CATEGORY_IMAGES: Record<string, string> = {
   evening: catEvening,
@@ -67,7 +67,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
   }, []);
   const [activeCat, setActiveCat] = useState<string>("all");
   const [filters, setFilters] = useState({ ...EMPTY_SHOP_FILTERS });
-  const [bestsellerIds, setBestsellerIds] = useState<string[]>([]);
+  const [bestsellerSales, setBestsellerSales] = useState<PurchasedVariant[]>([]);
   const [categoryOverrides, setCategoryOverrides] = useState<
     Record<string, { image_url?: string | null; label?: string | null; subtitle?: string | null }>
   >({});
@@ -113,8 +113,8 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
 
   useEffect(() => {
     (async () => {
-      const { data, error } = await supabase.rpc("get_bestsellers", { _limit: 12 });
-      if (!error && data) setBestsellerIds((data as any[]).map((r) => r.product_id));
+      const { data, error } = await supabase.rpc("get_bestseller_variants", { _limit: 12 });
+      if (!error && data) setBestsellerSales(data);
     })();
   }, []);
 
@@ -546,12 +546,11 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
 
 
 
-        {/* Bestsellers gallery — populated automatically as stock decreases */}
+        {/* Bestsellers gallery — only colors present in eligible orders */}
         {(() => {
           // A category/search landing must show its selected products, not unrelated bestsellers.
           if (catParam || searchQ) return null;
-          const byId = new Map(products.map((p) => [p.node.id, p]));
-          const items = shopColorCards(bestsellerIds.map((id) => byId.get(id)).filter(Boolean) as ShopifyProduct[]);
+          const items = bestsellerColorCards(products, bestsellerSales);
           if (items.length === 0) return null;
           return (
             <section className="mb-12">

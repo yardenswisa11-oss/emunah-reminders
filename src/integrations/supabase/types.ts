@@ -1584,6 +1584,14 @@ export type Database = {
         Args: { _email: string }
         Returns: boolean
       }
+      get_bestseller_variants: {
+        Args: { _limit?: number }
+        Returns: {
+          product_id: string
+          sold: number
+          variant_id: string
+        }[]
+      }
       get_bestsellers: {
         Args: { _limit?: number }
         Returns: {
