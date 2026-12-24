@@ -1,3 +1,4 @@
+import { cardPhotoUrl } from "@/lib/shopPhotoThumb";
 import { useEffect, useRef, useState } from "react";
 import { Sparkles, Upload, X, Loader2, Wand2, RefreshCcw, Download, Camera, ZoomIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -323,7 +324,7 @@ const VirtualTryOn = () => {
               <h3 className="font-shop font-bold text-warm-white mb-2">2. בחרי מטפחת</h3>
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-64 overflow-y-auto p-1">
                 {products.map((p) => {
-                  const img = p.node.images.edges[0]?.node.url;
+                  const img = cardPhotoUrl(p.node.images.edges[0]?.node);
                   return (
                     <div
                       key={p.node.id}

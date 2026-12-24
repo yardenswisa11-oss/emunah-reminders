@@ -1,3 +1,4 @@
+import { cardPhotoUrl } from "@/lib/shopPhotoThumb";
 import { useState } from "react";
 import { ShoppingBag, Zap, Loader2, Check } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -41,7 +42,7 @@ export function ProductPurchaseDialog({ product, mode, quantity = 1, initialVari
       <DialogTitle className="pt-5 text-right font-shop text-xl text-gold">בחרי צבע</DialogTitle>
       <DialogDescription className="text-right">{product.node.title}</DialogDescription>
       <div className="h-48 flex items-center justify-center bg-secondary/20 rounded-lg overflow-hidden">
-        {image ? <img src={image.url} alt={image.altText || product.node.title} className="h-full w-full object-contain" /> : <p className="text-sm text-muted-foreground">אין תמונה לצבע {selected?.title}</p>}
+        {image ? <img src={cardPhotoUrl(image)} alt={image.altText || product.node.title} className="h-full w-full object-contain" /> : <p className="text-sm text-muted-foreground">אין תמונה לצבע {selected?.title}</p>}
       </div>
       <div className="grid grid-cols-2 gap-2" role="group" aria-label="צבעים זמינים">
         {variants.map((variant) => {

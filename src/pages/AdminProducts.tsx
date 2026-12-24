@@ -43,6 +43,8 @@ import { toast } from "@/hooks/use-toast";
 import { remapVariantImages, orderMoveToFront, orderRemove, orderSwap } from "@/lib/imageRemap";
 import { MAIN_PRODUCT_CATEGORIES, hasMainProductCategory } from "@/lib/shopCategories";
 import { removeUnusedShopPhotos } from "@/lib/shopPhotoCleanup";
+import { cardPhotoPath, makeCardPhoto } from "@/lib/shopPhotoThumb";
+import { lightenShopPhotos } from "@/lib/cardPhotoBackfill";
 
 type Variant = {
   id?: string;
@@ -56,6 +58,7 @@ type Variant = {
 type Image = {
   id?: string;
   url: string;
+  thumb_url?: string | null;
   alt_text?: string | null;
   position: number;
   _file?: File;
@@ -145,6 +148,17 @@ const AdminProducts = () => {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const [photoWork, setPhotoWork] = useState<{ done: number; total: number } | null>(null);
+
+  // Older photos get their light shop copy once, quietly, while the admin works.
+  useEffect(() => {
+    if (isAdmin !== true) return;
+    let live = true;
+    void lightenShopPhotos(supabase, shrinkPhoto, (done, total) => { if (live) setPhotoWork({ done, total }); })
+      .catch(() => undefined)
+      .finally(() => { if (live) setPhotoWork(null); });
+    return () => { live = false; };
+  }, [isAdmin]);
   const [loading, setLoading] = useState(true);
   const [products, setProducts] = useState<any[]>([]);
   const [form, setForm] = useState<FormState>(empty);
@@ -467,7 +481,7 @@ const AdminProducts = () => {
     }));
 
   // -------- upload + save --------
-  const uploadFile = async (original: File): Promise<string> => {
+  const uploadFile = async (original: File): Promise<{ url: string; thumb_url: string | null }> => {
     const file = await shrinkPhoto(original);
     const ext = file.name.split(".").pop() || "jpg";
     const path = `${crypto.randomUUID()}.${ext}`;
@@ -479,7 +493,20 @@ const AdminProducts = () => {
       .from("product-images")
       .createSignedUrl(path, SIGNED_URL_EXPIRY);
     if (error || !data?.signedUrl) throw error || new Error("שגיאה ביצירת URL");
-    return data.signedUrl;
+    return { url: data.signedUrl, thumb_url: await uploadCardPhoto(file, path) };
+  };
+
+  // Light copy for the shop cards; any failure just leaves the full photo in use.
+  const uploadCardPhoto = async (file: File, path: string): Promise<string | null> => {
+    const small = await makeCardPhoto(file);
+    if (!small) return null;
+    const thumbPath = cardPhotoPath(path);
+    const { error: upErr } = await supabase.storage
+      .from("product-images")
+      .upload(thumbPath, small, { cacheControl: "31536000", upsert: true, contentType: "image/webp" });
+    if (upErr) return null;
+    const { data } = await supabase.storage.from("product-images").createSignedUrl(thumbPath, SIGNED_URL_EXPIRY);
+    return data?.signedUrl ?? null;
   };
 
   const submit = async (e: React.FormEvent) => {
@@ -503,11 +530,11 @@ const AdminProducts = () => {
       const slug = form.slug.trim() || slugify(form.title);
 
       // 1) upload any new image files
-      const finalImages: { url: string; alt_text: string | null; position: number }[] = [];
+      const finalImages: { url: string; thumb_url: string | null; alt_text: string | null; position: number }[] = [];
       for (let i = 0; i < form.images.length; i++) {
         const img = form.images[i];
-        const url = img._file ? await uploadFile(img._file) : img.url;
-        finalImages.push({ url, alt_text: img.alt_text || form.title, position: i });
+        const saved = img._file ? await uploadFile(img._file) : { url: img.url, thumb_url: img.thumb_url ?? null };
+        finalImages.push({ ...saved, alt_text: img.alt_text || form.title, position: i });
       }
 
       const productPayload = {
@@ -585,7 +612,7 @@ const AdminProducts = () => {
     const { data, error } = await supabase
       .from("products")
       .select(
-        "id, slug, title, description, product_type, tags, price, active, product_images(id, url, alt_text, position), product_variants(id, title, price, stock, options, position)"
+        "id, slug, title, description, product_type, tags, price, active, product_images(id, url, thumb_url, alt_text, position), product_variants(id, title, price, stock, options, position)"
       )
       .eq("id", id)
       .single();
@@ -607,6 +634,7 @@ const AdminProducts = () => {
       images: imgs.map((im: any) => ({
         id: im.id,
         url: im.url,
+        thumb_url: im.thumb_url ?? null,
         alt_text: im.alt_text,
         position: im.position,
       })),
@@ -670,6 +698,11 @@ const AdminProducts = () => {
       <div className="container max-w-5xl mx-auto">
         <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
           <h1 className="text-3xl font-heading font-bold text-gradient-gold">ניהול חנות</h1>
+          {photoWork && (
+            <p role="status" className="w-full text-sm text-muted-foreground">
+              מכינה תמונות קלות לחנות… {photoWork.done} מתוך {photoWork.total}. אפשר להמשיך לעבוד, רק לא לסגור את העמוד.
+            </p>
+          )}
           <div className="flex gap-2 flex-wrap">
             <Button asChild variant="outline" size="sm">
               <Link to="/admin/orders">

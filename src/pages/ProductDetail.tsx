@@ -1,3 +1,4 @@
+import { cardPhotoUrl } from "@/lib/shopPhotoThumb";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { metaTrack } from "@/lib/metaPixel";
 import { Link, useParams, useSearchParams } from "@/lib/router-compat";
@@ -292,7 +293,7 @@ const ProductDetail = () => {
                             activeImg === i && !missingVariantImage ? "border-gold shadow-gold" : "border-gold/20 opacity-70 hover:opacity-100"
                           )}
                         >
-                          <img src={img.node.url} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover object-top bg-secondary/20" />
+                          <img src={cardPhotoUrl(img.node)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover object-top bg-secondary/20" />
                         </button>
 
                       ))}
@@ -444,7 +445,7 @@ const ProductDetail = () => {
                           activeImg === i && !missingVariantImage ? "border-gold shadow-gold" : "border-gold/20 opacity-70 hover:opacity-100"
                         )}
                       >
-                        <img src={img.node.url} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain object-top bg-secondary/20" />
+                        <img src={cardPhotoUrl(img.node)} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain object-top bg-secondary/20" />
                       </button>
                     ))}
                   </div>

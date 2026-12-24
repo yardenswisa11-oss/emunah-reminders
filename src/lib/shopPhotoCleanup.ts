@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { cardPhotoPath } from "./shopPhotoThumb";
 
 const MARKER = "/storage/v1/object/sign/product-images/";
 
@@ -35,7 +36,8 @@ export async function removeUnusedShopPhotos(client: SupabaseClient<Database>, u
     if (unused) removable.push(path);
   }
   if (removable.length === 0) return [];
-  const { error } = await client.storage.from("product-images").remove(removable);
+  // The small card copy goes together with its photo.
+  const { error } = await client.storage.from("product-images").remove([...removable, ...removable.map(cardPhotoPath)]);
   if (error) { console.error("Removed shop photo cleanup failed", error.message); return []; }
   return removable;
 }

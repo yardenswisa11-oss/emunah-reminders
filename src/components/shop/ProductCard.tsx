@@ -11,6 +11,7 @@ import { PriceTag } from "./PriceTag";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { colorCardDetails } from "@/lib/shopColorCards";
+import { cardPhotoUrl } from "@/lib/shopPhotoThumb";
 
 function getVariantColors(product: ShopifyProduct) {
   const colors: string[] = [];
@@ -92,7 +93,7 @@ export const ProductCard = ({ product, variantId }: { product: ShopifyProduct; v
         {image ? (
           <>
             <img
-              src={image.url}
+              src={cardPhotoUrl(image)}
               alt={details.variant ? details.title : image.altText || node.title}
               loading="lazy"
               decoding="async"
@@ -109,7 +110,7 @@ export const ProductCard = ({ product, variantId }: { product: ShopifyProduct; v
             />
             {image2 && (
               <img
-                src={image2.url}
+                src={cardPhotoUrl(image2)}
                 alt={image2.altText || node.title}
                 loading="lazy"
                 decoding="async"

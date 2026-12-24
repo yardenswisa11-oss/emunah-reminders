@@ -29,7 +29,7 @@ describe("removed shop photos", () => {
   it("deletes a photo nothing shows any more", async () => {
     const c = client({});
     expect(await removeUnusedShopPhotos(c.api, [link("old.jpg"), link("old.jpg")])).toEqual(["old.jpg"]);
-    expect(c.remove).toHaveBeenCalledWith(["old.jpg"]);
+    expect(c.remove).toHaveBeenCalledWith(["old.jpg", "thumbs/old.webp"]);
   });
   it("keeps a photo still shown on a product, a category or a past order", async () => {
     for (const counts of [{ product_images: 1 }, { category_images: 1 }, { order_items: 2 }]) {

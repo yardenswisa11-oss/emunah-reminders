@@ -239,6 +239,13 @@
       "when": 1798117532272,
       "tag": "0033_category_promotion_labels",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1798119630057,
+      "tag": "0034_product_image_card_photos",
+      "breakpoints": true
     }
   ]
 }

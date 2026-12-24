@@ -18,7 +18,7 @@ export interface ShopifyProduct {
       minVariantPrice: { amount: string; currencyCode: string };
     };
     images: {
-      edges: Array<{ node: { url: string; altText: string | null } }>;
+      edges: Array<{ node: { url: string; thumbUrl?: string | null; altText: string | null } }>;
     };
     variants: {
       edges: Array<{
@@ -56,7 +56,7 @@ type DbProduct = {
   price: number | string;
   active: boolean;
   sort_order: number;
-  product_images: Array<{ url: string; alt_text: string | null; position: number }>;
+  product_images: Array<{ url: string; thumb_url: string | null; alt_text: string | null; position: number }>;
   product_variants: Array<{
     id: string;
     title: string;
@@ -69,7 +69,7 @@ type DbProduct = {
 
 const SELECT_FIELDS = `
   id, slug, title, description, product_type, tags, price, active, sort_order,
-  product_images ( url, alt_text, position ),
+  product_images ( url, thumb_url, alt_text, position ),
   product_variants ( id, title, price, stock, options, position )
 `;
 
@@ -134,7 +134,7 @@ function toShopifyProduct(p: DbProduct): ShopifyProduct {
       },
       images: {
         edges: sortedImages.map((img) => ({
-          node: { url: img.url, altText: img.alt_text },
+          node: { url: img.url, thumbUrl: img.thumb_url, altText: img.alt_text },
         })),
       },
       variants: {

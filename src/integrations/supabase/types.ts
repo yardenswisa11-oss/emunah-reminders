@@ -1013,6 +1013,7 @@ export type Database = {
           id: string
           position: number
           product_id: string
+          thumb_url: string | null
           url: string
         }
         ComputedFields: never
@@ -1022,6 +1023,7 @@ export type Database = {
           id?: string
           position?: number
           product_id: string
+          thumb_url?: string | null
           url: string
         }
         Update: {
@@ -1030,6 +1032,7 @@ export type Database = {
           id?: string
           position?: number
           product_id?: string
+          thumb_url?: string | null
           url?: string
         }
         Relationships: [
