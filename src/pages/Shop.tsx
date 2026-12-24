@@ -390,57 +390,52 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                   key={c.key}
                   to={shopCategoryPath(c.key)}
                   aria-label={label}
-                  className={`group relative block aspect-[3/6] overflow-hidden rounded-2xl transition-all duration-500 bg-black ${
+                  className={`group relative flex flex-col overflow-hidden rounded-2xl transition-all duration-500 bg-black ${
                     isActive
                       ? "ring-2 ring-gold shadow-gold-lg -translate-y-0.5"
                       : "ring-1 ring-gold/30 hover:ring-gold/70 hover:-translate-y-0.5 hover:shadow-gold"
                   }`}
                 >
-                  {c.key === "daily" && promoText && (
-                    <div className="absolute inset-x-3 top-5 z-20 hidden rounded-xl border border-gold/60 bg-black/90 px-2 py-3 text-center text-gold md:block md:inset-x-4 md:top-6">
-                      <p dir="ltr" className="font-shop text-3xl font-bold leading-none md:text-4xl">{promoText}</p>
-                      {promoText === "2+1" && <p className="mt-2 font-shop text-sm font-bold leading-snug md:text-lg">קונים 2 מקבלים 1 מתנה</p>}
-                    </div>
-                  )}
                   {/* Image - contained to show full picture */}
-                  <img
-                    src={img}
-                    alt={label}
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-contain transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
-                  />
-
-                  {/* Subtle bottom-only gradient so label is readable but image stays visible */}
-                  <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black via-black/70 to-transparent pointer-events-none" />
+                  <div className="relative aspect-[3/4] w-full shrink-0 overflow-hidden bg-black">
+                    <img
+                      src={img}
+                      alt={label}
+                      loading="lazy"
+                      className="h-full w-full object-contain transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black to-transparent" />
+                  </div>
 
                   {/* Corner ornaments */}
-                  <div className="pointer-events-none absolute top-2 right-2 h-3 w-3 border-t border-r border-gold/70 rounded-tr" />
-                  <div className="pointer-events-none absolute top-2 left-2 h-3 w-3 border-t border-l border-gold/70 rounded-tl" />
-                  <div className="pointer-events-none absolute bottom-2 right-2 h-3 w-3 border-b border-r border-gold/70 rounded-br" />
-                  <div className="pointer-events-none absolute bottom-2 left-2 h-3 w-3 border-b border-l border-gold/70 rounded-bl" />
+                  <div className="pointer-events-none absolute top-2 right-2 z-20 h-3 w-3 border-t border-r border-gold/70 rounded-tr" />
+                  <div className="pointer-events-none absolute top-2 left-2 z-20 h-3 w-3 border-t border-l border-gold/70 rounded-tl" />
+                  <div className="pointer-events-none absolute bottom-2 right-2 z-20 h-3 w-3 border-b border-r border-gold/70 rounded-br" />
+                  <div className="pointer-events-none absolute bottom-2 left-2 z-20 h-3 w-3 border-b border-l border-gold/70 rounded-bl" />
 
                   {/* Shine sweep on hover */}
-                  <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12" />
+                  <div className="pointer-events-none absolute inset-0 z-10 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12" />
 
-
-                  {/* Label block */}
-                  <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4 text-center z-20">
-                    <div className="mx-auto mb-1 h-px w-8 bg-gradient-to-r from-transparent via-gold to-transparent" />
-                    <h3 className="font-shop text-base md:text-xl font-bold text-transparent bg-clip-text bg-gradient-gold tracking-wide leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+                  {/* Label block on solid black below the image */}
+                  <div className="relative z-20 flex flex-1 flex-col items-center bg-black px-2.5 pb-3 pt-2.5 md:px-4 md:pb-4 md:pt-3 text-center">
+                    <div className="mx-auto mb-1.5 h-px w-8 bg-gradient-to-r from-transparent via-gold to-transparent" />
+                    <h3 className="font-shop text-base md:text-xl font-bold text-transparent bg-clip-text bg-gradient-gold tracking-wide leading-tight">
                       {label}
                     </h3>
-                    {promoText && (
-                      <div className={`mt-2 rounded-lg border border-gold/60 bg-black/95 px-2 py-2 text-gold ${c.key === "daily" ? "md:hidden" : ""}`}>
-                        <p dir="ltr" className="font-shop text-xl md:text-2xl font-bold leading-tight break-words">{promoText}</p>
-                        {promoText === "2+1" && <p className="mt-1 font-shop text-sm font-bold leading-snug">קונים 2 מקבלים 1 מתנה</p>}
-                      </div>
-                    )}
-                    <p className="mt-0.5 text-[9px] md:text-xs text-warm-white/85 tracking-[0.25em] uppercase font-shop">
+                    <p className="mt-1 text-[10px] md:text-xs text-warm-white/85 tracking-[0.2em] uppercase font-shop">
                       {subtitle}
                     </p>
-                    <div className={`mx-auto mt-1.5 h-[2px] rounded-full bg-gradient-gold transition-all duration-500 ${
-                      isActive ? "w-14 opacity-100" : "w-6 opacity-60 group-hover:w-12 group-hover:opacity-100"
-                    }`} />
+                    {promoText && (
+                      <div className="mt-2.5 w-full rounded-lg border border-gold/60 bg-black px-2 py-1.5 md:py-2 text-gold">
+                        <p dir="ltr" className="font-shop text-lg md:text-2xl font-bold leading-tight break-words">{promoText}</p>
+                        {promoText === "2+1" && <p className="mt-0.5 font-shop text-xs md:text-sm font-bold leading-snug">קונים 2 מקבלים 1 מתנה</p>}
+                      </div>
+                    )}
+                    <div className="mt-auto pt-2.5">
+                      <div className={`mx-auto h-[2px] rounded-full bg-gradient-gold transition-all duration-500 ${
+                        isActive ? "w-14 opacity-100" : "w-6 opacity-60 group-hover:w-12 group-hover:opacity-100"
+                      }`} />
+                    </div>
                   </div>
                 </Link>
               );
