@@ -11,7 +11,7 @@ describe("shop category pages", () => {
 
   it("gives every category its own page address and unique title", () => {
     const paths = SHOP_CATEGORIES.map((c) => shopCategoryPath(c.key));
-    expect(paths).toEqual(["/shop/evening", "/shop/special", "/shop/premium", "/shop/daily", "/shop/square", "/shop/volume"]);
+    expect(paths).toEqual(["/shop/evening", "/shop/special", "/shop/premium", "/shop/daily", "/shop/long", "/shop/square", "/shop/volume"]);
     expect(new Set(SHOP_CATEGORIES.map((c) => c.seoTitle)).size).toBe(SHOP_CATEGORIES.length);
   });
 
@@ -27,6 +27,15 @@ describe("shop category pages", () => {
 
   it("does not recognise an unknown category", () => {
     expect(findShopCategory("nope")).toBeUndefined();
+  });
+
+  it("accepts long scarves as a main category and includes them in the everyday filter", () => {
+    expect(hasMainProductCategory(["לונגים"])).toBe(true);
+    expect(productInCategory(["לונגים"], findShopCategory("long")!)).toBe(true);
+    expect(productInCategory(["מטפחות מרובעות"], findShopCategory("long")!)).toBe(false);
+    expect(productInDailySelection(["לונגים"], "long")).toBe(true);
+    expect(productInDailySelection(["לונגים"])).toBe(true);
+    expect(productInDailySelection(["לונגים"], "square")).toBe(false);
   });
 
   it("includes both long and square scarves in the everyday all selection", () => {

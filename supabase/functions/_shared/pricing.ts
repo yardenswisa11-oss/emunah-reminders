@@ -10,7 +10,7 @@ export const LAUNCH_CATEGORIES = ["מטפחות משולבות", "מטפחות �
 /** false = no stacking: the club % applies only to items without the launch discount. */
 export const CLUB_STACKS_WITH_LAUNCH = false;
 
-export const BOGO_CATEGORIES = ["מטפחות יומיומיות", "מטפחות מרובעות"];
+export const BOGO_CATEGORIES = ["מטפחות יומיומיות", "לונגים", "מטפחות מרובעות"];
 export function isBogoCategory(types?: string[] | string | null): boolean {
   return (Array.isArray(types) ? types : types ? [types] : []).some((t) => BOGO_CATEGORIES.includes(t));
 }

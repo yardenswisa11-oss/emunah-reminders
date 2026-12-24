@@ -16,7 +16,7 @@ export type ShopCategory = {
 /** Main category selection is shared by full and quick product saves. */
 export const MAIN_PRODUCT_CATEGORIES: readonly string[] = [
   "מטפחות פרימיום", "מטפחות משולבות", "מטפחות בעיצוב מיוחד",
-  "מטפחות יומיומיות", "מטפחות מרובעות", "נפחים", "סייל",
+  "מטפחות יומיומיות", "לונגים", "מטפחות מרובעות", "נפחים", "סייל",
 ];
 export function hasMainProductCategory(types: readonly string[]): boolean {
   return types.some((type) => MAIN_PRODUCT_CATEGORIES.includes(type));
@@ -57,10 +57,19 @@ export const SHOP_CATEGORIES: readonly ShopCategory[] = [
     key: "daily",
     label: "מטפחות יומיום",
     subtitle: "לכל יום",
-    match: ["מטפחות יומיומיות"],
+    match: ["מטפחות יומיומיות", "לונגים"],
     seoTitle: "מטפחות יומיום | באמונה שלמה",
     seoDescription: "מטפחות יומיום במגוון דגמים וצבעים — בחרי את המטפחת שלך בחנות באמונה שלמה.",
     intro: "מטפחות נוחות ויפות לכל יום.",
+  },
+  {
+    key: "long",
+    label: "לונגים",
+    subtitle: "מטפחות ארוכות",
+    match: ["לונגים"],
+    seoTitle: "מטפחות לונגים | באמונה שלמה",
+    seoDescription: "מטפחות לונגים במגוון דגמים וצבעים בחנות באמונה שלמה.",
+    intro: "מטפחות ארוכות למגוון סגנונות קשירה.",
   },
   {
     key: "square",
@@ -101,7 +110,7 @@ export function shopCategoryPath(key: string): string {
 
 export function productInDailySelection(types: readonly string[] | undefined, shape?: string): boolean {
   const square = types?.includes("מטפחות מרובעות") ?? false;
-  const long = (types?.includes("מטפחות יומיומיות") ?? false) && !square;
+  const long = (types?.some((type) => type === "מטפחות יומיומיות" || type === "לונגים") ?? false) && !square;
   if (shape === "long") return long;
   if (shape === "square") return square;
   return long || square;

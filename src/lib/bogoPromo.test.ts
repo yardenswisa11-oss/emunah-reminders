@@ -11,10 +11,15 @@ const item = (type: string, price: number, quantity = 1): CartItem => ({
   } },
 });
 describe("2+1 cart and checkout preview", () => {
-  it("recognises only the two selected categories", () => {
+  it("recognises everyday, long and square scarves", () => {
     expect(isBogoCategory(["מטפחות יומיומיות"])).toBe(true);
     expect(isBogoCategory(["מטפחות מרובעות"])).toBe(true);
+    expect(isBogoCategory(["לונגים"])).toBe(true);
     expect(isBogoCategory(["מטפחות פרימיום"])).toBe(false);
+  });
+  it("keeps long scarves in the mixed everyday 2+1 offer", () => {
+    const promo = calcPromo([item("לונגים", 60, 2), item("מטפחות מרובעות", 80)]);
+    expect([promo.bogoDiscount, promo.total]).toEqual([60, 140]);
   });
   it("matches the server discount for mixed categories and excludes the group from coupons", () => {
     const promo = calcPromo([item("מטפחות יומיומיות", 60, 2), item("מטפחות מרובעות", 80), item("מטפחות פרימיום", 200)]);

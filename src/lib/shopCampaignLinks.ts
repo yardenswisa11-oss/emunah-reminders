@@ -8,7 +8,7 @@ export const GOOGLE_SHOP_TARGETS: CampaignTarget[] = [
 
 const TARGET_BY_KEY = new Map(GOOGLE_SHOP_TARGETS.map((t) => [t.key, t]));
 
-const SCARF_TYPES = ["מטפחות פרימיום", "מטפחות משולבות", "מטפחות בעיצוב מיוחד", "מטפחות יומיומיות", "מטפחות מרובעות"];
+const SCARF_TYPES = ["מטפחות פרימיום", "מטפחות משולבות", "מטפחות בעיצוב מיוחד", "מטפחות יומיומיות", "לונגים", "מטפחות מרובעות"];
 
 export function isScarfProduct(types: readonly string[] | undefined): boolean {
   return types?.some((type) => SCARF_TYPES.includes(type)) ?? false;
