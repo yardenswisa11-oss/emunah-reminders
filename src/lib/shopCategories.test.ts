@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SHOP_CATEGORIES, hasMainProductCategory, findShopCategory, productInCategory, shopCategoryPath } from "./shopCategories";
+import { SHOP_CATEGORIES, hasMainProductCategory, findShopCategory, productInCategory, shopCategoryPath, productInDailySelection } from "./shopCategories";
 
 describe("shop category pages", () => {
   it("shows a product only in the category of its exact type", () => {
@@ -27,5 +27,21 @@ describe("shop category pages", () => {
 
   it("does not recognise an unknown category", () => {
     expect(findShopCategory("nope")).toBeUndefined();
+  });
+
+  it("includes both long and square scarves in the everyday all selection", () => {
+    expect(productInDailySelection(["מטפחות יומיומיות"])).toBe(true);
+    expect(productInDailySelection(["מטפחות מרובעות"])).toBe(true);
+    expect(productInDailySelection(["מטפחות פרימיום"])).toBe(false);
+    expect(productInDailySelection(undefined)).toBe(false);
+  });
+
+  it("separates long scarves from squares, including products tagged with both", () => {
+    expect(productInDailySelection(["מטפחות יומיומיות"], "long")).toBe(true);
+    expect(productInDailySelection(["מטפחות מרובעות"], "long")).toBe(false);
+    expect(productInDailySelection(["מטפחות יומיומיות", "מטפחות מרובעות"], "long")).toBe(false);
+    expect(productInDailySelection(["מטפחות יומיומיות"], "square")).toBe(false);
+    expect(productInDailySelection(["מטפחות מרובעות"], "square")).toBe(true);
+    expect(productInDailySelection(["מטפחות יומיומיות", "מטפחות מרובעות"], "square")).toBe(true);
   });
 });

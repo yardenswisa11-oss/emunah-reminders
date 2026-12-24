@@ -98,3 +98,11 @@ export function productInCategory(
 export function shopCategoryPath(key: string): string {
   return `/shop/${key}`;
 }
+
+export function productInDailySelection(types: readonly string[] | undefined, shape?: string): boolean {
+  const square = types?.includes("מטפחות מרובעות") ?? false;
+  const long = (types?.includes("מטפחות יומיומיות") ?? false) && !square;
+  if (shape === "long") return long;
+  if (shape === "square") return square;
+  return long || square;
+}

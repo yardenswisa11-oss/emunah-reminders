@@ -1,10 +1,10 @@
-import { createFileRoute, getRouteApi, notFound, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi, notFound, Link as FilterLink, type ErrorComponentProps } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Link } from "@/lib/router-compat";
 import { seoHead, SITE_CANONICAL_URL } from "@/lib/seo";
 import { STOREFRONT_PRODUCTS_QUERY, storefrontApiRequest, type ShopifyProduct } from "@/lib/shopify";
-import { SHOP_CATEGORIES, findShopCategory, productInCategory, shopCategoryPath } from "@/lib/shopCategories";
+import { SHOP_CATEGORIES, findShopCategory, productInCategory, shopCategoryPath, productInDailySelection } from "@/lib/shopCategories";
 import ShopHeader from "@/components/shop/ShopHeader";
 import ShopFooter from "@/components/shop/ShopFooter";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
@@ -16,6 +16,8 @@ import { EMPTY_SHOP_FILTERS, filterShopProducts } from "@/lib/shopFilters";
 import { shopColorCards } from "@/lib/shopColorCards";
 
 export const Route = createFileRoute("/shop_/$category")({
+  validateSearch: (search: Record<string, unknown>): { shape?: string } =>
+    typeof search["shape"] === "string" ? { shape: search["shape"] } : {},
   // Products are loaded on the server so Google and link previews see the full category.
   loader: async ({ params }) => {
     const category = findShopCategory(params.category);
@@ -28,7 +30,9 @@ export const Route = createFileRoute("/shop_/$category")({
     return {
       key: category.key,
       label: overrideRes.data?.label || category.label,
-      products: all.filter((p) => productInCategory(p.node.productType, category)),
+      products: all.filter((p) => category.key === "daily"
+        ? productInDailySelection(p.node.productType)
+        : productInCategory(p.node.productType, category)),
     };
   },
   head: ({ params, loaderData }) => {
@@ -64,10 +68,15 @@ const routeApi = getRouteApi("/shop_/$category");
 
 function CategoryPage() {
   const { key, label, products } = routeApi.useLoaderData();
+  const { shape } = routeApi.useSearch();
+  const selectedShape = shape === "long" || shape === "square" ? shape : "all";
   const category = findShopCategory(key);
   const others = SHOP_CATEGORIES.filter((c) => c.key !== key);
   const [filters, setFilters] = useState({ ...EMPTY_SHOP_FILTERS });
-  const filtered = useMemo(() => filterShopProducts(products, filters), [products, filters]);
+  const filtered = useMemo(() => filterShopProducts(
+    key === "daily" ? products.filter((p) => productInDailySelection(p.node.productType, selectedShape)) : products,
+    filters,
+  ), [products, filters, key, selectedShape]);
   const cards = useMemo(() => shopColorCards(filtered), [filtered]);
   const totalCards = useMemo(() => shopColorCards(products).length, [products]);
 
@@ -91,6 +100,24 @@ function CategoryPage() {
           </p>
         </header>
 
+        {key === "daily" && (
+          <nav aria-label="סינון מטפחות יומיום" className="mb-6 flex flex-wrap gap-3">
+            {[{ value: "all", label: "הכול" }, { value: "long", label: "לונגים" }, { value: "square", label: "מרובעות" }].map((option) => (
+              <FilterLink
+                key={option.value}
+                to="/shop/$category"
+                params={{ category: "daily" }}
+                search={option.value === "all" ? {} : { shape: option.value }}
+                resetScroll={false}
+                activeOptions={{ exact: true, includeSearch: true }}
+                aria-current={selectedShape === option.value ? "page" : undefined}
+                className={`rounded-full px-6 py-3 text-base font-shop font-bold transition-colors ${selectedShape === option.value ? "bg-gradient-gold text-black shadow-gold" : "border border-gold/40 text-gold hover:bg-gold/10"}`}
+              >
+                {option.label}
+              </FilterLink>
+            ))}
+          </nav>
+        )}
         <ShopFilters key={key} value={filters} onChange={setFilters} count={cards.length} />
         {filtered.length === 0 ? (
           <div className="py-16 text-center space-y-4">
