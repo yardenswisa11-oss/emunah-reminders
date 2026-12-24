@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Link } from "@/lib/router-compat";
 import { seoHead, SITE_CANONICAL_URL } from "@/lib/seo";
 import { STOREFRONT_PRODUCTS_QUERY, storefrontApiRequest, type ShopifyProduct } from "@/lib/shopify";
-import { SHOP_CATEGORIES, findShopCategory, productInCategory, shopCategoryPath, productInDailySelection } from "@/lib/shopCategories";
+import { SHOP_CATEGORIES, findShopCategory, productInCategory, shopCategoryPath, productInDailySelection, categoryPromotionText } from "@/lib/shopCategories";
 import ShopHeader from "@/components/shop/ShopHeader";
 import ShopFooter from "@/components/shop/ShopFooter";
 import NewsletterPopup from "@/components/shop/NewsletterPopup";
@@ -28,12 +28,13 @@ export const Route = createFileRoute("/shop_/$category")({
     if (!category) throw notFound();
     const [productsRes, overrideRes] = await Promise.all([
       storefrontApiRequest(STOREFRONT_PRODUCTS_QUERY, { first: 200 }),
-      supabase.from("category_images").select("label").eq("key", category.key).maybeSingle(),
+      supabase.from("category_images").select("label, promo_text").eq("key", category.key).maybeSingle(),
     ]);
     const all: ShopifyProduct[] = productsRes?.data?.products?.edges ?? [];
     return {
       key: category.key,
       label: overrideRes.data?.label || category.label,
+      promotionText: categoryPromotionText(category.key, overrideRes.data?.promo_text),
       products: all.filter((p) => category.key === "daily"
         ? productInDailySelection(p.node.productType)
         : productInCategory(p.node.productType, category)),
@@ -84,7 +85,7 @@ function CategoryPending() {
 }
 
 function CategoryPage() {
-  const { key, label, products } = routeApi.useLoaderData();
+  const { key, label, products, promotionText } = routeApi.useLoaderData();
   const { shape } = routeApi.useSearch();
   const selectedShape = shape === "long" || shape === "square" ? shape : "all";
   const category = findShopCategory(key);
@@ -108,6 +109,14 @@ function CategoryPage() {
         </nav>
 
         <header className="mb-8 border-b border-gold/15 pb-6 text-right">
+          {promotionText && (
+            <div className="mb-4 inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-gold/45 bg-gold/10 px-5 py-3 text-gold">
+              <span className="font-shop text-xl md:text-2xl font-extrabold">{promotionText}</span>
+              {promotionText === "2+1" && (
+                <span className="font-shop text-sm md:text-base font-bold">קונים 2 מקבלים 1 מתנה</span>
+              )}
+            </div>
+          )}
           <h1 className="font-shop text-3xl md:text-5xl font-extrabold text-gradient-gold leading-tight">{label}</h1>
           {category && (
             <p className="mt-3 max-w-2xl text-sm md:text-base text-warm-white/80 leading-relaxed">{category.intro}</p>
