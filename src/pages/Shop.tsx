@@ -16,8 +16,6 @@ import PromoBanner from "@/components/shop/PromoBanner";
 import CarouselRow from "@/components/shop/CarouselRow";
 
 import ShopBenefits from "@/components/shop/ShopBenefits";
-import { DAILY_SCARVES_WHATSAPP_URL } from "@/components/shop/DailyScarvesBanner";
-import dailyScarvesModel from "@/assets/daily-scarves-model-small.jpg.asset.json";
 import { Loader2, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Crown, Gift, Heart, Star, ChevronLeft } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import {
@@ -397,6 +395,12 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                       : "ring-1 ring-gold/30 hover:ring-gold/70 hover:-translate-y-0.5 hover:shadow-gold"
                   }`}
                 >
+                  {c.key === "daily" && (
+                    <div className="absolute inset-x-3 top-5 z-20 rounded-xl border border-gold/60 bg-black/90 px-2 py-3 text-center text-gold md:inset-x-4 md:top-6">
+                      <p dir="ltr" className="font-shop text-3xl font-bold leading-none md:text-4xl">2+1</p>
+                      <p className="mt-2 font-shop text-sm font-bold leading-snug md:text-lg">קונים 2 מקבלים 1 מתנה</p>
+                    </div>
+                  )}
                   {/* Image - contained to show full picture */}
                   <img
                     src={img}
@@ -434,41 +438,6 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                 </Link>
               );
             })}
-            {/* Everyday scarves → WhatsApp (full-width below the evening categories) */}
-            <a
-              href={DAILY_SCARVES_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="מטפחות יומיום — קונים 2 מקבלים 1 מתנה, 2+1, 60 ₪ למטפחת, רק 40 ₪ למטפחת בקניית 3 — לצפייה בדגמים בוואטסאפ"
-              className="group col-span-2 md:col-span-4 overflow-hidden rounded-2xl border border-gold/25 bg-navy"
-            >
-              <div className="grid grid-cols-[52%_minmax(0,1fr)] items-stretch md:grid-cols-[45%_minmax(0,1fr)]">
-                <img
-                  src={dailyScarvesModel.url}
-                  alt="מטפחת יומיום"
-                  loading="lazy"
-                  className="aspect-[3/4] h-full min-h-[280px] w-full object-cover object-top md:h-[420px]"
-                />
-                <div className="flex min-w-0 flex-col items-start justify-center gap-3 p-3 text-right md:gap-4 md:p-8">
-                  <h3 className="font-shop text-xl md:text-3xl font-bold leading-tight text-gold">
-                    מטפחות יומיום
-                  </h3>
-                  <p className="font-shop-body text-base md:text-xl text-warm-white">
-                    ✨ 60 ₪ למטפחת
-                  </p>
-                  <div className="w-full rounded-xl border border-gold/50 bg-gold/10 px-2 py-3 text-center text-gold md:px-4">
-                    <p dir="ltr" className="font-shop text-4xl font-bold leading-none md:text-6xl">2+1</p>
-                    <p className="mt-2 font-shop text-lg font-bold leading-tight md:text-2xl">קונים 2 מקבלים 1 מתנה</p>
-                  </div>
-                  <p className="font-shop-body text-sm md:text-lg font-semibold leading-snug text-warm-white">
-                    🔥 רק 40 ₪ למטפחת בקניית 3!
-                  </p>
-                  <span className="mt-1 inline-flex min-h-11 items-center justify-center rounded-lg bg-whatsapp px-3 py-2 text-sm md:text-base font-shop font-bold leading-snug text-whatsapp-foreground">
-                    לדגמים בוואטסאפ
-                  </span>
-                </div>
-              </div>
-            </a>
             </div>
           </div>
 
