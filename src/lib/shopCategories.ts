@@ -13,6 +13,15 @@ export type ShopCategory = {
   intro: string;
 };
 
+/** Main category selection is shared by full and quick product saves. */
+export const MAIN_PRODUCT_CATEGORIES: readonly string[] = [
+  "מטפחות פרימיום", "מטפחות משולבות", "מטפחות בעיצוב מיוחד",
+  "מטפחות יומיומיות", "מטפחות מרובעות", "נפחים", "סייל",
+];
+export function hasMainProductCategory(types: readonly string[]): boolean {
+  return types.some((type) => MAIN_PRODUCT_CATEGORIES.includes(type));
+}
+
 export const SHOP_CATEGORIES: readonly ShopCategory[] = [
   {
     key: "evening",
@@ -43,6 +52,24 @@ export const SHOP_CATEGORIES: readonly ShopCategory[] = [
     seoDescription:
       "מטפחות פרימיום יוקרתיות — תחרה, פייטים ועיטורי זהב בעבודת יד. משלוח חינם מעל 450 ₪.",
     intro: "תחרה, פייטים ועיטורי זהב בעבודת יד — קולקציית היוקרה שלנו.",
+  },
+  {
+    key: "daily",
+    label: "מטפחות יומיום",
+    subtitle: "לכל יום",
+    match: ["מטפחות יומיומיות"],
+    seoTitle: "מטפחות יומיום | באמונה שלמה",
+    seoDescription: "מטפחות יומיום במגוון דגמים וצבעים — בחרי את המטפחת שלך בחנות באמונה שלמה.",
+    intro: "מטפחות נוחות ויפות לכל יום.",
+  },
+  {
+    key: "square",
+    label: "מטפחות מרובעות",
+    subtitle: "מגוון קשירות",
+    match: ["מטפחות מרובעות"],
+    seoTitle: "מטפחות מרובעות | באמונה שלמה",
+    seoDescription: "מטפחות מרובעות במגוון דגמים וצבעים — בחרי את המטפחת שלך בחנות באמונה שלמה.",
+    intro: "מטפחות מרובעות למגוון סגנונות קשירה.",
   },
   {
     key: "volume",

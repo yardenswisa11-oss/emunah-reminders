@@ -41,6 +41,7 @@ import {
 import { Trash, RotateCcw, Gift, Crown } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { remapVariantImages, orderMoveToFront, orderRemove, orderSwap } from "@/lib/imageRemap";
+import { MAIN_PRODUCT_CATEGORIES, hasMainProductCategory } from "@/lib/shopCategories";
 import { removeUnusedShopPhotos } from "@/lib/shopPhotoCleanup";
 
 type Variant = {
@@ -67,6 +68,7 @@ const CATEGORY_OPTIONS = [
   "מטפחות בעיצוב מיוחד",
   "מטפחות שבת",
   "מטפחות יומיומיות",
+  "מטפחות מרובעות",
   "נפחים",
   "תחרה",
   "משי",
@@ -262,8 +264,8 @@ const AdminProducts = () => {
     try {
       const price = Number(draft.price);
       if (!Number.isFinite(price) || price < 0) throw new Error("מחיר לא תקין");
-      const hasMain = draft.product_type.some((c) => ["מטפחות פרימיום", "מטפחות משולבות", "מטפחות בעיצוב מיוחד", "נפחים", "סייל"].includes(c));
-      if (!hasMain) throw new Error("יש לבחור לפחות קטגוריה ראשית אחת (פרימיום/משולבות/עיצוב מיוחד/נפחים/סייל)");
+      const hasMain = hasMainProductCategory(draft.product_type);
+      if (!hasMain) throw new Error("יש לבחור לפחות קטגוריה ראשית אחת (פרימיום/משולבות/עיצוב מיוחד/יומיום/מרובעות/נפחים/סייל)");
       const { error: pErr } = await supabase
         .from("products")
         .update({ price, active: draft.active, description: draft.description || null, product_type: draft.product_type })
@@ -485,16 +487,11 @@ const AdminProducts = () => {
       toast({ title: "שם מוצר חסר", variant: "destructive" });
       return;
     }
-    const hasMainCategory =
-      form.product_type.includes("מטפחות פרימיום") ||
-      form.product_type.includes("מטפחות משולבות") ||
-      form.product_type.includes("מטפחות בעיצוב מיוחד") ||
-      form.product_type.includes("נפחים") ||
-      form.product_type.includes("סייל");
+    const hasMainCategory = hasMainProductCategory(form.product_type);
     if (!hasMainCategory) {
       toast({
         title: "חובה לבחור קטגוריה ראשית",
-        description: "יש לסמן 'מטפחות פרימיום', 'מטפחות משולבות', 'מטפחות בעיצוב מיוחד', 'נפחים' או 'סייל'.",
+        description: "יש לסמן 'מטפחות פרימיום', 'מטפחות משולבות', 'מטפחות בעיצוב מיוחד', 'יומיום', 'מרובעות', 'נפחים' או 'סייל'.",
         variant: "destructive",
       });
       return;
@@ -780,10 +777,10 @@ const AdminProducts = () => {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <Label>קטגוריות * (חובה לבחור 'פרימיום', 'משולבות', 'עיצוב מיוחד', 'נפחים' או 'סייל')</Label>
+                  <Label>קטגוריות * (חובה לבחור 'פרימיום', 'משולבות', 'עיצוב מיוחד', 'יומיום', 'מרובעות', 'נפחים' או 'סייל')</Label>
                   <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
                     {CATEGORY_OPTIONS.map((cat) => {
-                      const isRequired = cat === "מטפחות פרימיום" || cat === "מטפחות משולבות" || cat === "מטפחות בעיצוב מיוחד" || cat === "נפחים" || cat === "סייל";
+                      const isRequired = MAIN_PRODUCT_CATEGORIES.includes(cat);
                       return (
                         <label
                           key={cat}
@@ -1360,7 +1357,7 @@ const AdminProducts = () => {
                       <div className="mt-1 flex flex-wrap gap-1.5">
                         {CATEGORY_OPTIONS.map((cat) => {
                           const checked = draft.product_type.includes(cat);
-                          const isMain = ["מטפחות פרימיום", "מטפחות משולבות", "מטפחות בעיצוב מיוחד", "נפחים", "סייל"].includes(cat);
+                          const isMain = MAIN_PRODUCT_CATEGORIES.includes(cat);
                           return (
                             <button
                               key={cat}

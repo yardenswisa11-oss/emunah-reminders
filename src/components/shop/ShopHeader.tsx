@@ -21,7 +21,8 @@ const MENU_CATEGORIES: { key: string; label: string; icon: typeof Layers; coming
   { key: "evening", label: "מטפחות משולבות חגיגיות", icon: Crown },
   { key: "special", label: "מטפחות בעיצוב מיוחד", icon: Sparkles },
   { key: "premium", label: "מטפחות פרימיום וערב", icon: Crown },
-  { key: "daily", label: "מטפחות יומיום", icon: Tag, to: "/daily" },
+  { key: "daily", label: "מטפחות יומיום", icon: Tag },
+  { key: "square", label: "מטפחות מרובעות", icon: Layers },
   { key: "volume", label: "נפחים", icon: Layers },
 ];
 

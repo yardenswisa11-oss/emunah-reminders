@@ -1,5 +1,9 @@
 # Roadmap
 
+## Everyday and square scarves
+- [x] Accept everyday and square scarves as main categories in product creation and quick edits; expose their catalog pages and retain existing WhatsApp content.
+- [ ] Automatic 2+1 pricing, cart, checkout and authoritative order tests — everyday and square scarves combine; waiting for the free-item price rule.
+
 ## Shop scarf color cards
 - [x] Extend the same display-only color cards to scarf category pages; all three scarf categories open matching selected colors/photos on phone and desktop, while volumizers stay unchanged. Eight targeted tests passed.
 - [x] Split scarf cards on `/shop` only; original products, stock, prices and Merchant feed are untouched; each color links to the existing selected variant.

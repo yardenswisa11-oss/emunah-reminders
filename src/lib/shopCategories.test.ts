@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SHOP_CATEGORIES, findShopCategory, productInCategory, shopCategoryPath } from "./shopCategories";
+import { SHOP_CATEGORIES, hasMainProductCategory, findShopCategory, productInCategory, shopCategoryPath } from "./shopCategories";
 
 describe("shop category pages", () => {
   it("shows a product only in the category of its exact type", () => {
@@ -11,8 +11,18 @@ describe("shop category pages", () => {
 
   it("gives every category its own page address and unique title", () => {
     const paths = SHOP_CATEGORIES.map((c) => shopCategoryPath(c.key));
-    expect(paths).toEqual(["/shop/evening", "/shop/special", "/shop/premium", "/shop/volume"]);
+    expect(paths).toEqual(["/shop/evening", "/shop/special", "/shop/premium", "/shop/daily", "/shop/square", "/shop/volume"]);
     expect(new Set(SHOP_CATEGORIES.map((c) => c.seoTitle)).size).toBe(SHOP_CATEGORIES.length);
+  });
+
+  it("accepts everyday scarves alone as a required main category", () => {
+    expect(hasMainProductCategory(["מטפחות יומיומיות"])).toBe(true);
+    expect(productInCategory(["מטפחות יומיומיות"], findShopCategory("daily")!)).toBe(true);
+  });
+  it("accepts square scarves alone as a required main category", () => {
+    expect(hasMainProductCategory(["מטפחות מרובעות"])).toBe(true);
+    expect(productInCategory(["מטפחות מרובעות"], findShopCategory("square")!)).toBe(true);
+    expect(hasMainProductCategory(["תחרה"])).toBe(false);
   });
 
   it("does not recognise an unknown category", () => {
