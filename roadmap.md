@@ -1,5 +1,9 @@
 # Roadmap
 
+## Shop scarf color cards
+- [x] Split scarf cards on `/shop` only; original products, stock, prices and Merchant feed are untouched; each color links to the existing selected variant.
+- [x] Matching loaded photos, variant selection/reload and purchase dialog checked on desktop/mobile; home cards and unchanged standalone category checked in browser. 271 tests passed, 2 existing integration tests skipped. Unlinked colors show a missing-photo note rather than another color's photo.
+
 ## Shop home and internal reminders app
 - [x] Main-domain `/` moves visitors to `/shop` while reminders stay at `/app`; legacy app sections and parasha links plus campaign parameters keep their destinations.
 - [x] App menus, sign-in return, sharing, installation, purchase emails and notifications target `/app`; four related server functions deployed. Desktop/phone routing checks and the full test suite pass; shop design and content are unchanged.

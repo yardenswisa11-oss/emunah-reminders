@@ -6,6 +6,8 @@ import ProductDetail from "@/pages/ProductDetail";
 const FALLBACK_DESC = "מטפחת יוקרה מבית באמונה שלמה — עבודת יד, בדים נבחרים ועיטורים ייחודיים.";
 
 export const Route = createFileRoute("/product/$handle")({
+  validateSearch: (search: Record<string, unknown>): { variant?: string } =>
+    typeof search["variant"] === "string" ? { variant: search["variant"] } : {},
   // Only the name/description for the link preview; the page loads the full product itself.
   loader: async ({ params }) => {
     try {

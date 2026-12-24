@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { metaTrack } from "@/lib/metaPixel";
-import { Link, useParams } from "@/lib/router-compat";
+import { Link, useParams, useSearchParams } from "@/lib/router-compat";
+import { initialProductVariant } from "@/lib/shopColorCards";
 
 import ShopFooter from "@/components/shop/ShopFooter";
 import ShopHeader from "@/components/shop/ShopHeader";
@@ -43,6 +44,8 @@ import { givingLine, GIVING_PATH } from "@/lib/giving";
 
 const ProductDetail = () => {
   const { handle } = useParams<{ handle: string }>();
+  const [searchParams] = useSearchParams();
+  const requestedVariantId = searchParams.get("variant");
   const [product, setProduct] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null);
@@ -70,14 +73,15 @@ const ProductDetail = () => {
       try {
         const data = await storefrontApiRequest(PRODUCT_BY_HANDLE_QUERY, { handle });
         const p = data?.data?.product;
-        firstVariantSync.current = true;
+        const initialId = p ? initialProductVariant(p, requestedVariantId) : null;
+        firstVariantSync.current = initialId !== requestedVariantId || !requestedVariantId;
         setProduct(p);
-        if (p?.variants?.edges?.[0]) setSelectedVariantId(p.variants.edges[0].node.id);
+        setSelectedVariantId(initialId);
       } finally {
         setLoading(false);
       }
     })();
-  }, [handle]);
+  }, [handle, requestedVariantId]);
 
   const viewTracked = useRef<string | null>(null);
   useEffect(() => {
@@ -215,6 +219,7 @@ const ProductDetail = () => {
               type="button"
               onClick={() => setSelectedVariantId(v.node.id)}
               disabled={!v.node.availableForSale}
+              aria-pressed={selectedVariantId === v.node.id}
               className={cn(
                 "px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-shop font-semibold border transition-all flex items-center gap-2",
                 selectedVariantId === v.node.id
@@ -675,7 +680,7 @@ const ProductDetail = () => {
 
 
       {/* Lightbox / Zoom */}
-      {product && purchaseMode && <ProductPurchaseDialog product={{ node: product }} mode={purchaseMode} quantity={qty} onClose={() => setPurchaseMode(null)} />}
+      {product && purchaseMode && <ProductPurchaseDialog product={{ node: product }} initialVariantId={requestedVariantId ? selectedVariantId ?? undefined : undefined} mode={purchaseMode} quantity={qty} onClose={() => setPurchaseMode(null)} />}
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
         <DialogContent className="max-w-5xl p-0 bg-black border-gold/30">
           <DialogTitle className="sr-only">{currentImg?.altText || product?.title || "תצוגת תמונה"}</DialogTitle>

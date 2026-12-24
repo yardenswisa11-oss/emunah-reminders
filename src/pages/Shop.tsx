@@ -37,6 +37,7 @@ import loyaltyBg from "@/assets/loyalty-bg.jpg.asset.json";
 import logoShop from "@/assets/logo-shop.png";
 import { isScarfProduct } from "@/lib/shopCampaignLinks";
 import { SHOP_CATEGORIES, productInCategory, shopCategoryPath } from "@/lib/shopCategories";
+import { shopColorCards } from "@/lib/shopColorCards";
 
 const CATEGORY_IMAGES: Record<string, string> = {
   evening: catEvening,
@@ -550,7 +551,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
           // A category/search landing must show its selected products, not unrelated bestsellers.
           if (catParam || searchQ) return null;
           const byId = new Map(products.map((p) => [p.node.id, p]));
-          const items = bestsellerIds.map((id) => byId.get(id)).filter(Boolean) as ShopifyProduct[];
+          const items = shopColorCards(bestsellerIds.map((id) => byId.get(id)).filter(Boolean) as ShopifyProduct[]);
           if (items.length === 0) return null;
           return (
             <section className="mb-12">
@@ -574,12 +575,12 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                 </p>
               )}
               <div className="flex gap-3 overflow-x-auto pt-2 pb-3 snap-x snap-mandatory md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:pt-0">
-                {items.map((p, i) => (
-                  <div key={p.node.id} className="min-w-[41%] sm:min-w-[31%] md:min-w-0 snap-start relative">
+                {items.map((entry, i) => (
+                  <div key={entry.key} className="min-w-[41%] sm:min-w-[31%] md:min-w-0 snap-start relative">
                     <span className="absolute -top-2 right-1/2 translate-x-1/2 md:-right-2 md:translate-x-0 z-20 flex h-7 w-7 md:h-8 md:w-8 items-center justify-center rounded-full bg-gradient-gold text-black text-xs font-bold shadow-gold border border-black/20">
                       #{i + 1}
                     </span>
-                    <ProductCard product={p} />
+                    <ProductCard product={entry.product} variantId={entry.variantId} />
                   </div>
                 ))}
               </div>
@@ -590,7 +591,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
         {/* Toolbar */}
         <div id="products" className="scroll-mt-36 md:scroll-mt-32">
           {searchQ && <p className="mb-2 text-sm text-gold">חיפוש: "{searchQ}"</p>}
-          <ShopFilters value={filters} onChange={setFilters} count={filtered.length} loading={loading}
+          <ShopFilters value={filters} onChange={setFilters} count={shopColorCards(filtered).length} loading={loading}
             category={{ value: activeCat, onChange: setActiveCat, options: [
               { key: "all", label: "כל המוצרים" },
               { key: "scarves", label: "כל המטפחות" },
@@ -634,9 +635,9 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
         ) : (activeCat !== "all" && activeCat !== "new") || searchQ || hasFilters ? (
           // Filtered view — flat horizontal scroll
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4 md:gap-6">
-            {filtered.map((p) => (
-              <div key={p.node.id} className="min-w-0">
-                <ProductCard product={p} />
+            {shopColorCards(filtered).map((entry) => (
+              <div key={entry.key} className="min-w-0">
+                <ProductCard product={entry.product} variantId={entry.variantId} />
               </div>
             ))}
           </div>
@@ -647,9 +648,9 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
               const ov = categoryOverrides[c.key] || {};
               const label = ov.label || c.label;
               const baseItems = products.filter((p) => matchesStaticCat(p, c));
-              const items = activeCat === "new"
+              const items = shopColorCards(activeCat === "new"
                 ? baseItems.filter((p) => p.node.tags?.some((t) => ["new", "חדש"].includes(t)))
-                : baseItems;
+                : baseItems);
               if (items.length === 0) return null;
               return (
                 <details
@@ -685,12 +686,12 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                   </summary>
                   <div className="border-t border-gold/15 px-3 md:px-4 py-4">
                     <CarouselRow>
-                      {items.map((p) => (
+                      {items.map((entry) => (
                         <div
-                          key={p.node.id}
+                          key={entry.key}
                           className="min-w-[41%] sm:min-w-[31%] md:min-w-[26%] lg:min-w-[22%] snap-start"
                         >
-                          <ProductCard product={p} />
+                          <ProductCard product={entry.product} variantId={entry.variantId} />
                         </div>
                       ))}
                     </CarouselRow>

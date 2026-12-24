@@ -11,10 +11,10 @@ import { PriceTag } from "./PriceTag";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
-export function ProductPurchaseDialog({ product, mode, quantity = 1, onClose }: {
-  product: ShopifyProduct; mode: "cart" | "quick"; quantity?: number; onClose: () => void;
+export function ProductPurchaseDialog({ product, mode, quantity = 1, initialVariantId, onClose }: {
+  product: ShopifyProduct; mode: "cart" | "quick"; quantity?: number; initialVariantId?: string; onClose: () => void;
 }) {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(() => product.node.variants.edges.find(({ node }) => node.id === initialVariantId && node.availableForSale)?.node.id ?? null);
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
   const variants = product.node.variants.edges.map((edge) => edge.node).filter((variant) => variant.availableForSale);

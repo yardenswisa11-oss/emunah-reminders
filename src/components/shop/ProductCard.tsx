@@ -10,6 +10,7 @@ import { ProductPurchaseDialog } from "./ProductPurchaseDialog";
 import { PriceTag } from "./PriceTag";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { colorCardDetails } from "@/lib/shopColorCards";
 
 function getVariantColors(product: ShopifyProduct) {
   const colors: string[] = [];
@@ -27,7 +28,7 @@ function getVariantColors(product: ShopifyProduct) {
   return colors;
 }
 
-export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
+export const ProductCard = ({ product, variantId }: { product: ShopifyProduct; variantId?: string }) => {
   const [purchaseMode, setPurchaseMode] = useState<"cart" | "quick" | null>(null);
   const isLoading = useCartStore((s) => s.isLoading);
   const toggleWish = useWishlistStore((s) => s.toggle);
@@ -36,10 +37,12 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
   const inWish = useWishlistStore((s) => s.ids.includes(product.node.id)) && hydrated;
 
   const node = product.node;
-  const image = node.images.edges[0]?.node;
-  const image2 = node.images.edges[1]?.node;
+  const details = colorCardDetails(product, variantId);
+  const image = details.image;
+  // A color card must never switch to another color on hover or touch.
+  const image2 = variantId ? undefined : node.images.edges[1]?.node;
   // Only mark the whole product as sold out when EVERY variant is unavailable.
-  const soldOut = node.variants.edges.length > 0
+  const soldOut = details.variant ? !details.variant.availableForSale : node.variants.edges.length > 0
     && node.variants.edges.every((v) => !v.node.availableForSale);
   const isNew = node.tags?.includes("new") || node.tags?.includes("חדש");
 
@@ -76,7 +79,8 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
     <>
     <Link
       ref={cardRef}
-      to={`/product/${node.handle}`}
+      to={details.href}
+      aria-label={details.title}
       style={{ perspective: "1000px" }}
       className={cn(
         "group relative block overflow-visible rounded-2xl border border-gold/15 bg-gradient-to-b from-card to-black/60 transition-all duration-500 hover:border-gold/60 hover:shadow-gold-lg hover:-translate-y-2 hover:z-20",
@@ -89,7 +93,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
           <>
             <img
               src={image.url}
-              alt={image.altText || node.title}
+              alt={details.variant ? details.title : image.altText || node.title}
               loading="lazy"
               decoding="async"
               style={{ transformOrigin: "center top" }}
@@ -120,8 +124,9 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
           </>
 
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+          <div className="flex h-full w-full flex-col gap-2 items-center justify-center text-muted-foreground">
             <ShoppingBag className="h-12 w-12" />
+            {variantId && <span className="text-xs text-center px-2">עדיין אין תמונה לצבע הזה</span>}
           </div>
         )}
 
@@ -192,7 +197,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
           <Zap className="h-4 w-4 shrink-0" /> רכישה מהירה
         </Button>
         <h3 className="font-shop font-semibold text-sm sm:text-base line-clamp-1 text-warm-white group-hover:text-gold transition-colors">
-          {node.title}
+          {details.title}
         </h3>
         <div className="flex flex-wrap-reverse items-center justify-between gap-x-2 gap-y-1 pt-1">
           <span className="text-[10px] sm:text-[11px] text-muted-foreground font-shop-body whitespace-nowrap">📦 משלוח חינם מעל 450 ₪</span>
@@ -202,7 +207,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
           />
         </div>
         {(() => {
-          const colors = getVariantColors(product);
+          const colors = getVariantColors(details.variant ? { node: { ...node, variants: { edges: [{ node: details.variant }] } } } : product);
           if (colors.length === 0) return null;
           return (
             <div className="flex items-center gap-1.5 pt-1 flex-row-reverse">
@@ -226,7 +231,7 @@ export const ProductCard = ({ product }: { product: ShopifyProduct }) => {
       <div className="pointer-events-none absolute -right-px -top-px h-12 w-12 border-r-2 border-t-2 border-gold/0 rounded-tr-2xl transition-all duration-500 group-hover:border-gold/80" />
       <div className="pointer-events-none absolute -bottom-px -left-px h-12 w-12 border-b-2 border-l-2 border-gold/0 rounded-bl-2xl transition-all duration-500 group-hover:border-gold/80" />
     </Link>
-    {purchaseMode && <ProductPurchaseDialog product={product} mode={purchaseMode} onClose={() => setPurchaseMode(null)} />}
+    {purchaseMode && <ProductPurchaseDialog product={product} initialVariantId={variantId} mode={purchaseMode} onClose={() => setPurchaseMode(null)} />}
     </>
   );
 };
