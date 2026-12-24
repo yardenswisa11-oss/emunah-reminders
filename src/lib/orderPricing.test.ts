@@ -126,3 +126,38 @@ describe("server order pricing", () => {
     expect(t.codeDiscount).toBe(0);
   });
 });
+
+describe("everyday and square scarves 2+1", () => {
+  const daily = (quantity: number, unitPrice = 60): PricedLine => ({ unitPrice, quantity, isSale: false, isLaunch: false, isBogo: true });
+  it("charges for two of three scarves", () => {
+    const totals = computeOrderTotals({ ...base, lines: [daily(3)] });
+    expect([totals.bogoFreeQuantity, totals.bogoDiscount, totals.promoSubtotal, totals.total]).toEqual([1, 60, 120, 155]);
+  });
+  it("combines everyday and square categories and gives the cheapest free", () => {
+    const totals = computeOrderTotals({ ...base, lines: [daily(1, 80), daily(1, 60), daily(1, 100)] });
+    expect([totals.bogoDiscount, totals.promoSubtotal]).toEqual([60, 180]);
+  });
+  it("gives the two cheapest of six free, regardless of line order", () => {
+    const lines = [100, 60, 90, 50, 80, 70].map((price) => daily(1, price));
+    expect(computeOrderTotals({ ...base, lines }).bogoDiscount).toBe(110);
+    expect(computeOrderTotals({ ...base, lines: [...lines].reverse() }).bogoDiscount).toBe(110);
+  });
+  it("removes the gift below three and counts only eligible items", () => {
+    expect(computeOrderTotals({ ...base, lines: [daily(2), ...other(1)] }).bogoDiscount).toBe(0);
+    expect(computeOrderTotals({ ...base, lines: [daily(4)] }).bogoDiscount).toBe(60);
+  });
+  it("does not stack club or coupons on the 2+1 group but preserves other discounts", () => {
+    const totals = computeOrderTotals({ ...base, isClubMember: true, discountCode: { percent_off: 10, amount_off: null, min_order_amount: 0 }, lines: [daily(3), ...other(1, 100), ...scarves(1, 200)] });
+    expect([totals.bogoDiscount, totals.promoDiscount, totals.clubDiscount, totals.codeDiscount]).toEqual([60, 40, 10, 0]);
+    expect(totals.promoSubtotal).toBe(380);
+  });
+  it("does not give launch discounts again on a qualifying multiply-tagged group", () => {
+    const totals = computeOrderTotals({ ...base, lines: [{ ...daily(3, 100), isLaunch: true }] });
+    expect([totals.bogoDiscount, totals.promoDiscount, totals.promoSubtotal]).toEqual([100, 0, 200]);
+  });
+  it("evaluates free shipping after the free scarf and preserves ordered quantities", () => {
+    const lines = [daily(3, 160)];
+    expect(computeOrderTotals({ ...base, lines }).shipping).toBe(35);
+    expect(lines[0]?.quantity).toBe(3);
+  });
+});

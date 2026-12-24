@@ -88,7 +88,7 @@ export const CartDrawer = () => {
                           {item.selectedOptions.filter((o) => !o.name?.startsWith("_")).map((o) => o.value).join(" • ")}
                         </p>
                         {(() => {
-                          const { now, was } = getCartUnitPrice(item);
+                          const { now, was } = getCartUnitPrice(item, promo.bogoFreeQuantity > 0);
                           return (
                             <p className="font-semibold text-gold">
                               ₪{now.toFixed(0)}
@@ -165,10 +165,16 @@ export const CartDrawer = () => {
                   <span>סכום ביניים</span>
                   <span>₪{totalPrice.toFixed(0)}</span>
                 </div>
-                {promo.discount > 0 && (
+                {promo.launchDiscount > 0 && (
                   <div className="flex justify-between items-center text-sm text-gold">
                     <span>הנחת השקה {LAUNCH_PERCENT}%</span>
-                    <span>-₪{promo.discount.toFixed(0)}</span>
+                    <span>-₪{promo.launchDiscount.toFixed(0)}</span>
+                  </div>
+                )}
+                {promo.bogoFreeQuantity > 0 && (
+                  <div className="flex justify-between items-center text-sm text-gold">
+                    <span>מבצע 2+1 · {promo.bogoFreeQuantity} במתנה</span>
+                    <span>-₪{promo.bogoDiscount.toFixed(0)}</span>
                   </div>
                 )}
                 <div className="flex justify-between items-center text-sm text-muted-foreground">

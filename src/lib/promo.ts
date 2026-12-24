@@ -6,6 +6,8 @@
 
 import type { CartItem } from "@/stores/cartStore";
 import {
+  computePromotions,
+  isBogoCategory,
   CLUB_PERCENT,
   CLUB_STACKS_WITH_LAUNCH,
   LAUNCH_CATEGORIES,
@@ -56,6 +58,10 @@ export function getDisplayPrice(
 export interface PromoResult {
   subtotal: number;
   discount: number;
+  launchDiscount: number;
+  bogoDiscount: number;
+  bogoFreeQuantity: number;
+  launchBase: number;
   total: number;
   /** number of scarves that got the launch discount */
   quantity: number;
@@ -77,37 +83,30 @@ export function isLaunchCartItem(item: CartItem): boolean {
 }
 
 /** Unit price for a cart line: { now, was } like getDisplayPrice. */
-export function getCartUnitPrice(item: CartItem): { now: number; was: number | null } {
+export function getCartUnitPrice(item: CartItem, bogoActive = false): { now: number; was: number | null } {
   const regular = parseFloat(item.price.amount);
-  if (isLaunchCartItem(item)) return { now: launchUnitPrice(regular), was: regular };
+  if (isLaunchCartItem(item) && !(bogoActive && isBogoCategory(item.product.node.productType))) return { now: launchUnitPrice(regular), was: regular };
   return { now: regular, was: null };
 }
 
 export function calcPromo(items: CartItem[]): PromoResult {
-  let subtotal = 0;
-  let discount = 0;
-  let quantity = 0;
-  let nonLaunch = 0;
-  let volumeBase = 0;
-  for (const it of items) {
-    const { now, was } = getCartUnitPrice(it);
-    const regular = was ?? now;
-    subtotal += regular * it.quantity;
-    if (was != null) {
-      discount += (was - now) * it.quantity;
-      quantity += it.quantity;
-    } else {
-      nonLaunch += regular * it.quantity;
-      if (isVolumeCategory(it.product.node.productType)) volumeBase += regular * it.quantity;
-    }
-  }
+  const promo = computePromotions(items.map((item) => ({
+    unitPrice: parseFloat(item.price.amount), quantity: item.quantity,
+    isSale: isSaleCartItem(item), isLaunch: isLaunchCartItem(item),
+    isVolume: isVolumeCategory(item.product.node.productType),
+    isBogo: isBogoCategory(item.product.node.productType),
+  })));
   return {
-    subtotal,
-    discount,
-    total: Math.max(0, subtotal - discount),
-    quantity,
-    clubBase: CLUB_STACKS_WITH_LAUNCH ? subtotal - discount : nonLaunch,
-    codeBase: nonLaunch,
-    volumeBase,
+    subtotal: promo.subtotal,
+    discount: promo.promoDiscount + promo.bogoDiscount,
+    launchDiscount: promo.promoDiscount,
+    bogoDiscount: promo.bogoDiscount,
+    bogoFreeQuantity: promo.bogoFreeQuantity,
+    launchBase: promo.launchBase,
+    total: promo.promoSubtotal,
+    quantity: promo.quantity,
+    clubBase: CLUB_STACKS_WITH_LAUNCH ? promo.nonLaunchBase + promo.launchBase : promo.nonLaunchBase,
+    codeBase: promo.nonLaunchBase,
+    volumeBase: promo.volumeBase,
   };
 }

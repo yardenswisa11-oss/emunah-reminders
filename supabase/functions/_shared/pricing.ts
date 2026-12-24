@@ -10,6 +10,11 @@ export const LAUNCH_CATEGORIES = ["מטפחות משולבות", "מטפחות �
 /** false = no stacking: the club % applies only to items without the launch discount. */
 export const CLUB_STACKS_WITH_LAUNCH = false;
 
+export const BOGO_CATEGORIES = ["מטפחות יומיומיות", "מטפחות מרובעות"];
+export function isBogoCategory(types?: string[] | string | null): boolean {
+  return (Array.isArray(types) ? types : types ? [types] : []).some((t) => BOGO_CATEGORIES.includes(t));
+}
+
 export function isVolumeCategory(types?: string[] | string | null): boolean {
   return (Array.isArray(types) ? types : types ? [types] : []).includes("נפחים");
 }
@@ -36,6 +41,7 @@ export interface PricedLine {
   /** in a launch category (ignored for sale items) */
   isLaunch: boolean;
   isVolume?: boolean;
+  isBogo?: boolean;
 }
 
 export interface DiscountCodeRule {
@@ -53,6 +59,8 @@ export interface ShippingRule {
 export interface OrderTotals {
   subtotal: number;
   promoDiscount: number;
+  bogoDiscount: number;
+  bogoFreeQuantity: number;
   clubDiscount: number;
   codeDiscount: number;
   /** subtotal after the launch promo (stored as orders.subtotal) */
@@ -66,6 +74,33 @@ export interface OrderTotals {
 }
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/** Shared automatic promotions and non-stacking bases for browser and server. */
+export function computePromotions(lines: PricedLine[]) {
+  const eligible = lines.filter((l) => l.isBogo);
+  const bogoFreeQuantity = Math.floor(eligible.reduce((n, l) => n + l.quantity, 0) / 3);
+  let remaining = bogoFreeQuantity;
+  let bogoDiscount = 0;
+  // Count quantities without expanding large order lines into individual objects.
+  for (const line of [...eligible].sort((a, b) => a.unitPrice - b.unitPrice)) {
+    const free = Math.min(remaining, line.quantity);
+    bogoDiscount += free * line.unitPrice;
+    remaining -= free;
+  }
+  const coveredByBogo = (line: PricedLine) => bogoFreeQuantity > 0 && line.isBogo;
+  const launch = lines.filter((l) => l.isLaunch && !l.isSale && !coveredByBogo(l));
+  const nonLaunch = lines.filter((l) => !(l.isLaunch && !l.isSale) && !coveredByBogo(l));
+  const subtotal = round2(lines.reduce((s, l) => s + l.unitPrice * l.quantity, 0));
+  const promoDiscount = round2(launch.reduce((s, l) => s + (l.unitPrice - launchUnitPrice(l.unitPrice)) * l.quantity, 0));
+  return {
+    subtotal, promoDiscount, bogoDiscount: round2(bogoDiscount), bogoFreeQuantity,
+    quantity: launch.reduce((n, l) => n + l.quantity, 0),
+    promoSubtotal: Math.max(0, round2(subtotal - promoDiscount - bogoDiscount)),
+    nonLaunchBase: round2(nonLaunch.reduce((s, l) => s + l.unitPrice * l.quantity, 0)),
+    launchBase: round2(launch.reduce((s, l) => s + launchUnitPrice(l.unitPrice) * l.quantity, 0)),
+    volumeBase: round2(nonLaunch.filter((l) => l.isVolume).reduce((s, l) => s + l.unitPrice * l.quantity, 0)),
+  };
+}
 
 /** One coupon base for checkout preview, validation and authoritative orders. */
 export function couponSubtotal(nonLaunch: number, launchAfterDiscount: number, scope?: string, volumeSubtotal = 0): number {
@@ -96,25 +131,10 @@ export function computeOrderTotals(input: {
   shipping: ShippingRule;
 }): OrderTotals {
   const { lines, isClubMember, discountCode, giftCardBalance, shipping } = input;
-  const subtotal = round2(lines.reduce((s, l) => s + l.unitPrice * l.quantity, 0));
-  const launch = lines.filter((l) => l.isLaunch && !l.isSale);
-  const quantity = launch.reduce((s, l) => s + l.quantity, 0);
-  const promoDiscount = round2(
-    launch.reduce((s, l) => s + (l.unitPrice - launchUnitPrice(l.unitPrice)) * l.quantity, 0),
-  );
-
-  const clubBase = CLUB_STACKS_WITH_LAUNCH
-    ? subtotal - promoDiscount
-    : lines.filter((l) => !(l.isLaunch && !l.isSale)).reduce((s, l) => s + l.unitPrice * l.quantity, 0);
+  const { subtotal, promoDiscount, bogoDiscount, bogoFreeQuantity, quantity, promoSubtotal, nonLaunchBase, launchBase, volumeBase } = computePromotions(lines);
+  const clubBase = CLUB_STACKS_WITH_LAUNCH ? nonLaunchBase + launchBase : nonLaunchBase;
   let clubDiscount = isClubMember ? round2(clubBase * (CLUB_PERCENT / 100)) : 0;
-  // Ordinary codes never stack; explicitly scoped launch codes apply after the launch price.
-  const codeBase = couponSubtotal(
-    lines.filter((l) => !(l.isLaunch && !l.isSale)).reduce((s, l) => s + l.unitPrice * l.quantity, 0),
-    launch.reduce((s, l) => s + launchUnitPrice(l.unitPrice) * l.quantity, 0),
-    discountCode?.discount_scope,
-    lines.filter((l) => l.isVolume && !(l.isLaunch && !l.isSale)).reduce((s, l) => s + l.unitPrice * l.quantity, 0),
-  );
-  const promoSubtotal = Math.max(0, round2(subtotal - promoDiscount));
+  const codeBase = couponSubtotal(nonLaunchBase, launchBase, discountCode?.discount_scope, volumeBase);
 
   let codeDiscount = 0;
   let codeApplies = true;
@@ -133,12 +153,7 @@ export function computeOrderTotals(input: {
   }
 
   if (!CLUB_STACKS_WITH_LAUNCH) {
-    const nonLaunchLines = lines.filter((l) => !(l.isLaunch && !l.isSale));
-    const overlap = clubCouponOverlap(
-      nonLaunchLines.reduce((s, l) => s + l.unitPrice * l.quantity, 0),
-      discountCode?.discount_scope,
-      nonLaunchLines.filter((l) => l.isVolume).reduce((s, l) => s + l.unitPrice * l.quantity, 0),
-    );
+    const overlap = clubCouponOverlap(nonLaunchBase, discountCode?.discount_scope, volumeBase);
     ({ clubDiscount, codeDiscount } = withoutDoubleDiscount(clubDiscount, codeDiscount, overlap, codeBase));
   }
 
@@ -157,6 +172,8 @@ export function computeOrderTotals(input: {
   return {
     subtotal,
     promoDiscount,
+    bogoDiscount,
+    bogoFreeQuantity,
     clubDiscount,
     codeDiscount,
     promoSubtotal,

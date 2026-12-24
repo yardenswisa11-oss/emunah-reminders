@@ -217,7 +217,7 @@ const CartCheckout = () => {
   const promoDiscount = promo.discount;
   const rawClubDiscount = isClubMember ? Math.round(promo.clubBase * (CLUB_PERCENT / 100) * 100) / 100 : 0;
   const promoSubtotal = Math.max(0, originalSubtotal - promoDiscount);
-  const codeBase = couponSubtotal(promo.codeBase, promo.total - promo.codeBase, discount?.discountScope, promo.volumeBase);
+  const codeBase = couponSubtotal(promo.codeBase, promo.launchBase, discount?.discountScope, promo.volumeBase);
   // Recompute the selected coupon scope as quantities change.
   const rawDiscountAmount = discount
     ? Math.min(
@@ -250,7 +250,7 @@ const CartCheckout = () => {
     setValidatingCode(true);
     try {
       const { data, error } = await supabase.functions.invoke("validate-promo-code", {
-        body: { code, subtotal: promoSubtotal, eligible_subtotal: promo.codeBase, volume_subtotal: promo.volumeBase, launch_subtotal: promo.total - promo.codeBase, email: form.email || undefined },
+        body: { code, subtotal: promoSubtotal, eligible_subtotal: promo.codeBase, volume_subtotal: promo.volumeBase, launch_subtotal: promo.launchBase, email: form.email || undefined },
       });
       if (error) throw error;
       if (!data?.valid) {
@@ -515,7 +515,7 @@ const CartCheckout = () => {
                         </button>
                       </div>
                       {(() => {
-                        const { now, was } = getCartUnitPrice(i);
+                        const { now, was } = getCartUnitPrice(i, promo.bogoFreeQuantity > 0);
                         return (
                           <p className="text-sm text-gold font-bold">
                             ₪{now.toFixed(0)} ליחידה
@@ -528,7 +528,7 @@ const CartCheckout = () => {
                     </div>
                   </div>
                   <div className="text-gold font-extrabold text-base whitespace-nowrap self-center">
-                    ₪{(i.quantity * getCartUnitPrice(i).now).toFixed(0)}
+                    ₪{(i.quantity * getCartUnitPrice(i, promo.bogoFreeQuantity > 0).now).toFixed(0)}
                   </div>
                 </div>
               ))}
@@ -543,7 +543,7 @@ const CartCheckout = () => {
               <div className="border-t border-gold/20 pt-3 text-sm space-y-1">
                 <div className="flex justify-between"><span>סכום ביניים</span><span>₪{originalSubtotal.toFixed(0)}</span></div>
 
-                {promoDiscount > 0 && (
+                {promo.launchDiscount > 0 && (
                   <div className="rounded-md border border-gold/40 bg-gradient-to-l from-gold/10 to-transparent p-2 my-2">
                     <div className="flex items-center gap-1.5 text-gold font-bold">
                       <Sparkles className="h-3.5 w-3.5" />
@@ -551,8 +551,18 @@ const CartCheckout = () => {
                     </div>
                     <div className="flex justify-between text-gold mt-1">
                       <span>הנחת השקה {LAUNCH_PERCENT}% ({promo.quantity} מטפחות)</span>
-                      <span>-₪{promoDiscount.toFixed(0)}</span>
+                      <span>-₪{promo.launchDiscount.toFixed(0)}</span>
                     </div>
+                  </div>
+                )}
+
+                {promo.bogoFreeQuantity > 0 && (
+                  <div className="rounded-md border border-gold/40 bg-gold/10 p-2 my-2 text-gold">
+                    <div className="flex justify-between font-bold">
+                      <span>מבצע 2+1 · {promo.bogoFreeQuantity} מטפחות במתנה</span>
+                      <span>-₪{promo.bogoDiscount.toFixed(0)}</span>
+                    </div>
+                    <p className="text-xs mt-1">יומיום ומרובעות יחד · הזולה במתנה · ללא כפל הנחות</p>
                   </div>
                 )}
 

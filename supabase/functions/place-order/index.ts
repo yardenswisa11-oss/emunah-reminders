@@ -4,7 +4,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@3'
-import { computeOrderTotals, isVolumeCategory, isLaunchCategory, isSaleTagged, launchUnitPrice, LAUNCH_PERCENT, SALE_PRICE, type PricedLine } from '../_shared/pricing.ts'
+import { computeOrderTotals, isBogoCategory, isVolumeCategory, isLaunchCategory, isSaleTagged, launchUnitPrice, LAUNCH_PERCENT, SALE_PRICE, type PricedLine } from '../_shared/pricing.ts'
 import { sendCustomerConfirmation, sendOwnerOrderEmail } from '../_shared/order-emails.ts'
 import { mayUseClubCoupon } from '../_shared/clubCoupon.ts'
 import { hasClubMailboxProof } from '../_shared/clubMailboxProof.ts'
@@ -114,7 +114,7 @@ Deno.serve(async (req) => {
     const isSale = isSaleTagged(p.product_type) || isSaleTagged(p.tags)
     const unitPrice = isSale ? SALE_PRICE : Number(p.price)
     const isLaunch = !isSale && isLaunchCategory(p.product_type)
-    lines.push({ unitPrice, quantity: it.quantity, isSale, isLaunch, isVolume: isVolumeCategory(p.product_type) })
+    lines.push({ unitPrice, quantity: it.quantity, isSale, isLaunch, isVolume: isVolumeCategory(p.product_type), isBogo: isBogoCategory(p.product_type) })
     const imageUrl = orderLinePhotoUrl(p.product_images, chosenVariant)
     itemRows.push({
       product_id: p.id, variant_id: variantId, title: p.title, variant_title: variantTitle,
@@ -172,6 +172,13 @@ Deno.serve(async (req) => {
       free_shipping_threshold: ship?.free_shipping_threshold != null ? Number(ship.free_shipping_threshold) : 450,
     },
   })
+  // A qualifying 2+1 group replaces launch pricing on any multiply-tagged scarf.
+  if (totals.bogoFreeQuantity > 0) {
+    lines.forEach((line, index) => {
+      const row = itemRows[index];
+      if (line.isBogo && row) row.price = line.unitPrice;
+    });
+  }
   if (dc && !totals.codeApplies) {
     return json({ error: `קוד ההנחה דורש הזמנה מעל ₪${Number(dc.min_order_amount).toFixed(0)}` }, 409)
   }
@@ -192,6 +199,7 @@ Deno.serve(async (req) => {
   const shippingAddressText = `${c.address}, ${c.city}${c.zip ? ` (${c.zip})` : ''}`
   const notes = [
     totals.promoDiscount > 0 ? `מבצע השקה ${LAUNCH_PERCENT}% — ${totals.quantity} פריטים, הנחה ₪${totals.promoDiscount.toFixed(0)}` : null,
+    totals.bogoDiscount > 0 ? `מבצע 2+1 — ${totals.bogoFreeQuantity} מטפחות במתנה, הנחה ₪${totals.bogoDiscount.toFixed(0)}` : null,
     totals.clubDiscount > 0 ? `הנחת מועדון 10% לקנייה הראשונה — ₪${totals.clubDiscount.toFixed(0)}` : null,
     'תשלום: בקישור שנשלח בווצאפ',
     c.notes || null,
