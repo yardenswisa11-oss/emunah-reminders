@@ -1,5 +1,5 @@
 import { createFileRoute, getRouteApi, notFound, Link as FilterLink, type ErrorComponentProps } from "@tanstack/react-router";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Link } from "@/lib/router-compat";
 import { seoHead, SITE_CANONICAL_URL } from "@/lib/seo";
@@ -18,6 +18,10 @@ import { shopColorCards } from "@/lib/shopColorCards";
 export const Route = createFileRoute("/shop_/$category")({
   validateSearch: (search: Record<string, unknown>): { shape?: string } =>
     typeof search["shape"] === "string" ? { shape: search["shape"] } : {},
+  // Replace the outgoing shop before scroll restoration reveals its hero video.
+  pendingMs: 0,
+  pendingMinMs: 0,
+  pendingComponent: CategoryPending,
   // Products are loaded on the server so Google and link previews see the full category.
   loader: async ({ params }) => {
     const category = findShopCategory(params.category);
@@ -65,6 +69,19 @@ export const Route = createFileRoute("/shop_/$category")({
 });
 
 const routeApi = getRouteApi("/shop_/$category");
+
+function CategoryPending() {
+  return (
+    <div className="min-h-screen bg-background font-shop-body" dir="rtl">
+      <ShopHeader />
+      <main className="flex min-h-screen flex-col items-center gap-3 pt-20"
+        role="status" aria-label="טוענת את הקטגוריה">
+        <Loader2 className="h-10 w-10 animate-spin text-gold" aria-hidden="true" />
+        <p className="text-sm text-muted-foreground">טוענת את הקטגוריה…</p>
+      </main>
+    </div>
+  );
+}
 
 function CategoryPage() {
   const { key, label, products } = routeApi.useLoaderData();
