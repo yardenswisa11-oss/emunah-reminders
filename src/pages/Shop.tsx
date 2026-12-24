@@ -439,7 +439,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
               href={DAILY_SCARVES_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="מטפחות יומיום 60 ₪ למטפחת, 2+1 מתנה, רק 40 ₪ למטפחת בקניית 3 — לצפייה בדגמים בוואטסאפ"
+              aria-label="מטפחות יומיום — קונים 2 מקבלים 1 מתנה, 2+1, 60 ₪ למטפחת, רק 40 ₪ למטפחת בקניית 3 — לצפייה בדגמים בוואטסאפ"
               className="group col-span-2 md:col-span-4 overflow-hidden rounded-2xl border border-gold/25 bg-navy"
             >
               <div className="grid grid-cols-[52%_minmax(0,1fr)] items-stretch md:grid-cols-[45%_minmax(0,1fr)]">
@@ -456,10 +456,10 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                   <p className="font-shop-body text-base md:text-xl text-warm-white">
                     ✨ 60 ₪ למטפחת
                   </p>
-                  <p className="font-shop text-base md:text-xl font-semibold text-gold">
-                    🎁 2+1 מתנה
-                    <span className="sr-only"> — קני 2 מטפחות ומקבלת מטפחת יום אחת במתנה</span>
-                  </p>
+                  <div className="w-full rounded-xl border border-gold/50 bg-gold/10 px-2 py-3 text-center text-gold md:px-4">
+                    <p dir="ltr" className="font-shop text-4xl font-bold leading-none md:text-6xl">2+1</p>
+                    <p className="mt-2 font-shop text-lg font-bold leading-tight md:text-2xl">קונים 2 מקבלים 1 מתנה</p>
+                  </div>
                   <p className="font-shop-body text-sm md:text-lg font-semibold leading-snug text-warm-white">
                     🔥 רק 40 ₪ למטפחת בקניית 3!
                   </p>
