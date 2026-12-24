@@ -198,3 +198,8 @@
 - [x] Replace the large launch banner and small header announcement with one prominent 20% evening-scarf message directly above the video.
 - [x] Remove the home-page virtual-fitting and giving banners so categories follow the video directly; keep both features available elsewhere.
 - [x] Highlight the giving project beside product-page purchase buttons; phone/desktop browser checks passed without overflow or clipped text.
+
+## Category promotion labels
+- [x] Show 20% on evening/special/premium and 2+1 on daily/long/square cards; verified at 360, 393 and 1280px.
+- [x] Add saved admin editing for category offer text, including empty-text removal and photo-upload preservation. Twelve targeted tests pass; saving tested with simulated admin data, no real category content changed.
+- [x] Owner confirmed category promotion editing is display-only; checkout rules stay unchanged.

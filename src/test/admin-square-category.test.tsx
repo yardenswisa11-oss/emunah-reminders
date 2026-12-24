@@ -27,7 +27,7 @@ describe("square category photo editing", () => {
       const card = screen.getByDisplayValue(category.label).closest(".space-y-3");
       if (!card) throw new Error(`Missing editor for ${category.key}`);
       expect(card.querySelector('input[type="file"]')).not.toBeNull();
-      expect(card.textContent).toContain("שמירת שם ותיאור");
+      expect(card.textContent).toContain("שמירת שם, תיאור ומבצע");
     }
   });
   it("saves the everyday category name and subtitle under its existing key", async () => {
@@ -36,13 +36,28 @@ describe("square category photo editing", () => {
     fireEvent.change(name, { target: { value: "מטפחות לכל יום" } });
     const card = name.closest(".space-y-3");
     if (!card) throw new Error("Missing everyday category editor");
-    const save = Array.from(card.querySelectorAll("button")).find((button) => button.textContent?.includes("שמירת שם ותיאור"));
+    const save = Array.from(card.querySelectorAll("button")).find((button) => button.textContent?.includes("שמירת שם, תיאור ומבצע"));
     if (!save) throw new Error("Missing save button");
     fireEvent.click(save);
     await waitFor(() => expect(mocks.upsert).toHaveBeenCalledWith(
-      { key: "daily", label: "מטפחות לכל יום", subtitle: "לכל יום", image_url: "" },
+      { key: "daily", label: "מטפחות לכל יום", subtitle: "לכל יום", promo_text: "2+1", image_url: "" },
       { onConflict: "key" },
     ));
+  });
+  it("saves edited offer text and an empty offer to remove it", async () => {
+    render(<AdminCategories />);
+    await screen.findByDisplayValue("מטפחות מרובעות");
+    const promo = screen.getByLabelText("כיתוב המבצע", { selector: "#promo-square" });
+    const card = promo.closest(".space-y-3");
+    if (!card) throw new Error("Missing square editor");
+    const save = Array.from(card.querySelectorAll("button")).find((button) => button.textContent?.includes("שמירת שם, תיאור ומבצע"));
+    if (!save) throw new Error("Missing save button");
+    fireEvent.change(promo, { target: { value: "מבצע מיוחד" } });
+    fireEvent.click(save);
+    await waitFor(() => expect(mocks.upsert).toHaveBeenCalledWith(expect.objectContaining({ key: "square", promo_text: "מבצע מיוחד" }), { onConflict: "key" }));
+    fireEvent.change(promo, { target: { value: "" } });
+    fireEvent.click(save);
+    await waitFor(() => expect(mocks.upsert).toHaveBeenCalledWith(expect.objectContaining({ key: "square", promo_text: "" }), { onConflict: "key" }));
   });
   it("uploads the selected photo under square and updates its preview", async () => {
     render(<AdminCategories />);

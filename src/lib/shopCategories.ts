@@ -115,3 +115,11 @@ export function productInDailySelection(types: readonly string[] | undefined, sh
   if (shape === "square") return square;
   return long || square;
 }
+
+/** Display labels only: checkout continues to use the shared pricing rules. */
+export function categoryPromotionText(key: string, override?: string | null): string {
+  if (override != null) return override.trim();
+  if (["evening", "special", "premium"].includes(key)) return "20% הנחה";
+  if (["daily", "long", "square"].includes(key)) return "2+1";
+  return "";
+}

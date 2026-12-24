@@ -95,6 +95,7 @@ export type Database = {
           image_url: string
           key: string
           label: string | null
+          promo_text: string | null
           subtitle: string | null
           updated_at: string
         }
@@ -103,6 +104,7 @@ export type Database = {
           image_url: string
           key: string
           label?: string | null
+          promo_text?: string | null
           subtitle?: string | null
           updated_at?: string
         }
@@ -110,6 +112,7 @@ export type Database = {
           image_url?: string
           key?: string
           label?: string | null
+          promo_text?: string | null
           subtitle?: string | null
           updated_at?: string
         }

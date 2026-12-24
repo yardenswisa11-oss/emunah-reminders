@@ -34,7 +34,7 @@ import giftcardBg from "@/assets/giftcard-bg.jpg.asset.json";
 import loyaltyBg from "@/assets/loyalty-bg.jpg.asset.json";
 import logoShop from "@/assets/logo-shop.png";
 import { isScarfProduct } from "@/lib/shopCampaignLinks";
-import { SHOP_CATEGORIES, productInCategory, shopCategoryPath } from "@/lib/shopCategories";
+import { SHOP_CATEGORIES, productInCategory, shopCategoryPath, categoryPromotionText } from "@/lib/shopCategories";
 import { bestsellerColorCards, shopColorCards, type PurchasedVariant } from "@/lib/shopColorCards";
 
 const CATEGORY_IMAGES: Record<string, string> = {
@@ -67,7 +67,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
   const [filters, setFilters] = useState({ ...EMPTY_SHOP_FILTERS });
   const [bestsellerSales, setBestsellerSales] = useState<PurchasedVariant[]>([]);
   const [categoryOverrides, setCategoryOverrides] = useState<
-    Record<string, { image_url?: string | null; label?: string | null; subtitle?: string | null }>
+    Record<string, { image_url?: string | null; label?: string | null; subtitle?: string | null; promo_text?: string | null }>
   >({});
   const [params] = useSearchParams();
   const location = useLocation();
@@ -77,12 +77,12 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
   useEffect(() => {
     supabase
       .from("category_images")
-      .select("key, image_url, label, subtitle")
+      .select("key, image_url, label, subtitle, promo_text")
       .then(({ data }) => {
         if (!data) return;
         const map: Record<string, any> = {};
         data.forEach((r: any) => {
-          map[r.key] = { image_url: r.image_url, label: r.label, subtitle: r.subtitle };
+          map[r.key] = { image_url: r.image_url, label: r.label, subtitle: r.subtitle, promo_text: r.promo_text };
         });
         setCategoryOverrides(map);
       });
@@ -384,6 +384,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
               const subtitle = ov.subtitle || c.subtitle;
               const img = ov.image_url || c.img;
               const isActive = activeCat === c.key;
+              const promoText = categoryPromotionText(c.key, ov.promo_text);
               return (
                 <Link
                   key={c.key}
@@ -395,10 +396,10 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                       : "ring-1 ring-gold/30 hover:ring-gold/70 hover:-translate-y-0.5 hover:shadow-gold"
                   }`}
                 >
-                  {c.key === "daily" && (
+                  {c.key === "daily" && promoText && (
                     <div className="absolute inset-x-3 top-5 z-20 hidden rounded-xl border border-gold/60 bg-black/90 px-2 py-3 text-center text-gold md:block md:inset-x-4 md:top-6">
-                      <p dir="ltr" className="font-shop text-3xl font-bold leading-none md:text-4xl">2+1</p>
-                      <p className="mt-2 font-shop text-sm font-bold leading-snug md:text-lg">קונים 2 מקבלים 1 מתנה</p>
+                      <p dir="ltr" className="font-shop text-3xl font-bold leading-none md:text-4xl">{promoText}</p>
+                      {promoText === "2+1" && <p className="mt-2 font-shop text-sm font-bold leading-snug md:text-lg">קונים 2 מקבלים 1 מתנה</p>}
                     </div>
                   )}
                   {/* Image - contained to show full picture */}
@@ -428,10 +429,10 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                     <h3 className="font-shop text-base md:text-xl font-bold text-transparent bg-clip-text bg-gradient-gold tracking-wide leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
                       {label}
                     </h3>
-                    {c.key === "daily" && (
-                      <div className="mt-2 rounded-lg border border-gold/60 bg-black/95 px-2 py-2 text-gold md:hidden">
-                        <p dir="ltr" className="font-shop text-2xl font-bold leading-none">2+1</p>
-                        <p className="mt-1 font-shop text-sm font-bold leading-snug">קונים 2 מקבלים 1 מתנה</p>
+                    {promoText && (
+                      <div className={`mt-2 rounded-lg border border-gold/60 bg-black/95 px-2 py-2 text-gold ${c.key === "daily" ? "md:hidden" : ""}`}>
+                        <p dir="ltr" className="font-shop text-xl md:text-2xl font-bold leading-tight break-words">{promoText}</p>
+                        {promoText === "2+1" && <p className="mt-1 font-shop text-sm font-bold leading-snug">קונים 2 מקבלים 1 מתנה</p>}
                       </div>
                     )}
                     <p className="mt-0.5 text-[9px] md:text-xs text-warm-white/85 tracking-[0.25em] uppercase font-shop">

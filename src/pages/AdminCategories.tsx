@@ -10,7 +10,7 @@ import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { removeUnusedShopPhotos } from "@/lib/shopPhotoCleanup";
-import { SHOP_CATEGORIES } from "@/lib/shopCategories";
+import { SHOP_CATEGORIES, categoryPromotionText } from "@/lib/shopCategories";
 import catLace from "@/assets/cat-lace.jpg";
 import catSequins from "@/assets/cat-sequins.jpg";
 import catEvening from "@/assets/cat-evening.jpg";
@@ -37,7 +37,7 @@ const CATEGORIES = [
   { key: "sale", defaultLabel: "סייל", defaultSubtitle: "מבצעים", defaultImg: catSequins },
 ];
 
-type Override = { image_url?: string | null; label?: string | null; subtitle?: string | null };
+type Override = { image_url?: string | null; label?: string | null; subtitle?: string | null; promo_text?: string | null };
 
 const AdminCategories = () => {
   const navigate = useNavigate();
@@ -45,7 +45,7 @@ const AdminCategories = () => {
   const { isAdmin, checking: roleChecking } = useIsAdmin(user?.id);
   const authLoading = authBaseLoading || roleChecking;
   const [overrides, setOverrides] = useState<Record<string, Override>>({});
-  const [drafts, setDrafts] = useState<Record<string, { label: string; subtitle: string }>>({});
+  const [drafts, setDrafts] = useState<Record<string, { label: string; subtitle: string; promo_text: string }>>({});
   const [loading, setLoading] = useState(true);
   const [savingKey, setSavingKey] = useState<string | null>(null);
 
@@ -54,19 +54,20 @@ const AdminCategories = () => {
     (async () => {
       const { data, error } = await supabase
         .from("category_images")
-        .select("key, image_url, label, subtitle");
+        .select("key, image_url, label, subtitle, promo_text");
       if (error) {
         toast({ title: "שגיאה בטעינה", description: error.message, variant: "destructive" });
       } else {
         const map: Record<string, Override> = {};
-        const d: Record<string, { label: string; subtitle: string }> = {};
+        const d: Record<string, { label: string; subtitle: string; promo_text: string }> = {};
         (data || []).forEach((r: any) => {
-          map[r.key] = { image_url: r.image_url, label: r.label, subtitle: r.subtitle };
+          map[r.key] = { image_url: r.image_url, label: r.label, subtitle: r.subtitle, promo_text: r.promo_text };
         });
         CATEGORIES.forEach((c) => {
           d[c.key] = {
             label: map[c.key]?.label ?? c.defaultLabel,
             subtitle: map[c.key]?.subtitle ?? c.defaultSubtitle,
+            promo_text: categoryPromotionText(c.key, map[c.key]?.promo_text),
           };
         });
         setOverrides(map);
@@ -99,6 +100,7 @@ const AdminCategories = () => {
             image_url: data.signedUrl,
             label: existing.label ?? null,
             subtitle: existing.subtitle ?? null,
+            promo_text: existing.promo_text ?? null,
           },
           { onConflict: "key" }
         );
@@ -122,7 +124,7 @@ const AdminCategories = () => {
     const { error } = await supabase
       .from("category_images")
       .upsert(
-        { key, label: d.label, subtitle: d.subtitle, image_url: existingImg } as any,
+        { key, label: d.label, subtitle: d.subtitle, promo_text: d.promo_text.trim(), image_url: existingImg } as any,
         { onConflict: "key" }
       );
     setSavingKey(null);
@@ -130,8 +132,8 @@ const AdminCategories = () => {
       toast({ title: "שגיאה", description: error.message, variant: "destructive" });
       return;
     }
-    setOverrides((p) => ({ ...p, [key]: { ...p[key], label: d.label, subtitle: d.subtitle } }));
-    toast({ title: "השם והתיאור נשמרו" });
+    setOverrides((p) => ({ ...p, [key]: { ...p[key], label: d.label, subtitle: d.subtitle, promo_text: d.promo_text.trim() } }));
+    toast({ title: "פרטי הקטגוריה והמבצע נשמרו" });
   };
 
   const reset = async (key: string) => {
@@ -149,7 +151,7 @@ const AdminCategories = () => {
       return c;
     });
     const cat = CATEGORIES.find((c) => c.key === key)!;
-    setDrafts((p) => ({ ...p, [key]: { label: cat.defaultLabel, subtitle: cat.defaultSubtitle } }));
+    setDrafts((p) => ({ ...p, [key]: { label: cat.defaultLabel, subtitle: cat.defaultSubtitle, promo_text: categoryPromotionText(key) } }));
     toast({ title: "חזרה לברירת המחדל" });
   };
 
@@ -177,7 +179,7 @@ const AdminCategories = () => {
         </div>
 
         <p className="text-muted-foreground mb-6 text-sm">
-          ערכי שם, תיאור ותמונה לכל קטגוריה. השינויים יופיעו בחנות מיידית.
+          ערכי שם, תיאור, תמונה וכיתוב מבצע לכל קטגוריה. כיתוב המבצע משנה את התצוגה בלבד, ולא את ההנחה בעגלה ובקופה.
         </p>
 
         {loading ? (
@@ -191,9 +193,10 @@ const AdminCategories = () => {
               const hasOverride =
                 !!overrides[c.key]?.image_url ||
                 !!overrides[c.key]?.label ||
-                !!overrides[c.key]?.subtitle;
+                !!overrides[c.key]?.subtitle ||
+                overrides[c.key]?.promo_text != null;
               const isSaving = savingKey === c.key;
-              const draft = drafts[c.key] || { label: "", subtitle: "" };
+              const draft = drafts[c.key] || { label: "", subtitle: "", promo_text: categoryPromotionText(c.key) };
               return (
                 <Card key={c.key} className="p-4 border-gold/30 space-y-3">
                   <div className="aspect-[2/3] overflow-hidden rounded-lg border border-gold/20 bg-muted">
@@ -219,6 +222,17 @@ const AdminCategories = () => {
                         }
                       />
                     </div>
+                    <div>
+                      <Label htmlFor={`promo-${c.key}`} className="text-xs">כיתוב המבצע</Label>
+                      <Input
+                        id={`promo-${c.key}`}
+                        value={draft.promo_text}
+                        maxLength={100}
+                        placeholder="למשל: 20% הנחה או 2+1"
+                        onChange={(e) => setDrafts((p) => ({ ...p, [c.key]: { ...p[c.key], promo_text: e.target.value } }))}
+                      />
+                      <p className="mt-1 text-xs text-muted-foreground">השאירי ריק להסרת הכיתוב. שינוי הכיתוב אינו משנה את המחיר.</p>
+                    </div>
                     <Button
                       size="sm"
                       className="w-full gap-2"
@@ -226,7 +240,7 @@ const AdminCategories = () => {
                       onClick={() => saveText(c.key)}
                     >
                       <Save className="h-4 w-4" />
-                      שמירת שם ותיאור
+                      שמירת שם, תיאור ומבצע
                     </Button>
                   </div>
 
