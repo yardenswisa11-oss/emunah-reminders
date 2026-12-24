@@ -5,7 +5,7 @@ export type ShopColorCard = { key: string; product: ShopifyProduct; variantId?: 
 
 /** Display entries retain the original product, variants, stock and prices. */
 export function shopColorCards(products: ShopifyProduct[]): ShopColorCard[] {
-  return products.flatMap((product) => {
+  const groups = products.map((product) => {
     if (!isScarfProduct(product.node.productType)) return [{ key: product.node.id, product }];
     return product.node.variants.edges.length
       ? product.node.variants.edges
@@ -13,6 +13,17 @@ export function shopColorCards(products: ShopifyProduct[]): ShopColorCard[] {
         .map(({ node }) => ({ key: `${product.node.id}:${node.id}`, product, variantId: node.id }))
       : [{ key: product.node.id, product }];
   });
+  // Show one color from each model before returning for its next color.
+  // Stable ordering keeps refreshes and server/client rendering consistent.
+  const cards: ShopColorCard[] = [];
+  const rounds = Math.max(0, ...groups.map((group) => group.length));
+  for (let round = 0; round < rounds; round += 1) {
+    for (const group of groups) {
+      const card = group[round];
+      if (card) cards.push(card);
+    }
+  }
+  return cards;
 }
 
 export function colorCardDetails(product: ShopifyProduct, variantId?: string) {

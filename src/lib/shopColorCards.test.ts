@@ -13,6 +13,28 @@ const product: ShopifyProduct = { node: {
 } };
 
 describe("display-only scarf color cards", () => {
+  it("alternates models before showing their next color without changing products", () => {
+    const second = { node: { ...product.node, id: "shafa", handle: "shafa", title: "שפע" } };
+    const third = { node: { ...product.node, id: "third", images: { edges: product.node.images.edges.slice(0, 2) } } };
+    const products = [product, second, third];
+    const before = JSON.stringify(products);
+    const cards = shopColorCards(products);
+    expect(cards.map((card) => card.product.node.id)).toEqual([
+      "hodaya", "shafa", "third", "hodaya", "shafa", "third",
+      "hodaya", "shafa", "hodaya", "shafa", "hodaya", "shafa", "hodaya", "shafa",
+    ]);
+    expect(cards.filter((card) => card.product === product).map((card) => card.variantId))
+      .toEqual(product.node.variants.edges.map(({ node }) => node.id));
+    expect(new Set(cards.map((card) => card.key)).size).toBe(14);
+    expect(shopColorCards(products)).toEqual(cards);
+    expect(JSON.stringify(products)).toBe(before);
+  });
+  it("handles empty lists and non-scarf cards alongside split colors", () => {
+    const volume = { node: { ...product.node, id: "volume", productType: ["נפחים"] } };
+    expect(shopColorCards([])).toEqual([]);
+    expect(shopColorCards([product, volume]).slice(0, 3).map((card) => card.key))
+      .toEqual(["hodaya:color-0", "volume", "hodaya:color-1"]);
+  });
   it("shows six cards for six colors, retaining the original product and stock including sold-out colors", () => {
     const before = JSON.stringify(product);
     const cards = shopColorCards([product]);
