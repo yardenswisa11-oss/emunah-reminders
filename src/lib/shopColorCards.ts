@@ -8,7 +8,9 @@ export function shopColorCards(products: ShopifyProduct[]): ShopColorCard[] {
   return products.flatMap((product) => {
     if (!isScarfProduct(product.node.productType)) return [{ key: product.node.id, product }];
     return product.node.variants.edges.length
-      ? product.node.variants.edges.map(({ node }) => ({ key: `${product.node.id}:${node.id}`, product, variantId: node.id }))
+      ? product.node.variants.edges
+        .filter(({ node }) => Boolean(colorCardDetails(product, node.id).image?.url))
+        .map(({ node }) => ({ key: `${product.node.id}:${node.id}`, product, variantId: node.id }))
       : [{ key: product.node.id, product }];
   });
 }

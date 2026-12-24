@@ -40,6 +40,19 @@ describe("display-only scarf color cards", () => {
     expect(shopColorCards([volume])).toEqual([{ key: "hodaya", product: volume }]);
     expect(colorCardDetails(volume).href).toBe("/product/hodaya");
   });
+  it("omits colors without photos from split cards but retains them inside the product", () => {
+    const partial = { node: { ...product.node, images: { edges: product.node.images.edges.slice(0, 2) } } };
+    const before = JSON.stringify(partial);
+    expect(shopColorCards([partial]).map((card) => card.variantId)).toEqual(["color-0", "color-1"]);
+    expect(partial.node.variants.edges).toHaveLength(6);
+    expect(initialProductVariant(partial.node, "color-4")).toBe("color-4");
+    expect(JSON.stringify(partial)).toBe(before);
+  });
+  it("shows no split cards when none of the colors has a matching photo", () => {
+    const missing = { node: { ...product.node, images: { edges: [] } } };
+    expect(shopColorCards([missing])).toEqual([]);
+    expect(missing.node.variants.edges).toHaveLength(6);
+  });
   it("selects only a variant belonging to the product, falling back safely for old or invalid links", () => {
     expect(initialProductVariant(product.node, "color-4")).toBe("color-4");
     expect(initialProductVariant(product.node, "other-product-color")).toBe("color-0");
