@@ -22,6 +22,7 @@ const CATEGORIES = [
   { key: "evening", defaultLabel: "מטפחות משולבות", defaultSubtitle: "אלגנטיות", defaultImg: catEvening },
   { key: "special", defaultLabel: "מטפחות בעיצוב מיוחד", defaultSubtitle: "ייחודיות", defaultImg: catSpecialDesignAsset.url },
   { key: "premium", defaultLabel: "מטפחות פרימיום", defaultSubtitle: "יוקרה", defaultImg: catLace },
+  { key: "square", defaultLabel: "מטפחות מרובעות", defaultSubtitle: "מגוון קשירות", defaultImg: catLace },
   { key: "sale", defaultLabel: "סייל", defaultSubtitle: "מבצעים", defaultImg: catSequins },
   { key: "volume", defaultLabel: "נפחים", defaultSubtitle: "וליום", defaultImg: catShabbat },
 ];
