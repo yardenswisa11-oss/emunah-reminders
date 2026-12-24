@@ -88,7 +88,7 @@ export const ProductCard = ({ product, variantId }: { product: ShopifyProduct; v
       )}
     >
       {/* Image */}
-      <div className="relative aspect-[3/5.6] overflow-hidden rounded-t-2xl bg-secondary/30">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-t-2xl bg-secondary/30 md:aspect-[3/5.6]">
         {image ? (
           <>
             <img
