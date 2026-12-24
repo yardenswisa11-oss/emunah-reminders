@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useHydrated } from "@tanstack/react-router";
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
-import { Loader2, ShoppingBag, Heart, Eye, Zap } from "lucide-react";
+import { Loader2, ShoppingBag, Heart, Eye } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { ShopifyProduct } from "@/lib/shopify";
@@ -29,7 +29,7 @@ function getVariantColors(product: ShopifyProduct) {
 }
 
 export const ProductCard = ({ product, variantId }: { product: ShopifyProduct; variantId?: string }) => {
-  const [purchaseMode, setPurchaseMode] = useState<"cart" | "quick" | null>(null);
+  const [purchaseMode, setPurchaseMode] = useState<"cart" | null>(null);
   const isLoading = useCartStore((s) => s.isLoading);
   const toggleWish = useWishlistStore((s) => s.toggle);
   // The saved favourites live on this device, so they show only once the page is live
@@ -191,16 +191,10 @@ export const ProductCard = ({ product, variantId }: { product: ShopifyProduct; v
 
       {/* Info */}
       <div className="p-2.5 sm:p-4 text-right space-y-1.5">
-        <Button type="button" variant="outline" disabled={soldOut || isLoading}
-          onClick={(e) => { e.preventDefault(); e.stopPropagation(); setPurchaseMode("quick"); }}
-          className="w-full min-h-9 sm:min-h-10 px-2 text-xs sm:text-sm border-gold/50 text-gold font-shop font-bold whitespace-normal">
-          <Zap className="h-4 w-4 shrink-0" /> רכישה מהירה
-        </Button>
-        <h3 className="font-shop font-semibold text-sm sm:text-base line-clamp-1 text-warm-white group-hover:text-gold transition-colors">
+        <h3 className="font-shop font-semibold text-sm sm:text-base whitespace-normal break-words leading-snug text-warm-white group-hover:text-gold transition-colors">
           {details.title}
         </h3>
         <div className="flex flex-wrap-reverse items-center justify-between gap-x-2 gap-y-1 pt-1">
-          <span className="text-[10px] sm:text-[11px] text-muted-foreground font-shop-body whitespace-nowrap">📦 משלוח חינם מעל 450 ₪</span>
           <PriceTag
             adminPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
             productType={node.productType}
