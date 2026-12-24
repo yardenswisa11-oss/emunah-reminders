@@ -10,6 +10,7 @@ import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { removeUnusedShopPhotos } from "@/lib/shopPhotoCleanup";
+import { CATEGORY_PHOTO_SIDE, shrinkPhoto } from "@/lib/shrinkPhoto";
 import { SHOP_CATEGORIES, categoryPromotionText } from "@/lib/shopCategories";
 import catLace from "@/assets/cat-lace.jpg";
 import catSequins from "@/assets/cat-sequins.jpg";
@@ -77,9 +78,11 @@ const AdminCategories = () => {
     })();
   }, [authLoading, isAdmin]);
 
-  const handleUpload = async (key: string, file: File) => {
+  const handleUpload = async (key: string, original: File) => {
     setSavingKey(key);
     try {
+      // Every shopper downloads these on the shop's first screen, so keep them light.
+      const file = await shrinkPhoto(original, CATEGORY_PHOTO_SIDE);
       const ext = file.name.split(".").pop() || "jpg";
       const path = `categories/${key}-${crypto.randomUUID()}.${ext}`;
       const { error: upErr } = await supabase.storage

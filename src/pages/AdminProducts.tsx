@@ -45,6 +45,7 @@ import { MAIN_PRODUCT_CATEGORIES, hasMainProductCategory } from "@/lib/shopCateg
 import { removeUnusedShopPhotos } from "@/lib/shopPhotoCleanup";
 import { cardPhotoPath, makeCardPhoto } from "@/lib/shopPhotoThumb";
 import { lightenShopPhotos } from "@/lib/cardPhotoBackfill";
+import { shrinkPhoto } from "@/lib/shrinkPhoto";
 
 type Variant = {
   id?: string;
@@ -116,33 +117,6 @@ function slugify(s: string) {
 }
 
 const SIGNED_URL_EXPIRY = 60 * 60 * 24 * 365 * 50; // 50 years
-
-// Phone photos are often 2–3MB; shoppers only need ~1600px. Shrinks large
-// JPEG/PNG/WebP uploads in the browser before they reach storage.
-const MAX_PHOTO_SIDE = 1600;
-async function shrinkPhoto(file: File): Promise<File> {
-  if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size < 400 * 1024) return file;
-  try {
-    const bitmap = await createImageBitmap(file);
-    const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(bitmap.width, bitmap.height));
-    const w = Math.round(bitmap.width * scale);
-    const h = Math.round(bitmap.height * scale);
-    const canvas = document.createElement("canvas");
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return file;
-    ctx.fillStyle = "#ffffff"; // canvas pixel fill for transparent PNGs, not a UI color
-    ctx.fillRect(0, 0, w, h);
-    ctx.drawImage(bitmap, 0, 0, w, h);
-    bitmap.close?.();
-    const blob: Blob | null = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.85));
-    if (!blob || blob.size >= file.size) return file;
-    return new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
-  } catch {
-    return file;
-  }
-}
 
 const AdminProducts = () => {
   const { user, loading: authLoading } = useAuth();
