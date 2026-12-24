@@ -258,7 +258,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                 <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/50 px-4 py-1.5 mt-4 mb-4 backdrop-blur-sm">
                   <Crown className="h-3.5 w-3.5 text-gold" />
                   <span className="text-[11px] tracking-[0.25em] uppercase text-gold font-shop font-semibold">
-                    קולקציה חדשה
+                    NEW COLLECTION
                   </span>
                 </div>
                 <p className="mt-2 text-sm text-warm-white/90 max-w-xl leading-relaxed">
@@ -286,7 +286,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
               <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/40 px-4 py-1.5 backdrop-blur-sm">
                 <Crown className="h-3.5 w-3.5 text-gold" />
                 <span className="text-[11px] tracking-[0.3em] uppercase text-gold font-shop font-semibold">
-                  קולקציה חדשה
+                  NEW COLLECTION
                 </span>
               </div>
               <h2 className="font-shop mt-6 text-6xl lg:text-7xl font-extrabold text-warm-white leading-[1.05] tracking-tight">
