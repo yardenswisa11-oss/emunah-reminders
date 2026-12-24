@@ -396,7 +396,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                   }`}
                 >
                   {c.key === "daily" && (
-                    <div className="absolute inset-x-3 top-5 z-20 rounded-xl border border-gold/60 bg-black/90 px-2 py-3 text-center text-gold md:inset-x-4 md:top-6">
+                    <div className="absolute inset-x-3 top-5 z-20 hidden rounded-xl border border-gold/60 bg-black/90 px-2 py-3 text-center text-gold md:block md:inset-x-4 md:top-6">
                       <p dir="ltr" className="font-shop text-3xl font-bold leading-none md:text-4xl">2+1</p>
                       <p className="mt-2 font-shop text-sm font-bold leading-snug md:text-lg">קונים 2 מקבלים 1 מתנה</p>
                     </div>
@@ -428,6 +428,12 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                     <h3 className="font-shop text-base md:text-xl font-bold text-transparent bg-clip-text bg-gradient-gold tracking-wide leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
                       {label}
                     </h3>
+                    {c.key === "daily" && (
+                      <div className="mt-2 rounded-lg border border-gold/60 bg-black/95 px-2 py-2 text-gold md:hidden">
+                        <p dir="ltr" className="font-shop text-2xl font-bold leading-none">2+1</p>
+                        <p className="mt-1 font-shop text-sm font-bold leading-snug">קונים 2 מקבלים 1 מתנה</p>
+                      </div>
+                    )}
                     <p className="mt-0.5 text-[9px] md:text-xs text-warm-white/85 tracking-[0.25em] uppercase font-shop">
                       {subtitle}
                     </p>
