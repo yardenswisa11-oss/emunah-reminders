@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Shop scarf color cards
+- [x] Extend the same display-only color cards to scarf category pages; all three scarf categories open matching selected colors/photos on phone and desktop, while volumizers stay unchanged. Eight targeted tests passed.
 - [x] Split scarf cards on `/shop` only; original products, stock, prices and Merchant feed are untouched; each color links to the existing selected variant.
 - [x] Matching loaded photos, variant selection/reload and purchase dialog checked on desktop/mobile; home cards and unchanged standalone category checked in browser. 271 tests passed, 2 existing integration tests skipped. Unlinked colors show a missing-photo note rather than another color's photo.
 
