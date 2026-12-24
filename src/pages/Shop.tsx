@@ -576,7 +576,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
               )}
               <div className="flex gap-3 overflow-x-auto pt-2 pb-3 snap-x snap-mandatory md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:pt-0">
                 {items.map((entry, i) => (
-                  <div key={entry.key} className="min-w-[41%] sm:min-w-[31%] md:min-w-0 snap-start relative">
+                  <div key={entry.key} className="w-[72%] shrink-0 sm:w-[31%] md:w-auto md:min-w-0 snap-start relative">
                     <span className="absolute -top-2 right-1/2 translate-x-1/2 md:-right-2 md:translate-x-0 z-20 flex h-7 w-7 md:h-8 md:w-8 items-center justify-center rounded-full bg-gradient-gold text-black text-xs font-bold shadow-gold border border-black/20">
                       #{i + 1}
                     </span>
@@ -689,7 +689,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                       {items.map((entry) => (
                         <div
                           key={entry.key}
-                          className="min-w-[41%] sm:min-w-[31%] md:min-w-[26%] lg:min-w-[22%] snap-start"
+                          className="w-[72%] shrink-0 sm:w-[31%] md:w-auto md:min-w-[26%] lg:min-w-[22%] snap-start"
                         >
                           <ProductCard product={entry.product} variantId={entry.variantId} />
                         </div>
