@@ -10,6 +10,7 @@ import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { removeUnusedShopPhotos } from "@/lib/shopPhotoCleanup";
+import { SHOP_CATEGORIES } from "@/lib/shopCategories";
 import catLace from "@/assets/cat-lace.jpg";
 import catSequins from "@/assets/cat-sequins.jpg";
 import catEvening from "@/assets/cat-evening.jpg";
@@ -18,13 +19,22 @@ import catSpecialDesignAsset from "@/assets/cat-special-design.jpeg.asset.json";
 
 const SIGNED_URL_EXPIRY = 60 * 60 * 24 * 365 * 50;
 
+const CATEGORY_IMAGES: Record<string, string> = {
+  evening: catEvening,
+  special: catSpecialDesignAsset.url,
+  premium: catLace,
+  volume: catShabbat,
+};
+
+// Every storefront category automatically gets the same editing controls.
 const CATEGORIES = [
-  { key: "evening", defaultLabel: "מטפחות משולבות", defaultSubtitle: "אלגנטיות", defaultImg: catEvening },
-  { key: "special", defaultLabel: "מטפחות בעיצוב מיוחד", defaultSubtitle: "ייחודיות", defaultImg: catSpecialDesignAsset.url },
-  { key: "premium", defaultLabel: "מטפחות פרימיום", defaultSubtitle: "יוקרה", defaultImg: catLace },
-  { key: "square", defaultLabel: "מטפחות מרובעות", defaultSubtitle: "מגוון קשירות", defaultImg: catLace },
+  ...SHOP_CATEGORIES.map((category) => ({
+    key: category.key,
+    defaultLabel: category.label,
+    defaultSubtitle: category.subtitle,
+    defaultImg: CATEGORY_IMAGES[category.key] ?? catLace,
+  })),
   { key: "sale", defaultLabel: "סייל", defaultSubtitle: "מבצעים", defaultImg: catSequins },
-  { key: "volume", defaultLabel: "נפחים", defaultSubtitle: "וליום", defaultImg: catShabbat },
 ];
 
 type Override = { image_url?: string | null; label?: string | null; subtitle?: string | null };
