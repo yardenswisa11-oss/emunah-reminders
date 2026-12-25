@@ -13,7 +13,7 @@ import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import type { Tables } from "@/integrations/supabase/types";
-import { GOOGLE_SHOP_TARGETS, shopCampaignLink } from "@/lib/shopCampaignLinks";
+import { GOOGLE_SHOP_TARGETS, PAID_SHOP_TARGETS, shopCampaignLink } from "@/lib/shopCampaignLinks";
 
 type Affiliate = Tables<"affiliates">;
 type Coupon = Pick<Tables<"discount_codes">, "id" | "code" | "percent_off" | "active" | "affiliate_id" | "discount_scope">;
@@ -279,11 +279,11 @@ const AdminAffiliates = ({ period: requestedPeriod = "all", onPeriodChange }: Ad
                     <p className="text-xs text-muted-foreground">ההפרדה נספרת מפתיחות חדשות של הקישורים. רכישה עם TOHAR נשמרת לקישור שדרכו הגיעה הלקוחה; קופון בלי קישור נספר רק בסיכום הכללי.</p>
                   </section>
                 )}
-                {a.channel === "google" && (
+                {(a.channel === "google" || (a.channel === "facebook" && a.slug !== "facebook-ads")) && (
                   <div className="space-y-2">
-                    <p className="text-sm font-bold">קישורים לפי קטגוריה:</p>
-                    {GOOGLE_SHOP_TARGETS.map((c) => { const l = catLink(a, c.key); return (
-                      <div key={c.key} className="flex items-center gap-2"><span className="w-40 text-sm shrink-0">{c.label}</span><Input dir="ltr" readOnly value={l} className="text-xs" /><Button size="sm" variant="outline" onClick={() => copy(l)}><Copy className="h-4 w-4" /></Button></div>
+                    <p className="text-sm font-bold">קישורים לקידום ממומן לפי קטגוריה:</p>
+                    {PAID_SHOP_TARGETS.map((c) => { const l = catLink(a, c.key); return (
+                      <div key={c.key} className="grid gap-2 sm:grid-cols-[10rem_minmax(0,1fr)_auto] items-center"><span className="text-sm">{c.label}</span><Input dir="ltr" readOnly value={l} aria-label={`קישור ${c.label} — ${a.name}`} className="min-w-0 text-xs" /><Button size="sm" variant="outline" aria-label={`העתקת קישור ${c.label} — ${a.name}`} onClick={() => copy(l)}><Copy className="h-4 w-4" /></Button></div>
                     ); })}
                   </div>
                 )}

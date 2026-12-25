@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GOOGLE_SHOP_TARGETS, isScarfProduct, shopCampaignLink } from "./shopCampaignLinks";
+import { GOOGLE_SHOP_TARGETS, PAID_SHOP_TARGETS, isEveningScarfProduct, isScarfProduct, shopCampaignLink } from "./shopCampaignLinks";
 
 describe("combined scarf campaign", () => {
   it("includes premium, combined and special-design scarves but not volumizers", () => {
@@ -28,13 +28,34 @@ describe("combined scarf campaign", () => {
     expect(url.searchParams.get("utm_campaign")).toBe("google-ads-scarves");
   });
 
-  it("sends the everyday-scarves link to /daily and keeps the affiliate id", () => {
+  it("sends the everyday-scarves link to the shop category and keeps the affiliate id", () => {
     const url = new URL(shopCampaignLink("https://bemunashlema.co.il/shop?ref=noa&utm_source=google&utm_medium=cpc&utm_campaign=noa", "daily"));
-    expect(url.pathname).toBe("/daily");
+    expect(url.pathname).toBe("/shop/daily");
     expect(url.searchParams.get("ref")).toBe("noa");
     expect(url.searchParams.get("utm_campaign")).toBe("noa-daily");
     expect(url.searchParams.get("utm_content")).toBe("daily");
     expect(url.searchParams.get("cat")).toBeNull();
+  });
+
+  it("offers exactly evening scarves, everyday scarves and volumizers for paid ads", () => {
+    expect(PAID_SHOP_TARGETS.map((target) => target.key)).toEqual(["evening-scarves", "daily", "volume"]);
+  });
+
+  it("excludes everyday, long and square scarves from the evening campaign", () => {
+    expect(["מטפחות פרימיום", "מטפחות משולבות", "מטפחות בעיצוב מיוחד"].every((type) => isEveningScarfProduct([type]))).toBe(true);
+    expect(["מטפחות יומיומיות", "לונגים", "מטפחות מרובעות", "נפחים"].some((type) => isEveningScarfProduct([type]))).toBe(false);
+    expect(isEveningScarfProduct(undefined)).toBe(false);
+  });
+
+  it.each(["facebook-paid", "google-ads"])("preserves %s attribution on each paid destination", (ref) => {
+    for (const target of PAID_SHOP_TARGETS) {
+      const url = new URL(shopCampaignLink(`https://bemunashlema.co.il/shop?ref=${ref}&utm_campaign=${ref}`, target.key));
+      expect(url.pathname).toBe(target.path);
+      expect(url.searchParams.get("ref")).toBe(ref);
+      expect(url.searchParams.get("utm_content")).toBe(target.key);
+      expect(url.searchParams.get("cat")).toBe(target.key === "evening-scarves" ? "evening-scarves" : null);
+      expect(url.hash).toBe(target.key === "evening-scarves" ? "#products" : "");
+    }
   });
 
   it("sends volumizer shoppers straight to the dedicated category without changing attribution", () => {

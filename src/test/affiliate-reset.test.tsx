@@ -13,6 +13,8 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: {
     { id: "one", name: "משפיענית א", slug: "one", channel: "influencer", active: true, commission_percent: 10 },
     { id: "two", name: "משפיענית ב", slug: "two", channel: "influencer", active: true, commission_percent: 10 },
     { id: "tohar", name: "טוהר יונתן", slug: "tohar", channel: "influencer", active: true, commission_percent: 5 },
+    { id: "google", name: "גוגל ממומן", slug: "google-ads", channel: "google", active: true, commission_percent: 0 },
+    { id: "facebook", name: "פייסבוק ממומן", slug: "facebook-paid", channel: "facebook", active: true, commission_percent: 0 },
   ] }) }) }),
 } }));
 
@@ -83,5 +85,16 @@ describe("per-affiliate reset confirmation", () => {
     render(<AdminAffiliates />);
     await screen.findByText("דף זה זמין למנהל בלבד.");
     expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+  it.each(["גוגל ממומן", "פייסבוק ממומן"])("shows three category-specific paid links for %s", async (name) => {
+    render(<AdminAffiliates />);
+    const evening = new URL((await screen.findByLabelText(`קישור מטפחות ערב — ${name}`) as HTMLInputElement).value);
+    const daily = new URL((screen.getByLabelText(`קישור מטפחות יומיום — ${name}`) as HTMLInputElement).value);
+    const volume = new URL((screen.getByLabelText(`קישור בובואים / נפחים — ${name}`) as HTMLInputElement).value);
+    expect(evening.searchParams.get("cat")).toBe("evening-scarves");
+    expect(daily.pathname).toBe("/shop/daily");
+    expect(volume.pathname).toBe("/shop/volume");
+    for (const url of [evening, daily, volume]) expect(url.searchParams.get("ref")).toBe(name === "גוגל ממומן" ? "google-ads" : "facebook-paid");
+    expect(screen.getByRole("button", { name: `העתקת קישור מטפחות ערב — ${name}` })).toBeEnabled();
   });
 });

@@ -6,7 +6,17 @@ export const GOOGLE_SHOP_TARGETS: CampaignTarget[] = [
   { key: "daily", label: "מטפחות יום", path: "/daily" },
 ];
 
-const TARGET_BY_KEY = new Map(GOOGLE_SHOP_TARGETS.map((t) => [t.key, t]));
+export const PAID_SHOP_TARGETS: CampaignTarget[] = [
+  { key: "evening-scarves", label: "מטפחות ערב", path: "/shop" },
+  { key: "daily", label: "מטפחות יומיום", path: "/shop/daily" },
+  { key: "volume", label: "בובואים / נפחים", path: "/shop/volume" },
+];
+
+const TARGET_BY_KEY = new Map([...GOOGLE_SHOP_TARGETS, ...PAID_SHOP_TARGETS].map((t) => [t.key, t]));
+
+export function isEveningScarfProduct(types: readonly string[] | undefined): boolean {
+  return types?.some((type) => ["מטפחות פרימיום", "מטפחות משולבות", "מטפחות בעיצוב מיוחד"].includes(type)) ?? false;
+}
 
 const SCARF_TYPES = ["מטפחות פרימיום", "מטפחות משולבות", "מטפחות בעיצוב מיוחד", "מטפחות יומיומיות", "לונגים", "מטפחות מרובעות"];
 

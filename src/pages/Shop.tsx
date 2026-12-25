@@ -33,7 +33,7 @@ import catSpecialDesignAsset from "@/assets/cat-special-design.jpeg.asset.json";
 import giftcardBg from "@/assets/giftcard-bg.jpg.asset.json";
 import loyaltyBg from "@/assets/loyalty-bg.jpg.asset.json";
 import logoShop from "@/assets/logo-shop.png";
-import { isScarfProduct } from "@/lib/shopCampaignLinks";
+import { isScarfProduct, isEveningScarfProduct } from "@/lib/shopCampaignLinks";
 import { SHOP_CATEGORIES, productInCategory, shopCategoryPath, categoryPromotionText } from "@/lib/shopCategories";
 import { bestsellerColorCards, shopColorCards, type PurchasedVariant } from "@/lib/shopColorCards";
 
@@ -158,6 +158,8 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
       list = list.filter((p) => p.node.tags?.some((t) => ["new", "חדש"].includes(t)));
     } else if (activeCat === "scarves") {
       list = list.filter((p) => isScarfProduct(p.node.productType));
+    } else if (activeCat === "evening-scarves") {
+      list = list.filter((p) => isEveningScarfProduct(p.node.productType));
     } else if (activeCat !== "all") {
       const staticCat = staticCategories.find((s) => s.key === activeCat);
       if (staticCat) {
@@ -565,6 +567,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
             category={{ value: activeCat, onChange: setActiveCat, options: [
               { key: "all", label: "כל המוצרים" },
               { key: "scarves", label: "כל המטפחות" },
+              { key: "evening-scarves", label: "מטפחות ערב" },
               { key: "new", label: "חדש בחנות" },
               ...staticCategories.map((c) => ({ key: c.key, label: categoryOverrides[c.key]?.label || c.label })),
               ...categories.filter((c) => !staticCategories.some((s) => s.match.includes(c))).map((c) => ({ key: c, label: c })),
