@@ -110,10 +110,10 @@ function CategoryPage() {
 
         <header className="mb-8 border-b border-gold/15 pb-6 text-right">
           {promotionText && (
-            <div className="mb-4 inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-gold/45 bg-gold/10 px-5 py-3 text-gold">
-              <span className="font-shop text-xl md:text-2xl font-extrabold">{promotionText}</span>
+            <div className="mb-6 flex w-full flex-col items-center gap-3 rounded-2xl border-2 border-gold bg-gradient-gold px-4 py-6 text-center text-black shadow-gold md:py-8">
+              <span className="max-w-full break-words font-shop text-4xl font-extrabold leading-tight md:text-6xl">{promotionText}</span>
               {promotionText === "2+1" && (
-                <span className="font-shop text-sm md:text-base font-bold">קונים 2 מקבלים 1 מתנה</span>
+                <span className="font-shop text-xl font-extrabold leading-snug md:text-2xl">קונים 2 מקבלים 1 מתנה</span>
               )}
             </div>
           )}
