@@ -355,6 +355,9 @@ const ProductDetail = () => {
                         </span>
                         {images.length > 1 && (
                           <>
+                            <span className="absolute bottom-3 left-3 rounded-full bg-black/60 backdrop-blur-sm px-3 py-1 text-[11px] font-shop font-semibold text-warm-white border border-gold/30 pointer-events-none">
+                              {activeImg + 1} / {images.length}
+                            </span>
                             <button
                               type="button"
                               onClick={prevImg}
@@ -433,23 +436,6 @@ const ProductDetail = () => {
                   );
                 })()}
 
-                {/* Mobile thumbnails below */}
-                {images.length > 1 && (
-                  <div className="grid grid-cols-5 gap-2 md:hidden">
-                    {images.map((img: any, i: number) => (
-                      <button
-                        key={img.node.url}
-                        onClick={() => showImg(i)}
-                        className={cn(
-                          "aspect-square rounded-lg overflow-hidden border-2 transition-all",
-                          activeImg === i && !missingVariantImage ? "border-gold shadow-gold" : "border-gold/20 opacity-70 hover:opacity-100"
-                        )}
-                      >
-                        <img src={cardPhotoUrl(img.node)} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain object-top bg-secondary/20" />
-                      </button>
-                    ))}
-                  </div>
-                )}
               </div>
 
 
