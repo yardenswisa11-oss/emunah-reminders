@@ -6,6 +6,7 @@ import { canTrack } from "@/lib/consent";
 import {
   HELP_NUDGE_ACTIVE_MS,
   HELP_NUDGE_EVENT,
+  HELP_NUDGE_MOBILE_IDLE_MS,
   HELP_WHATSAPP_URL,
   countsAsActive,
   isHelpNudgePath,
@@ -15,7 +16,7 @@ const SESSION_KEY = "whatsapp_help_nudge_shown_v1";
 const TICK_MS = 1000;
 const ACTIVITY_EVENTS = ["scroll", "pointerdown", "pointermove", "keydown", "touchstart"] as const;
 
-/** Small help bubble above the WhatsApp button: once per visit, after 40s of active browsing with an empty cart. */
+/** One help bubble per visit: desktop active browsing, phone visible inactivity. */
 const WhatsAppHelpNudge = () => {
   const { pathname } = useLocation();
   const active = isHelpNudgePath(pathname);
@@ -30,13 +31,19 @@ const WhatsAppHelpNudge = () => {
     } catch {
       return;
     }
+    const mobile = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
     let lastActivity = Date.now();
     const onActivity = () => {
       lastActivity = Date.now();
     };
     const timer = window.setInterval(() => {
-      if (countsAsActive(document.hidden, Date.now() - lastActivity)) activeMs.current += TICK_MS;
-      if (activeMs.current < HELP_NUDGE_ACTIVE_MS) return;
+      if (document.hidden) return;
+      if (mobile) {
+        if (Date.now() - lastActivity < HELP_NUDGE_MOBILE_IDLE_MS) return;
+      } else {
+        if (countsAsActive(document.hidden, Date.now() - lastActivity)) activeMs.current += TICK_MS;
+        if (activeMs.current < HELP_NUDGE_ACTIVE_MS) return;
+      }
       // Wait while the cart, a color chooser or another dialog is open.
       if (document.querySelector('[role="dialog"][data-state="open"]')) return;
       try {
@@ -47,9 +54,12 @@ const WhatsAppHelpNudge = () => {
       setOpen(true);
     }, TICK_MS);
     for (const name of ACTIVITY_EVENTS) window.addEventListener(name, onActivity, { passive: true });
+    // Returning from another app is not two minutes of visible inactivity.
+    document.addEventListener("visibilitychange", onActivity);
     return () => {
       window.clearInterval(timer);
       for (const name of ACTIVITY_EVENTS) window.removeEventListener(name, onActivity);
+      document.removeEventListener("visibilitychange", onActivity);
     };
   }, [active, cartEmpty]);
 

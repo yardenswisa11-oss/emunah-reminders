@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Shop help and exit popups
+- [x] Phone help uses two minutes of visible inactivity instead of the active-browsing trigger; 30 targeted tests pass for activity reset, hidden time, once-per-visit, cart, dialog and checkout restrictions. Phone/desktop browser checks confirm the two-minute threshold, reset on touch, dismissal, and unchanged desktop timing.
 - [x] Restrict exit popup to desktop top-edge exit intent; remove scroll/tab-return triggers and shorten both messages.
 - [x] 19 targeted tests pass; desktop/phone browser checks confirm no popup on ordinary scroll/tab-return, desktop exit once per visit, no automatic touch exit, and the shorter help bubble with its WhatsApp link and close button.
 
