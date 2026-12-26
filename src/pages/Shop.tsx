@@ -45,7 +45,18 @@ const CATEGORY_IMAGES: Record<string, string> = {
 };
 
 
-const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] | null }) => {
+type CategoryOverrides = Record<
+  string,
+  { image_url?: string | null; label?: string | null; subtitle?: string | null; promo_text?: string | null }
+>;
+
+const Shop = ({
+  initialProducts = null,
+  initialCategoryOverrides = null,
+}: {
+  initialProducts?: ShopifyProduct[] | null;
+  initialCategoryOverrides?: CategoryOverrides | null;
+}) => {
   // The page normally arrives with the products already in it; the browser
   // only fetches them itself when the server could not.
   const [products, setProducts] = useState<ShopifyProduct[]>(initialProducts ?? []);
@@ -66,19 +77,22 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
   const [activeCat, setActiveCat] = useState<string>("all");
   const [filters, setFilters] = useState({ ...EMPTY_SHOP_FILTERS });
   const [bestsellerSales, setBestsellerSales] = useState<PurchasedVariant[]>([]);
-  const [categoryOverrides, setCategoryOverrides] = useState<
-    Record<string, { image_url?: string | null; label?: string | null; subtitle?: string | null; promo_text?: string | null }>
-  >({});
+  // The owner's category photos normally arrive with the page; until they are
+  // known, no category photo is shown at all, so the built-in ones never flash first.
+  const [categoryOverrides, setCategoryOverrides] = useState<CategoryOverrides>(initialCategoryOverrides ?? {});
+  const [categoryOverridesReady, setCategoryOverridesReady] = useState(initialCategoryOverrides !== null);
   const [params] = useSearchParams();
   const location = useLocation();
   const searchQ = params.get("q")?.toLowerCase() || "";
   const catParam = params.get("cat");
 
   useEffect(() => {
+    if (initialCategoryOverrides !== null) return;
     supabase
       .from("category_images")
       .select("key, image_url, label, subtitle, promo_text")
       .then(({ data }) => {
+        setCategoryOverridesReady(true);
         if (!data) return;
         const map: Record<string, any> = {};
         data.forEach((r: any) => {
@@ -86,7 +100,7 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
         });
         setCategoryOverrides(map);
       });
-  }, []);
+  }, [initialCategoryOverrides]);
 
   useEffect(() => {
     if (initialProducts !== null && loadAttempt === 0) return;
@@ -400,12 +414,14 @@ const Shop = ({ initialProducts = null }: { initialProducts?: ShopifyProduct[] |
                 >
                   {/* Image - contained to show full picture */}
                   <div className="relative aspect-[3/4] w-full shrink-0 overflow-hidden bg-black">
-                    <img
-                      src={img}
-                      alt={label}
-                      loading="lazy"
-                      className="h-full w-full object-contain transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
-                    />
+                    {(categoryOverridesReady || !!ov.image_url) && (
+                      <img
+                        src={img}
+                        alt={label}
+                        loading="lazy"
+                        className="h-full w-full object-contain transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
+                      />
+                    )}
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black to-transparent" />
                   </div>
 

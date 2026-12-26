@@ -2,18 +2,48 @@ import { createFileRoute, getRouteApi } from "@tanstack/react-router";
 import { seoHead } from "@/lib/seo";
 import Shop from "@/pages/Shop";
 import { STOREFRONT_PRODUCTS_QUERY, storefrontApiRequest, type ShopifyProduct } from "@/lib/shopify";
+import { supabase } from "@/integrations/supabase/client";
+
+type CategoryOverrides = Record<
+  string,
+  { image_url: string | null; label: string | null; subtitle: string | null; promo_text: string | null }
+>;
+
+// The owner's own category photos and texts arrive with the page, so the
+// built-in photos never flash first on a slow connection; null lets the browser retry.
+async function loadCategoryOverrides(): Promise<CategoryOverrides | null> {
+  try {
+    const { data, error } = await supabase
+      .from("category_images")
+      .select("key, image_url, label, subtitle, promo_text");
+    if (error || !data) return null;
+    const map: CategoryOverrides = {};
+    for (const r of data) {
+      map[r.key] = { image_url: r.image_url, label: r.label, subtitle: r.subtitle, promo_text: r.promo_text };
+    }
+    return map;
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+}
+
+async function loadProducts(): Promise<ShopifyProduct[] | null> {
+  try {
+    const res = await storefrontApiRequest(STOREFRONT_PRODUCTS_QUERY, { first: 50 });
+    return res?.data?.products?.edges ?? [];
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+}
 
 export const Route = createFileRoute("/shop")({
   // Products come with the page itself, so a weak connection on the phone
   // can't leave the shopper with an empty shop; null lets the browser retry.
-  loader: async (): Promise<{ products: ShopifyProduct[] | null }> => {
-    try {
-      const res = await storefrontApiRequest(STOREFRONT_PRODUCTS_QUERY, { first: 50 });
-      return { products: res?.data?.products?.edges ?? [] };
-    } catch (e) {
-      console.error(e);
-      return { products: null };
-    }
+  loader: async (): Promise<{ products: ShopifyProduct[] | null; categoryOverrides: CategoryOverrides | null }> => {
+    const [products, categoryOverrides] = await Promise.all([loadProducts(), loadCategoryOverrides()]);
+    return { products, categoryOverrides };
   },
   head: () => {
     const h = seoHead({
@@ -41,6 +71,6 @@ export const Route = createFileRoute("/shop")({
 const routeApi = getRouteApi("/shop");
 
 function ShopPage() {
-  const { products } = routeApi.useLoaderData();
-  return <Shop initialProducts={products} />;
+  const { products, categoryOverrides } = routeApi.useLoaderData();
+  return <Shop initialProducts={products} initialCategoryOverrides={categoryOverrides} />;
 }
