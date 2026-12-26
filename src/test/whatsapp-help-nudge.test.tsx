@@ -12,7 +12,7 @@ vi.mock("@/lib/consent", async (original) => ({
   canTrack: () => Promise.resolve(state.consent),
 }));
 
-const button = () => screen.queryByRole("link", { name: "אשמח לעזרה בוואטסאפ" });
+const button = () => screen.queryByRole("link", { name: "לעזרה בוואטסאפ" });
 /** 40 seconds of browsing with a scroll in the middle. */
 const browseActively = () => {
   act(() => vi.advanceTimersByTime(25_000));
@@ -40,7 +40,6 @@ describe("WhatsApp help bubble", () => {
     expect(button()).not.toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1_000));
     expect(button()).toHaveAttribute("href", expect.stringContaining("wa.me/972539419361"));
-    expect(screen.getByText(/היי יקרה ❤️ עדיין מחפשת את המטפחת המושלמת שלך\?/)).toBeInTheDocument();
   });
 
   it("does not count time when the visitor is not browsing", () => {

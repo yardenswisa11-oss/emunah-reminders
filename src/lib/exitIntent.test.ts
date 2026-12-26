@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EXIT_WHATSAPP_URL, isExitIntentPath, isFastScrollUp } from "@/lib/exitIntent";
+import { EXIT_WHATSAPP_URL, isExitIntentPath } from "@/lib/exitIntent";
 
 describe("shop leaving popup", () => {
   it.each(["/shop", "/shop/premium", "/product/silk-scarf"])("can appear while browsing %s", (path) => {
@@ -17,10 +17,4 @@ describe("shop leaving popup", () => {
     expect(EXIT_WHATSAPP_URL.startsWith("https://wa.me/972539419361?text=")).toBe(true);
   });
 
-  it("treats a quick flick up after deep scrolling as leaving, but not slow or shallow scrolling", () => {
-    expect(isFastScrollUp(1500, 1100, 150, 1500)).toBe(true);
-    expect(isFastScrollUp(1500, 1400, 150, 1500)).toBe(false);
-    expect(isFastScrollUp(1500, 1100, 1000, 1500)).toBe(false);
-    expect(isFastScrollUp(500, 100, 150, 500)).toBe(false);
-  });
 });

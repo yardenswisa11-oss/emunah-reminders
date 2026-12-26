@@ -78,7 +78,7 @@ const WhatsAppHelpNudge = () => {
         <X className="h-4 w-4" aria-hidden />
       </button>
       <p className="pl-7 font-shop-body text-[13px] leading-snug">
-        היי יקרה ❤️ עדיין מחפשת את המטפחת המושלמת שלך? אשמח לעזור לך לבחור מטפחת שתתאים בדיוק לסגנון שלך!
+        צריכה עזרה בבחירה? 💛
       </p>
       <a
         href={HELP_WHATSAPP_URL}
@@ -88,7 +88,7 @@ const WhatsAppHelpNudge = () => {
         className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-3 font-shop text-sm font-bold text-whatsapp-foreground"
       >
         <MessageCircle className="h-4 w-4 shrink-0" aria-hidden />
-        אשמח לעזרה בוואטסאפ
+        לעזרה בוואטסאפ
       </a>
     </aside>
   );

@@ -1,5 +1,9 @@
 # Roadmap
 
+## Shop help and exit popups
+- [x] Restrict exit popup to desktop top-edge exit intent; remove scroll/tab-return triggers and shorten both messages.
+- [x] 19 targeted tests pass; desktop/phone browser checks confirm no popup on ordinary scroll/tab-return, desktop exit once per visit, no automatic touch exit, and the shorter help bubble with its WhatsApp link and close button.
+
 ## Everyday and square scarves
 - [x] Accept everyday and square scarves as main categories in product creation and quick edits; expose their catalog pages and retain existing WhatsApp content.
 - [x] Automatic combined everyday/square 2+1: cheapest free per three, no double discounts on the qualifying group, recalculated on quantity changes; shared server/browser pricing, mobile/desktop cart and checkout checks passed with simulated cart items. 287 tests passed, 2 existing integration tests skipped; order handler deployed. No real order or email sent.
