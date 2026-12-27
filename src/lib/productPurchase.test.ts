@@ -105,6 +105,13 @@ describe("affiliate add-to-cart tracking", () => {
 
 describe("quick purchase without adding to the cart", () => {
   beforeEach(() => { useCartStore.setState({ items: [] }); useQuickPurchaseStore.getState().clear(); });
+  it("starts with the color and quantity already selected on the product page", () => {
+    const item = prepareProductPurchase(product, "red", 2);
+    if (!item) throw new Error("Expected the selected color to be purchasable");
+    useQuickPurchaseStore.getState().start(item);
+    expect(useQuickPurchaseStore.getState().items).toHaveLength(1);
+    expect(useQuickPurchaseStore.getState().items[0]).toMatchObject({ variantId: "red", variantTitle: "אדום", quantity: 2 });
+  });
   it("preserves the normal cart when starting, updating and clearing a direct purchase", () => {
     const item = prepareProductPurchase(product, "red", 1);
     if (!item) throw new Error("Expected purchasable variant");

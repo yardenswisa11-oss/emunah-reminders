@@ -1,13 +1,12 @@
 import { cardPhotoUrl } from "@/lib/shopPhotoThumb";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { metaTrack } from "@/lib/metaPixel";
-import { Link, useParams, useSearchParams } from "@/lib/router-compat";
+import { Link, useNavigate, useParams, useSearchParams } from "@/lib/router-compat";
 import { initialProductVariant } from "@/lib/shopColorCards";
 
 import ShopFooter from "@/components/shop/ShopFooter";
 import ShopHeader from "@/components/shop/ShopHeader";
 import { getDisplayPrice } from "@/lib/promo";
-import { ProductPurchaseDialog } from "@/components/shop/ProductPurchaseDialog";
 import { prepareProductPurchase } from "@/lib/productPurchase";
 import { PriceTag } from "@/components/shop/PriceTag";
 import { Button } from "@/components/ui/button";
@@ -38,6 +37,7 @@ import {
 import { storefrontApiRequest, PRODUCT_BY_HANDLE_QUERY, STOREFRONT_PRODUCTS_QUERY, ShopifyProduct, findVariantImageIndex } from "@/lib/shopify";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { useCartStore } from "@/stores/cartStore";
+import { useQuickPurchaseStore } from "@/stores/quickPurchaseStore";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -54,12 +54,12 @@ const ProductDetail = () => {
   const [qty, setQty] = useState(1);
   const [activeImg, setActiveImg] = useState(0);
   const [related, setRelated] = useState<ShopifyProduct[]>([]);
+  const navigate = useNavigate();
 
   const [lightboxOpen, setLightboxOpen] = useState(false);
   // True when the chosen color has no photo of its own — show a note instead of another color's photo.
   const [missingVariantImage, setMissingVariantImage] = useState(false);
 
-  const [purchaseMode, setPurchaseMode] = useState<"cart" | "quick" | null>(null);
   const [adding, setAdding] = useState(false);
   const soldOut = !product?.variants?.edges?.some((edge: { node: { availableForSale: boolean } }) => edge.node.availableForSale);
   const isLoading = useCartStore((s) => s.isLoading);
@@ -206,6 +206,17 @@ const ProductDetail = () => {
         toast.success("נוסף לעגלה", { description: `${product.title} · ${item.variantTitle}`, position: "top-center" });
       }
     } finally { setAdding(false); }
+  };
+
+  const handleQuickPurchase = () => {
+    if (!product) return;
+    const item = prepareProductPurchase({ node: product }, selectedVariantId, qty);
+    if (!item) {
+      toast.error("בחרי צבע זמין וכמות שקיימת במלאי");
+      return;
+    }
+    useQuickPurchaseStore.getState().start(item);
+    navigate("/checkout?quick=1");
   };
 
   const handleShare = async () => {
@@ -530,7 +541,7 @@ const ProductDetail = () => {
                   )}
                 </Button>
 
-                <Button type="button" onClick={() => setPurchaseMode("quick")} disabled={isLoading || soldOut}
+                <Button type="button" onClick={handleQuickPurchase} disabled={isLoading || soldOut}
                   size="lg" variant="outline" className="w-full h-12 border-gold/50 text-gold font-shop font-bold">
                   <Zap className="h-5 w-5" /> רכישה מהירה
                 </Button>
@@ -673,7 +684,7 @@ const ProductDetail = () => {
               </>
             )}
           </Button>
-          <Button type="button" variant="outline" onClick={() => setPurchaseMode("quick")} disabled={isLoading || soldOut}
+          <Button type="button" variant="outline" onClick={handleQuickPurchase} disabled={isLoading || soldOut}
             className="h-12 px-2 border-gold/50 text-gold font-shop font-bold">
             <Zap className="h-4 w-4" /> רכישה מהירה
           </Button>
@@ -682,7 +693,6 @@ const ProductDetail = () => {
 
 
       {/* Lightbox / Zoom */}
-      {product && purchaseMode && <ProductPurchaseDialog product={{ node: product }} initialVariantId={requestedVariantId ? selectedVariantId ?? undefined : undefined} mode={purchaseMode} quantity={qty} onClose={() => setPurchaseMode(null)} />}
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
         <DialogContent className="max-w-5xl p-0 bg-black border-gold/30">
           <DialogTitle className="sr-only">{currentImg?.altText || product?.title || "תצוגת תמונה"}</DialogTitle>
