@@ -12,7 +12,7 @@ vi.mock("@/lib/consent", async (original) => ({
   canTrack: () => Promise.resolve(state.consent),
 }));
 
-const button = () => screen.queryByRole("link", { name: "לעזרה בוואטסאפ" });
+const button = () => screen.queryByRole("link", { name: state.mobile ? "היי אהובה ❤️ צריכה עזרה בבחירת המטפחת שלך?" : "לעזרה בוואטסאפ" });
 /** 40 seconds of browsing with a scroll in the middle. */
 const browseActively = () => {
   act(() => vi.advanceTimersByTime(25_000));
@@ -63,36 +63,36 @@ describe("WhatsApp help bubble", () => {
     expect(button()).toBeInTheDocument();
   });
 
-  it("offers phone help at 40 seconds even while the shopper keeps browsing", () => {
+  it("shows on phones after 30 seconds while actively browsing and disappears after 8 seconds", () => {
     state.mobile = true;
     render(<WhatsAppHelpNudge />);
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 2; i++) {
       act(() => vi.advanceTimersByTime(10_000));
       fireEvent.scroll(window);
       expect(button()).not.toBeInTheDocument();
     }
-    act(() => vi.advanceTimersByTime(9_000));
-    expect(button()).not.toBeInTheDocument();
-    fireEvent.touchStart(window);
-    act(() => vi.advanceTimersByTime(1_000));
+    act(() => vi.advanceTimersByTime(10_000));
     expect(button()).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "סגירת חלונית העזרה" }));
-    act(() => vi.advanceTimersByTime(30_000));
+    act(() => vi.advanceTimersByTime(7_999));
+    expect(button()).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(1));
+    expect(button()).not.toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(60_000));
     expect(button()).not.toBeInTheDocument();
   });
 
-  it.each(["scroll", "touchstart", "pointerdown", "keydown"])("phone %s restarts the 30-second wait", (event) => {
+  it.each(["scroll", "touchstart", "pointerdown", "keydown"])("phone %s does not restart the 30-second wait", (event) => {
     state.mobile = true;
     render(<WhatsAppHelpNudge />);
     act(() => vi.advanceTimersByTime(5_000));
     fireEvent(window, new Event(event));
-    act(() => vi.advanceTimersByTime(29_000));
+    act(() => vi.advanceTimersByTime(24_000));
     expect(button()).not.toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1_000));
     expect(button()).toBeInTheDocument();
   });
 
-  it("phone hidden time does not count and returning starts a fresh wait", () => {
+  it("phone hidden time does not count toward 30 visible seconds", () => {
     state.mobile = true;
     const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(false);
     render(<WhatsAppHelpNudge />);
@@ -103,7 +103,7 @@ describe("WhatsApp help bubble", () => {
     expect(button()).not.toBeInTheDocument();
     hidden.mockReturnValue(false);
     fireEvent(document, new Event("visibilitychange"));
-    act(() => vi.advanceTimersByTime(29_000));
+    act(() => vi.advanceTimersByTime(24_000));
     expect(button()).not.toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1_000));
     expect(button()).toBeInTheDocument();
@@ -114,8 +114,8 @@ describe("WhatsApp help bubble", () => {
     const view = render(<><div role="dialog" data-state="open">בחירת צבע</div><WhatsAppHelpNudge /></>);
     act(() => vi.advanceTimersByTime(30_000));
     expect(button()).not.toBeInTheDocument();
-    view.rerender(<WhatsAppHelpNudge />);
-    act(() => vi.advanceTimersByTime(30_000));
+    view.rerender(<>{null}<WhatsAppHelpNudge /></>);
+    act(() => vi.advanceTimersByTime(1_000));
     expect(button()).toBeInTheDocument();
   });
 
@@ -130,12 +130,43 @@ describe("WhatsApp help bubble", () => {
     expect(button()).not.toBeInTheDocument();
   });
 
-  it.each(["/checkout", "/order-success"])("phone idle help never appears on %s", (path) => {
+  it("moves the phone bubble away from a purchase control and hides it if products fill the nearby space", () => {
+    state.mobile = true;
+    let productFillsSpace = false;
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const rect = this.tagName === "ASIDE"
+        ? { left: 80, right: 304, top: 684, bottom: 744, width: 224, height: 60 }
+        : this.textContent === "רכישה"
+          ? { left: 100, right: 200, top: productFillsSpace ? 0 : 680, bottom: productFillsSpace ? 1000 : 750, width: 100, height: productFillsSpace ? 1000 : 70 }
+          : { left: 0, right: 0, top: 0, bottom: 0, width: 0, height: 0 };
+      return { ...rect, x: rect.left, y: rect.top, toJSON: () => rect };
+    });
+    render(<><button>רכישה</button><WhatsAppHelpNudge /></>);
+    act(() => vi.advanceTimersByTime(30_000));
+    expect(screen.getByRole("complementary", { name: "עזרה בבחירת מטפחת" })).toHaveStyle({ transform: "translateY(-64px)" });
+    productFillsSpace = true;
+    fireEvent.scroll(window);
+    expect(button()).not.toBeInTheDocument();
+  });
+
+  it.each(["/cart", "/checkout", "/order-success"])("phone idle help never appears on %s", (path) => {
     state.mobile = true;
     state.path = path;
     render(<WhatsAppHelpNudge />);
     act(() => vi.advanceTimersByTime(240_000));
     expect(button()).not.toBeInTheDocument();
+  });
+
+  it("clicking the mobile bubble opens the existing WhatsApp link and dismisses it", async () => {
+    state.mobile = true;
+    render(<WhatsAppHelpNudge />);
+    act(() => vi.advanceTimersByTime(30_000));
+    expect(button()).toHaveAttribute("href", expect.stringContaining("wa.me/972539419361"));
+    expect(button()).toHaveAttribute("target", "_blank");
+    fireEvent.click(button()!);
+    await act(async () => { await Promise.resolve(); });
+    expect(button()).not.toBeInTheDocument();
+    expect(window.gtag).toHaveBeenCalledTimes(1);
   });
 
   it("phone idle help never appears with products in the cart", () => {

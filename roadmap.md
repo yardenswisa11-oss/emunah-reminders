@@ -1,5 +1,9 @@
 # Roadmap
 
+## Mobile conversation bubble
+- [x] Replace mobile help with a compact WhatsApp conversation bubble; show after 30 visible seconds once per session and dismiss after 8 seconds. Preserve desktop and cart/checkout restrictions.
+- [x] Tests and phone/desktop browser checks verify 30-second appearance, 8-second disappearance, once per session, WhatsApp link, scrolling and unchanged desktop. Bubble avoids product cards and purchase controls.
+
 ## All-device direct card addition
 - [x] Use the cart-plus and small label on every device; all cards identify the pictured color and add it directly without a chooser.
 - [x] 44 targeted tests pass; phone (393px), tablet (820px) and desktop (1280px) checks confirm cart-plus, label and the pictured color added without a dialog or navigation.
