@@ -1,5 +1,9 @@
 # Roadmap
 
+## Requested Google Ads cart conversion
+- [x] Reuse existing AW tag; report only successful cart additions with advertising permission, fixed 1.0 ILS.
+- [x] 22 targeted tests pass for success, failure, repeat additions, direct purchase, page load and consent blocking. Phone browser verifies one conversion command and Google requests sharing the same outcome ID (intercepted, not delivered), no conversion on page load or advertising refusal, unchanged existing containers. Google Ads receipt remains unverified; no account connection available.
+
 ## Shop help and exit popups
 - [x] Mobile help also appears after 40 seconds of active browsing, sharing the same once-per-visit bubble with the 30-second inactivity trigger. 31 targeted tests pass; browser checks cover active phone browsing (hidden at 39s, visible at 40s), idle phone help, dismissal and unchanged desktop timing.
 - [x] Phone help shortened to 30 seconds of visible inactivity; 30 targeted tests and phone/desktop browser checks pass for the threshold, activity reset, dismissal and existing restrictions. Desktop timing unchanged.

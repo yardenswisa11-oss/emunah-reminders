@@ -2,11 +2,13 @@ import { describe, expect, it, beforeEach, vi } from "vitest";
 import type { ShopifyProduct } from "./shopify";
 import { prepareProductPurchase } from "./productPurchase";
 import { trackAffiliateAddToCart } from "@/lib/affiliate";
+import { trackGoogleAdsAddToCart } from "@/lib/googleAds";
 import { useQuickPurchaseStore } from "@/stores/quickPurchaseStore";
 import { useCartStore } from "@/stores/cartStore";
 
 vi.mock("@/lib/metaPixel", () => ({ metaTrack: vi.fn() }));
 vi.mock("@/lib/affiliate", () => ({ trackAffiliateAddToCart: vi.fn() }));
+vi.mock("@/lib/googleAds", () => ({ trackGoogleAdsAddToCart: vi.fn().mockResolvedValue(undefined) }));
 
 const product: ShopifyProduct = { node: {
   id: "scarf", title: "מטפחת", description: "", handle: "scarf", options: [],
@@ -37,7 +39,24 @@ describe("affiliate add-to-cart tracking", () => {
     await expect(useCartStore.getState().addItem(item)).resolves.toBe(true);
     await expect(useCartStore.getState().addItem(item)).resolves.toBe(true);
     expect(trackAffiliateAddToCart).toHaveBeenCalledTimes(2);
+    expect(trackGoogleAdsAddToCart).toHaveBeenCalledTimes(2);
     expect(useCartStore.getState().items[0]?.quantity).toBe(2);
+  });
+  it("never reports a failed or stock-limited addition", async () => {
+    const item = prepareProductPurchase(product, "red", 1)!;
+    await expect(useCartStore.getState().addItem({ ...item, variantId: "blue" })).resolves.toBe(false);
+    const limited = structuredClone(product);
+    Object.assign(limited.node.variants.edges[0]!.node, { quantityAvailable: 1 });
+    await expect(useCartStore.getState().addItem({ ...item, product: limited, quantity: 2 })).resolves.toBe(false);
+    await expect(useCartStore.getState().addItem({ ...item, product: limited })).resolves.toBe(false);
+    expect(trackGoogleAdsAddToCart).not.toHaveBeenCalled();
+  });
+  it("does not report cart hydration, quantity edits or direct purchase", async () => {
+    const item = prepareProductPurchase(product, "red", 1)!;
+    useCartStore.setState({ items: [{ ...item, lineId: null }] });
+    await useCartStore.getState().updateQuantity("red", 2);
+    useQuickPurchaseStore.getState().start(item);
+    expect(trackGoogleAdsAddToCart).not.toHaveBeenCalled();
   });
 });
 
