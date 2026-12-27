@@ -54,21 +54,21 @@ describe("WhatsApp help bubble", () => {
     expect(button()).not.toBeInTheDocument();
   });
 
-  it("on phones appears at two minutes without activity, not before", () => {
+  it("on phones appears at 30 seconds without activity, not before", () => {
     state.mobile = true;
     render(<WhatsAppHelpNudge />);
-    act(() => vi.advanceTimersByTime(119_000));
+    act(() => vi.advanceTimersByTime(29_000));
     expect(button()).not.toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1_000));
     expect(button()).toBeInTheDocument();
   });
 
-  it.each(["scroll", "touchstart", "pointerdown", "keydown"])("phone %s restarts the two-minute wait", (event) => {
+  it.each(["scroll", "touchstart", "pointerdown", "keydown"])("phone %s restarts the 30-second wait", (event) => {
     state.mobile = true;
     render(<WhatsAppHelpNudge />);
-    act(() => vi.advanceTimersByTime(90_000));
+    act(() => vi.advanceTimersByTime(20_000));
     fireEvent(window, new Event(event));
-    act(() => vi.advanceTimersByTime(119_000));
+    act(() => vi.advanceTimersByTime(29_000));
     expect(button()).not.toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1_000));
     expect(button()).toBeInTheDocument();
@@ -78,14 +78,14 @@ describe("WhatsApp help bubble", () => {
     state.mobile = true;
     const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(false);
     render(<WhatsAppHelpNudge />);
-    act(() => vi.advanceTimersByTime(90_000));
+    act(() => vi.advanceTimersByTime(20_000));
     hidden.mockReturnValue(true);
     fireEvent(document, new Event("visibilitychange"));
     act(() => vi.advanceTimersByTime(300_000));
     expect(button()).not.toBeInTheDocument();
     hidden.mockReturnValue(false);
     fireEvent(document, new Event("visibilitychange"));
-    act(() => vi.advanceTimersByTime(119_000));
+    act(() => vi.advanceTimersByTime(29_000));
     expect(button()).not.toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1_000));
     expect(button()).toBeInTheDocument();
@@ -94,17 +94,17 @@ describe("WhatsApp help bubble", () => {
   it("phone help does not interrupt another dialog", () => {
     state.mobile = true;
     const view = render(<><div role="dialog" data-state="open">בחירת צבע</div><WhatsAppHelpNudge /></>);
-    act(() => vi.advanceTimersByTime(120_000));
+    act(() => vi.advanceTimersByTime(30_000));
     expect(button()).not.toBeInTheDocument();
     view.rerender(<WhatsAppHelpNudge />);
-    act(() => vi.advanceTimersByTime(120_000));
+    act(() => vi.advanceTimersByTime(30_000));
     expect(button()).toBeInTheDocument();
   });
 
   it("phone help stays closed for the visit after dismissal", () => {
     state.mobile = true;
     const view = render(<WhatsAppHelpNudge />);
-    act(() => vi.advanceTimersByTime(120_000));
+    act(() => vi.advanceTimersByTime(30_000));
     fireEvent.click(screen.getByRole("button", { name: "סגירת חלונית העזרה" }));
     view.unmount();
     render(<WhatsAppHelpNudge />);
