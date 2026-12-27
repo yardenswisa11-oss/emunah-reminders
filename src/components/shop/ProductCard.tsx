@@ -195,16 +195,17 @@ const ProductCardContent = ({ product, variantId }: { product: ShopifyProduct; v
             disabled={isLoading || adding || soldOut}
             aria-label={soldOut ? "אזל" : "הוסיפי לעגלה"}
             size="sm"
-            className="h-11 w-11 shrink-0 p-0 md:h-9 md:w-auto md:flex-1 md:min-w-0 md:px-3 md:text-sm bg-gradient-gold text-black font-bold shadow-gold hover:shadow-gold-lg"
+            className="h-14 w-16 flex-col gap-1 shrink-0 p-0 md:h-9 md:w-auto md:flex-row md:gap-2 md:flex-1 md:min-w-0 md:px-3 md:text-sm bg-gradient-gold text-black font-bold shadow-gold hover:shadow-gold-lg"
           >
             {isLoading || adding ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <>
-                <span className="relative md:hidden" aria-hidden="true">
-                  <ShoppingCart className="h-6 w-6" />
-                  {!soldOut && <Plus className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-gold stroke-[3]" />}
+                <span className="relative flex h-6 items-start gap-0.5 md:hidden" aria-hidden="true">
+                  <ShoppingCart className="size-6!" />
+                  {!soldOut && <Plus className="size-3! stroke-[3]" />}
                 </span>
+                <span className="text-[10px] leading-none md:hidden">{soldOut ? "אזל" : "הוספה לסל"}</span>
                 <ShoppingBag className="hidden md:block h-4 w-4 ml-1 shrink-0" />
                 <span className="hidden md:inline">{soldOut ? "אזל" : "הוסיפי לעגלה"}</span>
               </>
