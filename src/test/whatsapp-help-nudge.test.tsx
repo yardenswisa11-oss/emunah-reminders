@@ -63,7 +63,7 @@ describe("WhatsApp help bubble", () => {
     expect(button()).toBeInTheDocument();
   });
 
-  it("shows on phones after 30 seconds while actively browsing and disappears after 8 seconds", () => {
+  it("shows on phones after 30 seconds while actively browsing and disappears after 18 seconds", () => {
     state.mobile = true;
     render(<WhatsAppHelpNudge />);
     for (let i = 0; i < 2; i++) {
@@ -73,7 +73,7 @@ describe("WhatsApp help bubble", () => {
     }
     act(() => vi.advanceTimersByTime(10_000));
     expect(button()).toBeInTheDocument();
-    act(() => vi.advanceTimersByTime(7_999));
+    act(() => vi.advanceTimersByTime(17_999));
     expect(button()).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1));
     expect(button()).not.toBeInTheDocument();
@@ -144,7 +144,7 @@ describe("WhatsApp help bubble", () => {
     render(<><a href="https://wa.me/972539419361" aria-label="שלחי הודעה בווצאפ">WA</a><WhatsAppHelpNudge /></>);
     act(() => vi.advanceTimersByTime(30_000));
     expect(screen.getByRole("complementary", { name: "עזרה בבחירת מטפחת" })).toHaveStyle({
-      right: "92px",
+      right: "90px",
       bottom: "50px",
       transform: "translateY(50%)",
     });

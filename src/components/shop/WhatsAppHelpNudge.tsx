@@ -91,7 +91,7 @@ const WhatsAppHelpNudge = () => {
         return;
       }
       setAnchor({
-        right: Math.round(window.innerWidth - rect.left + 8),
+        right: Math.round(window.innerWidth - rect.left + 6),
         centerBottom: Math.round(window.innerHeight - rect.bottom + rect.height / 2),
       });
     };
@@ -119,24 +119,24 @@ const WhatsAppHelpNudge = () => {
       dir="rtl"
       aria-label="עזרה בבחירת מטפחת"
       style={anchor ? { right: `${anchor.right}px`, bottom: `${anchor.centerBottom}px`, transform: "translateY(50%)" } : undefined}
-      className={`pointer-events-none fixed ${anchor ? "" : `${pathname.startsWith("/product") ? "bottom-[6.75rem]" : pathname.startsWith("/giveaway") ? "bottom-24" : "bottom-6"} right-[5.75rem]`} z-50 w-[min(14rem,calc(100vw-6.5rem))] rounded-2xl border border-gold/60 bg-black text-warm-white shadow-lg`}
+      className={`pointer-events-none fixed ${anchor ? "" : `${pathname.startsWith("/product") ? "bottom-[6.75rem]" : pathname.startsWith("/giveaway") ? "bottom-24" : "bottom-6"} right-[5.5rem]`} z-50 w-[min(14rem,calc(100vw-6.5rem))] rounded-2xl border border-whatsapp-foreground/25 bg-whatsapp text-whatsapp-foreground shadow-lg shadow-whatsapp/30`}
     >
       <span
         aria-hidden
-        className="pointer-events-none absolute -right-[6px] top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 border-r border-t border-gold/60 bg-black"
+        className="pointer-events-none absolute -right-[5px] top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 border-r border-t border-whatsapp-foreground/25 bg-whatsapp"
       />
       <button
         type="button"
         onClick={() => setOpen(false)}
         aria-label="סגירת חלונית העזרה"
-        className="pointer-events-auto absolute -left-2 -top-2.5 inline-flex h-6 w-6 items-center justify-center rounded-full border border-gold/40 bg-black text-warm-white/80"
+        className="pointer-events-auto absolute -left-2 -top-2.5 inline-flex h-6 w-6 items-center justify-center rounded-full border border-whatsapp-foreground/40 bg-whatsapp text-whatsapp-foreground shadow-sm"
       ><X className="h-3.5 w-3.5" aria-hidden /></button>
       <a
         href={HELP_WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
         onClick={onHelpClick}
-        className="pointer-events-auto block rounded-2xl px-3 py-2 font-shop-body text-xs leading-snug focus-visible:outline focus-visible:outline-gold"
+        className="pointer-events-auto block rounded-2xl px-3 py-2 font-shop-body text-xs font-medium leading-snug focus-visible:outline focus-visible:outline-whatsapp-foreground"
       >היי אהובה ❤️ צריכה עזרה בבחירת המטפחת שלך?</a>
     </aside>
     );
