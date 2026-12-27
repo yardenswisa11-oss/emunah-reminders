@@ -49,6 +49,14 @@ describe("explicit color selection", () => {
   it("keeps the chosen color in the purchase", () => {
     expect(prepareProductPurchase(product, "red", 1)).toMatchObject({ variantId: "red", variantTitle: "אדום", selectedOptions: [{ name: "צבע", value: "#ff0000" }] });
   });
+  it("adds the product page's selected color and quantity directly to the cart", async () => {
+    useCartStore.setState({ items: [] });
+    const item = prepareProductPurchase(product, "red", 3);
+    if (!item) throw new Error("Expected selected color to be purchasable");
+    await expect(useCartStore.getState().addItem(item)).resolves.toBe(true);
+    expect(useCartStore.getState().items).toHaveLength(1);
+    expect(useCartStore.getState().items[0]).toMatchObject({ variantId: "red", variantTitle: "אדום", quantity: 3 });
+  });
   it("refuses unavailable colors", () => {
     expect(prepareProductPurchase(product, "blue", 1)).toBeNull();
   });

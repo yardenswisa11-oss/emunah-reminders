@@ -8,6 +8,7 @@ import ShopFooter from "@/components/shop/ShopFooter";
 import ShopHeader from "@/components/shop/ShopHeader";
 import { getDisplayPrice } from "@/lib/promo";
 import { ProductPurchaseDialog } from "@/components/shop/ProductPurchaseDialog";
+import { prepareProductPurchase } from "@/lib/productPurchase";
 import { PriceTag } from "@/components/shop/PriceTag";
 import { Button } from "@/components/ui/button";
 import {
@@ -59,6 +60,7 @@ const ProductDetail = () => {
   const [missingVariantImage, setMissingVariantImage] = useState(false);
 
   const [purchaseMode, setPurchaseMode] = useState<"cart" | "quick" | null>(null);
+  const [adding, setAdding] = useState(false);
   const soldOut = !product?.variants?.edges?.some((edge: { node: { availableForSale: boolean } }) => edge.node.availableForSale);
   const isLoading = useCartStore((s) => s.isLoading);
   const toggleWish = useWishlistStore((s) => s.toggle);
@@ -191,7 +193,20 @@ const ProductDetail = () => {
     };
   }, [product, variant, images]);
 
-  const handleAdd = () => setPurchaseMode("cart");
+  const handleAdd = async () => {
+    if (!product || adding || isLoading) return;
+    const item = prepareProductPurchase({ node: product }, selectedVariantId, qty);
+    if (!item) {
+      toast.error("בחרי צבע זמין וכמות שקיימת במלאי");
+      return;
+    }
+    setAdding(true);
+    try {
+      if (await useCartStore.getState().addItem(item)) {
+        toast.success("נוסף לעגלה", { description: `${product.title} · ${item.variantTitle}`, position: "top-center" });
+      }
+    } finally { setAdding(false); }
+  };
 
   const handleShare = async () => {
     const url = getPublicAppUrl(window.location.pathname + window.location.search);
@@ -499,11 +514,11 @@ const ProductDetail = () => {
 
                 <Button
                   onClick={handleAdd}
-                  disabled={isLoading || soldOut}
+                  disabled={isLoading || adding || soldOut}
                   size="lg"
                   className="w-full h-14 bg-gradient-gold text-black font-shop font-bold text-base shadow-gold hover:shadow-gold-lg"
                 >
-                  {isLoading ? (
+                  {isLoading || adding ? (
                     <Loader2 className="w-5 h-5 animate-spin" />
                   ) : soldOut ? (
                     "אזל מהמלאי"
@@ -644,10 +659,10 @@ const ProductDetail = () => {
           </div>
           <Button
             onClick={handleAdd}
-            disabled={isLoading || soldOut}
+            disabled={isLoading || adding || soldOut}
             className="h-12 px-2 bg-gradient-gold text-primary-foreground font-shop font-bold shadow-gold"
           >
-            {isLoading ? (
+            {isLoading || adding ? (
               <Loader2 className="w-5 h-5 animate-spin" />
             ) : soldOut ? (
               "אזל מהמלאי"

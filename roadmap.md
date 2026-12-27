@@ -1,5 +1,9 @@
 # Roadmap
 
+## Product-page direct addition
+- [x] Add the currently selected color and quantity directly from both product-page cart buttons without a second color dialog; preserve inline selection and quick purchase.
+- [x] 43 targeted tests pass; mobile and desktop browser checks confirm selected color/quantity, changed color, both product-page cart buttons and unchanged quick purchase.
+
 ## Mobile direct card addition
 - [x] Mobile cart-plus adds the pictured variant directly; product-page color choice and desktop remain unchanged.
 - [x] 42 targeted tests pass for matching colors, availability and existing cart tracking; browser checks pass for scarf cards, related products, volumizers, product-page selection and unchanged desktop dialogs.
