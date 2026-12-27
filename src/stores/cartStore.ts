@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { metaTrack } from "@/lib/metaPixel";
 import { trackAffiliateAddToCart } from "@/lib/affiliate";
 import { trackGoogleAdsAddToCart } from "@/lib/googleAds";
+import { trackGoogleAnalyticsAddToCart } from "@/lib/googleAnalytics";
 import { getCartUnitPrice } from "@/lib/promo";
 import { ShopifyProduct } from "@/lib/shopify";
 
@@ -103,16 +104,24 @@ export const useCartStore = create<CartStore>()(
         } else {
           set({ items: [...items, { ...item, lineId: null }] });
         }
+        const unitPrice = getCartUnitPrice({ ...item, lineId: null }).now;
         metaTrack("AddToCart", {
           content_ids: [item.product.node.id],
           content_type: "product",
           content_name: item.product.node.title,
-          value: Math.round(getCartUnitPrice({ ...item, lineId: null }).now * item.quantity * 100) / 100,
+          value: Math.round(unitPrice * item.quantity * 100) / 100,
           currency: "ILS",
           num_items: item.quantity,
         });
         trackAffiliateAddToCart();
         void trackGoogleAdsAddToCart().catch(() => {});
+        void trackGoogleAnalyticsAddToCart({
+          id: item.product.node.id,
+          name: item.product.node.title,
+          variant: item.variantTitle,
+          unitPrice,
+          quantity: item.quantity,
+        }).catch(() => {});
         return true;
       },
 
