@@ -13,7 +13,7 @@ const product: ShopifyProduct = { node: {
 } };
 
 describe("display-only scarf color cards", () => {
-  it("always assigns a specific photographed available color to a generic mobile card", () => {
+  it("always assigns a specific photographed available color to a generic card on every device", () => {
     const edited = structuredClone(product);
     edited.node.variants.edges[0]!.node.availableForSale = false;
     expect(mobileCardVariant(edited)?.id).toBe("color-1");

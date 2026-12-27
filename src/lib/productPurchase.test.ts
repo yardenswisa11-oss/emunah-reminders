@@ -1,6 +1,7 @@
 import { describe, expect, it, beforeEach, vi } from "vitest";
 import type { ShopifyProduct } from "./shopify";
 import { prepareCardPurchase, prepareProductPurchase } from "./productPurchase";
+import { mobileCardVariant } from "./shopColorCards";
 import { trackAffiliateAddToCart } from "@/lib/affiliate";
 import { trackGoogleAdsAddToCart } from "@/lib/googleAds";
 import { useQuickPurchaseStore } from "@/stores/quickPurchaseStore";
@@ -19,7 +20,18 @@ const product: ShopifyProduct = { node: {
   ] },
 } };
 
-describe("mobile direct card addition", () => {
+describe("all-device direct card addition", () => {
+  it("adds the color displayed by a generic card directly even with multiple available colors", async () => {
+    useCartStore.setState({ items: [] });
+    const multiple = structuredClone(product);
+    multiple.node.variants.edges[1]!.node.availableForSale = true;
+    const displayed = mobileCardVariant(multiple);
+    const item = prepareCardPurchase(multiple, displayed?.id);
+    if (!item) throw new Error("Expected the displayed color to be purchasable");
+    await expect(useCartStore.getState().addItem(item)).resolves.toBe(true);
+    expect(useCartStore.getState().items).toHaveLength(1);
+    expect(useCartStore.getState().items[0]).toMatchObject({ variantId: "red", quantity: 1 });
+  });
   it("adds one unit of the pictured variant without another color choice", () => {
     expect(prepareCardPurchase(product, "red")).toMatchObject({ variantId: "red", quantity: 1 });
   });

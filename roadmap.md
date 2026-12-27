@@ -1,5 +1,9 @@
 # Roadmap
 
+## All-device direct card addition
+- [x] Use the cart-plus and small label on every device; all cards identify the pictured color and add it directly without a chooser.
+- [x] 44 targeted tests pass; phone (393px), tablet (820px) and desktop (1280px) checks confirm cart-plus, label and the pictured color added without a dialog or navigation.
+
 ## Product-page direct addition
 - [x] Add the currently selected color and quantity directly from both product-page cart buttons without a second color dialog; preserve inline selection and quick purchase.
 - [x] 43 targeted tests pass; mobile and desktop browser checks confirm selected color/quantity, changed color, both product-page cart buttons and unchanged quick purchase.

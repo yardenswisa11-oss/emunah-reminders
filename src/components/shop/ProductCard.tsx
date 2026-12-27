@@ -6,7 +6,6 @@ import { Loader2, ShoppingBag, ShoppingCart, Plus, Heart, Eye } from "lucide-rea
 import { useCartStore } from "@/stores/cartStore";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { ShopifyProduct } from "@/lib/shopify";
-import { ProductPurchaseDialog } from "./ProductPurchaseDialog";
 import { PriceTag } from "./PriceTag";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -31,16 +30,11 @@ function getVariantColors(product: ShopifyProduct) {
 }
 
 export const ProductCard = ({ product, variantId }: { product: ShopifyProduct; variantId?: string }) => {
-  if (variantId || product.node.variants.edges.length === 0) return <ProductCardContent product={product} variantId={variantId} />;
-  const mobileVariant = mobileCardVariant(product);
-  return <>
-    <div className="contents md:hidden"><ProductCardContent product={product} variantId={mobileVariant?.id} /></div>
-    <div className="hidden md:contents"><ProductCardContent product={product} /></div>
-  </>;
+  const displayedVariantId = variantId ?? mobileCardVariant(product)?.id;
+  return <ProductCardContent product={product} variantId={displayedVariantId} />;
 };
 
 const ProductCardContent = ({ product, variantId }: { product: ShopifyProduct; variantId?: string }) => {
-  const [purchaseMode, setPurchaseMode] = useState<"cart" | null>(null);
   const [adding, setAdding] = useState(false);
   const isLoading = useCartStore((s) => s.isLoading);
   const toggleWish = useWishlistStore((s) => s.toggle);
@@ -62,21 +56,17 @@ const ProductCardContent = ({ product, variantId }: { product: ShopifyProduct; v
     e.preventDefault();
     e.stopPropagation();
     if (adding || isLoading || soldOut) return;
-    if (window.matchMedia("(max-width: 767px)").matches) {
-      const item = prepareCardPurchase(product, variantId);
-      if (item) {
-        setAdding(true);
-        try {
-          if (await useCartStore.getState().addItem(item)) {
-            toast.success("נוסף לעגלה", { description: `${node.title} · ${item.variantTitle}`, position: "top-center" });
-          }
-        } finally { setAdding(false); }
-        return;
-      }
-      toast.error("אין צבע זמין להוספה לעגלה");
+    const item = prepareCardPurchase(product, variantId);
+    if (item) {
+      setAdding(true);
+      try {
+        if (await useCartStore.getState().addItem(item)) {
+          toast.success("נוסף לעגלה", { description: `${node.title} · ${item.variantTitle}`, position: "top-center" });
+        }
+      } finally { setAdding(false); }
       return;
     }
-    setPurchaseMode("cart");
+    toast.error("אין צבע זמין להוספה לעגלה");
   };
 
   const handleWish = (e: React.MouseEvent) => {
@@ -195,19 +185,17 @@ const ProductCardContent = ({ product, variantId }: { product: ShopifyProduct; v
             disabled={isLoading || adding || soldOut}
             aria-label={soldOut ? "אזל" : "הוסיפי לעגלה"}
             size="sm"
-            className="h-14 w-16 flex-col gap-1 shrink-0 p-0 md:h-9 md:w-auto md:flex-row md:gap-2 md:flex-1 md:min-w-0 md:px-3 md:text-sm bg-gradient-gold text-black font-bold shadow-gold hover:shadow-gold-lg"
+            className="h-14 w-16 flex-col gap-1 shrink-0 p-0 bg-gradient-gold text-black font-bold shadow-gold hover:shadow-gold-lg"
           >
             {isLoading || adding ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <>
-                <span className="relative flex h-6 items-start gap-0.5 md:hidden" aria-hidden="true">
+                <span className="relative flex h-6 items-start gap-0.5" aria-hidden="true">
                   <ShoppingCart className="size-6!" />
                   {!soldOut && <Plus className="size-3! stroke-[3]" />}
                 </span>
-                <span className="text-[10px] leading-none md:hidden">{soldOut ? "אזל" : "הוספה לסל"}</span>
-                <ShoppingBag className="hidden md:block h-4 w-4 ml-1 shrink-0" />
-                <span className="hidden md:inline">{soldOut ? "אזל" : "הוסיפי לעגלה"}</span>
+                <span className="text-[10px] leading-none">{soldOut ? "אזל" : "הוספה לסל"}</span>
               </>
             )}
           </Button>
@@ -258,7 +246,6 @@ const ProductCardContent = ({ product, variantId }: { product: ShopifyProduct; v
       <div className="pointer-events-none absolute -right-px -top-px h-12 w-12 border-r-2 border-t-2 border-gold/0 rounded-tr-2xl transition-all duration-500 group-hover:border-gold/80" />
       <div className="pointer-events-none absolute -bottom-px -left-px h-12 w-12 border-b-2 border-l-2 border-gold/0 rounded-bl-2xl transition-all duration-500 group-hover:border-gold/80" />
     </Link>
-    {purchaseMode && <ProductPurchaseDialog product={product} initialVariantId={variantId} mode={purchaseMode} onClose={() => setPurchaseMode(null)} />}
     </>
   );
 };

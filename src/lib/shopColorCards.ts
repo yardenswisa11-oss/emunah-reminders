@@ -55,7 +55,7 @@ export function colorCardDetails(product: ShopifyProduct, variantId?: string) {
   };
 }
 
-/** Generic mobile cards still identify one color, preferring a photographed available option. */
+/** Generic cards on every device identify one color, preferring a photographed available option. */
 export function mobileCardVariant(product: ShopifyProduct) {
   const variants = product.node.variants.edges.map(({ node }) => node);
   const pictured = variants.filter((variant) => colorCardDetails(product, variant.id).image?.url);
