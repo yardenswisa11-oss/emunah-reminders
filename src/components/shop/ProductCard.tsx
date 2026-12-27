@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useHydrated } from "@tanstack/react-router";
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
-import { Loader2, ShoppingBag, Heart, Eye } from "lucide-react";
+import { Loader2, ShoppingBag, ShoppingCart, Plus, Heart, Eye } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { ShopifyProduct } from "@/lib/shopify";
@@ -10,8 +10,9 @@ import { ProductPurchaseDialog } from "./ProductPurchaseDialog";
 import { PriceTag } from "./PriceTag";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { colorCardDetails } from "@/lib/shopColorCards";
+import { colorCardDetails, mobileCardVariant } from "@/lib/shopColorCards";
 import { cardPhotoUrl } from "@/lib/shopPhotoThumb";
+import { prepareCardPurchase } from "@/lib/productPurchase";
 
 function getVariantColors(product: ShopifyProduct) {
   const colors: string[] = [];
@@ -30,7 +31,17 @@ function getVariantColors(product: ShopifyProduct) {
 }
 
 export const ProductCard = ({ product, variantId }: { product: ShopifyProduct; variantId?: string }) => {
+  if (variantId || product.node.variants.edges.length === 0) return <ProductCardContent product={product} variantId={variantId} />;
+  const mobileVariant = mobileCardVariant(product);
+  return <>
+    <div className="contents md:hidden"><ProductCardContent product={product} variantId={mobileVariant?.id} /></div>
+    <div className="hidden md:contents"><ProductCardContent product={product} /></div>
+  </>;
+};
+
+const ProductCardContent = ({ product, variantId }: { product: ShopifyProduct; variantId?: string }) => {
   const [purchaseMode, setPurchaseMode] = useState<"cart" | null>(null);
+  const [adding, setAdding] = useState(false);
   const isLoading = useCartStore((s) => s.isLoading);
   const toggleWish = useWishlistStore((s) => s.toggle);
   // The saved favourites live on this device, so they show only once the page is live
@@ -47,9 +58,24 @@ export const ProductCard = ({ product, variantId }: { product: ShopifyProduct; v
     && node.variants.edges.every((v) => !v.node.availableForSale);
   const isNew = node.tags?.includes("new") || node.tags?.includes("חדש");
 
-  const handleAdd = (e: React.MouseEvent) => {
+  const handleAdd = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (adding || isLoading || soldOut) return;
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      const item = prepareCardPurchase(product, variantId);
+      if (item) {
+        setAdding(true);
+        try {
+          if (await useCartStore.getState().addItem(item)) {
+            toast.success("נוסף לעגלה", { description: `${node.title} · ${item.variantTitle}`, position: "top-center" });
+          }
+        } finally { setAdding(false); }
+        return;
+      }
+      toast.error("אין צבע זמין להוספה לעגלה");
+      return;
+    }
     setPurchaseMode("cart");
   };
 
@@ -166,16 +192,21 @@ export const ProductCard = ({ product, variantId }: { product: ShopifyProduct; v
         <div className="absolute inset-x-2 bottom-2 sm:inset-x-3 sm:bottom-3 z-10 flex gap-2">
           <Button
             onClick={handleAdd}
-            disabled={isLoading || soldOut}
+            disabled={isLoading || adding || soldOut}
+            aria-label={soldOut ? "אזל" : "הוסיפי לעגלה"}
             size="sm"
-            className="flex-1 min-w-0 px-1.5 text-xs sm:px-3 sm:text-sm bg-gradient-gold text-black font-bold shadow-gold hover:shadow-gold-lg"
+            className="h-11 w-11 shrink-0 p-0 md:h-9 md:w-auto md:flex-1 md:min-w-0 md:px-3 md:text-sm bg-gradient-gold text-black font-bold shadow-gold hover:shadow-gold-lg"
           >
-            {isLoading ? (
+            {isLoading || adding ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <>
-                <ShoppingBag className="h-4 w-4 ml-1 shrink-0" />
-                {soldOut ? "אזל" : "הוסיפי לעגלה"}
+                <span className="relative md:hidden" aria-hidden="true">
+                  <ShoppingCart className="h-6 w-6" />
+                  {!soldOut && <Plus className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-gold stroke-[3]" />}
+                </span>
+                <ShoppingBag className="hidden md:block h-4 w-4 ml-1 shrink-0" />
+                <span className="hidden md:inline">{soldOut ? "אזל" : "הוסיפי לעגלה"}</span>
               </>
             )}
           </Button>

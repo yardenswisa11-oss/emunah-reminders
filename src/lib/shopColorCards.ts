@@ -55,6 +55,14 @@ export function colorCardDetails(product: ShopifyProduct, variantId?: string) {
   };
 }
 
+/** Generic mobile cards still identify one color, preferring a photographed available option. */
+export function mobileCardVariant(product: ShopifyProduct) {
+  const variants = product.node.variants.edges.map(({ node }) => node);
+  const pictured = variants.filter((variant) => colorCardDetails(product, variant.id).image?.url);
+  return pictured.find((variant) => variant.availableForSale) ?? pictured[0]
+    ?? variants.find((variant) => variant.availableForSale) ?? variants[0];
+}
+
 export function initialProductVariant(product: ShopifyProduct["node"], requestedId: string | null) {
   return product.variants.edges.find(({ node }) => node.id === requestedId)?.node.id
     ?? product.variants.edges[0]?.node.id ?? null;

@@ -1,6 +1,6 @@
 import { describe, expect, it, beforeEach, vi } from "vitest";
 import type { ShopifyProduct } from "./shopify";
-import { prepareProductPurchase } from "./productPurchase";
+import { prepareCardPurchase, prepareProductPurchase } from "./productPurchase";
 import { trackAffiliateAddToCart } from "@/lib/affiliate";
 import { trackGoogleAdsAddToCart } from "@/lib/googleAds";
 import { useQuickPurchaseStore } from "@/stores/quickPurchaseStore";
@@ -18,6 +18,29 @@ const product: ShopifyProduct = { node: {
     { node: { id: "blue", title: "כחול", availableForSale: false, price: { amount: "100", currencyCode: "ILS" }, selectedOptions: [] } },
   ] },
 } };
+
+describe("mobile direct card addition", () => {
+  it("adds one unit of the pictured variant without another color choice", () => {
+    expect(prepareCardPurchase(product, "red")).toMatchObject({ variantId: "red", quantity: 1 });
+  });
+  it("never substitutes another color for a sold-out or removed pictured variant", () => {
+    expect(prepareCardPurchase(product, "blue")).toBeNull();
+    expect(prepareCardPurchase(product, "removed")).toBeNull();
+  });
+  it("adds the only available option on a generic card", () => {
+    expect(prepareCardPurchase(product)).toMatchObject({ variantId: "red", quantity: 1 });
+  });
+  it("does not guess a color on a generic card with several available colors", () => {
+    const multiple = structuredClone(product);
+    multiple.node.variants.edges[1]!.node.availableForSale = true;
+    expect(prepareCardPurchase(multiple)).toBeNull();
+  });
+  it("refuses a pictured variant with zero stock", () => {
+    const empty = structuredClone(product);
+    Object.assign(empty.node.variants.edges[0]!.node, { quantityAvailable: 0 });
+    expect(prepareCardPurchase(empty, "red")).toBeNull();
+  });
+});
 
 describe("explicit color selection", () => {
   it("does not add a default color before the shopper chooses", () => {

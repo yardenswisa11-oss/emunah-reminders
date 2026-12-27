@@ -1,5 +1,10 @@
 # Roadmap
 
+## Mobile direct card addition
+- [x] Mobile cart-plus adds the pictured variant directly; product-page color choice and desktop remain unchanged.
+- [x] 42 targeted tests pass for matching colors, availability and existing cart tracking; browser checks pass for scarf cards, related products, volumizers, product-page selection and unchanged desktop dialogs.
+- [x] Every mobile card has a specific color, including generic cards; no mobile color-choice popup. Owner confirmed this requirement.
+
 ## Requested Google Ads saved-order conversion
 - [x] Reuse the existing tag and advertising consent; send fixed 1.0 ILS with the server's unique order number only from successful checkout responses, including unpaid orders. Keep checkout, payment, analytics and cart tracking unchanged.
 - [x] Targeted tests and browser checks cover unpaid success, pending response, failure, receipt refresh and advertising refusal with simulated order responses. No real orders or test conversions sent to Google; Google Ads receipt remains unverified. Retry acknowledgements are not treated as newly completed saves.

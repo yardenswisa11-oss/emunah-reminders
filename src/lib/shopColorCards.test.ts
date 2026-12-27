@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestsellerColorCards, colorCardDetails, initialProductVariant, shopColorCards } from "./shopColorCards";
+import { bestsellerColorCards, colorCardDetails, initialProductVariant, mobileCardVariant, shopColorCards } from "./shopColorCards";
 import type { ShopifyProduct } from "./shopify";
 
 const product: ShopifyProduct = { node: {
@@ -13,6 +13,15 @@ const product: ShopifyProduct = { node: {
 } };
 
 describe("display-only scarf color cards", () => {
+  it("always assigns a specific photographed available color to a generic mobile card", () => {
+    const edited = structuredClone(product);
+    edited.node.variants.edges[0]!.node.availableForSale = false;
+    expect(mobileCardVariant(edited)?.id).toBe("color-1");
+    expect(colorCardDetails(edited, mobileCardVariant(edited)?.id)).toMatchObject({
+      title: "הודיה · צבע 1", image: { url: "/color-1.jpg" }, href: "/product/hodaya?variant=color-1",
+    });
+    expect(mobileCardVariant({ node: { ...product.node, variants: { edges: [] } } })).toBeUndefined();
+  });
   it("shows only purchased colors in sales rank, not all six colors of a model", () => {
     const before = JSON.stringify(product);
     const cards = bestsellerColorCards([product], [
