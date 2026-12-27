@@ -1,5 +1,5 @@
 import { createFileRoute, getRouteApi, notFound, Link as FilterLink, type ErrorComponentProps } from "@tanstack/react-router";
-import { ChevronLeft, Loader2 } from "lucide-react";
+import { ChevronLeft, Gift, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Link } from "@/lib/router-compat";
 import { seoHead, SITE_CANONICAL_URL } from "@/lib/seo";
@@ -110,10 +110,13 @@ function CategoryPage() {
 
         <header className="mb-8 border-b border-gold/15 pb-6 text-right">
           {promotionText && (
-            <div className="mb-6 flex w-full flex-col items-center gap-3 rounded-2xl border-2 border-gold bg-gradient-gold px-4 py-6 text-center text-black shadow-gold md:py-8">
-              <span className="max-w-full break-words font-shop text-4xl font-extrabold leading-tight md:text-6xl">{promotionText}</span>
+            <div className="mx-auto mb-5 flex w-fit max-w-full flex-wrap items-center justify-center gap-2.5 rounded-xl border border-destructive/50 bg-destructive/15 px-4 py-3 text-center md:gap-3 md:px-5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-destructive/25">
+                <Gift className="h-5 w-5 text-promo-highlight" aria-hidden="true" />
+              </span>
+              <span className="max-w-full break-words font-shop text-2xl font-extrabold leading-tight text-promo-highlight md:text-3xl">{promotionText}</span>
               {promotionText === "2+1" && (
-                <span className="font-shop text-xl font-extrabold leading-snug md:text-2xl">קונים 2 מקבלים 1 מתנה</span>
+                <span className="font-shop text-sm font-bold leading-snug text-warm-white md:text-base">קונים 2 מקבלים 1 מתנה</span>
               )}
             </div>
           )}
