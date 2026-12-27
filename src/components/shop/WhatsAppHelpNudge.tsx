@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { MessageCircle, X } from "lucide-react";
 import { useLocation } from "@/lib/router-compat";
 import { useCartStore } from "@/stores/cartStore";
@@ -24,7 +25,9 @@ const WhatsAppHelpNudge = () => {
   const cartEmpty = useCartStore((s) => s.items.length === 0);
   const [open, setOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
-  const [anchor, setAnchor] = useState<{ right: number; centerBottom: number } | "hidden" | null>(null);
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const [obstructed, setObstructed] = useState(false);
+  const bubbleRef = useRef<HTMLElement>(null);
   const activeMs = useRef(0);
 
   useEffect(() => {
@@ -79,28 +82,42 @@ const WhatsAppHelpNudge = () => {
 
   useEffect(() => {
     if (!open || !mobile) return;
-    const syncToWhatsAppButton = () => {
-      const waButton = document.querySelector<HTMLElement>('a[aria-label="שלחי הודעה בווצאפ"]');
-      if (!waButton) {
-        setAnchor(null);
-        return;
-      }
-      const rect = waButton.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) {
-        setAnchor("hidden");
-        return;
-      }
-      setAnchor({
-        right: Math.round(window.innerWidth - rect.left + 6),
-        centerBottom: Math.round(window.innerHeight - rect.bottom + rect.height / 2),
-      });
-    };
-    syncToWhatsAppButton();
-    window.addEventListener("resize", syncToWhatsAppButton);
-    return () => {
-      window.removeEventListener("resize", syncToWhatsAppButton);
-    };
+    setAnchor(document.querySelector<HTMLElement>("[data-whatsapp-anchor]"));
   }, [open, mobile, pathname]);
+
+  useEffect(() => {
+    if (!open || !mobile || !anchor) return;
+    // Both elements share one fixed parent; never move the bubble away from its button.
+    // Hide it instead when scrolling brings a purchase control underneath it.
+    const checkObstruction = () => {
+      const bubble = bubbleRef.current;
+      if (!bubble) return;
+      const rect = bubble.getBoundingClientRect();
+      const buttonRect = anchor.getBoundingClientRect();
+      const overlaps = Array.from(document.querySelectorAll<HTMLElement>("button, a, input, select, textarea")).some((control) => {
+        if (anchor.contains(control)) return false;
+        // Product-card links wrap their purchase buttons: test the controls themselves,
+        // not the entire tall card, so the help can still appear beside a photo.
+        if (control.tagName === "A" && control.querySelector("button")) return false;
+        const other = control.getBoundingClientRect();
+        return other.width > 0 && other.height > 0 && rect.left - 10 < other.right && rect.right + 6 > other.left && rect.top - 10 < other.bottom && rect.bottom > other.top;
+      });
+      setObstructed(buttonRect.width === 0 || buttonRect.height === 0 || overlaps);
+    };
+    checkObstruction();
+    window.addEventListener("scroll", checkObstruction, { passive: true, capture: true });
+    window.addEventListener("resize", checkObstruction);
+    window.visualViewport?.addEventListener("resize", checkObstruction);
+    window.visualViewport?.addEventListener("scroll", checkObstruction);
+    const timer = window.setInterval(checkObstruction, 100);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("scroll", checkObstruction, true);
+      window.removeEventListener("resize", checkObstruction);
+      window.visualViewport?.removeEventListener("resize", checkObstruction);
+      window.visualViewport?.removeEventListener("scroll", checkObstruction);
+    };
+  }, [open, mobile, anchor]);
 
   if (!open || !active || !cartEmpty) return null;
 
@@ -113,13 +130,14 @@ const WhatsAppHelpNudge = () => {
   };
 
   if (mobile) {
-    if (anchor === "hidden") return null;
-    return (
+    if (!anchor) return null;
+    return createPortal(
     <aside
+      ref={bubbleRef}
       dir="rtl"
       aria-label="עזרה בבחירת מטפחת"
-      style={anchor ? { right: `${anchor.right}px`, bottom: `${anchor.centerBottom}px`, transform: "translateY(50%)" } : undefined}
-      className={`pointer-events-none fixed ${anchor ? "" : `${pathname.startsWith("/product") ? "bottom-[6.75rem]" : pathname.startsWith("/giveaway") ? "bottom-24" : "bottom-6"} right-[5.5rem]`} z-50 w-[min(14rem,calc(100vw-6.5rem))] rounded-2xl border border-whatsapp-foreground/25 bg-whatsapp text-whatsapp-foreground shadow-lg shadow-whatsapp/30`}
+      style={{ visibility: obstructed ? "hidden" : "visible" }}
+      className="pointer-events-none absolute right-[calc(100%+6px)] top-1/2 -translate-y-1/2 z-50 w-[min(14rem,calc(100vw-7rem))] rounded-2xl border border-whatsapp-foreground/25 bg-whatsapp text-whatsapp-foreground shadow-lg shadow-whatsapp/30"
     >
       <span
         aria-hidden
@@ -138,7 +156,7 @@ const WhatsAppHelpNudge = () => {
         onClick={onHelpClick}
         className="pointer-events-auto block rounded-2xl px-3 py-2 font-shop-body text-xs font-medium leading-snug focus-visible:outline focus-visible:outline-whatsapp-foreground"
       >היי אהובה ❤️ צריכה עזרה בבחירת המטפחת שלך?</a>
-    </aside>
+    </aside>, anchor
     );
   }
 

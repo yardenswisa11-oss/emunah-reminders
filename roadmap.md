@@ -1,5 +1,9 @@
 # Roadmap
 
+## Mobile WhatsApp attachment
+- [x] Keep the phone bubble and WhatsApp button in one positioned container, above the home-page fitting strip; hide the bubble rather than moving it when a purchase control would be covered.
+- [x] 22 focused tests and phone browser checks cover category/home/product pages, scrolling collisions, reappearance in clear space, viewport-height changes and the unchanged 18-second duration.
+
 ## Mobile conversation bubble
 - [x] Replace mobile help with a compact WhatsApp conversation bubble; show after 30 visible seconds once per session and dismiss after 8 seconds. Preserve desktop and cart/checkout restrictions.
 - [x] Tests and phone/desktop browser checks verify 30-second appearance, 8-second disappearance, once per session, WhatsApp link, scrolling and unchanged desktop. Bubble avoids product cards and purchase controls.

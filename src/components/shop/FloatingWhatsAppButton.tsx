@@ -13,16 +13,23 @@ const FloatingWhatsAppButton = () => {
   const onProduct = pathname.startsWith("/product");
   const onGiveaway = pathname.startsWith("/giveaway");
   const onDaily = pathname.startsWith("/daily");
+  const onShopHome = pathname === "/shop";
   return (
+    <div
+      data-whatsapp-anchor
+      className={cn(
+        "fixed right-6 z-50",
+        onProduct ? "bottom-[6.75rem] md:bottom-6" : onGiveaway ? "bottom-24 md:bottom-6" : onShopHome ? "bottom-16 md:bottom-6" : "bottom-6",
+        onDaily ? "hidden md:block" : "block",
+      )}
+    >
     <a
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="שלחי הודעה בווצאפ"
       className={cn(
-        "fixed right-6 z-50 items-center gap-2 rounded-full bg-whatsapp pl-3 pr-5 py-3 text-whatsapp-foreground shadow-lg shadow-whatsapp/30 hover:shadow-xl hover:shadow-whatsapp/40 hover:scale-105 transition-all duration-300 font-shop-body font-bold",
-        onProduct ? "bottom-[6.75rem] md:bottom-6" : onGiveaway ? "bottom-24 md:bottom-6" : "bottom-6",
-        onDaily ? "hidden md:flex" : "flex",
+        "flex items-center gap-2 rounded-full bg-whatsapp pl-3 pr-5 py-3 text-whatsapp-foreground shadow-lg shadow-whatsapp/30 hover:shadow-xl hover:shadow-whatsapp/40 hover:scale-105 transition-all duration-300 font-shop-body font-bold",
       )}
     >
       <svg
@@ -35,6 +42,7 @@ const FloatingWhatsAppButton = () => {
         </svg>
       <span className="hidden sm:inline">שלחי הודעה</span>
     </a>
+    </div>
   );
 };
 

@@ -31,9 +31,15 @@ describe("WhatsApp help bubble", () => {
       addEventListener: vi.fn(), removeEventListener: vi.fn(), dispatchEvent: vi.fn(),
     }));
     window.gtag = vi.fn();
+    const anchor = document.createElement("div");
+    anchor.setAttribute("data-whatsapp-anchor", "");
+    anchor.innerHTML = '<a href="https://wa.me/972539419361" aria-label="שלחי הודעה בווצאפ">WA</a>';
+    document.body.appendChild(anchor);
+    vi.spyOn(anchor, "getBoundingClientRect").mockReturnValue({ left: 309, right: 369, top: 776, bottom: 828, width: 60, height: 52 } as DOMRect);
   });
   afterEach(() => {
     cleanup();
+    document.querySelector("[data-whatsapp-anchor]")?.remove();
     vi.useRealTimers();
     vi.restoreAllMocks();
   });
@@ -130,27 +136,32 @@ describe("WhatsApp help bubble", () => {
     expect(button()).not.toBeInTheDocument();
   });
 
-  it("stays docked right beside the WhatsApp button on phones and hides if the button is hidden", () => {
+  it("shares the WhatsApp button's parent and hides when that button is hidden", () => {
     state.mobile = true;
-    let buttonVisible = true;
-    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-      const rect = this.getAttribute("aria-label") === "שלחי הודעה בווצאפ" && buttonVisible
-        ? { left: 309, right: 369, top: 776, bottom: 828, width: 60, height: 52 }
-        : { left: 0, right: 0, top: 0, bottom: 0, width: 0, height: 0 };
-      return { ...rect, x: rect.left, y: rect.top, toJSON: () => rect };
-    });
-    Object.defineProperty(window, "innerWidth", { value: 393, configurable: true });
-    Object.defineProperty(window, "innerHeight", { value: 852, configurable: true });
-    render(<><a href="https://wa.me/972539419361" aria-label="שלחי הודעה בווצאפ">WA</a><WhatsAppHelpNudge /></>);
+    render(<WhatsAppHelpNudge />);
     act(() => vi.advanceTimersByTime(30_000));
-    expect(screen.getByRole("complementary", { name: "עזרה בבחירת מטפחת" })).toHaveStyle({
-      right: "90px",
-      bottom: "50px",
-      transform: "translateY(50%)",
-    });
-    buttonVisible = false;
+    const bubble = screen.getByRole("complementary", { name: "עזרה בבחירת מטפחת" });
+    const anchor = document.querySelector<HTMLElement>("[data-whatsapp-anchor]")!;
+    expect(bubble.parentElement).toBe(anchor);
+    vi.mocked(anchor.getBoundingClientRect).mockReturnValue({ width: 0, height: 0 } as DOMRect);
     fireEvent(window, new Event("resize"));
     expect(button()).not.toBeInTheDocument();
+  });
+
+  it("hides rather than detaching when scrolling brings an add-to-cart button underneath, and returns when clear", () => {
+    state.mobile = true;
+    render(<><button>הוסיפי לעגלה</button><WhatsAppHelpNudge /></>);
+    act(() => vi.advanceTimersByTime(30_000));
+    const bubble = screen.getByRole("complementary", { name: "עזרה בבחירת מטפחת" });
+    const purchase = screen.getByRole("button", { name: "הוסיפי לעגלה" });
+    vi.spyOn(bubble, "getBoundingClientRect").mockReturnValue({ left: 79, right: 303, top: 780, bottom: 824, width: 224, height: 44 } as DOMRect);
+    const purchaseRect = vi.spyOn(purchase, "getBoundingClientRect").mockReturnValue({ left: 100, right: 180, top: 790, bottom: 830, width: 80, height: 40 } as DOMRect);
+    fireEvent.scroll(window);
+    expect(button()).not.toBeInTheDocument();
+    expect(bubble.parentElement).toHaveAttribute("data-whatsapp-anchor");
+    purchaseRect.mockReturnValue({ left: 100, right: 180, top: 600, bottom: 640, width: 80, height: 40 } as DOMRect);
+    fireEvent.scroll(window);
+    expect(button()).toBeVisible();
   });
 
   it.each(["/cart", "/checkout", "/order-success"])("phone idle help never appears on %s", (path) => {
