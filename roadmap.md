@@ -1,5 +1,9 @@
 # Roadmap
 
+## Requested Google Ads saved-order conversion
+- [x] Reuse the existing tag and advertising consent; send fixed 1.0 ILS with the server's unique order number only from successful checkout responses, including unpaid orders. Keep checkout, payment, analytics and cart tracking unchanged.
+- [x] Targeted tests and browser checks cover unpaid success, pending response, failure, receipt refresh and advertising refusal with simulated order responses. No real orders or test conversions sent to Google; Google Ads receipt remains unverified. Retry acknowledgements are not treated as newly completed saves.
+
 ## Requested Google Ads cart conversion
 - [x] Reuse existing AW tag; report only successful cart additions with advertising permission, fixed 1.0 ILS.
 - [x] 22 targeted tests pass for success, failure, repeat additions, direct purchase, page load and consent blocking. Phone browser verifies one conversion command and Google requests sharing the same outcome ID (intercepted, not delivered), no conversion on page load or advertising refusal, unchanged existing containers. Google Ads receipt remains unverified; no account connection available.

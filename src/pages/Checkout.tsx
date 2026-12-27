@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { metaTrack, metaPurchase } from "@/lib/metaPixel";
+import { trackGoogleAdsOrderCompleted } from "@/lib/googleAds";
 import { currentAffiliateCampaign, currentAffiliateRef } from "@/lib/affiliate";
 import { hostedPaymentContactSchema } from "@/lib/hostedPayment";
 import { loadCheckoutDetailsFor, saveCheckoutDetails } from "@/lib/savedCheckoutDetails";
@@ -318,6 +319,7 @@ const CartCheckout = () => {
         return;
       }
       const orderNumber = String(data.order_number);
+      void trackGoogleAdsOrderCompleted(data);
       const whatsappUrl = customerToOwnerLink({
         orderNumber, customerName: contact.data.name, customerPhone: contact.data.phone, total: Number(data.total) || 0,
         address: `${form.address}, ${form.city}`,

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { trackGoogleAdsAddToCart, GOOGLE_ADS_ADD_TO_CART } from "./googleAds";
+import { trackGoogleAdsAddToCart, GOOGLE_ADS_ADD_TO_CART, trackGoogleAdsOrderCompleted, GOOGLE_ADS_ORDER_COMPLETED } from "./googleAds";
 
 const { canTrack, readChoice } = vi.hoisted(() => ({ canTrack: vi.fn(), readChoice: vi.fn() }));
 vi.mock("@/lib/consent", () => ({ canTrack, readChoice, onConsentChange: vi.fn() }));
@@ -41,5 +41,59 @@ describe("Google Ads successful cart conversion", () => {
     window.history.replaceState({}, "", "/app");
     await trackGoogleAdsAddToCart();
     expect(window.gtag).not.toHaveBeenCalled();
+  });
+});
+
+describe("Google Ads saved-order conversion", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    window.history.replaceState({}, "", "/checkout");
+    window.gtag = vi.fn();
+    canTrack.mockResolvedValue(true);
+    readChoice.mockReturnValue(null);
+  });
+  it("sends a saved unpaid order with its unique number and fixed value", async () => {
+    await trackGoogleAdsOrderCompleted({ ok: true, order_number: 51001, payment_status: "pending" });
+    expect(window.gtag).toHaveBeenCalledExactlyOnceWith("event", "conversion", {
+      send_to: GOOGLE_ADS_ORDER_COMPLETED, value: 1, currency: "ILS", transaction_id: "51001",
+    });
+  });
+  it.each([null, {}, { ok: false, order_number: 51002 }, { ok: true }, { ok: true, order_number: "" }, { ok: true, order_number: NaN }])("does not report failed or unconfirmed outcomes: %j", async (result) => {
+    await trackGoogleAdsOrderCompleted(result);
+    expect(window.gtag).not.toHaveBeenCalled();
+    expect(canTrack).not.toHaveBeenCalled();
+  });
+  it("deduplicates concurrent successful responses but allows a different order", async () => {
+    await Promise.all([trackGoogleAdsOrderCompleted({ ok: true, order_number: 51003 }), trackGoogleAdsOrderCompleted({ ok: true, order_number: "51003" })]);
+    expect(window.gtag).toHaveBeenCalledTimes(1);
+    await trackGoogleAdsOrderCompleted({ ok: true, order_number: 51004 });
+    expect(window.gtag).toHaveBeenCalledTimes(2);
+  });
+  it("does not treat a retry acknowledgement as a newly completed save", async () => {
+    await trackGoogleAdsOrderCompleted({ ok: true, order_number: 51009, duplicate: true });
+    expect(window.gtag).not.toHaveBeenCalled();
+    expect(canTrack).not.toHaveBeenCalled();
+  });
+  it("blocks refusal and never replays the same order after later acceptance", async () => {
+    readChoice.mockReturnValue("denied");
+    await trackGoogleAdsOrderCompleted({ ok: true, order_number: 51005 });
+    expect(canTrack).not.toHaveBeenCalled();
+    readChoice.mockReturnValue("granted");
+    await trackGoogleAdsOrderCompleted({ ok: true, order_number: 51005 });
+    expect(window.gtag).not.toHaveBeenCalled();
+  });
+  it("blocks regional/GPC denial", async () => {
+    canTrack.mockResolvedValue(false);
+    await trackGoogleAdsOrderCompleted({ ok: true, order_number: 51006 });
+    expect(window.gtag).not.toHaveBeenCalled();
+  });
+  it("honors withdrawal during permission lookup", async () => {
+    canTrack.mockImplementationOnce(async () => { readChoice.mockReturnValue("denied"); return true; });
+    await trackGoogleAdsOrderCompleted({ ok: true, order_number: 51007 });
+    expect(window.gtag).not.toHaveBeenCalled();
+  });
+  it("never interrupts checkout if tracking fails", async () => {
+    window.gtag = vi.fn(() => { throw new Error("tracking unavailable"); });
+    await expect(trackGoogleAdsOrderCompleted({ ok: true, order_number: 51008 })).resolves.toBeUndefined();
   });
 });
