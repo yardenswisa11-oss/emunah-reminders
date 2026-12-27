@@ -130,22 +130,26 @@ describe("WhatsApp help bubble", () => {
     expect(button()).not.toBeInTheDocument();
   });
 
-  it("moves the phone bubble away from a purchase control and hides it if products fill the nearby space", () => {
+  it("stays docked right beside the WhatsApp button on phones and hides if the button is hidden", () => {
     state.mobile = true;
-    let productFillsSpace = false;
+    let buttonVisible = true;
     vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-      const rect = this.tagName === "ASIDE"
-        ? { left: 80, right: 304, top: 684, bottom: 744, width: 224, height: 60 }
-        : this.textContent === "רכישה"
-          ? { left: 100, right: 200, top: productFillsSpace ? 0 : 680, bottom: productFillsSpace ? 1000 : 750, width: 100, height: productFillsSpace ? 1000 : 70 }
-          : { left: 0, right: 0, top: 0, bottom: 0, width: 0, height: 0 };
+      const rect = this.getAttribute("aria-label") === "שלחי הודעה בווצאפ" && buttonVisible
+        ? { left: 309, right: 369, top: 776, bottom: 828, width: 60, height: 52 }
+        : { left: 0, right: 0, top: 0, bottom: 0, width: 0, height: 0 };
       return { ...rect, x: rect.left, y: rect.top, toJSON: () => rect };
     });
-    render(<><button>רכישה</button><WhatsAppHelpNudge /></>);
+    Object.defineProperty(window, "innerWidth", { value: 393, configurable: true });
+    Object.defineProperty(window, "innerHeight", { value: 852, configurable: true });
+    render(<><a href="https://wa.me/972539419361" aria-label="שלחי הודעה בווצאפ">WA</a><WhatsAppHelpNudge /></>);
     act(() => vi.advanceTimersByTime(30_000));
-    expect(screen.getByRole("complementary", { name: "עזרה בבחירת מטפחת" })).toHaveStyle({ transform: "translateY(-64px)" });
-    productFillsSpace = true;
-    fireEvent.scroll(window);
+    expect(screen.getByRole("complementary", { name: "עזרה בבחירת מטפחת" })).toHaveStyle({
+      right: "92px",
+      bottom: "50px",
+      transform: "translateY(50%)",
+    });
+    buttonVisible = false;
+    fireEvent(window, new Event("resize"));
     expect(button()).not.toBeInTheDocument();
   });
 
