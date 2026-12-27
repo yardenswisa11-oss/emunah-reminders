@@ -63,10 +63,28 @@ describe("WhatsApp help bubble", () => {
     expect(button()).toBeInTheDocument();
   });
 
+  it("offers phone help at 40 seconds even while the shopper keeps browsing", () => {
+    state.mobile = true;
+    render(<WhatsAppHelpNudge />);
+    for (let i = 0; i < 3; i++) {
+      act(() => vi.advanceTimersByTime(10_000));
+      fireEvent.scroll(window);
+      expect(button()).not.toBeInTheDocument();
+    }
+    act(() => vi.advanceTimersByTime(9_000));
+    expect(button()).not.toBeInTheDocument();
+    fireEvent.touchStart(window);
+    act(() => vi.advanceTimersByTime(1_000));
+    expect(button()).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "סגירת חלונית העזרה" }));
+    act(() => vi.advanceTimersByTime(30_000));
+    expect(button()).not.toBeInTheDocument();
+  });
+
   it.each(["scroll", "touchstart", "pointerdown", "keydown"])("phone %s restarts the 30-second wait", (event) => {
     state.mobile = true;
     render(<WhatsAppHelpNudge />);
-    act(() => vi.advanceTimersByTime(20_000));
+    act(() => vi.advanceTimersByTime(5_000));
     fireEvent(window, new Event(event));
     act(() => vi.advanceTimersByTime(29_000));
     expect(button()).not.toBeInTheDocument();
@@ -78,7 +96,7 @@ describe("WhatsApp help bubble", () => {
     state.mobile = true;
     const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(false);
     render(<WhatsAppHelpNudge />);
-    act(() => vi.advanceTimersByTime(20_000));
+    act(() => vi.advanceTimersByTime(5_000));
     hidden.mockReturnValue(true);
     fireEvent(document, new Event("visibilitychange"));
     act(() => vi.advanceTimersByTime(300_000));

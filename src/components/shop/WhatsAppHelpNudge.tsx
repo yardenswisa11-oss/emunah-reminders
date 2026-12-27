@@ -16,7 +16,7 @@ const SESSION_KEY = "whatsapp_help_nudge_shown_v1";
 const TICK_MS = 1000;
 const ACTIVITY_EVENTS = ["scroll", "pointerdown", "pointermove", "keydown", "touchstart"] as const;
 
-/** One help bubble per visit: desktop active browsing, phone visible inactivity. */
+/** One help bubble per visit: active browsing, plus visible phone inactivity. */
 const WhatsAppHelpNudge = () => {
   const { pathname } = useLocation();
   const active = isHelpNudgePath(pathname);
@@ -38,12 +38,10 @@ const WhatsAppHelpNudge = () => {
     };
     const timer = window.setInterval(() => {
       if (document.hidden) return;
-      if (mobile) {
-        if (Date.now() - lastActivity < HELP_NUDGE_MOBILE_IDLE_MS) return;
-      } else {
-        if (countsAsActive(document.hidden, Date.now() - lastActivity)) activeMs.current += TICK_MS;
-        if (activeMs.current < HELP_NUDGE_ACTIVE_MS) return;
-      }
+      if (countsAsActive(document.hidden, Date.now() - lastActivity)) activeMs.current += TICK_MS;
+      const browsedLongEnough = activeMs.current >= HELP_NUDGE_ACTIVE_MS;
+      const phoneIdle = mobile && Date.now() - lastActivity >= HELP_NUDGE_MOBILE_IDLE_MS;
+      if (!browsedLongEnough && !phoneIdle) return;
       // Wait while the cart, a color chooser or another dialog is open.
       if (document.querySelector('[role="dialog"][data-state="open"]')) return;
       try {
@@ -54,7 +52,7 @@ const WhatsAppHelpNudge = () => {
       setOpen(true);
     }, TICK_MS);
     for (const name of ACTIVITY_EVENTS) window.addEventListener(name, onActivity, { passive: true });
-    // Returning from another app is not two minutes of visible inactivity.
+    // Returning from another app restarts the visible inactivity wait.
     document.addEventListener("visibilitychange", onActivity);
     return () => {
       window.clearInterval(timer);

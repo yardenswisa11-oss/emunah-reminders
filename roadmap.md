@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Shop help and exit popups
+- [x] Mobile help also appears after 40 seconds of active browsing, sharing the same once-per-visit bubble with the 30-second inactivity trigger. 31 targeted tests pass; browser checks cover active phone browsing (hidden at 39s, visible at 40s), idle phone help, dismissal and unchanged desktop timing.
 - [x] Phone help shortened to 30 seconds of visible inactivity; 30 targeted tests and phone/desktop browser checks pass for the threshold, activity reset, dismissal and existing restrictions. Desktop timing unchanged.
 - [x] Restrict exit popup to desktop top-edge exit intent; remove scroll/tab-return triggers and shorten both messages.
 - [x] 19 targeted tests pass; desktop/phone browser checks confirm no popup on ordinary scroll/tab-return, desktop exit once per visit, no automatic touch exit, and the shorter help bubble with its WhatsApp link and close button.
