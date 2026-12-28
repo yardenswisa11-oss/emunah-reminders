@@ -185,17 +185,17 @@ const ProductCardContent = ({ product, variantId }: { product: ShopifyProduct; v
             disabled={isLoading || adding || soldOut}
             aria-label={soldOut ? "אזל" : "הוסיפי לעגלה"}
             size="sm"
-            className="h-14 w-16 flex-col gap-1 shrink-0 p-0 bg-gradient-gold text-black font-bold shadow-gold hover:shadow-gold-lg"
+            className="h-11 w-14 flex-col gap-0.5 shrink-0 p-0 bg-gradient-gold text-black font-bold shadow-gold hover:shadow-gold-lg"
           >
             {isLoading || adding ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <>
-                <span className="relative flex h-6 items-start gap-0.5" aria-hidden="true">
-                  <ShoppingCart className="size-6!" />
-                  {!soldOut && <Plus className="size-3! stroke-[3]" />}
+                <span className="relative flex h-5 items-start gap-0.5" aria-hidden="true">
+                  <ShoppingCart className="size-5!" />
+                  {!soldOut && <Plus className="size-2.5! stroke-[3]" />}
                 </span>
-                <span className="text-[10px] leading-none">{soldOut ? "אזל" : "הוספה לסל"}</span>
+                <span className="text-[9px] leading-none">{soldOut ? "אזל" : "הוספה לסל"}</span>
               </>
             )}
           </Button>
