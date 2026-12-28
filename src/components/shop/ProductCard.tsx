@@ -105,7 +105,7 @@ const ProductCardContent = ({ product, variantId }: { product: ShopifyProduct; v
       )}
     >
       {/* Image */}
-      <div className="relative aspect-[4/5] overflow-hidden rounded-t-2xl bg-secondary/30 md:aspect-[3/5.6]">
+      <div className="relative aspect-[2/3] overflow-hidden rounded-t-2xl bg-secondary/30 md:aspect-[3/5.6]">
         {image ? (
           <>
             <img
@@ -115,7 +115,7 @@ const ProductCardContent = ({ product, variantId }: { product: ShopifyProduct; v
               decoding="async"
               style={{ transformOrigin: "center top" }}
               className={cn(
-                "absolute inset-x-0 top-0 h-[92%] w-full object-contain object-top transition-all duration-500 ease-out will-change-transform pt-2",
+                "absolute inset-x-0 top-0 h-full w-full object-contain object-top transition-all duration-500 ease-out will-change-transform",
                 image2
                   ? "group-hover:opacity-0 group-hover:scale-105 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
                   : "group-hover:scale-105 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]",
@@ -132,7 +132,7 @@ const ProductCardContent = ({ product, variantId }: { product: ShopifyProduct; v
                 decoding="async"
                 style={{ transformOrigin: "center top" }}
                 className={cn(
-                  "absolute inset-x-0 top-0 h-[92%] w-full object-contain object-top opacity-0 transition-all duration-500 ease-out will-change-transform pt-2 group-hover:opacity-100 group-hover:scale-105 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]",
+                  "absolute inset-x-0 top-0 h-full w-full object-contain object-top opacity-0 transition-all duration-500 ease-out will-change-transform group-hover:opacity-100 group-hover:scale-105 group-hover:drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]",
                   active && "opacity-100 scale-105 drop-shadow-[0_25px_35px_rgba(212,175,55,0.45)]"
                 )}
               />
