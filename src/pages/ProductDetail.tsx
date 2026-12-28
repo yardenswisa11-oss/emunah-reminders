@@ -303,7 +303,6 @@ const ProductDetail = () => {
               </h1>
             </div>
 
-            <div data-product-whatsapp-slot className="mb-4 flex justify-start" />
             <div className="grid md:grid-cols-2 gap-10">
               {/* Gallery */}
               <div className="space-y-3">
@@ -662,8 +661,8 @@ const ProductDetail = () => {
 
       {/* Sticky mobile add-to-cart bar */}
       {product && variant && (
-        <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-gold/30 bg-background/95 backdrop-blur-sm px-3 py-3 grid grid-cols-2 gap-2" dir="rtl">
-          <div className="col-span-2 flex justify-between items-center gap-2 min-w-0">
+        <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-gold/30 bg-background/95 backdrop-blur-sm px-3 py-3 grid grid-cols-[1fr_1fr_auto] gap-2" dir="rtl">
+          <div className="col-span-3 flex justify-between items-center gap-2 min-w-0">
             <p className="text-[11px] text-warm-white/70 truncate">{product.title}</p>
             {(() => {
               return <PriceTag adminPrice={parseFloat(variant.price.amount)} productType={product.productType} size="lg" />;
@@ -672,7 +671,7 @@ const ProductDetail = () => {
           <Button
             onClick={handleAdd}
             disabled={isLoading || adding || soldOut}
-            className="h-12 px-2 bg-gradient-gold text-primary-foreground font-shop font-bold shadow-gold"
+            className="h-12 px-2 text-xs sm:text-sm bg-gradient-gold text-primary-foreground font-shop font-bold shadow-gold"
           >
             {isLoading || adding ? (
               <Loader2 className="w-5 h-5 animate-spin" />
@@ -680,15 +679,16 @@ const ProductDetail = () => {
               "אזל מהמלאי"
             ) : (
               <>
-                <ShoppingBag className="w-4 h-4 ml-2" />
+                <ShoppingBag className="w-4 h-4 ml-1 shrink-0" />
                 הוסיפי לעגלה
               </>
             )}
           </Button>
           <Button type="button" variant="outline" onClick={handleQuickPurchase} disabled={isLoading || soldOut}
-            className="h-12 px-2 border-gold/50 text-gold font-shop font-bold">
-            <Zap className="h-4 w-4" /> רכישה מהירה
+            className="h-12 px-2 text-xs sm:text-sm border-gold/50 text-gold font-shop font-bold">
+            <Zap className="h-4 w-4 shrink-0" /> רכישה מהירה
           </Button>
+          <div data-product-whatsapp-mobile-slot className="flex items-center" />
         </div>
       )}
 

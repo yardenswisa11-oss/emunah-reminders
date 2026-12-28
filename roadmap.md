@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Product WhatsApp placement
-- [x] Reserve a separate WhatsApp position outside the product gallery; leave other shop pages and purchase controls unchanged.
+- [x] Place product-page WhatsApp at the bottom: docked inside the mobile sticky purchase bar and bottom-right on tablet/desktop, never covering photos, arrows or purchase controls.
 - [x] Phone/tablet/desktop checks at 320, 360, 393, 430, 768, 820 and 1280px verify gallery navigation and scrolling without overlap; 22 help-bubble tests pass.
 
 ## Mobile WhatsApp attachment
