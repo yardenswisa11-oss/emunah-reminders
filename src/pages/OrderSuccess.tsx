@@ -2,6 +2,8 @@ import { Link, useSearchParams } from "@/lib/router-compat";
 import ShopHeader from "@/components/shop/ShopHeader";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Clock } from "lucide-react";
+import WhatsAppIcon from "@/components/shop/WhatsAppIcon";
+import { trackGoogleAdsWhatsAppCheckout } from "@/lib/googleAds";
 import { useEffect, useState } from "react";
 
 const OrderSuccess = () => {
@@ -14,10 +16,16 @@ const OrderSuccess = () => {
 
   // Ready-made WhatsApp message to the shop, saved by the checkout for this order only.
   const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
+  const [whatsappTotal, setWhatsappTotal] = useState<number | null>(null);
   useEffect(() => {
+    setWhatsappUrl(null);
+    setWhatsappTotal(null);
     try {
-      const saved = JSON.parse(sessionStorage.getItem("order_whatsapp") ?? "null") as { n?: string; url?: string } | null;
-      if (saved?.url && saved.n === n && saved.url.startsWith("https://wa.me/")) setWhatsappUrl(saved.url);
+      const saved = JSON.parse(sessionStorage.getItem("order_whatsapp") ?? "null") as { n?: string; url?: string; total?: number } | null;
+      if (saved?.url && saved.n === n && saved.url.startsWith("https://wa.me/")) {
+        setWhatsappUrl(saved.url);
+        if (typeof saved.total === "number" && Number.isFinite(saved.total)) setWhatsappTotal(saved.total);
+      }
     } catch { /* ignore */ }
   }, [n]);
 
@@ -49,7 +57,17 @@ const OrderSuccess = () => {
             {whatsappUrl && (
               <div className="space-y-2">
                 <Button asChild size="lg" className="w-full bg-whatsapp text-white font-bold hover:bg-whatsapp/90">
-                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">שלחי לנו את ההזמנה בווצאפ</a>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      if (n && whatsappTotal !== null) void trackGoogleAdsWhatsAppCheckout(n, whatsappTotal);
+                    }}
+                  >
+                    <WhatsAppIcon className="ml-2 h-5 w-5 shrink-0" />
+                    להמשך ותשלום מהיר ב-Bit בוואטסאפ
+                  </a>
                 </Button>
                 <p className="text-xs text-muted-foreground">כך נקבל את ההזמנה מיד ונשלח לך את קישור התשלום מהר יותר.</p>
               </div>

@@ -1,3 +1,8 @@
+## Cart and WhatsApp checkout conversion updates
+- [x] Set the live free-shipping threshold to ₪270 and add a dynamic cart progress bar.
+- [x] Clarify manual payment and add the saved-order WhatsApp handoff on checkout and the receipt page.
+- [x] Send the deduplicated Google Ads WhatsApp checkout event with the saved order total; 360 active tests pass and phone/desktop browser checks passed with simulated orders, without real orders or messages.
+
 # Roadmap
 
 ## Mobile WhatsApp attachment

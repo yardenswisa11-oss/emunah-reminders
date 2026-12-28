@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { computeOrderTotals, isLaunchCategory, isVolumeCategory, launchUnitPrice, couponSubtotal, type PricedLine } from "../../supabase/functions/_shared/pricing";
 import { mayReceiveFirstClubDiscount } from "./clubDiscount";
 
-const ship = { flat_rate: 35, free_shipping_threshold: 450 };
+const ship = { flat_rate: 35, free_shipping_threshold: 270 };
 const base = { isClubMember: false, discountCode: null, giftCardBalance: 0, shipping: ship };
 // launch-category scarves (משולבות / עיצוב מיוחד / פרימיום)
 const scarves = (n: number, price = 150): PricedLine[] => [{ unitPrice: price, quantity: n, isSale: false, isLaunch: true }];
@@ -102,12 +102,14 @@ describe("server order pricing", () => {
     expect(mixed.codeDiscount).toBe(10);
   });
 
-  it("free shipping from ₪450 after discounts", () => {
-    const t = computeOrderTotals({ ...base, lines: scarves(4, 150) }); // 600 - 120 = 480
+  it("free shipping from ₪270 after discounts", () => {
+    const t = computeOrderTotals({ ...base, lines: scarves(2, 180) }); // 360 - 72 = 288
     expect(t.shipping).toBe(0);
-    expect(t.total).toBe(480);
-    const below = computeOrderTotals({ ...base, lines: scarves(3, 180) }); // 540 - 108 = 432
+    expect(t.total).toBe(288);
+    const below = computeOrderTotals({ ...base, lines: scarves(2, 150) }); // 300 - 60 = 240
     expect(below.shipping).toBe(35);
+    const exact = computeOrderTotals({ ...base, lines: other(1, 270) });
+    expect(exact.shipping).toBe(0);
   });
 
   it("gift card covers at most its balance", () => {
@@ -156,7 +158,7 @@ describe("everyday and square scarves 2+1", () => {
     expect([totals.bogoDiscount, totals.promoDiscount, totals.promoSubtotal]).toEqual([100, 0, 200]);
   });
   it("evaluates free shipping after the free scarf and preserves ordered quantities", () => {
-    const lines = [daily(3, 160)];
+    const lines = [daily(3, 130)];
     expect(computeOrderTotals({ ...base, lines }).shipping).toBe(35);
     expect(lines[0]?.quantity).toBe(3);
   });

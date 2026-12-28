@@ -4,6 +4,8 @@ import { isShopGoogleTagManagerPath } from "@/lib/googleTagManager";
 export const GOOGLE_ADS_ADD_TO_CART = "AW-18582291405/XeYYCIHA8tUdEM2H3ZxF";
 export const GOOGLE_ADS_ORDER_COMPLETED = "AW-18582291405/I1jCCMTg6dUdEM2H3ZxF";
 const handledOrders = new Set<string>();
+const whatsappCheckoutOrders = new Set<string>();
+const WHATSAPP_CHECKOUT_STORAGE_KEY = "google_ads_whatsapp_checkout_sent";
 
 /** Called only with the place-order response, never from a receipt-page effect. */
 export async function trackGoogleAdsOrderCompleted(result: unknown): Promise<void> {
@@ -30,6 +32,42 @@ export async function trackGoogleAdsOrderCompleted(result: unknown): Promise<voi
     });
   } catch {
     // Tracking must never interrupt the saved order or its confirmation.
+  }
+}
+
+/**
+ * Reports the WhatsApp checkout step with the server's real order total.
+ * The order number prevents the saved-order response and the later button click
+ * from counting the same order twice, including after a receipt-page reload.
+ */
+export async function trackGoogleAdsWhatsAppCheckout(orderNumber: string | number, totalAmount: number): Promise<void> {
+  if (typeof window === "undefined" || !isShopGoogleTagManagerPath(window.location.pathname)) return;
+  if (typeof orderNumber === "number" && (!Number.isFinite(orderNumber) || orderNumber <= 0)) return;
+  const transactionId = String(orderNumber).trim();
+  if (!transactionId || !Number.isFinite(totalAmount) || totalAmount < 0 || typeof window.gtag !== "function") return;
+
+  let previous: string[] = [];
+  try {
+    const stored: unknown = JSON.parse(sessionStorage.getItem(WHATSAPP_CHECKOUT_STORAGE_KEY) ?? "[]");
+    if (Array.isArray(stored)) previous = stored.filter((value): value is string => typeof value === "string");
+  } catch { /* ignore unavailable session storage */ }
+  if (whatsappCheckoutOrders.has(transactionId) || previous.includes(transactionId)) return;
+
+  // Claim before the asynchronous permission check so a click and a response
+  // cannot race into two events. A refused order is never replayed later.
+  whatsappCheckoutOrders.add(transactionId);
+  try {
+    sessionStorage.setItem(WHATSAPP_CHECKOUT_STORAGE_KEY, JSON.stringify([...previous, transactionId].slice(-50)));
+  } catch { /* ignore unavailable session storage */ }
+  try {
+    if (readChoice("advertising") === "denied") return;
+    if (!(await canTrack("advertising")) || readChoice("advertising") === "denied") return;
+    window.gtag?.("event", "begin_checkout_whatsapp", {
+      value: totalAmount,
+      currency: "ILS",
+    });
+  } catch {
+    // Tracking must never interrupt the order or the WhatsApp handoff.
   }
 }
 

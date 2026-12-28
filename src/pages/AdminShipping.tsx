@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Loader2, Save, ArrowRight, Truck } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { DEFAULT_FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
 
 const AdminShipping = () => {
   const { user, loading: authLoading } = useAuth();
@@ -17,7 +18,7 @@ const AdminShipping = () => {
   const [saving, setSaving] = useState(false);
   const [id, setId] = useState<string | null>(null);
   const [flat, setFlat] = useState("25");
-  const [threshold, setThreshold] = useState("450");
+  const [threshold, setThreshold] = useState(String(DEFAULT_FREE_SHIPPING_THRESHOLD));
 
   useEffect(() => {
     if (authLoading) return;

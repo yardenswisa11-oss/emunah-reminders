@@ -75,7 +75,7 @@ export const PromoPopup = () => {
           </div>
 
           <p className="text-xs text-warm-white/60 font-shop-body">
-            המחיר אחרי ההנחה כבר מופיע על כל מטפחת · משלוח חינם מעל 450 ₪
+            המחיר אחרי ההנחה כבר מופיע על כל מטפחת · משלוח חינם מעל 270 ₪
           </p>
 
           <button

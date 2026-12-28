@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { trackGoogleAdsAddToCart, GOOGLE_ADS_ADD_TO_CART, trackGoogleAdsOrderCompleted, GOOGLE_ADS_ORDER_COMPLETED } from "./googleAds";
+import { trackGoogleAdsAddToCart, GOOGLE_ADS_ADD_TO_CART, trackGoogleAdsOrderCompleted, GOOGLE_ADS_ORDER_COMPLETED, trackGoogleAdsWhatsAppCheckout } from "./googleAds";
 
 const { canTrack, readChoice } = vi.hoisted(() => ({ canTrack: vi.fn(), readChoice: vi.fn() }));
 vi.mock("@/lib/consent", () => ({ canTrack, readChoice, onConsentChange: vi.fn() }));
@@ -95,5 +95,33 @@ describe("Google Ads saved-order conversion", () => {
   it("never interrupts checkout if tracking fails", async () => {
     window.gtag = vi.fn(() => { throw new Error("tracking unavailable"); });
     await expect(trackGoogleAdsOrderCompleted({ ok: true, order_number: 51008 })).resolves.toBeUndefined();
+  });
+});
+
+describe("Google Ads WhatsApp checkout event", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    sessionStorage.clear();
+    window.history.replaceState({}, "", "/checkout");
+    window.gtag = vi.fn();
+    canTrack.mockResolvedValue(true);
+    readChoice.mockReturnValue(null);
+  });
+
+  it("sends the real total once for a saved order and its later WhatsApp click", async () => {
+    await trackGoogleAdsWhatsAppCheckout("51010", 264);
+    await trackGoogleAdsWhatsAppCheckout("51010", 264);
+    expect(window.gtag).toHaveBeenCalledExactlyOnceWith("event", "begin_checkout_whatsapp", {
+      value: 264, currency: "ILS",
+    });
+  });
+
+  it("does not send invalid totals or work without an installed Google tag", async () => {
+    await trackGoogleAdsWhatsAppCheckout("51011", Number.NaN);
+    expect(window.gtag).not.toHaveBeenCalled();
+    const tag = window.gtag;
+    window.gtag = undefined;
+    await trackGoogleAdsWhatsAppCheckout("51012", 100);
+    expect(tag).not.toHaveBeenCalled();
   });
 });

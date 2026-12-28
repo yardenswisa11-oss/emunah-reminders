@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { metaTrack, metaPurchase } from "@/lib/metaPixel";
-import { trackGoogleAdsOrderCompleted } from "@/lib/googleAds";
+import { trackGoogleAdsOrderCompleted, trackGoogleAdsWhatsAppCheckout } from "@/lib/googleAds";
 import { currentAffiliateCampaign, currentAffiliateRef } from "@/lib/affiliate";
 import { hostedPaymentContactSchema } from "@/lib/hostedPayment";
 import { loadCheckoutDetailsFor, saveCheckoutDetails } from "@/lib/savedCheckoutDetails";
@@ -29,6 +29,8 @@ import CheckoutClubAccess from "@/components/shop/CheckoutClubAccess";
 import { checkFirstPurchaseClubDiscount } from "@/lib/clubDiscount.functions";
 import { clubDiscountEmailSchema } from "@/lib/clubDiscount";
 import { getVariantImageUrl } from "@/lib/shopify";
+import { DEFAULT_FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
+import WhatsAppIcon from "@/components/shop/WhatsAppIcon";
 
 import { couponSubtotal, clubCouponOverlap, withoutDoubleDiscount } from "../../supabase/functions/_shared/pricing";
 
@@ -59,9 +61,10 @@ const CartCheckout = () => {
   const [submitting, setSubmitting] = useState(false);
   // One key per checkout visit: a repeated send never creates a second order.
   const requestKeyRef = useRef<string | null>(null);
+  const whatsappAfterSubmitRef = useRef(false);
   const { user, session } = useAuth();
   const navigate = useNavigate();
-  const [shipping, setShipping] = useState({ flat_rate: 25, free_shipping_threshold: 450 as number | null });
+  const [shipping, setShipping] = useState({ flat_rate: 25, free_shipping_threshold: DEFAULT_FREE_SHIPPING_THRESHOLD as number | null });
   const [codeInput, setCodeInput] = useState("");
   const [validatingCode, setValidatingCode] = useState(false);
   const [discount, setDiscount] = useState<AppliedCode | null>(null);
@@ -280,6 +283,8 @@ const CartCheckout = () => {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const openWhatsApp = whatsappAfterSubmitRef.current;
+    whatsappAfterSubmitRef.current = false;
     if (!canSubmitCheckout("order") || items.length === 0 || submitting) return;
     const contact = hostedPaymentContactSchema.safeParse(form);
     if (!contact.success) {
@@ -319,15 +324,21 @@ const CartCheckout = () => {
         return;
       }
       const orderNumber = String(data.order_number);
+      const totalAmount = Number(data.total);
+      const orderTotal = Number.isFinite(totalAmount) ? totalAmount : 0;
       void trackGoogleAdsOrderCompleted(data);
+      void trackGoogleAdsWhatsAppCheckout(orderNumber, totalAmount);
       const whatsappUrl = customerToOwnerLink({
-        orderNumber, customerName: contact.data.name, customerPhone: contact.data.phone, total: Number(data.total) || 0,
+        orderNumber, customerName: contact.data.name, customerPhone: contact.data.phone, total: orderTotal,
         address: `${form.address}, ${form.city}`,
         items: items.map((i) => ({ title: i.product.node.title, variantTitle: i.variantTitle, quantity: i.quantity })),
       });
-      try { sessionStorage.setItem("order_whatsapp", JSON.stringify({ n: orderNumber, url: whatsappUrl })); } catch { /* ignore */ }
+      try { sessionStorage.setItem("order_whatsapp", JSON.stringify({ n: orderNumber, url: whatsappUrl, total: orderTotal })); } catch { /* ignore */ }
+      if (openWhatsApp) {
+        try { window.open(whatsappUrl, "_blank", "noopener,noreferrer"); } catch { /* the receipt page keeps the manual button available */ }
+      }
       saveCheckoutDetails(localStorage, { ...contact.data, address: form.address, city: form.city, zip: form.zip });
-      metaPurchase(data.order_number, Number(data.total) || 0, items.reduce((n, i) => n + i.quantity, 0));
+      metaPurchase(data.order_number, orderTotal, items.reduce((n, i) => n + i.quantity, 0));
       clearCart();
       navigate(`/order-success?n=${orderNumber}&pending=1`);
     } catch (err) {
@@ -369,7 +380,7 @@ const CartCheckout = () => {
 
         <div role="status" className="mb-6 flex items-start gap-3 border-y border-border py-4 text-muted-foreground">
           <Lock className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-          <p className="text-sm">ממלאים כאן רק פרטים אישיים וכתובת למשלוח — בלי פרטי אשראי. אחרי שליחת ההזמנה נשלח לך בווצאפ קישור לתשלום מאובטח.</p>
+          <p className="text-sm">תשלום מהיר ומאובטח ב-Bit, Apple Pay או אשראי בלחיצה — ללא צורך בהקלדת פרטי כרטיס באתר. בסיום ההזמנה תועברי מיד לוואטסאפ לקבלת קישור התשלום תוך דקה.</p>
         </div>
 
         <form onSubmit={submit} className="max-w-3xl mx-auto space-y-6">
@@ -446,7 +457,7 @@ const CartCheckout = () => {
                       נשלח באמצעות HFD — חברת שליחויות מהירה ואמינה
                     </p>
                     <p className="text-xs text-warm-white/75 mt-1">
-                      משלוח לכל הארץ · עד 7 ימי עסקים · חינם מעל 450 ₪
+                      משלוח לכל הארץ · עד 7 ימי עסקים · חינם מעל 270 ₪
                     </p>
                   </div>
                 </div>
@@ -662,11 +673,23 @@ const CartCheckout = () => {
               <Button
                 type="submit"
                 disabled={submitting}
+                onClick={() => { whatsappAfterSubmitRef.current = false; }}
                 size="lg"
                 className="w-full bg-gradient-gold text-black font-bold shadow-gold-lg"
               >
                 {submitting ? <Loader2 className="h-4 w-4 ml-2 animate-spin" /> : <Lock className="h-4 w-4 ml-2" />}
                 {submitting ? "שולחת את ההזמנה..." : "שליחת הזמנה וקבלת קישור לתשלום"}
+              </Button>
+
+              <Button
+                type="submit"
+                disabled={submitting}
+                onClick={() => { whatsappAfterSubmitRef.current = true; }}
+                size="lg"
+                className="w-full whitespace-normal bg-whatsapp text-whatsapp-foreground font-bold hover:bg-whatsapp/90"
+              >
+                <WhatsAppIcon className="ml-2 h-5 w-5 shrink-0" />
+                להמשך ותשלום מהיר ב-Bit בוואטסאפ
               </Button>
 
               <div className="rounded-lg bg-black/40 border border-gold/20 p-3 space-y-2">
