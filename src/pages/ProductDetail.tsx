@@ -303,6 +303,7 @@ const ProductDetail = () => {
               </h1>
             </div>
 
+            <div data-product-whatsapp-slot className="mb-4 flex justify-start" />
             <div className="grid md:grid-cols-2 gap-10">
               {/* Gallery */}
               <div className="space-y-3">

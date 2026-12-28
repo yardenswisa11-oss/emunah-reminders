@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useLocation } from "@/lib/router-compat";
 import { isHelpNudgePath } from "@/lib/helpNudge";
 import { cn } from "@/lib/utils";
@@ -8,18 +10,35 @@ const WHATSAPP_URL =
 /** The green WhatsApp button, on every browsing page of the shop (never in checkout). */
 const FloatingWhatsAppButton = () => {
   const { pathname } = useLocation();
+  const onProduct = pathname.startsWith("/product");
+  const [productSlot, setProductSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    setProductSlot(null);
+    if (!onProduct) return;
+    const findSlot = () => {
+      const slot = document.querySelector<HTMLElement>("[data-product-whatsapp-slot]");
+      if (!slot) return false;
+      setProductSlot(slot);
+      return true;
+    };
+    if (findSlot()) return;
+    const observer = new MutationObserver(() => {
+      if (findSlot()) observer.disconnect();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [onProduct, pathname]);
   if (!isHelpNudgePath(pathname)) return null;
   // On phones the product and giveaway pages have a bar at the bottom, and /daily its own WhatsApp bar.
-  const onProduct = pathname.startsWith("/product");
   const onGiveaway = pathname.startsWith("/giveaway");
   const onDaily = pathname.startsWith("/daily");
   const onShopHome = pathname === "/shop";
-  return (
+  const button = (
     <div
       data-whatsapp-anchor
       className={cn(
-        "fixed right-6 z-50",
-        onProduct ? "bottom-[6.75rem] md:bottom-6" : onGiveaway ? "bottom-24 md:bottom-6" : onShopHome ? "bottom-16 md:bottom-6" : "bottom-6",
+        onProduct ? "relative z-30 w-fit" : "fixed right-6 z-50",
+        !onProduct && (onGiveaway ? "bottom-24 md:bottom-6" : onShopHome ? "bottom-16 md:bottom-6" : "bottom-6"),
         onDaily ? "hidden md:block" : "block",
       )}
     >
@@ -44,6 +63,8 @@ const FloatingWhatsAppButton = () => {
     </a>
     </div>
   );
+  // Product pages reserve normal-flow space: never overlay a photo or purchase control.
+  return onProduct ? (productSlot ? createPortal(button, productSlot) : null) : button;
 };
 
 export default FloatingWhatsAppButton;

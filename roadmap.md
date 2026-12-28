@@ -1,5 +1,9 @@
 # Roadmap
 
+## Product WhatsApp placement
+- [x] Reserve a separate WhatsApp position outside the product gallery; leave other shop pages and purchase controls unchanged.
+- [x] Phone/tablet/desktop checks at 320, 360, 393, 430, 768, 820 and 1280px verify gallery navigation and scrolling without overlap; 22 help-bubble tests pass.
+
 ## Mobile WhatsApp attachment
 - [x] Keep the phone bubble and WhatsApp button in one positioned container, above the home-page fitting strip; hide the bubble rather than moving it when a purchase control would be covered.
 - [x] 22 focused tests and phone browser checks cover category/home/product pages, scrolling collisions, reappearance in clear space, viewport-height changes and the unchanged 18-second duration.
