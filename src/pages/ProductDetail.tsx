@@ -572,7 +572,7 @@ const ProductDetail = () => {
                 {/* Trust */}
                 <div className="grid grid-cols-3 gap-2 pt-4">
                   {[
-                    { icon: Truck, label: "📦 משלוחים לכל הארץ" },
+                    { icon: Truck, label: "📦 משלוח חינם מ־270 ₪" },
                     { icon: Crown, label: "איכות פרימיום" },
                     { icon: ShieldCheck, label: "תשלום מאובטח" },
                   ].map(({ icon: Icon, label }) => (

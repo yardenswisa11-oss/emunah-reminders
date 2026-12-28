@@ -4,7 +4,7 @@ import { GIVING_PER_ORDER } from "@/lib/giving";
 const benefits = [
   { icon: HeartHandshake, title: "קנייה שעושה טוב", detail: `${GIVING_PER_ORDER} ₪ מכל קנייה לשמח כלה — על חשבוננו.` },
   { icon: ScanFace, title: "מדידה וירטואלית", detail: "לחברות מועדון · פעם ביום." },
-  { icon: Truck, title: "משלוח עד הבית", detail: "עם שליח עד אלייך." },
+  { icon: Truck, title: "משלוח חינם מ־270 ₪", detail: "עם שליח עד אלייך, לכל הארץ." },
   { icon: ShieldCheck, title: "בלי להזין אשראי באתר", detail: "קישור לתשלום נשלח בוואטסאפ." },
   { icon: Bell, title: "אפליקציית תזכורות במתנה", detail: "הקישור במייל אישור ההזמנה." },
   { icon: MessageCircle, title: "יחס אישי", detail: "עזרה בבחירה ובכל שאלה בוואטסאפ." },
