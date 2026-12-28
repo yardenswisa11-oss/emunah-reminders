@@ -661,13 +661,14 @@ const ProductDetail = () => {
 
       {/* Sticky mobile add-to-cart bar */}
       {product && variant && (
-        <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-gold/30 bg-background/95 backdrop-blur-sm px-3 py-3 grid grid-cols-[1fr_1fr_auto] gap-2" dir="rtl">
+        <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-gold/30 bg-background/95 backdrop-blur-sm px-3 py-3 grid grid-cols-[auto_1fr_1fr] gap-2" dir="rtl">
           <div className="col-span-3 flex justify-between items-center gap-2 min-w-0">
             <p className="text-[11px] text-warm-white/70 truncate">{product.title}</p>
             {(() => {
               return <PriceTag adminPrice={parseFloat(variant.price.amount)} productType={product.productType} size="lg" />;
             })()}
           </div>
+          <div data-product-whatsapp-mobile-slot className="flex items-center" />
           <Button
             onClick={handleAdd}
             disabled={isLoading || adding || soldOut}
@@ -688,7 +689,6 @@ const ProductDetail = () => {
             className="h-12 px-2 text-xs sm:text-sm border-gold/50 text-gold font-shop font-bold">
             <Zap className="h-4 w-4 shrink-0" /> רכישה מהירה
           </Button>
-          <div data-product-whatsapp-mobile-slot className="flex items-center" />
         </div>
       )}
 
