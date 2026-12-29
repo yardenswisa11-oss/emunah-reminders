@@ -1,7 +1,8 @@
 import { useSamsungInternet } from "@/hooks/useSamsungInternet";
 import { Link, useNavigate } from "@/lib/router-compat";
 import { useState, useEffect, type ReactNode } from "react";
-import { Instagram, Search, Heart, X, Menu, Crown, Sparkles, Tag, Layers, Home, Info, Heart as HeartIcon } from "lucide-react";
+import { Instagram, Search, Heart, X, Menu, Crown, Sparkles, Tag, Layers, Home, Info, Heart as HeartIcon, Truck } from "lucide-react";
+import { DEFAULT_FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
 import { CartDrawer } from "./CartDrawer";
 import { ShopShareButton } from "./ShopShareButton";
 import { useWishlistStore } from "@/stores/wishlistStore";
@@ -222,6 +223,14 @@ export const ShopHeader = ({ below }: { below?: ReactNode } = {}) => {
           </a>
           <CartDrawer />
         </div>
+      </div>
+
+      {/* Free-shipping strip: always black with gold text, sits right under the logo row. */}
+      <div dir="rtl" className="border-t border-gold/20 bg-black">
+        <p className="mx-auto flex max-w-7xl items-center justify-center gap-1.5 px-3 py-1 text-center font-shop-body text-[10px] font-semibold tracking-wide text-gold md:text-xs">
+          <Truck className="h-3 w-3 shrink-0 text-gold" aria-hidden="true" />
+          משלוח חינם בקנייה מעל {DEFAULT_FREE_SHIPPING_THRESHOLD} ₪
+        </p>
       </div>
 
       {/* Search panel */}
