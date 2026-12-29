@@ -483,68 +483,72 @@ const CartCheckout = () => {
           {/* Products summary with images — appears right after address */}
           <Card className="p-5 border-gold/30 space-y-3">
             <h2 className="font-shop text-lg font-bold text-gold">המוצרים שלך ({items.length})</h2>
-            <div className="grid gap-3">
+            <div className="grid grid-cols-1 gap-3">
               {items.map((i) => (
-                <div key={i.variantId} className="flex gap-3 items-center rounded-lg border border-gold/15 bg-black/30 p-2">
-                  <div className="w-20 h-20 rounded-lg bg-secondary/20 overflow-hidden shrink-0 border border-gold/20">
-                    {getVariantImageUrl(i.product.node, i.variantId) && (
-                      <img
-                        src={getVariantImageUrl(i.product.node, i.variantId)}
-                        alt={i.product.node.title}
-                        className="w-full h-full object-cover"
-                      />
-                    )}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="font-shop font-semibold text-warm-white truncate">{i.product.node.title}</p>
-                      <button
-                        type="button"
-                        onClick={() => removeItem(i.variantId)}
-                        aria-label="הסירי מהעגלה"
-                        className="text-warm-white/50 hover:text-red-400 transition-colors shrink-0"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
+                <div key={i.variantId} className="rounded-lg border border-gold/15 bg-black/30 p-2">
+                  <div className="flex items-start gap-3">
+                    <div className="w-20 h-20 rounded-lg bg-secondary/20 overflow-hidden shrink-0 border border-gold/20">
+                      {getVariantImageUrl(i.product.node, i.variantId) && (
+                        <img
+                          src={getVariantImageUrl(i.product.node, i.variantId)}
+                          alt={i.product.node.title}
+                          className="w-full h-full object-cover"
+                        />
+                      )}
                     </div>
-                    {i.variantTitle && i.variantTitle !== "Default" && (
-                      <p className="text-xs text-warm-white/70">{i.variantTitle}</p>
-                    )}
-                    <div className="flex items-center justify-between gap-2 mt-1">
-                      <div className="inline-flex items-center gap-1 rounded-md border border-gold/30 bg-black/40">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="font-shop font-semibold text-warm-white truncate">{i.product.node.title}</p>
                         <button
                           type="button"
-                          onClick={() => updateQuantity(i.variantId, i.quantity - 1)}
-                          className="h-7 w-7 flex items-center justify-center text-gold hover:bg-gold/10"
-                          aria-label="הפחיתי כמות"
+                          onClick={() => removeItem(i.variantId)}
+                          aria-label="הסירי מהעגלה"
+                          className="text-warm-white/50 hover:text-red-400 transition-colors shrink-0"
                         >
-                          <Minus className="h-3 w-3" />
-                        </button>
-                        <span className="w-7 text-center text-sm text-warm-white">{i.quantity}</span>
-                        <button
-                          type="button"
-                          onClick={() => updateQuantity(i.variantId, i.quantity + 1)}
-                          className="h-7 w-7 flex items-center justify-center text-gold hover:bg-gold/10"
-                          aria-label="הוסיפי כמות"
-                        >
-                          <Plus className="h-3 w-3" />
+                          <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
-                      {(() => {
-                        const { now, was } = getCartUnitPrice(i, promo.bogoFreeQuantity > 0);
-                        return (
-                          <p className="text-sm text-gold font-bold">
-                            ₪{now.toFixed(0)} ליחידה
-                            {was != null && (
-                              <span className="mr-1.5 text-xs font-normal text-warm-white/55 line-through">₪{was.toFixed(0)}</span>
-                            )}
+                      {i.variantTitle && i.variantTitle !== "Default" && (
+                        <p className="text-xs text-warm-white/70">{i.variantTitle}</p>
+                      )}
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                        <div className="inline-flex shrink-0 items-center gap-1 rounded-md border border-gold/30 bg-black/40">
+                          <button
+                            type="button"
+                            onClick={() => updateQuantity(i.variantId, i.quantity - 1)}
+                            className="h-7 w-7 flex items-center justify-center text-gold hover:bg-gold/10"
+                            aria-label="הפחיתי כמות"
+                          >
+                            <Minus className="h-3 w-3" />
+                          </button>
+                          <span className="w-7 text-center text-sm text-warm-white">{i.quantity}</span>
+                          <button
+                            type="button"
+                            onClick={() => updateQuantity(i.variantId, i.quantity + 1)}
+                            className="h-7 w-7 flex items-center justify-center text-gold hover:bg-gold/10"
+                            aria-label="הוסיפי כמות"
+                          >
+                            <Plus className="h-3 w-3" />
+                          </button>
+                        </div>
+                        <div className="flex flex-col gap-0.5 text-left">
+                          <p className="text-gold font-extrabold text-base whitespace-nowrap">
+                            ₪{(i.quantity * getCartUnitPrice(i, promo.bogoFreeQuantity > 0).now).toFixed(0)}
                           </p>
-                        );
-                      })()}
+                          {(() => {
+                            const { now, was } = getCartUnitPrice(i, promo.bogoFreeQuantity > 0);
+                            return (
+                              <p className="text-xs text-gold font-bold whitespace-nowrap">
+                                ₪{now.toFixed(0)} ליחידה
+                                {was != null && (
+                                  <span className="mr-1.5 font-normal text-warm-white/55 line-through">₪{was.toFixed(0)}</span>
+                                )}
+                              </p>
+                            );
+                          })()}
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                  <div className="text-gold font-extrabold text-base whitespace-nowrap self-center">
-                    ₪{(i.quantity * getCartUnitPrice(i, promo.bogoFreeQuantity > 0).now).toFixed(0)}
                   </div>
                 </div>
               ))}
