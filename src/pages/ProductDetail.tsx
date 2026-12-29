@@ -572,7 +572,7 @@ const ProductDetail = () => {
                 {/* Trust */}
                 <div className="grid grid-cols-3 gap-2 pt-4">
                   {[
-                    { icon: Truck, label: "📦 משלוח חינם מ־270 ₪" },
+                    { icon: Truck, label: "📦 משלוח חינם מ־350 ₪" },
                     { icon: Crown, label: "איכות פרימיום" },
                     { icon: ShieldCheck, label: "תשלום מאובטח" },
                   ].map(({ icon: Icon, label }) => (
@@ -615,7 +615,7 @@ const ProductDetail = () => {
                     משלוח וזמני אספקה
                   </AccordionTrigger>
                   <AccordionContent className="text-warm-white/80 leading-relaxed">
-                    📦 משלוח עד הבית עם שליח HFD — חברת שליחויות מהירה ואמינה — לכל הארץ בעלות 35 ₪ · חינם בקנייה מעל 270 ₪ · זמני אספקה: עד 7 ימי עסקים.
+                    📦 משלוח עד הבית עם שליח HFD — חברת שליחויות מהירה ואמינה — לכל הארץ בעלות 35 ₪ · חינם בקנייה מעל 350 ₪ · זמני אספקה: עד 7 ימי עסקים.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>

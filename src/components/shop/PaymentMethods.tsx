@@ -63,7 +63,7 @@ const PaymentMethods = ({ variant = "full", className = "" }: Props) => {
       </div>
       {variant === "full" && (
         <p className="mt-3 text-[11px] leading-relaxed text-foreground/60">
-          📦 משלוח חינם בקנייה מעל 270 ₪ לכל הארץ.
+          📦 משלוח חינם בקנייה מעל 350 ₪ לכל הארץ.
         </p>
       )}
     </section>

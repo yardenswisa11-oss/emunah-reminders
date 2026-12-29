@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { computeOrderTotals, isLaunchCategory, isVolumeCategory, launchUnitPrice, couponSubtotal, type PricedLine } from "../../supabase/functions/_shared/pricing";
 import { mayReceiveFirstClubDiscount } from "./clubDiscount";
 
-const ship = { flat_rate: 35, free_shipping_threshold: 270 };
+const ship = { flat_rate: 35, free_shipping_threshold: 350 };
 const base = { isClubMember: false, discountCode: null, giftCardBalance: 0, shipping: ship };
 // launch-category scarves (משולבות / עיצוב מיוחד / פרימיום)
 const scarves = (n: number, price = 150): PricedLine[] => [{ unitPrice: price, quantity: n, isSale: false, isLaunch: true }];
@@ -102,13 +102,13 @@ describe("server order pricing", () => {
     expect(mixed.codeDiscount).toBe(10);
   });
 
-  it("free shipping from ₪270 after discounts", () => {
-    const t = computeOrderTotals({ ...base, lines: scarves(2, 180) }); // 360 - 72 = 288
+  it("free shipping from ₪350 after discounts", () => {
+    const t = computeOrderTotals({ ...base, lines: scarves(3, 180) }); // 540 - 108 = 432
     expect(t.shipping).toBe(0);
-    expect(t.total).toBe(288);
+    expect(t.total).toBe(432);
     const below = computeOrderTotals({ ...base, lines: scarves(2, 150) }); // 300 - 60 = 240
     expect(below.shipping).toBe(35);
-    const exact = computeOrderTotals({ ...base, lines: other(1, 270) });
+    const exact = computeOrderTotals({ ...base, lines: other(1, 350) });
     expect(exact.shipping).toBe(0);
   });
 
