@@ -30,6 +30,7 @@ import { checkFirstPurchaseClubDiscount } from "@/lib/clubDiscount.functions";
 import { clubDiscountEmailSchema } from "@/lib/clubDiscount";
 import { getVariantImageUrl } from "@/lib/shopify";
 import { DEFAULT_FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
+import FreeShippingBar from "@/components/shop/FreeShippingBar";
 import WhatsAppIcon from "@/components/shop/WhatsAppIcon";
 
 import { couponSubtotal, clubCouponOverlap, withoutDoubleDiscount } from "../../supabase/functions/_shared/pricing";
@@ -382,6 +383,8 @@ const CartCheckout = () => {
           <Lock className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
           <p className="text-sm">תשלום מהיר ומאובטח ב-Bit, Apple Pay או אשראי בלחיצה — ללא צורך בהקלדת פרטי כרטיס באתר. בסיום ההזמנה תועברי מיד לוואטסאפ לקבלת קישור התשלום תוך דקה.</p>
         </div>
+
+        <FreeShippingBar total={netAfterAllDiscounts} threshold={shipping.free_shipping_threshold} className="mb-6" />
 
         <form onSubmit={submit} className="max-w-3xl mx-auto space-y-6">
           <div className="space-y-4">

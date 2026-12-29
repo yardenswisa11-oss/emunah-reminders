@@ -10,12 +10,13 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { ShoppingBag, Minus, Plus, Trash2, ArrowLeft, Loader2, Truck } from "lucide-react";
+import { ShoppingBag, Minus, Plus, Trash2, ArrowLeft, Loader2 } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { getVariantImageUrl } from "@/lib/shopify";
 import { calcPromo, getCartUnitPrice, LAUNCH_PERCENT, CLUB_PERCENT } from "@/lib/promo";
 import { Sparkles } from "lucide-react";
 import { DEFAULT_FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
+import FreeShippingBar from "@/components/shop/FreeShippingBar";
 
 export const CartDrawer = () => {
   const navigate = useNavigate();
@@ -24,9 +25,6 @@ export const CartDrawer = () => {
   const totalItems = items.reduce((s, i) => s + i.quantity, 0);
   const promo = calcPromo(items);
   const totalPrice = promo.subtotal;
-  const freeShippingRemaining = Math.max(0, Math.ceil(DEFAULT_FREE_SHIPPING_THRESHOLD - promo.total));
-  const freeShippingProgress = Math.min(100, Math.max(0, (promo.total / DEFAULT_FREE_SHIPPING_THRESHOLD) * 100));
-
   const handleCheckout = () => {
     setIsOpen(false);
     navigate("/checkout");
@@ -66,19 +64,7 @@ export const CartDrawer = () => {
             </div>
           ) : (
             <>
-              <div className="mb-3 rounded-lg border border-gold/30 bg-black/40 p-3 text-right space-y-2" aria-label="התקדמות למשלוח חינם">
-                <div className="flex items-center gap-2 text-sm text-warm-white/90">
-                  <Truck className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                  {freeShippingRemaining > 0 ? (
-                    <span>הוסיפי עוד <strong className="text-gold">{freeShippingRemaining} ₪</strong> וקבלי משלוח חינם עד הבית</span>
-                  ) : (
-                    <span className="font-bold text-gold">מזל טוב! זכית במשלוח חינם 📦</span>
-                  )}
-                </div>
-                <div className="h-2 overflow-hidden rounded-full bg-gold/15" role="progressbar" aria-label="התקדמות למשלוח חינם" aria-valuemin={0} aria-valuemax={DEFAULT_FREE_SHIPPING_THRESHOLD} aria-valuenow={Math.min(DEFAULT_FREE_SHIPPING_THRESHOLD, Math.max(0, promo.total))}>
-                  <div className="h-full rounded-full bg-gradient-gold transition-[width] duration-300" style={{ width: `${freeShippingProgress}%` }} />
-                </div>
-              </div>
+              <FreeShippingBar total={promo.total} threshold={DEFAULT_FREE_SHIPPING_THRESHOLD} className="mb-3" />
               <div className="flex-1 overflow-y-auto pr-2 min-h-0">
                 <div className="space-y-4">
                   {items.map((item) => (
