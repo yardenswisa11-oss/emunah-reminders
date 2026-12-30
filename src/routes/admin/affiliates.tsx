@@ -2,8 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import AdminAffiliates from "@/pages/AdminAffiliates";
 
 export const Route = createFileRoute("/admin/affiliates")({
-  validateSearch: (search: Record<string, unknown>): { period?: string } => ({
+  validateSearch: (search: Record<string, unknown>): { period?: string; from?: string; to?: string } => ({
     period: typeof search["period"] === "string" ? search["period"] : undefined,
+    from: typeof search["from"] === "string" ? search["from"] : undefined,
+    to: typeof search["to"] === "string" ? search["to"] : undefined,
   }),
   head: () => ({
     meta: [
@@ -20,15 +22,28 @@ export const Route = createFileRoute("/admin/affiliates")({
 });
 
 function AdminAffiliatesRoute() {
-  const { period } = Route.useSearch();
+  const { period, from, to } = Route.useSearch();
   const navigate = Route.useNavigate();
   return (
     <AdminAffiliates
       period={period}
-      onPeriodChange={(nextPeriod) => {
+      from={from}
+      to={to}
+      onPeriodChange={(nextPeriod, range) => {
         void navigate({
           to: ".",
-          search: { period: nextPeriod === "all" ? undefined : nextPeriod },
+          search: {
+            period: nextPeriod === "all" ? undefined : nextPeriod,
+            from: nextPeriod === "custom" ? range?.from : undefined,
+            to: nextPeriod === "custom" ? range?.to : undefined,
+          },
+          replace: true,
+        });
+      }}
+      onDateRangeChange={(range) => {
+        void navigate({
+          to: ".",
+          search: { period: "custom", from: range.from, to: range.to },
           replace: true,
         });
       }}

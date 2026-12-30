@@ -1558,6 +1558,7 @@ export type Database = {
           visits: number
         }[]
       }
+      affiliate_period_end: { Args: { _period: string }; Returns: string }
       affiliate_period_start: { Args: { _period: string }; Returns: string }
       affiliate_stats: {
         Args: { _period?: string }

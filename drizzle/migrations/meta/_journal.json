@@ -246,6 +246,13 @@
       "when": 1798119630057,
       "tag": "0034_product_image_card_photos",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1798632391072,
+      "tag": "0035_add_affiliate_yesterday_and_custom_date_ranges",
+      "breakpoints": true
     }
   ]
 }

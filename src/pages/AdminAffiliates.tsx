@@ -14,22 +14,22 @@ import { useAuth } from "@/hooks/useAuth";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import type { Tables } from "@/integrations/supabase/types";
 import { GOOGLE_SHOP_TARGETS, PAID_SHOP_TARGETS, shopCampaignLink } from "@/lib/shopCampaignLinks";
+import {
+  AFFILIATE_PERIODS,
+  affiliateCustomRpcPeriod,
+  formatAffiliateDate,
+  getCustomDateRange,
+  getYesterdayInIsrael,
+  isIsoDate,
+  normalizeAffiliatePeriod,
+  type AffiliatePeriod,
+  type CustomDateRange,
+} from "@/lib/affiliatePeriods";
 
 type Affiliate = Tables<"affiliates">;
 type Coupon = Pick<Tables<"discount_codes">, "id" | "code" | "percent_off" | "active" | "affiliate_id" | "discount_scope">;
 type Stat = { affiliate_id: string; visits: number; unique_visitors: number; add_to_carts: number; purchases: number; revenue: number; cancelled_orders: number; pending_orders: number; commission: number };
 type CampaignStat = Stat & { campaign: string };
-type AffiliatePeriod = "all" | "today" | "7d" | "30d" | "90d";
-
-const PERIODS: { value: AffiliatePeriod; label: string }[] = [
-  { value: "all", label: "כל הזמן" },
-  { value: "today", label: "היום" },
-  { value: "7d", label: "7 ימים אחרונים" },
-  { value: "30d", label: "30 ימים אחרונים" },
-  { value: "90d", label: "90 ימים אחרונים" },
-];
-const normalizePeriod = (value?: string): AffiliatePeriod => PERIODS.find((p) => p.value === value)?.value ?? "all";
-
 const SITE = "https://bemunashlema.co.il/shop";
 const CHANNELS: Record<string, { label: string; source: string; medium: string }> = {
   influencer: { label: "משפיענית", source: "influencer", medium: "affiliate" },
@@ -48,13 +48,23 @@ const toSlug = (s: string) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-")
 
 type AdminAffiliatesProps = {
   period?: string;
-  onPeriodChange?: (period: AffiliatePeriod) => void;
+  from?: string;
+  to?: string;
+  onPeriodChange?: (period: AffiliatePeriod, range?: CustomDateRange) => void;
+  onDateRangeChange?: (range: CustomDateRange) => void;
 };
 
-const AdminAffiliates = ({ period: requestedPeriod = "all", onPeriodChange }: AdminAffiliatesProps) => {
+const AdminAffiliates = ({ period: requestedPeriod = "all", from, to, onPeriodChange, onDateRangeChange }: AdminAffiliatesProps) => {
   const navigate = useNavigate();
-  const period = normalizePeriod(requestedPeriod);
-  const selectedPeriodLabel = PERIODS.find((p) => p.value === period)?.label ?? "כל הזמן";
+  const period = normalizeAffiliatePeriod(requestedPeriod);
+  const customRange = getCustomDateRange(from, to);
+  const selectedPeriodLabel = period === "custom"
+    ? customRange
+      ? `${formatAffiliateDate(customRange.from)} — ${formatAffiliateDate(customRange.to)}`
+      : "טווח תאריכים"
+    : AFFILIATE_PERIODS.find((p) => p.value === period)?.label ?? "כל הזמן";
+  const canLoadStats = period !== "custom" || customRange !== null;
+  const rpcPeriod = period === "custom" && customRange ? affiliateCustomRpcPeriod(customRange) : period;
   const { user, loading: authBase } = useAuth();
   const { isAdmin, checking } = useIsAdmin(user?.id);
   const authLoading = authBase || checking;
@@ -80,8 +90,8 @@ const AdminAffiliates = ({ period: requestedPeriod = "all", onPeriodChange }: Ad
     setStatsLoading(true);
     const [{ data: a }, { data: s, error }, { data: cs, error: campaignError }, { data: codes, error: codesError }] = await Promise.all([
       supabase.from("affiliates").select("*").order("created_at"),
-      supabase.rpc("affiliate_stats", { _period: period }),
-      supabase.rpc("affiliate_campaign_stats", { _period: period }),
+      canLoadStats ? supabase.rpc("affiliate_stats", { _period: rpcPeriod }) : Promise.resolve({ data: [] as Stat[], error: null }),
+      canLoadStats ? supabase.rpc("affiliate_campaign_stats", { _period: rpcPeriod }) : Promise.resolve({ data: [] as CampaignStat[], error: null }),
       supabase.from("discount_codes").select("id, code, percent_off, active, affiliate_id, discount_scope").not("affiliate_id", "is", null),
     ]);
     if (requestId !== loadRequest.current) return;
@@ -102,7 +112,25 @@ const AdminAffiliates = ({ period: requestedPeriod = "all", onPeriodChange }: Ad
       setLoading(false);
       setStatsLoading(false);
     }
-  }, [authLoading, user, isAdmin, period]);
+  }, [authLoading, user, isAdmin, period, from, to]);
+
+  const changePeriod = (value: string) => {
+    const nextPeriod = normalizeAffiliatePeriod(value);
+    if (nextPeriod === "custom") {
+      const yesterday = getYesterdayInIsrael();
+      onPeriodChange?.(nextPeriod, customRange ?? { from: yesterday, to: yesterday });
+    } else {
+      onPeriodChange?.(nextPeriod);
+    }
+  };
+  const changeCustomFrom = (value: string) => {
+    if (!isIsoDate(value)) return;
+    onDateRangeChange?.({ from: value, to: isIsoDate(to) && to >= value ? to : value });
+  };
+  const changeCustomTo = (value: string) => {
+    if (!isIsoDate(value)) return;
+    onDateRangeChange?.({ from: isIsoDate(from) && from <= value ? from : value, to: value });
+  };
 
   const add = async () => {
     const s = toSlug(slug || name);
@@ -182,20 +210,32 @@ const AdminAffiliates = ({ period: requestedPeriod = "all", onPeriodChange }: Ad
             <div className="space-y-1">
               <Label htmlFor="affiliate-period">תקופה להצגה</Label>
               <div className="flex items-center gap-2">
-                <Select value={period} onValueChange={(value) => onPeriodChange?.(normalizePeriod(value))}>
+                <Select value={period} onValueChange={changePeriod}>
                   <SelectTrigger id="affiliate-period" aria-label="סינון תקופה" className="min-w-0">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {PERIODS.map((p) => <SelectItem key={p.value} value={p.value}>{p.label}</SelectItem>)}
+                    {AFFILIATE_PERIODS.map((p) => <SelectItem key={p.value} value={p.value}>{p.label}</SelectItem>)}
                   </SelectContent>
                 </Select>
                 {statsLoading && <Loader2 className="h-5 w-5 shrink-0 animate-spin text-gold" aria-label="מעדכן נתונים" />}
               </div>
             </div>
           </div>
+          {period === "custom" && (
+            <div className="grid gap-3 sm:grid-cols-2" data-testid="affiliate-custom-dates">
+              <div className="space-y-1">
+                <Label htmlFor="affiliate-from">מתאריך</Label>
+                <Input id="affiliate-from" aria-label="מתאריך" type="date" dir="ltr" value={from ?? ""} onChange={(event) => changeCustomFrom(event.target.value)} />
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="affiliate-to">עד תאריך</Label>
+                <Input id="affiliate-to" aria-label="עד תאריך" type="date" dir="ltr" value={to ?? ""} onChange={(event) => changeCustomTo(event.target.value)} />
+              </div>
+            </div>
+          )}
           <p className="text-xs text-muted-foreground" data-testid="affiliate-period-summary">
-            מציג: <b>{selectedPeriodLabel}</b>. הימים מחושבים לפי שעון ישראל; גם אחרי איפוס ידני לא מוצגים נתונים מלפניו.
+            {period === "custom" && !customRange ? "בחרי תאריך התחלה וסיום כדי להציג את הנתונים." : <>מציג: <b>{selectedPeriodLabel}</b>. הימים מחושבים לפי שעון ישראל; גם אחרי איפוס ידני לא מוצגים נתונים מלפניו.</>}
           </p>
         </Card>
 

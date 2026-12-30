@@ -80,6 +80,22 @@ describe("per-affiliate reset confirmation", () => {
     expect(mocks.rpc).toHaveBeenCalledWith("affiliate_campaign_stats", { _period: "7d" });
     expect(mocks.rpc.mock.calls.filter(([name]) => name === "affiliate_stats")).toHaveLength(2);
   });
+  it("loads yesterday and a complete custom date range in both reports", async () => {
+    const view = render(<AdminAffiliates period="yesterday" />);
+    await waitFor(() => expect(mocks.rpc).toHaveBeenCalledWith("affiliate_stats", { _period: "yesterday" }));
+    expect(mocks.rpc).toHaveBeenCalledWith("affiliate_campaign_stats", { _period: "yesterday" });
+
+    view.rerender(<AdminAffiliates period="custom" from="2026-12-01" to="2026-12-03" />);
+    await waitFor(() => expect(mocks.rpc).toHaveBeenCalledWith("affiliate_stats", { _period: "custom:2026-12-01:2026-12-03" }));
+    expect(mocks.rpc).toHaveBeenCalledWith("affiliate_campaign_stats", { _period: "custom:2026-12-01:2026-12-03" });
+  });
+  it("keeps the custom date controls connected to the selected range", async () => {
+    const onDateRangeChange = vi.fn();
+    render(<AdminAffiliates period="custom" from="2026-12-01" to="2026-12-03" onDateRangeChange={onDateRangeChange} />);
+    const from = await screen.findByLabelText("מתאריך");
+    fireEvent.change(from, { target: { value: "2026-12-02" } });
+    expect(onDateRangeChange).toHaveBeenCalledWith({ from: "2026-12-02", to: "2026-12-03" });
+  });
   it("does not expose reset controls to nonadmins", async () => {
     mocks.admin = false;
     render(<AdminAffiliates />);

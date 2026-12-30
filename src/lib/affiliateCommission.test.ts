@@ -9,9 +9,9 @@ const migration = readdirSync("drizzle/migrations").filter((name) => name.endsWi
   .find((sql) => sql.includes("FUNCTION public.affiliate_stats(_period text DEFAULT 'all')"));
 const expression = migration?.match(/round\(\(SELECT coalesce\(sum\(o\.total-o\.shipping\),0\).*?a\.commission_percent\/100,2\)/s)?.[0];
 
-function commission(rows: string, cutoff = "NULL", periodStart = "NULL"): number {
+function commission(rows: string, cutoff = "NULL", periodStart = "NULL", periodEnd = "NULL"): number {
   if (!expression) throw new Error("Statistics commission SQL not found");
-  const sql = `WITH affiliates AS (SELECT 'tohar' AS id, 5 AS commission_percent, ${cutoff}::TIMESTAMP AS stats_reset_at, ${periodStart}::TIMESTAMP AS period_start),
+  const sql = `WITH affiliates AS (SELECT 'tohar' AS id, 5 AS commission_percent, ${cutoff}::TIMESTAMP AS stats_reset_at, ${periodStart}::TIMESTAMP AS period_start, ${periodEnd}::TIMESTAMP AS period_end),
     orders(id,affiliate_id,total,shipping,payment_status,fulfillment_status,created_at) AS (VALUES ${rows})
     SELECT ${expression} AS commission FROM affiliates a`;
   const output = execFileSync("duckdb", [":memory:", "-json", "-c", sql], { encoding: "utf8" });
@@ -48,5 +48,10 @@ describe("TOHAR automatic 5% commission (actual statistics SQL)", () => {
   it("keeps the manual reset cutoff when a longer period is selected", () => {
     expect(commission(`('before','tohar',125,25,'paid','pending',TIMESTAMP '2026-12-20'),
       ('after','tohar',125,25,'paid','pending',TIMESTAMP '2026-12-22')`, "'2026-12-21'", "'2026-12-01'")).toBe(5);
+  });
+  it("excludes orders on and after the exclusive custom-range end", () => {
+    expect(commission(`('first','tohar',125,25,'paid','pending',TIMESTAMP '2026-12-01'),
+      ('last','tohar',125,25,'paid','pending',TIMESTAMP '2026-12-02'),
+      ('outside','tohar',125,25,'paid','pending',TIMESTAMP '2026-12-03')`, "NULL", "'2026-12-01'", "'2026-12-03'")).toBe(10);
   });
 });
